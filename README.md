@@ -27,6 +27,13 @@ Windows may show a warning because the program is not signed with a commercial c
 
 See the [user guide](GUIDE.md) (also inside the program, Help menu). In Italian: [GUIDA.md](GUIDA.md).
 
+## Known issues
+
+- **Google Translate may answer error 429** ("too many requests"): Google temporarily blocks the free access from some
+  networks. During development it did, so Google could not be properly tested. For this reason the main free engine
+  is **Ollama**, which runs on your PC (a graphics card is recommended); **MyMemory** also works without one, with a
+  daily limit.
+
 ## Run from source
 
 `py -3.12 -m venv .venv`, `.venv\Scripts\pip install -r requirements.txt`, then `python main.py`.
@@ -46,3 +53,7 @@ Lingo is free. If it is useful to you, you can offer a coffee on [Ko-fi](https:/
 
 Lingo è un programma per tradurre le mod di The Sims 4, gratuito, a partire dal progetto di voky1. La guida completa
 è in [GUIDA.md](GUIDA.md) e nel programma (Aiuto > Guida).
+
+**Problema noto:** la traduzione con Google può rispondere con l'errore 429 (accesso bloccato per troppe richieste).
+Durante lo sviluppo è successo, quindi non è stato possibile provarla a fondo: il motore gratuito principale è
+**Ollama**, sul proprio PC; in alternativa c'è **MyMemory**, con un limite giornaliero.
