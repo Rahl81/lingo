@@ -4,7 +4,7 @@ APP_NAME = 'Lingo - Sims 4 Translator'
 APP_EXE_NAME = 'Lingo'
 KOFI_URL = 'https://ko-fi.com/rahl81'      # donazioni volontarie
 PROJECT_REPO = 'Rahl81/lingo'      # repository del progetto su GitHub (proprietario/nome)
-APP_VERSION = '1.9.1'
+APP_VERSION = '1.9.2'
 APP_RELEASE_CANDITATE = False
 DICTIONARY_VERSION = 4
 

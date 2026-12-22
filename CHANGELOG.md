@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 1.9.2 - 2026-12-22
+
+- Fixed: starting Ollama from the program could open extra command windows
+
 ## Version 1.9.1 - 2026-12-22
 
 - Fixed: the automatic update opened command windows and never finished (1.8.0 and 1.9.0). From those versions

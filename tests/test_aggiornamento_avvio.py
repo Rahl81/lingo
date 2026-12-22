@@ -52,3 +52,13 @@ def test_lo_script_finisce_anche_se_il_programma_non_ha_console(tmp_path):
     finally:
         # se lo script e' ancora in attesa, si chiude insieme ai comandi che ha aperto
         subprocess.run(['taskkill', '/PID', pid_file.read_text(), '/T', '/F'], capture_output=True)
+
+
+@pytest.mark.skipif(sys.platform != 'win32', reason='opzioni di avvio di Windows')
+def test_ollama_parte_con_una_console_nascosta(monkeypatch, tmp_path):
+    from engines import ollama_tools
+    visti = {}
+    monkeypatch.setattr(subprocess, 'Popen', lambda comando, **opzioni: visti.update(opzioni))
+    assert ollama_tools.start_server(str(tmp_path / 'ollama.exe'))
+    assert visti['creationflags'] & subprocess.CREATE_NO_WINDOW
+    assert not visti['creationflags'] & subprocess.DETACHED_PROCESS      # altrimenti chi avvia lui apre finestre

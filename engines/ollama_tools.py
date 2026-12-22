@@ -166,9 +166,10 @@ def start_server(exe: Optional[str] = None) -> bool:
     try:
         # La cartella di lavoro e' quella di Ollama, MAI quella del programma: Ollama resta acceso a lungo e, dalla
         # nostra cartella, terrebbe occupati i file (non si potrebbe piu' aggiornare o ricostruire il programma).
+        # console nascosta, senza DETACHED_PROCESS: altrimenti i programmi che Ollama avvia aprono finestre
         subprocess.Popen([exe, 'serve'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          stdin=subprocess.DEVNULL, cwd=os.path.dirname(exe) or None,
-                         creationflags=_no_window() | getattr(subprocess, 'DETACHED_PROCESS', 0))
+                         creationflags=_no_window())
         return True
     except OSError:
         return False
