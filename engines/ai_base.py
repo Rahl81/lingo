@@ -1,0 +1,290 @@
+# -*- coding: utf-8 -*-
+
+"""Base comune dei motori IA.
+
+Divide i testi in gruppi, li invia come JSON {id: testo}, legge la risposta, controlla che gli id tornino tutti
+(né mancanti né in più) e rifà solo le stringhe fallite. Ogni motore concreto (Claude, OpenAI-compatibile...)
+implementa solo `complete()`: come parlare con il proprio servizio.
+"""
+
+import json
+import re
+from abc import abstractmethod
+from collections import deque, namedtuple
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional, Set, Tuple
+
+from engines import http
+from engines.base import TranslationEngine, Response
+from engines.casing import match_case
+from engines.placeholders import check_placeholders, repair_placeholders, repair_entities
+
+# Risposta di una singola chiamata al servizio IA
+Completion = namedtuple('Completion', 'status_code text input_tokens output_tokens finish_reason',
+                        defaults=(0, 0, ''))
+
+# Regole sul formato, da aggiungere sempre al prompt di sistema (le regole di traduzione le aggiunge il passo 5)
+FORMAT_RULES = (
+    'You will receive a JSON object whose keys are string ids and whose values are the texts to translate. '
+    'Reply with ONLY a JSON object that has exactly the same keys, with the translated texts as values. '
+    'No comments, no markdown, no extra keys. Never merge, split, skip or reorder entries. '
+    'Keep every {placeholder}, <tag>, &entity; and \\n exactly as in the original.'
+)
+
+# Ultima risorsa, se il prompt completo non si può costruire
+DEFAULT_SYSTEM_PROMPT = 'You are a professional game translator. Translate from English to Italian.\n' + FORMAT_RULES
+
+MAX_ITEMS = 80        # stringhe per gruppo (il piano prevede 50-120)
+MAX_CHARS = 10000     # caratteri per gruppo
+MAX_ROUNDS = 3        # primo invio + 2 nuovi tentativi, solo sulle stringhe fallite
+
+
+@dataclass
+class BatchResult:
+    translations: Dict[str, str] = field(default_factory=dict)       # testo originale -> traduzione
+    failed: Dict[str, str] = field(default_factory=dict)             # testo originale -> motivo
+    warnings: Dict[str, List[str]] = field(default_factory=dict)     # traduzioni accettate ma da rivedere
+    input_tokens: int = 0
+    output_tokens: int = 0
+    calls: int = 0
+    error: Optional[str] = None        # errore che ha fermato tutto (chiave non valida, servizio giù...)
+    status_code: int = 200
+    stopped: Optional[str] = None      # motivo dello stop richiesto (utente, tetto di spesa...)
+    from_memory: Set[str] = field(default_factory=set)    # testi risolti dalla memoria di traduzione (nessuna API)
+    ambiguous: Set[str] = field(default_factory=set)      # testi dalla memoria con più traduzioni note
+    memory_summary: str = ''                              # riepilogo per il log
+    refused: Set[str] = field(default_factory=set)        # testi che il servizio ha rifiutato di tradurre
+
+
+def parse_json_object(text: str) -> Optional[dict]:
+    """Estrae l'oggetto JSON da una risposta, anche se avvolta da ```json ... ``` o da testo/ragionamento."""
+    if not text:
+        return None
+    t = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL | re.IGNORECASE).strip()
+    t = re.sub(r'^```(?:json)?\s*|\s*```$', '', t, flags=re.IGNORECASE).strip()
+
+    candidates = [t]
+    if '{' in t and '}' in t:
+        candidates.append(t[t.index('{'):t.rindex('}') + 1])
+    for c in candidates:
+        try:
+            value = json.loads(c)
+        except ValueError:
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
+
+
+REFUSAL_FINISH_REASONS = ('refusal', 'content_filter')
+REFUSED = 'rifiutata dal servizio'
+
+# Frasi con cui un modello "si tira indietro" invece di tradurre
+_REFUSAL_START = re.compile(
+    r"^\W*(i('m| am)? (sorry|unable)|i can(no|')t|i won't|sorry\b|as an ai\b|"
+    r"mi dispiace|mi spiace|non posso|non sono in grado|purtroppo non)", re.IGNORECASE)
+
+
+def looks_like_refusal(source: str, value: str) -> bool:
+    """La 'traduzione' è in realtà un rifiuto (e l'originale non diceva lo stesso)."""
+    return bool(_REFUSAL_START.match(value)) and not _REFUSAL_START.match(source)
+
+
+def make_groups(texts: List[str], max_items: int = MAX_ITEMS, max_chars: int = MAX_CHARS) -> List[List[str]]:
+    groups: List[List[str]] = []
+    current: List[str] = []
+    chars = 0
+    for text in texts:
+        if current and (len(current) >= max_items or chars + len(text) > max_chars):
+            groups.append(current)
+            current, chars = [], 0
+        current.append(text)
+        chars += len(text)
+    if current:
+        groups.append(current)
+    return groups
+
+
+def _check_value(value) -> Tuple[Optional[str], Optional[str]]:
+    """(motivo del problema, valore pulito). Un solo dei due è None."""
+    if value is None:
+        return 'id mancante nella risposta', None
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        value = str(value)
+    if not isinstance(value, str):
+        return 'valore non valido nella risposta', None
+    if not value.strip():
+        return 'traduzione vuota', None
+    return None, value
+
+
+class AiEngine(TranslationEngine):
+    """Motore IA: traduce gruppi di stringhe con un modello linguistico."""
+
+    # I modelli IA conservano i segnaposto meglio se li vedono davvero: niente (0), (1)... come per Google
+    protects_placeholders = False
+
+    # Pausa minima tra due chiamate al servizio
+    min_interval = 0.3
+
+    def system_prompt(self) -> str:
+        """Prompt con le regole di regole_it.yaml e il glossario (se il file non si legge: regole di base)."""
+        from engines.prompt import build_system_prompt  # import qui: prompt.py importa questo modulo
+        return build_system_prompt()
+
+    @abstractmethod
+    def complete(self, system_prompt: str, user_message: str) -> Completion:
+        """Una chiamata al servizio. Restituisce Completion(200, testo, ...) oppure un codice d'errore e messaggio."""
+
+    def translate_texts(self, texts: List[str], system_prompt: Optional[str] = None,
+                        max_items: int = MAX_ITEMS, max_chars: int = MAX_CHARS, max_rounds: int = MAX_ROUNDS,
+                        on_progress: Optional[Callable[[int, int], None]] = None,
+                        should_stop: Optional[Callable[[], Optional[str]]] = None) -> BatchResult:
+        system = system_prompt or self.system_prompt()
+        result = BatchResult()
+
+        unique = list(dict.fromkeys(texts))
+        pending = []
+        for text in unique:
+            if text.strip():
+                pending.append(text)
+            else:
+                result.translations[text] = text  # testi vuoti: niente da tradurre
+        total = len(unique)
+
+        reasons: Dict[str, str] = {}
+        candidates: Dict[str, Tuple[str, List[str]]] = {}  # traduzioni con segnaposto alterati, tenute di riserva
+        group_items = max_items
+
+        def progress():
+            if on_progress:
+                on_progress(len(result.translations), total)
+
+        def stop_reason() -> Optional[str]:
+            if http.cancel_event.is_set():
+                return 'Traduzione interrotta.'
+            return should_stop() if should_stop else None
+
+        def give_up(remaining: List[str], why: str):
+            for t in remaining:
+                if t not in result.translations:
+                    result.failed[t] = reasons.get(t) or why
+
+        for round_number in range(1, max_rounds + 1):
+            if not pending:
+                break
+            last_round = round_number == max_rounds
+            retry: List[str] = []
+            shrink = False
+
+            queue = deque(make_groups(pending, group_items, max_chars))
+            while queue:
+                group = queue.popleft()
+                rest = [t for g in queue for t in g]
+                why_stop = stop_reason()
+                if why_stop:
+                    result.stopped = why_stop
+                    give_up(group + rest + retry, why_stop)
+                    progress()
+                    return self._finish(result, candidates)
+
+                ids = {str(i + 1): text for i, text in enumerate(group)}
+                completion = self.complete(system, json.dumps(ids, ensure_ascii=False))
+                result.calls += 1
+                result.input_tokens += completion.input_tokens or 0
+                result.output_tokens += completion.output_tokens or 0
+
+                if completion.status_code == http.CODICE_ANNULLATO:
+                    result.stopped = completion.text
+                    give_up(group + rest + retry, completion.text)
+                    return self._finish(result, candidates)
+
+                if completion.status_code != 200:
+                    result.error = completion.text
+                    result.status_code = completion.status_code
+                    give_up(group + rest + retry, completion.text)
+                    return self._finish(result, candidates)
+
+                if completion.finish_reason in REFUSAL_FINISH_REASONS:
+                    # Il servizio ha rifiutato il gruppo: si divide a metà fino a isolare la stringa colpevole,
+                    # così le altre vengono tradotte normalmente
+                    if len(group) > 1:
+                        mid = len(group) // 2
+                        queue.appendleft(group[mid:])
+                        queue.appendleft(group[:mid])
+                    else:
+                        result.refused.add(group[0])
+                        result.failed[group[0]] = REFUSED
+                        progress()
+                    continue
+
+                parsed = parse_json_object(completion.text)
+                if parsed is None:
+                    # Risposta illeggibile (spesso troncata perché troppo lunga): si rifà con gruppi più piccoli
+                    for text in group:
+                        reasons[text] = 'risposta non leggibile (JSON non valido)'
+                    retry.extend(group)
+                    shrink = shrink or len(group) > 1
+                    continue
+
+                for id_, text in ids.items():
+                    problem, value = _check_value(parsed.get(id_))
+                    if problem:
+                        reasons[text] = problem
+                        retry.append(text)
+                        continue
+
+                    from engines.rules import fix_text  # qui: rules importa moduli che importano questo
+                    value = match_case(text, fix_text(text, value))   # prima i tag di genere, poi le maiuscole
+                    if looks_like_refusal(text, value):
+                        result.refused.add(text)   # 'Non posso tradurre questo...': non è una traduzione
+                        result.failed[text] = REFUSED
+                        continue
+
+                    value = repair_entities(text, value)      # &amp; & simili: si rimettono in silenzio
+                    repaired = repair_placeholders(text, value)
+                    note = []
+                    if repaired != value:
+                        value = repaired
+                        note = ['il modello aveva modificato un segnaposto: ripristinato, controlla la frase']
+
+                    issues = check_placeholders(text, value)
+                    if issues and not last_round:
+                        reasons[text] = 'segnaposto alterati: ' + '; '.join(issues)
+                        candidates[text] = (value, issues)
+                        retry.append(text)
+                        continue
+
+                    result.translations[text] = value
+                    candidates.pop(text, None)
+                    if issues or note:
+                        result.warnings[text] = issues + note
+                progress()
+
+            pending = retry
+            if shrink:
+                group_items = max(1, group_items // 2)
+
+        give_up(pending, 'non tradotta')
+        return self._finish(result, candidates)
+
+    @staticmethod
+    def _finish(result: BatchResult, candidates: Dict[str, Tuple[str, List[str]]]) -> BatchResult:
+        """Le stringhe con segnaposto alterati che non si sono riprese vengono tenute, segnate da rivedere."""
+        for text, (value, issues) in candidates.items():
+            if text not in result.translations and text in result.failed:
+                result.translations[text] = value
+                result.warnings[text] = issues
+                del result.failed[text]
+        return result
+
+    def translate(self, text: str) -> Response:
+        """Interfaccia comune dei motori: una sola stringa."""
+        result = self.translate_texts([text])
+        if text in result.translations:
+            return Response(200, result.translations[text], tuple(result.warnings.get(text, ())))
+        if result.error:
+            return Response(result.status_code, result.error)
+        if result.stopped:
+            return Response(http.CODICE_ANNULLATO, result.stopped)
+        return Response(422, f'Traduzione non riuscita: {result.failed.get(text, "motivo sconosciuto")}.')

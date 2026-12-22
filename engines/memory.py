@@ -1,0 +1,129 @@
+# -*- coding: utf-8 -*-
+
+"""Memoria di traduzione: prima si cerca nei dizionari (.dct), l'API riceve solo il testo davvero nuovo."""
+
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional, Set
+
+from engines.ai_base import AiEngine, BatchResult
+from engines.placeholders import check_placeholders
+from singletons.state import app_state
+
+
+@dataclass
+class MemoryLookup:
+    hits: Dict[str, str] = field(default_factory=dict)             # testo -> traduzione già nota, utilizzabile
+    ambiguous: Set[str] = field(default_factory=set)               # testi con più traduzioni diverse nei dizionari
+    rejected: Dict[str, List[str]] = field(default_factory=dict)   # testo -> problemi dei segnaposto: non usata
+    to_translate: List[str] = field(default_factory=list)
+    warning: Optional[str] = None
+
+    def summary(self) -> str:
+        text = f'Memoria di traduzione: {len(self.hits)} trovate'
+        if self.ambiguous:
+            text += f' ({len(self.ambiguous)} con più traduzioni, da controllare)'
+        text += f', {len(self.to_translate)} da tradurre con il motore'
+        if self.rejected:
+            text += f'; {len(self.rejected)} scartate perché i segnaposto non coincidono con l\'originale'
+        text += '.'
+        if self.warning:
+            text += ' ' + self.warning
+        return text
+
+
+def _default_search(text: str) -> list:
+    storage = app_state.dictionaries_storage
+    return storage.search(source=text) if storage else []
+
+
+def _default_ready() -> bool:
+    storage = app_state.dictionaries_storage
+    return bool(storage and storage.loaded)
+
+
+def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
+           ready: Optional[Callable[[], bool]] = None) -> MemoryLookup:
+    """Cerca ogni testo (identico) nei dizionari. `search(testo)` restituisce le traduzioni note."""
+    search = search or _default_search
+    ready = ready or _default_ready
+    result = MemoryLookup()
+    unique = list(dict.fromkeys(texts))
+
+    if not ready():
+        result.to_translate = unique
+        result.warning = 'Dizionari non ancora caricati: la memoria di traduzione non è stata usata.'
+        return result
+
+    for text in unique:
+        known = [t for t in (search(text) or []) if isinstance(t, str) and t.strip()] if text.strip() else []
+        if not known:
+            result.to_translate.append(text)
+            continue
+
+        usable = [t for t in known if not check_placeholders(text, t)]
+        if not usable:
+            result.rejected[text] = check_placeholders(text, known[0])
+            result.to_translate.append(text)
+            continue
+
+        result.hits[text] = usable[0]   # come fa già il programma: la prima traduzione nota
+        if len(set(known)) > 1:
+            result.ambiguous.add(text)
+    return result
+
+
+def translate_batch(engine: AiEngine, texts: List[str], use_memory: bool = True,
+                    search: Optional[Callable[[str], list]] = None, ready: Optional[Callable[[], bool]] = None,
+                    on_progress: Optional[Callable[[int, int], None]] = None, **kwargs) -> BatchResult:
+    """Traduce `texts` con `engine`, chiamando l'API solo per ciò che i dizionari non conoscono.
+
+    Il risultato contiene anche le traduzioni dalla memoria (`from_memory`, `ambiguous`) e un riepilogo.
+    Gli altri argomenti (prompt, dimensioni dei gruppi, should_stop...) vanno a engine.translate_texts().
+    """
+    unique = list(dict.fromkeys(texts))
+    total = len(unique)
+
+    if use_memory:
+        found = lookup(unique, search, ready)
+    else:
+        found = MemoryLookup(to_translate=unique)
+
+    base = len(found.hits)
+    if on_progress and base:
+        on_progress(base, total)
+
+    def progress(done: int, _engine_total: int):
+        if on_progress:
+            on_progress(base + done, total)
+
+    if found.to_translate:
+        result = engine.translate_texts(found.to_translate, on_progress=progress, **kwargs)
+    else:
+        result = BatchResult()
+
+    result.translations.update(found.hits)
+    result.from_memory = set(found.hits)
+    result.ambiguous = set(found.ambiguous)
+    result.memory_summary = found.summary() if use_memory else ''
+    return result
+
+
+def apply_to_items(items: list, found: MemoryLookup, on_change: Optional[Callable] = None) -> list:
+    """Scrive nelle righe le traduzioni trovate in memoria. Restituisce le righe ancora da tradurre.
+
+    Righe con una sola traduzione nota -> 'tradotta'; con più traduzioni diverse -> 'da rivedere'.
+    `on_change(riga)` viene chiamata prima di modificare (serve per l'annulla/ripeti).
+    """
+    from utils.constants import FLAG_PROGRESS, FLAG_TRANSLATED
+
+    remaining = []
+    for item in items:
+        translation = found.hits.get(item.source)
+        if translation is None:
+            remaining.append(item)
+            continue
+        if on_change:
+            on_change(item)
+        item.translate = translation
+        item.flag = FLAG_PROGRESS if item.source in found.ambiguous else FLAG_TRANSLATED
+    return remaining

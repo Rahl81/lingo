@@ -1,0 +1,220 @@
+# Guida d'uso – Lingo - Sims 4 Translator
+
+Questa guida è nel repository (`GUIDA.md`) e dentro il programma (menu **Aiuto > Guida...**). Spiega il lavoro di
+tutti i giorni e le funzioni aggiunte in questa versione. Le voci di menu sono scritte come appaiono con
+l'interfaccia in italiano.
+
+## 1. Primo avvio
+
+1. **Opzioni > Opzioni...**, scheda *Generale*: scegli la lingua **Fonte** (di solito `ENG_US`) e la lingua di
+   **Destinazione** (`ITA_IT`).
+2. Scheda *Dizionari*: indica il **Percorso del Gioco** (es. `C:\Program Files (x86)\Steam\steamapps\common\The Sims 4`).
+   Premi **Aggiorna l'elenco dei pacchetti dal gioco** per aggiungere espansioni, game pack e kit installati che il
+   programma ancora non conosce, poi **Costruisci Dizionari**: il programma legge le traduzioni ufficiali del gioco e
+   le usa come suggerimenti.
+3. Per tradurre senza spendere nulla bastano i dizionari, **MyMemory** (gratuito) oppure **Ollama** in locale
+   (vedi il capitolo 7). Google può bloccare l'accesso dalla tua rete; se succede usa un altro motore.
+
+## 2. Tradurre un mod
+
+La barra a icone a sinistra raccoglie i comandi di tutti i giorni: apri, salva, traduci, controlla, scansione mod,
+glossario e (in basso) opzioni. Passa il mouse su un'icona per leggere il nome. Sopra la tabella vedi il nome del
+file e quante righe sono già tradotte. I menu in alto restano quelli di sempre.
+
+**Barra laterale**: il primo pulsante in alto la allarga mostrando anche le scritte, o la riduce a sole icone.
+Il pulsante **Menu** apre tutti i menu (File, Traduzione, Visualizzazione, Opzioni, Aiuto); **Aiuto** in basso apre la
+guida e le informazioni. La barra dei menu in alto parte nascosta: per mostrarla usa **Menu > Barra dei menu** (o **Visualizzazione >
+Barra dei menu**). Nascosta, i comandi restano nel pulsante Menu e le scorciatoie funzionano lo stesso.
+
+**Vista focus** (icona col mirino nella barra, oppure **Visualizzazione > Vista focus**, tasto F6): una frase
+alla volta. Scegli una riga dall'elenco a sinistra, correggi la traduzione a destra e premi **Convalida e avanti**
+(Ctrl+Invio). **Proponi** chiede una traduzione al motore scelto; **Salta** (Alt+Destra) passa alla riga dopo senza
+convalidare. Se cambi riga con un testo scritto a metà, resta come «Parziale». I filtri per stato in alto servono
+bene qui: togli la spunta a tutto tranne «Non tradotte» e scorri solo quelle.
+
+
+1. **File > Carica File...** e scegli il `.package` del mod (con **Aggiungi File...** ne affianchi un altro).
+2. Il colore della riga indica lo stato: non tradotta, in lavorazione, convalidata, tradotta in automatico.
+3. **Traduzione > Traduci dai Dizionari** riempie le righe di cui esiste già una traduzione nei dizionari.
+4. **Traduzione > Traduzione Automatica...** manda le righe a un motore (Google, MyMemory, DeepL, IA).
+   Le righe tradotte risultano **convalidate subito** (come nel programma originale); se preferisci che restino
+   "tradotte, da controllare" spegni **Convalida subito le traduzioni automatiche** in Opzioni > Generale. Le righe
+   con problemi (segnaposto rovinati) restano sempre da rivedere. Per rifare una traduzione senza
+   riusare i dizionari (anche quello del file stesso) attiva **Traduci da zero (non usare i dizionari)**.
+5. Doppio clic su una riga per modificarla a mano. Tasto destro: *Convalida come [tradotto]*, *[lavori in corso]*,
+   *Annulla la Traduzione*.
+6. **File > Salva** scrive la traduzione nel pacchetto. Dopo il salvataggio il programma **riapre il file e lo
+   verifica** (lingua, tabelle, stringhe): se trova problemi te lo dice.
+
+**Finalizza il package** crea il pacchetto pronto per il gioco (prima fa una copia di backup, se l'opzione è attiva).
+
+## 3. Scansionare la cartella dei mod
+
+Per sapere quali mod hanno ancora testi da tradurre: **File > Scansiona cartella mod...**
+
+1. Scegli la cartella (di serie `Documenti\Electronic Arts\The Sims 4\Mods`) e premi **Scansiona**. Il programma
+   legge ogni `.package` **senza modificarlo**; con migliaia di file basta qualche decina di secondi, e le volte
+   dopo è più rapido perché ricorda i file che non sono cambiati.
+2. L'elenco mostra, per ogni file: **Non tradotto**, **Incompleto** (righe ancora uguali all'inglese),
+   **Da aggiornare** (il mod ha righe nuove, o la traduzione ne ha di non più esistenti). I file senza testi
+   (quasi tutti i CC) e quelli completi sono nascosti: la casella *Mostra anche i file completi* li fa vedere.
+3. Con *Solo file con almeno questo numero di righe da fare* togli i file con una o due righe (per esempio i nomi
+   dei CC) e guardi i mod con testi veri. Clicca sulle intestazioni per ordinare.
+3b. Se la traduzione è in un file a parte (`1_Nome_ITA_IT.package`, anche in un'altra sottocartella o con un nome
+   diverso, anche "unito" per più moduli), la scansione la riconosce dal contenuto: il mod risulta completo, o con
+   le sole righe che mancano. Dopo un salvataggio l'elenco si riaggiorna da solo. *Vai al file* apre la cartella; *Rinomina...* serve per dare
+   a un file di traduzione il nome con `_ITA_IT`, così viene riconosciuto.
+3b2. L'elenco dell'ultima scansione si ricorda: alla riapertura compare subito e il programma controlla da solo
+   (in sottofondo) quali mod sono cambiati, nuovi o spariti, guardando data e dimensione dei file.
+3c. Il campo **Cerca nell'elenco** filtra mentre scrivi: "wicked kinky" mostra solo i file che hanno entrambe le
+   parole nel nome o nel percorso.
+4. I file di traduzione fatti dal programma (con `_ITA_IT` nel nome) non vengono analizzati: restano fuori
+   dall'elenco, oppure compaiono **in verde** come *Tradotto* con la casella *Mostra anche i file di traduzione*.
+   Nel campo sotto puoi indicare altri pezzi di nome da trattare allo stesso modo (separati da virgola).
+5. **Doppio clic** su un file lo apre nel programma, pronto da tradurre. Con **Ctrl** o **Maiusc** scegli più
+   file e li apri insieme con *Apri i file selezionati*. La finestra della scansione **resta aperta**: la chiudi
+   tu. Per riaprirla c'è l'icona del mirino nella barra laterale (o **File > Scansiona cartella mod...**).
+6. **Segna come tradotto** (pulsante o tasto destro) mette da parte un file che consideri finito: non compare più
+   nelle scansioni e, con *Mostra anche i file tradotti*, lo vedi in verde. Se il file cambia (per esempio il
+   mod si aggiorna) la segnalazione decade da sola e il file torna in elenco. *Togli la segnalazione* lo
+   rimette in elenco subito.
+
+Il «già tradotto» è una **stima**: una frase che in italiano si scrive uguale all'inglese risulta non tradotta
+(nomi propri e sigle in maiuscolo non contano). La proposta di scansione compare una sola volta al primo avvio.
+
+## 4. Esportare solo le righe non tradotte
+
+Utile se vuoi far tradurre a mano o con un altro strumento soltanto ciò che manca.
+
+1. **File > Esporta Traduzione** e scegli il formato (STBL, XML, XML per l'editor di Deaderpool, JSON o Binario di
+   Sims 4 Studio).
+2. Nella finestra, sotto *Record Esportati*, scegli **Solo le stringhe non tradotte**.
+3. Nel file ci sono solo le righe ancora da tradurre, con il **testo originale**. Traducile (in un editor di testo o
+   in un altro strumento) **senza cambiare gli identificativi** (`Key` / `id` / `InstanceID`).
+4. Torna nel programma: **File > Importa Traduzione...**, scegli il file e *Importa*. Il programma abbina le righe
+   per identificativo e **non tocca** quelle già tradotte.
+
+Le altre scelte: **Tutto**, **Tutto tranne le stringhe non tradotte** (la scelta di prima), **Solo Selezione**
+(le righe selezionate, qualunque stato abbiano). Se con la scelta fatta non c'è niente da esportare, il programma
+te lo dice e non crea il file.
+
+## 5. Se qualcosa non va: il registro
+
+Il programma scrive un **registro** di ciò che fa (file aperti, traduzioni con motore e numeri, salvataggi,
+scansioni, errori) in `logs\sims4translator.log`. Non contiene chiavi API, testi dei mod né il tuo nome utente.
+Con **Aiuto > Esporta il registro (log)...** lo salvi in un file da allegare quando segnali un problema;
+**Aiuto > Apri la cartella del registro** apre la cartella.
+
+Se The Sims 4 è aperto e provi a salvare su un file che esiste già, il programma ti avvisa prima di scrivere:
+chiudi il gioco e premi *Riprova*.
+
+Cerca e sostituisci cerca il testo **così com'è** (anche parentesi e graffe, come `Deluso(a)` o `{M0.o}`)
+e dice quante righe ha cambiato.
+
+## 6. Controllare la qualità
+
+- **Traduzione > Controlla traduzioni**: corregge da solo ciò che è certo (per esempio i tag di genere) e colora
+  le celle della colonna *Traduzione* che hanno problemi (segnaposto rovinati, maiuscole, regole del progetto).
+  Passa il mouse su una cella colorata per leggere il motivo. Se la frase va bene così, convalidala a mano (tasto
+  destro > *Convalida come [tradotto]*): il colore sparisce e torna solo se cambi il testo.
+- **Opzioni > Glossario...**: aggiungi i tuoi termini fissi (file `glossario_utente.yaml`); si sommano a quelli di
+  `regole_it.yaml` e vengono dati ai motori IA e al controllo.
+- **Traduzione > Incoerenze dei dizionari...**: trova lo stesso testo tradotto in modi diversi nei dizionari e ti
+  fa scegliere quello giusto (la scelta resta salvata in `scelte_traduzioni.yaml`).
+- **Traduzione > Revisione IA...**: un motore IA propone correzioni; le caselle sono spente di partenza, scegli tu
+  riga per riga e poi applica (si può annullare).
+
+## 7. Altre opzioni utili
+
+- **Ignora la traduzione già presente nel file** (Opzioni > Generale): le righe ripartono dal testo originale,
+  come se il mod non avesse la traduzione. Vale dalla prossima apertura di un file.
+- **Salvataggio della traduzione senza conflitti** (sperimentale) e **backup prima della finalizzazione**.
+- **Lingua dell'interfaccia e tema** (**Opzioni > Opzioni...**, scheda *Generale*, gruppo *Interfaccia*): cambiano
+  dopo il riavvio. I temi sono: Segui Windows, Chiaro, Scuro, Plumbob
+  (chiaro, verde), Mezzanotte (scuro, blu), Carta calda (chiaro, beige), **Natale** (chiaro, rosso e verde) e Alto
+  contrasto (nero e giallo). Con il tema **Natale** (dopo il riavvio) Lingo indossa il cappello di Babbo Natale e sulle
+  schermate compaiono una ghirlanda di lucine e la neve che cade; non intralciano il mouse. Nella riga *Icona* c'è anche
+  *Lingo con il cappello di Babbo Natale*.
+  Nella tabella lo stato di ogni riga è l'etichetta colorata nell'ultima colonna.
+- **Tradurre l'interfaccia** (stessa scheda, pulsante **Traduci l'interfaccia...** accanto alla lingua): apre l'editor
+  delle traduzioni. Mostra ogni frase del programma con l'originale inglese e la tua traduzione; le righe **da
+  tradurre** sono ambra, quelle che rompono i codici `{}` dell'originale sono **rosse**. In alto vedi quante frasi
+  hai tradotto. Puoi **correggere una lingua** (*Carica la traduzione in uso* o *Apri...*) oppure **aggiungerne una
+  nuova** (*Nuova lingua...*: codice come `es_ES` e nome come `Español (Spanish)`). *Salva* scrive il file in
+  `prefs\interface`; la lingua compare nell'elenco e i testi nuovi si vedono al riavvio.
+  **Invia al progetto...** salva il file, copia il titolo negli appunti, ti mostra il file in Esplora risorse e apre la
+  pagina del progetto su GitHub: lì trascini il file e premi il pulsante verde, e GitHub propone la tua traduzione
+  (una *Pull Request*) al progetto. Se viene accettata, entra negli aggiornamenti per tutti. Serve un account GitHub
+  gratuito; **il programma non invia nulla da solo** e non usa chiavi.
+- **Aggiornamenti** (menu **Aiuto > Controlla aggiornamenti...**, o il pulsante **Aggiornamento** nella barra laterale
+  sotto Opzioni, che si colora quando c'è una versione nuova): all'avvio il programma guarda, al massimo una volta
+  al giorno, se il progetto ha pubblicato una versione più recente. Se sì, ti chiede se scaricarla: **senza il tuo sì
+  non scarica né installa nulla**. Il file viene controllato (impronta SHA-256 e **firma** dell'autore) prima dell'uso; poi il programma si
+  chiude (chiedendo di salvare), si aggiorna e si riapre da solo. Impostazioni, dizionari, registri e glossario restano
+  dove sono; se l'aggiornamento non riesce, torna la versione di prima (il resoconto è in `logs\update.log`). Per non
+  controllare all'avvio togli la spunta a *Controlla gli aggiornamenti all'avvio del programma* (stessa scheda).
+- **Icona del programma** (stessa scheda, riga *Icona*): puoi scegliere tra Lingo (predefinita), Fumetti, Libro aperto e
+  Globo. Il cambio è **immediato** (finestra e barra delle applicazioni). L'icona del file `.exe` nella cartella resta
+  quella di Lingo: è incisa nel file e non si può cambiare da dentro il programma.
+- **Proxy**: automatico (di sistema), nessuno o manuale.
+- **Lingo, il robottino assistente**: sta in un angolo della finestra, saluta, ogni tanto va a fare un giretto e dà
+  qualche consiglio. Cliccalo: ti propone le azioni più semplici (Carica File, Scansione cartella mod, Glossario,
+  Opzioni, Guida...). Puoi **trascinarlo** dove vuoi (si ricorda il posto), e nel suo menu trovi **Resta fermo**,
+  **Non parlare da solo** e **Nascondi**. Per farlo tornare: menu **Visualizzazione > Mostra assistente**.
+- **Chiedere a Lingo**: nel suo menu scegli **Chiedi a Lingo...**, scrivi la domanda e premi Invio. Risponde con
+  **Ollama in locale** (gratis, nulla esce dal tuo computer): serve Ollama con almeno un modello (vedi sezione 9).
+  Se nella domanda nomini un'azione (aprire un file, la scansione, il glossario...), nel fumetto compare un
+  pulsante **Apri: ...** che la esegue solo se lo clicchi. Le risposte di un modello piccolo possono essere imprecise:
+  per le cose importanti vale la Guida.
+
+## 8. Il gioco non carica la traduzione
+
+Se il programma non segnala problemi e in gioco vedi comunque l'inglese, di solito il problema è fuori dal file:
+
+1. **Mod attivati**: in gioco Opzioni > Altro > *Abilita contenuti personalizzati e mod* (e *Consenti mod con
+   script*). Dopo un aggiornamento del gioco queste caselle si disattivano spesso.
+2. **Lingua del gioco** impostata su Italiano (nell'app EA o su Steam).
+3. **Cartella**: `Documenti\Electronic Arts\The Sims 4\Mods`, al massimo 5 sottocartelle; i mod con script a 1 livello.
+4. **Più file per lo stesso testo**: se due pacchetti hanno la stessa tabella nella stessa lingua ne vale uno solo.
+5. **Cache**: a gioco chiuso cancella `localthumbcache.package` e la cartella `cache` in
+   `Documenti\Electronic Arts\The Sims 4`.
+6. **Mod aggiornato dopo la traduzione**: rifai la traduzione sul file nuovo.
+
+## 9. Motori di traduzione
+
+| Motore | Costo | Note |
+|---|---|---|
+| Dizionari (`.dct`) | gratis | Si usano sempre per primi (memoria di traduzione). |
+| MyMemory | gratis | Con limite giornaliero; di solito raggiungibile. |
+| Google | gratis | Può rispondere 429 (accesso bloccato) da alcune reti. |
+| Ollama (locale) | gratis | Opzioni > *Motori IA* > riquadro **Ollama**: il programma guarda la tua scheda video, ti propone il modello adatto, lo scarica (dopo la tua conferma) e con **Usa questo modello** imposta tutto da solo. Se Ollama non è installato, **Scarica Ollama...** apre la pagina ufficiale. Serve un PC con scheda video. |
+| LM Studio (locale) | gratis | Opzioni > *Motori IA* > servizio compatibile OpenAI; indirizzo `http://localhost:1234/v1`, un modello a tua scelta, chiave vuota. |
+| DeepL, DeepSeek, OpenRouter, Claude | a pagamento | Facoltativi. |
+
+Le **chiavi** si scrivono in *Opzioni > Motori IA* e vengono conservate nel **Gestore credenziali di Windows**, mai
+in chiaro nei file né nel repository. Se un servizio IA rifiuta una frase (contenuti per adulti), la riga viene
+segnata e passata al **motore di riserva** scelto nelle Opzioni.
+
+### Il dizionario dice "Manca ENG_US"
+
+Il dizionario ufficiale mette in corrispondenza i testi inglesi del gioco con quelli italiani, quindi servono i
+file di entrambe le lingue (`Data\Client\Strings_ENG_US.package` e `Strings_ITA_IT.package`). Se Steam ha il gioco
+in italiano, di solito c'è solo l'italiano: il programma te lo dice in Opzioni > Dizionari. Per avere anche
+l'inglese bisogna installarlo dal launcher del gioco (la lingua di Steam può togliere l'altra: fai prima una copia
+di `Data\Client`). Senza, si traduce lo stesso: manca solo il suggerimento delle frasi ufficiali.
+
+## 10. Dove sono i file
+
+- `prefs\dlc.ini`: elenco dei pacchetti del gioco (nomi nelle varie lingue).
+- `regole_it.yaml` (se presente): regole e glossario di base; `glossario_utente.yaml`: i tuoi termini.
+- Regole tue, per qualunque lingua: copia `regole_modello.yaml`, chiamalo `regole.yaml` e compilalo (le spiegazioni
+  sono dentro, in inglese). Vale quando `lingua_destinazione` è quella in cui stai traducendo.
+- `*.dct`: i dizionari (formato invariato, compatibile con quelli già in uso).
+- `prefs\config.xml`: le tue impostazioni (non va condiviso).
+- `prefs\scan_cache.json`: la memoria della scansione dei mod (si può cancellare, si rifà da sola).
+- `logs\sims4translator.log`: il registro (si esporta da Aiuto).
+- `prefs\scan_marks.json`: i file che hai segnato come tradotti (non cancellarlo, o le segnalazioni si perdono).
+
+La finestra **Aiuto > Informazioni su...** mostra la versione del programma e i crediti.
+
+Per segnalare un problema o proporre una modifica, apri una segnalazione nel repository del progetto.

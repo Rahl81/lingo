@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+build/
+dist/
+dictionary/
+prefs/config.xml
+prefs/interface/sync.py
+setup.py
+
+*.bat
+*.dct
+*.svg
+
+glossario_utente.yaml
+prefs/scan_cache.json
+prefs/scan_marks.json
+prefs/scan_last.json
+logs/
+scelte_traduzioni.yaml
+
+# file da pubblicare nelle Release (si creano con tools/make_release.py)
+release/
+
+regole.yaml

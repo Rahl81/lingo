@@ -1,0 +1,34 @@
+# TRANSLATION RULES TEMPLATE - Lingo, Sims 4 Translator
+#
+# How to use it:
+#   1. make a copy of this file and name it  regole.yaml  (same folder as Lingo)
+#   2. set lingua_destinazione to your language
+#   3. remove the "#" in front of the lines you want to use and write your own text
+# Updates never overwrite regole.yaml. This template may be replaced by updates: don't write in it.
+# The key names are Italian: keep them as they are. Spaces matter (YAML): don't use tabs.
+
+# Your language, as the game calls it:
+# CHS_CN CHT_CN CZE_CZ DAN_DK DUT_NL FIN_FI FRE_FR GER_DE ITA_IT JPN_JP KOR_KR NOR_NO POL_PL POR_BR RUS_RU SPA_ES SWE_SE
+lingua_destinazione: POR_BR
+
+# Plain sentences given to the AI translator (write them in English or in your language).
+istruzioni:
+#  - "Address the player informally."
+#  - "Use Brazilian spelling."
+
+# Fixed terms. maiuscole: segue = adapt capitals to the sentence, esatte = write exactly as here.
+glossario:
+#  - {en: woohoo, traduzione: "...", maiuscole: segue}
+#  - {en: Whims,  traduzione: "...", maiuscole: segue, note: "optional hint for the AI"}
+
+# Examples of good translations: small AI models learn more from examples than from rules.
+esempi_traduzione:
+#  - {en: "Your Sim is now overwhelmed.", traduzione: "..."}
+
+# Automatic fixes applied to every translation (regular expression -> replacement).
+correzioni:
+#  - {nome: "double space", cerca: "  +", sostituisci: " "}
+
+# Patterns to flag as errors (the row is highlighted, nothing is changed).
+errori:
+#  - {nome: "slash form left in the text", cerca: "\\w+o/a\\b"}
