@@ -27,6 +27,26 @@ Windows may show a warning because the program is not signed with a commercial c
 
 See the [user guide](GUIDE.md) (also inside the program, Help menu). In Italian: [GUIDA.md](GUIDA.md).
 
+## For translators: add or improve your language
+
+The program's interface comes in 12 languages. Many texts were not checked by native speakers, so corrections are
+welcome, and so are new languages. You need a free GitHub account.
+
+**From the program (easiest):**
+
+1. **Options > Options...**, *General* tab, **Translate the interface...**
+2. To improve a language press **Load current translation**; to add one press **New language...** (code such as
+   `es_MX` and its name).
+3. Translate, keeping the `{}` codes as they are, then press **Save**.
+4. Press **Send to the project...**: GitHub opens in your browser. Drag the saved file onto the page, press
+   **Propose changes** and then **Create pull request**.
+
+**By hand on GitHub:** fork this repository, add or edit the `.xml` file in
+[`prefs/interface`](https://github.com/Rahl81/lingo/tree/main/prefs/interface) and open a **pull request**.
+
+A *pull request* is the way to propose a change on GitHub: nothing changes until it is accepted. Accepted
+translations are included in the next update.
+
 ## Known issues
 
 - **Google Translate may answer error 429** ("too many requests"): Google temporarily blocks the free access from some
@@ -57,3 +77,7 @@ Lingo è un programma per tradurre le mod di The Sims 4, gratuito, a partire dal
 **Problema noto:** la traduzione con Google può rispondere con l'errore 429 (accesso bloccato per troppe richieste).
 Durante lo sviluppo è successo, quindi non è stato possibile provarla a fondo: il motore gratuito principale è
 **Ollama**, sul proprio PC; in alternativa c'è **MyMemory**, con un limite giornaliero.
+
+**Per i traduttori:** puoi aggiornare la tua lingua o aggiungerne una nuova direttamente dal programma (**Opzioni >
+Opzioni... > Generale > Traduci l'interfaccia...**, poi **Invia al progetto...**), oppure da GitHub con una **pull
+request**, cioè una proposta di modifica che entra nel progetto solo se viene accettata.
