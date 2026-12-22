@@ -23,6 +23,7 @@ Windows may show a warning because the program is not signed with a commercial c
 - Scan of the Mods folder to see what is still to translate.
 - Your own translation rules: see `regole_modello.yaml`.
 - Interface in several languages, with a built-in editor to fix or add one and propose it to the project.
+- Import and export of dictionaries, rules and glossary (also from the original program).
 - Signed automatic updates.
 
 See the [user guide](GUIDE.md) (also inside the program, Help menu). In Italian: [GUIDA.md](GUIDA.md).

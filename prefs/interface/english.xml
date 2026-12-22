@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="1.8.0" authors="">
+<ts language="en_US" name="English" version="1.9.0" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -2349,6 +2349,112 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</source>
       <translation>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Import data...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Import</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation/>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation/>
     </string>
   </context>
 </ts>

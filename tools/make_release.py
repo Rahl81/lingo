@@ -21,7 +21,7 @@ os.chdir(ROOT)          # il programma cerca prefs/ rispetto alla cartella di la
 from engines import updater                      # noqa: E402
 from utils.constants import APP_EXE_NAME, APP_VERSION   # noqa: E402
 
-EXCLUDED_DIRS = {'dictionary', 'logs', '__pycache__'}
+EXCLUDED_DIRS = {'dictionary', 'logs', 'backup_import', '__pycache__'}
 EXCLUDED_FILES = {'config.xml', 'scan_marks.json', 'scan_cache.json', 'scan_last.json', 'glossario_utente.yaml',
                   'scelte_traduzioni.yaml', 'selftest_out.txt',
                   'regole_it.yaml', 'regole.yaml'}          # le regole di traduzione sono nostre: ognuno si fa le sue

@@ -13,6 +13,7 @@ from .ui.main_window import Ui_MainWindow
 
 from .edit_dialog import EditDialog
 from .consistency_dialog import ConsistencyDialog
+from windows.data_dialog import DataDialog
 from .glossary_dialog import GlossaryDialog
 from .review_dialog import ReviewDialog
 from .options_dialog import OptionsDialog
@@ -110,6 +111,12 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_load_bundle.triggered.connect(self.load_bundle)
         self.action_save_bundle.triggered.connect(self.save_bundle)
         self.action_import_translation.triggered.connect(self.import_translation)
+        self.action_import_data = QAction(self)
+        self.action_export_data = QAction(self)
+        self.menu_file.insertAction(self.action_export_log, self.action_import_data)
+        self.menu_file.insertAction(self.action_export_log, self.action_export_data)
+        self.action_import_data.triggered.connect(lambda: self.show_data_dialog(True))
+        self.action_export_data.triggered.connect(lambda: self.show_data_dialog(False))
         self.action_scan_mods.triggered.connect(self.show_scan)
         self.action_export_log.triggered.connect(self.export_log)
         for action in self.menuBar().findChildren(QAction):
@@ -273,6 +280,8 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_export_stbl.setText(interface.text('MainWindow', 'To STBL...'))
         self.action_group_lowbit.setText(interface.text('MainWindow', 'Use low-bit'))
         self.action_import_translation.setText(interface.text('MainWindow', 'Import translation...'))
+        self.action_import_data.setText(interface.text('DataTransfer', 'Import data...'))
+        self.action_export_data.setText(interface.text('DataTransfer', 'Export data...'))
         self.action_save_bundle.setText(interface.text('MainWindow', 'Save bundle...'))
         self.action_load_bundle.setText(interface.text('MainWindow', 'Load bundle...'))
         self.action_num_standart.setText(interface.text('MainWindow', 'Standart'))
@@ -1043,6 +1052,9 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         dlg = ConsistencyDialog(self)
         dlg.exec()
         dlg.deleteLater()
+
+    def show_data_dialog(self, importing: bool):
+        DataDialog(self, importing).exec()
 
     def edit_glossary(self):
         dlg = GlossaryDialog(self)

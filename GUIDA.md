@@ -167,6 +167,13 @@ e dice quante righe ha cambiato.
   pulsante **Apri: ...** che la esegue solo se lo clicchi. Le risposte di un modello piccolo possono essere imprecise:
   per le cose importanti vale la Guida.
 
+### Importare ed esportare i tuoi dati
+
+**File > Importa dati...** prende dizionari, regole, glossario, traduzioni scelte e segni di scansione dalla cartella
+di un'altra installazione (anche il programma originale) o da uno .zip creato con **Esporta dati...**. Le voci si
+aggiungono, non si cancella nulla; sui doppioni resta la tua, salvo spuntare la casella. Prima viene fatta una copia
+di sicurezza in `backup_import\`. Le impostazioni passano solo se le spunti; le chiavi API mai. Poi riavvia.
+
 ## 8. Il gioco non carica la traduzione
 
 Se il programma non segnala problemi e in gioco vedi comunque l'inglese, di solito il problema è fuori dal file:

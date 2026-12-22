@@ -14,7 +14,7 @@ if (-not $Dist) { $Dist = Join-Path $root 'dist' }
 $out = Join-Path $Dist $nome
 
 # I file dell'utente stanno accanto all'.exe e PyInstaller svuota la cartella di uscita: si mettono al sicuro e si rimettono.
-$utente = @('prefs\config.xml', 'prefs\scan_marks.json', 'prefs\scan_cache.json', 'prefs\scan_last.json', 'glossario_utente.yaml', 'scelte_traduzioni.yaml', 'regole.yaml', 'dictionary', 'logs')
+$utente = @('prefs\config.xml', 'prefs\scan_marks.json', 'prefs\scan_cache.json', 'prefs\scan_last.json', 'glossario_utente.yaml', 'scelte_traduzioni.yaml', 'regole.yaml', 'dictionary', 'logs', 'backup_import')
 # Copia un file o una cartella del riparo al suo posto. Una cartella va copiata per contenuto: se la destinazione esiste
 # gia' (compilazione fallita a meta') Copy-Item la annida dentro se stessa (dictionary\dictionary).
 function Copy-Utente($da, $a) {

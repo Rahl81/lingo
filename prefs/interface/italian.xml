@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="it_IT" name="Italiano (Italian)" version="1.8.0" authors="">
+<ts language="it_IT" name="Italiano (Italian)" version="1.9.0" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -2356,6 +2356,112 @@ Impostazioni, dizionari e glossario non vengono toccati.</translation>
     <string>
       <source>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</source>
       <translation>Niente abbonamenti, niente trucchi: solo un robottino con la tazzina vuota. Le donazioni sono apprezzate, mai dovute.</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Import data...</source>
+      <translation>Importa dati...</translation>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation>Esporta dati...</translation>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation>Importa dati</translation>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation>Esporta dati</translation>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation>Scegli da dove prendere i dati: la cartella di un'altra installazione (anche del programma originale) oppure uno .zip creato con Esporta dati.</translation>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation>Salva i tuoi dati in un unico file .zip. Le chiavi API non vengono mai incluse.</translation>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation>Cartella...</translation>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation>File zip...</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>Dizionari</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Regole di traduzione</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Glossario</translation>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation>Traduzioni scelte</translation>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation>File segnati come tradotti</translation>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation>Impostazioni (sostituiscono quelle attuali)</translation>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation>Sui doppioni vince la traduzione importata (altrimenti resta la tua)</translation>
+    </string>
+    <string>
+      <source>Import</source>
+      <translation>Importa</translation>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation>Esporta</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Annulla</translation>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation>Lì non ho trovato dati da importare.</translation>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation>Prima faccio una copia di sicurezza dei tuoi dati. Importo adesso?</translation>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation>Importazione non riuscita: non è stato modificato niente.</translation>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation>Aggiunti: {}. Sostituiti: {}. Doppioni rimasti i tuoi: {}.</translation>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation>File che non si sono potuti leggere: {}</translation>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation>Ora chiudi e riapri il programma per usare i dati importati.</translation>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation>Esportazione non riuscita.</translation>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation>Esportati {} file.</translation>
     </string>
   </context>
 </ts>

@@ -29,6 +29,7 @@ prefs/scan_cache.json
 prefs/scan_marks.json
 prefs/scan_last.json
 logs/
+backup_import/
 scelte_traduzioni.yaml
 
 # file da pubblicare nelle Release (si creano con tools/make_release.py)

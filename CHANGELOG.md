@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.9.0 - 2026-12-22
+
+- **File > Import data... / Export data...**: move dictionaries, rules, glossary, chosen translations and marks from
+  another installation (also the original program) or a .zip. Nothing is deleted; a safety copy is made first
+
 ## Version 1.8.0 - 2026-12-22
 
 First public release of **Lingo - Sims 4 Translator**, a fork of The Sims 4 Translator by voky1.

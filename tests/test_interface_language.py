@@ -48,5 +48,5 @@ def test_lettura_lingua_di_windows_non_fallisce():
 
 def test_versione():
     from utils.constants import APP_VERSION
-    assert APP_VERSION == '1.8.0'
+    assert APP_VERSION == '1.9.0'
     assert interface.version is not None

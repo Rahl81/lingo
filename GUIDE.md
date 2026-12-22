@@ -77,6 +77,13 @@ Copy `regole_modello.yaml`, name the copy `regole.yaml` and fill it in (the expl
 - **Support Lingo**: the program is free. Lingo may remind you now and then that you can offer a coffee; you can turn
   the reminder off in Options.
 
+### Import and export your data
+
+**File > Import data...** takes dictionaries, rules, glossary, chosen translations and marks from another
+installation folder (also the original program) or from a .zip made with **Export data...**. Entries are added,
+nothing is deleted; on duplicates yours is kept unless you tick the box. A safety copy goes to `backup_import\`.
+Settings are imported only if you tick them; API keys never. Restart the program afterwards.
+
 ## 8. The game does not show the translation
 
 1. Custom content and mods must be enabled in the game options (game updates often turn them off).
