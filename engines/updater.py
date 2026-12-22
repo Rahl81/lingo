@@ -323,7 +323,9 @@ def launch(app: str, new: str, cleanup: Optional[str] = None) -> str:
     script = os.path.join(folder, 'apply_update.cmd')
     with open(script, 'w', encoding='utf-8', newline='') as f:
         f.write(apply_script(app, new, os.getpid(), cleanup=cleanup or temp_folder(new)))
-    flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0) | getattr(subprocess, 'DETACHED_PROCESS', 0)
+    # console nascosta (che i comandi dello script ereditano). NON aggiungere DETACHED_PROCESS: senza console ogni
+    # comando apre una finestra sua, "tasklist | find" si spezza e l'attesa non finisce mai
+    flags = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
     subprocess.Popen([winpaths.system32('cmd'), '/c', script], cwd=folder, creationflags=flags, close_fds=True,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return script

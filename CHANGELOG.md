@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.9.1 - 2026-12-22
+
+- Fixed: the automatic update opened command windows and never finished (1.8.0 and 1.9.0). From those versions
+  update by hand once: extract the new zip over the program folder
+
 ## Version 1.9.0 - 2026-12-22
 
 - **File > Import data... / Export data...**: move dictionaries, rules, glossary, chosen translations and marks from
