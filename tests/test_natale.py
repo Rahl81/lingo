@@ -18,7 +18,7 @@ def app():
 
 
 def disegna(pose):
-    im = QImage(100, 130, QImage.Format.Format_ARGB32)
+    im = QImage(166, 200, QImage.Format.Format_ARGB32)
     im.fill(QColor(0, 0, 0, 0))
     p = QPainter(im)
     draw_robot(p, pose)
@@ -38,17 +38,20 @@ def test_cappello_di_babbo_natale_su_lingo(app):
     con.hat = True
     a, b = disegna(senza), disegna(con)
     assert a != b
-    rosso = [(x, y) for x in range(100) for y in range(0, 20)
-             if b.pixelColor(x, y).red() > 180 and b.pixelColor(x, y).green() < 90 and b.pixelColor(x, y).alpha() > 200]
-    assert len(rosso) > 150                                       # il cappello rosso sta in cima alla testa
-    assert not any(a.pixelColor(x, y).red() > 180 and a.pixelColor(x, y).green() < 90 for x in range(100) for y in range(0, 20))
+
+    def rossi(im):                                                # solo la fascia sopra le cuffie e gli occhi
+        return [(x, y) for x in range(166) for y in range(0, 55)
+                if im.pixelColor(x, y).red() > 180 and im.pixelColor(x, y).green() < 90 and im.pixelColor(x, y).alpha() > 200]
+    assert len(rossi(b)) > 150                                    # il cappello rosso sta in cima alla testa
+    assert not rossi(a)
 
 
-def test_il_cappello_non_esce_dal_riquadro_di_lingo(app):
+def test_il_cappello_sta_in_cima_e_non_esce_dal_riquadro(app):
     con = Pose()
     con.hat = True
     im = disegna(con)
-    assert any(im.pixelColor(x, 3).alpha() > 0 for x in range(100))   # la punta arriva quasi in cima
+    assert any(im.pixelColor(x, y).alpha() > 0 for x in range(166) for y in range(12, 26))
+    assert not any(im.pixelColor(x, 0).alpha() for x in range(166))
 
 
 def test_ghirlanda_e_neve_si_muovono_e_non_bloccano_il_mouse(app):

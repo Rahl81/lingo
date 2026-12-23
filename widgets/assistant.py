@@ -1,49 +1,81 @@
 # -*- coding: utf-8 -*-
-"""Lingo, il piccolo robot assistente: disegnato qui con QPainter (nessuna immagine), si muove, parla con un fumetto
+"""Lingo, il piccolo robot assistente: immagini in resources/images/lingo (le gambe si muovono), si muove, parla con un fumetto
 e, se ci si clicca, propone le azioni piu' semplici. Le frasi le scrive il programma: non usa nessuna IA."""
 
 import math
 import random
 
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QRectF, QTimer, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QFontMetrics, QLinearGradient, QPainter, QPainterPath, QPen, QPolygonF
+from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QLinearGradient, QPainter, QPainterPath, QPen,
+                           QPolygonF)
 from PySide6.QtWidgets import QApplication, QLineEdit, QMenu, QWidget
+
+import resource_rc  # noqa: F401  (le immagini di Lingo stanno nelle risorse compilate)
 
 ASSISTANT_NAME = 'Lingo'
 
 TICK_MS = 33                    # circa 30 immagini al secondo
-LOGICAL_W, LOGICAL_H = 100.0, 130.0
+LOGICAL_W, LOGICAL_H = 166.0, 200.0
+ROBOT_H = 165.0                 # altezza del robot; le immagini sono alte il doppio (330 punti)
+GROUND = 195.0                  # dove appoggiano i piedi
+CENTER_X = LOGICAL_W / 2
 
-OUTLINE = QColor('#8da2b5')
-WHITE_TOP, WHITE_BOTTOM = QColor('#ffffff'), QColor('#d6e0ea')
-VISOR = QColor('#14263b')
-GLOW = QColor('#4fc3ff')
-GLOBE = QColor('#3b82f6')
-LAND = QColor('#4ade80')
-GREY = QColor('#9aa8b6')
-
-
-def _grad(rect: QRectF, top=WHITE_TOP, bottom=WHITE_BOTTOM) -> QLinearGradient:
-    g = QLinearGradient(rect.topLeft(), rect.bottomLeft())
-    g.setColorAt(0, top)
-    g.setColorAt(1, bottom)
-    return g
+# Misure in punti delle immagini. L'asse del corpo tiene il robot allo stesso posto quando cambia immagine (la
+# cartellina sporge da un lato solo); centro e cima della testa servono per il cappello di Babbo Natale.
+FRONT = {'axis': 153, 'head': (153, 1)}
+# Di lato il busto e' fermo e le gambe (la stessa, disegnata due volte) oscillano dall'anca:
+# 'forward' e' il verso del passo, 'leg_hip' l'anca dentro l'immagine della gamba, 'hips' dove va (prima la
+# gamba lontana), 'rest' quanto e' gia' inclinata nel disegno (gradi, positivo = in avanti).
+SIDES = {
+    'left': {'forward': -1, 'axis': 156, 'head': (159, 3), 'leg_hip': (183, 261), 'hips': ((127, 258), (183, 261)), 'rest': -11.0},
+    'right': {'forward': 1, 'axis': 94, 'head': (83, 13), 'leg_hip': (68, 263), 'hips': ((123, 258), (68, 261)), 'rest': -8.0},
+}
+LEG = 70                        # dall'anca al piede
+SWING = 22.0                    # quanto oscillano le gambe (gradi)
+FOOT_LIFT = 10                  # di quanto si solleva il piede che avanza
+UNIT = ROBOT_H / 330            # da punti dell'immagine a unita' del riquadro
+STRIDE = 2 * LEG * UNIT * math.sin(math.radians(SWING))        # spazio percorso in mezzo giro di passo
+WALK_SPEED = 1.44               # punti a ogni scatto del tempo
+STEP = math.pi * WALK_SPEED / STRIDE                            # cosi' i piedi non pattinano
+_images = {}
 
 
 class Pose:
     """Quello che serve per disegnare un'immagine del robot."""
 
     def __init__(self):
-        self.bob = 0.0            # su e giu' (unita' logiche)
-        self.blink = 1.0          # 1 = occhi aperti, 0 = chiusi
-        self.happy = False        # occhi a mezzaluna
-        self.mouth = 0.0          # 0 = sorriso, 1 = bocca aperta
-        self.wave = -1000.0       # angolo del braccio destro, -1000 = a riposo
+        self.bob = 0.0            # su e giu' (respiro e passi)
+        self.lift = 0.0           # salto di gioia
+        self.tilt = 0.0           # inclinazione in gradi (il saluto)
         self.step = 0.0           # fase della camminata (0 = fermo)
-        self.glow = 0.5           # luce dell'antenna
-        self.look = 0.0           # sguardo a sinistra/destra (-1..1)
+        self.look = 0.0           # da che parte cammina: -1 sinistra, 1 destra
         self.walking = False
         self.hat = False          # cappello di Babbo Natale (tema Natale)
+
+
+def view_name(pose: Pose) -> str:
+    """Di fronte da fermo; di lato, nel verso giusto, quando cammina."""
+    if not pose.walking:
+        return 'front'
+    return 'left' if pose.look < 0 else 'right'
+
+
+def legs(pose: Pose):
+    """Le due gambe (prima la lontana): inclinazione in gradi e piede sollevato. In piu': quanto scende il corpo
+    perche' il piede d'appoggio resti a terra."""
+    swing, rising = SWING * math.sin(pose.step), math.cos(pose.step)
+    pair = ((swing, FOOT_LIFT * max(0.0, rising)), (-swing, FOOT_LIFT * max(0.0, -rising)))
+    stance = pair[1] if rising > 0 else pair[0]
+    return pair, LEG * (1 - math.cos(math.radians(stance[0])))
+
+
+def frame_image(name: str, height: int) -> QImage:
+    """L'immagine ridotta (bene, una volta sola) all'altezza in pixel che serve."""
+    key = (name, height)
+    if key not in _images:
+        source = QImage(f':/images/lingo/{name}.png')
+        _images[key] = source.scaledToHeight(height, Qt.TransformationMode.SmoothTransformation)
+    return _images[key]
 
 
 def draw_hat(p: QPainter) -> None:
@@ -78,137 +110,59 @@ def draw_hat(p: QPainter) -> None:
 
 
 def draw_robot(p: QPainter, pose: Pose) -> None:
-    """Disegna il robot in un riquadro logico di 100 x 130 unita'."""
+    """Disegna il robot in un riquadro logico di 166 x 200 unita'."""
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
-    outline = QPen(OUTLINE, 1.6)
-    outline.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
-    p.setPen(Qt.PenStyle.NoPen)
+    p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
 
     # ombra a terra (si stringe quando il robot sale)
-    squeeze = 1.0 - 0.06 * pose.bob
+    squeeze = max(0.6, 1.0 - 0.02 * (pose.bob + pose.lift))
+    p.setPen(Qt.PenStyle.NoPen)
     p.setBrush(QColor(0, 0, 0, 38))
-    p.drawEllipse(QRectF(50 - 22 * squeeze, 122, 44 * squeeze, 7))
+    p.drawEllipse(QRectF(CENTER_X - 40 * squeeze, GROUND - 5, 80 * squeeze, 9))
 
     p.save()
-    p.translate(0, 8 - pose.bob)
+    p.translate(CENTER_X, GROUND - pose.lift)
+    p.rotate(pose.tilt)                                     # ci si inclina facendo perno sui piedi
+    p.translate(-CENTER_X, -GROUND)
 
-    # piedi
-    lift = 2.2 * math.sin(pose.step) if pose.walking else 0.0
-    p.setPen(outline)
-    for cx, dy in ((40, max(0.0, lift)), (60, max(0.0, -lift))):
-        foot = QRectF(cx - 8, 104 - dy, 16, 9)
-        p.setBrush(_grad(foot, GREY.lighter(130), GREY))
-        p.drawRoundedRect(foot, 4.5, 4.5)
+    scale = abs(p.worldTransform().m11()) or 1.0
+    height = max(1, round(ROBOT_H * scale * p.device().devicePixelRatioF()))
 
-    # braccio sinistro (dal punto di vista di chi guarda: a destra del disegno e' il braccio "che saluta")
-    def arm(shoulder_x, angle):
-        p.save()
-        p.translate(shoulder_x, 80)
-        p.rotate(angle)
-        rect = QRectF(-4, -3, 8, 20)
-        p.setBrush(_grad(rect))
-        p.setPen(outline)
-        p.drawRoundedRect(rect, 4, 4)
-        p.restore()
+    def put(name):
+        image = frame_image(name, height)
+        p.drawImage(QRectF(0, 0, image.width() * 330 / image.height(), 330), image)
 
-    swing = 10 * math.sin(pose.step) if pose.walking else 0.0
-    arm(31, 18 + swing)
-    # corpo
-    body = QRectF(30, 72, 40, 36)
-    p.setPen(outline)
-    p.setBrush(_grad(body))
-    p.drawRoundedRect(body, 13, 13)
-    # schermo sul petto con la scritta "A文"
-    screen = QRectF(39, 80, 22, 15)
-    p.setBrush(VISOR)
-    p.setPen(QPen(GREY, 1.2))
-    p.drawRoundedRect(screen, 4, 4)
-    p.setPen(GLOW)
-    font = QFont('Segoe UI', 1)
-    font.setFamilies(['Segoe UI', 'Microsoft YaHei UI', 'Yu Gothic UI', 'MS Gothic', 'SimSun'])   # servono per il 文
-    font.setPointSizeF(6.2)
-    font.setBold(True)
-    p.setFont(font)
-    label = 'A文' if QFontMetrics(font).inFontUcs4(0x6587) else 'Aa'      # senza font cinese niente quadratini
-    p.drawText(screen, Qt.AlignmentFlag.AlignCenter, label)
-    # cintura
-    p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(GLOW.darker(120))
-    p.drawRoundedRect(QRectF(33, 100, 34, 3.2), 1.6, 1.6)
-
-    # braccio destro (quello che saluta)
-    if pose.wave > -999:
-        arm(69, pose.wave)
+    view = view_name(pose)
+    measures = FRONT if view == 'front' else SIDES[view]
+    left, top = CENTER_X - measures['axis'] * UNIT, GROUND - ROBOT_H - pose.bob
+    p.save()
+    p.translate(left, top)
+    p.scale(UNIT, UNIT)                                     # da qui si lavora in punti dell'immagine
+    drop = 0.0
+    if view == 'front':
+        put('front')
     else:
-        arm(69, -18 - swing)
+        pair, drop = legs(pose)
+        p.setBrush(QColor(92, 102, 114))                    # lo snodo scuro dietro le anche
+        for x, y in measures['hips']:
+            p.drawEllipse(QRectF(x - 11, y + drop - 9, 22, 19))
+        hip_x, hip_y = measures['leg_hip']
+        for (x, y), (angle, lift) in zip(measures['hips'], pair):
+            p.save()
+            p.translate(x, y + drop - lift)
+            p.rotate(-measures['forward'] * (angle - measures['rest']))
+            p.translate(-hip_x, -hip_y)
+            put(f'walk_{view}_leg')
+            p.restore()
+        p.translate(0, drop)
+        put(f'walk_{view}_body')
+    p.restore()
 
-    # testa grande e tonda
-    head = QRectF(12, 8, 76, 62)
-    p.setPen(outline)
-    p.setBrush(_grad(head))
-    p.drawRoundedRect(head, 30, 28)
-
-    # fascia delle cuffie e auricolari
-    band = QPainterPath()
-    band.arcMoveTo(QRectF(12, 6, 76, 66), 25)
-    band.arcTo(QRectF(12, 6, 76, 66), 25, 130)
-    p.setPen(QPen(GREY, 3.4, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-    p.setBrush(Qt.BrushStyle.NoBrush)
-    p.drawPath(band)
-    # auricolare sinistro con il mondo
-    p.setPen(QPen(OUTLINE, 1.4))
-    p.setBrush(GLOBE)
-    p.drawEllipse(QRectF(4, 30, 16, 16))
-    p.setPen(QPen(LAND, 2.0, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-    p.drawArc(QRectF(7, 33, 10, 10), 40 * 16, 110 * 16)
-    p.drawArc(QRectF(7, 33, 10, 10), 215 * 16, 70 * 16)
-    # auricolare destro
-    p.setPen(QPen(OUTLINE, 1.4))
-    p.setBrush(_grad(QRectF(81, 32, 13, 13), GREY.lighter(120), GREY))
-    p.drawEllipse(QRectF(81, 32, 13, 13))
-
-    # antenna con luce (sotto il cappello non si vede)
-    if not pose.hat:
-        p.setPen(QPen(GREY, 2.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-        p.drawLine(QPointF(50, 8), QPointF(50, -2))
-        light = QColor(GLOW)
-        light.setAlphaF(0.35 + 0.65 * pose.glow)
-        p.setPen(Qt.PenStyle.NoPen)
-        p.setBrush(QColor(79, 195, 255, int(60 * pose.glow)))
-        p.drawEllipse(QPointF(50, -4), 6.5, 6.5)
-        p.setBrush(light)
-        p.drawEllipse(QPointF(50, -4), 3.6, 3.6)
-
-
-    # visiera scura con occhi e bocca
-    visor = QRectF(21, 22, 58, 36)
-    p.setBrush(VISOR)
-    p.setPen(QPen(QColor('#0b1726'), 1.2))
-    p.drawRoundedRect(visor, 16, 16)
-    shift = 1.8 * pose.look
-    for cx in (37 + shift, 63 + shift):
-        if pose.happy:
-            p.setPen(QPen(GLOW, 3.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-            p.setBrush(Qt.BrushStyle.NoBrush)
-            p.drawArc(QRectF(cx - 6.5, 33, 13, 12), 20 * 16, 140 * 16)
-        else:
-            open_h = max(1.0, 15.0 * pose.blink)
-            eye = QRectF(cx - 6.5, 40 - open_h / 2, 13, open_h)
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(GLOW)
-            p.drawRoundedRect(eye, 6.5, min(6.5, open_h / 2))
-            if pose.blink > 0.5:
-                p.setBrush(QColor(255, 255, 255, 230))
-                p.drawEllipse(QPointF(cx - 1.8 + shift * 0.3, 36.5), 2.1, 2.1)
-    # bocca
-    p.setPen(QPen(GLOW, 2.2, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap))
-    if pose.mouth > 0.15:
-        p.setBrush(GLOW.darker(160))
-        p.drawEllipse(QRectF(45, 49, 10, 2 + 6 * pose.mouth))
-    else:
-        p.setBrush(Qt.BrushStyle.NoBrush)
-        p.drawArc(QRectF(43, 44, 14, 8), 200 * 16, 140 * 16)
     if pose.hat:
+        head_x, head_top = measures['head']
+        p.translate(left + head_x * UNIT, top + (head_top + drop) * UNIT)
+        p.scale(1.05, 1.05)
+        p.translate(-50, -8)                                # draw_hat ha la testa centrata in x=50, cima in y=8
         draw_hat(p)
     p.restore()
 
@@ -405,7 +359,7 @@ class QAssistant(QWidget):
     action_clicked = Signal()     # il pulsante nel fumetto
     ask_opened = Signal()
 
-    WIDTH, HEIGHT = 96, 125
+    WIDTH, HEIGHT = 166, 200
 
     def __init__(self, parent: QWidget):
         super().__init__(parent)
@@ -423,11 +377,10 @@ class QAssistant(QWidget):
         self.still = False              # "resta fermo": non cammina da solo
         self.quiet = False              # "non parlare da solo"
         self.__t = 0
-        self.__blink_left = 80
-        self.__blink_phase = 0
         self.__wave_left = 0
         self.__happy_left = 0
         self.__target_x = None
+        self.__walk_x = 0.0                # posizione con i decimali mentre cammina
         self.__wander_left = 500
         self.__chat_left = 1800
         self.__press = None
@@ -496,6 +449,7 @@ class QAssistant(QWidget):
 
     def walk_to(self, x: int) -> None:
         self.__target_x = max(0, min(x, self.limits().width()))
+        self.__walk_x = float(self.x())
 
     @property
     def walking(self) -> bool:
@@ -517,52 +471,33 @@ class QAssistant(QWidget):
 
         # respiro / passetti
         walking = self.__target_x is not None
-        pose.walking = walking
         if walking:
-            pose.step += 0.55
-            pose.bob = 1.6 * abs(math.sin(pose.step))
-            dx = self.__target_x - self.x()
-            if abs(dx) <= 2.5:
+            dx = self.__target_x - self.__walk_x
+            if abs(dx) <= WALK_SPEED:
                 self.move(self.__target_x, self.y())
                 self.__target_x = None
-                pose.step = 0.0
             else:
-                self.move(self.x() + (2.4 if dx > 0 else -2.4), self.y())
+                self.__walk_x += WALK_SPEED if dx > 0 else -WALK_SPEED
+                self.move(round(self.__walk_x), self.y())
                 pose.look = 1.0 if dx > 0 else -1.0
             self.follow_bubble()
+        pose.walking = self.__target_x is not None
+        if pose.walking:
+            pose.step += STEP
+            pose.bob = 0.0                # il su e giu' viene gia' dalle gambe
         else:
+            pose.step = 0.0
             pose.bob = 1.6 * math.sin(self.__t * 0.07)
-            pose.look = 0.6 * math.sin(self.__t * 0.013)
 
-        # antenna
-        pose.glow = (math.sin(self.__t * 0.12) + 1) / 2
-
-        # occhi che sbattono
-        self.__blink_left -= 1
-        if self.__blink_left <= 0 and self.__blink_phase == 0:
-            self.__blink_phase = 1
-        if self.__blink_phase:
-            self.__blink_phase += 1
-            pose.blink = abs(1.0 - (self.__blink_phase - 1) / 3.0) if self.__blink_phase <= 7 else 1.0
-            if self.__blink_phase > 7:
-                self.__blink_phase = 0
-                self.__blink_left = random.randint(70, 190)
-                pose.blink = 1.0
-
-        # saluto con il braccio
+        # saluto: dondola un po'
         if self.__wave_left > 0:
             self.__wave_left -= 1
-            pose.wave = -150 + 22 * math.sin(self.__t * 0.55)
-        else:
-            pose.wave = -1000.0
+        pose.tilt = 5.0 * math.sin(self.__t * 0.35) if self.__wave_left > 0 and not pose.walking else 0.0
 
-        # contento
+        # contento: saltella
         if self.__happy_left > 0:
             self.__happy_left -= 1
-        pose.happy = self.__happy_left > 0
-
-        # bocca che parla mentre c'e' il fumetto
-        pose.mouth = abs(math.sin(self.__t * 0.6)) if self.bubble.isVisible() else 0.0
+        pose.lift = 9.0 * abs(math.sin(self.__t * 0.3)) if self.__happy_left > 0 else 0.0
 
         # ogni tanto va a fare un giretto, o dice una frase
         busy = self.__dragging or self.__menu_open or self.bubble.isVisible() or self.ask_box.isVisible()

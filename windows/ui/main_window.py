@@ -79,6 +79,7 @@ class Ui_MainWindow(object):
         self.action_guide = QAction(MainWindow)
         self.action_about = QAction(MainWindow)
         self.action_about_qt = QAction(MainWindow)
+        self.action_privacy = QAction(MainWindow)
         self.action_check_updates = QAction(MainWindow)
         self.action_donate = QAction(MainWindow)
 
@@ -251,6 +252,7 @@ class Ui_MainWindow(object):
         self.menu_group.addAction(self.action_group_lowbit)
         self.menu_help.addAction(self.action_guide)
         self.menu_help.addAction(self.action_about)
+        self.menu_help.addAction(self.action_privacy)
         self.menu_help.addAction(self.action_check_updates)
         self.menu_help.addAction(self.action_donate)
         self.menu_help.addSeparator()

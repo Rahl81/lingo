@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Lingo, il robot assistente: disegno, fumetto, movimento, menu, mostra/nascondi."""
 
+import math
 import os
 
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
@@ -16,7 +17,7 @@ from singletons.interface import interface
 from singletons.state import app_state
 from storages.dictionaries import DictionariesStorage
 from storages.packages import PackagesStorage
-from widgets.assistant import Pose, QAssistant, QBubble, draw_robot
+from widgets.assistant import STEP, Pose, QAssistant, QBubble, draw_robot, frame_image, legs, view_name
 
 
 @pytest.fixture(scope='module')
@@ -87,29 +88,64 @@ def pixel_colorati(img: QImage) -> int:
     return sum(1 for x in range(0, img.width(), 2) for y in range(0, img.height(), 2) if img.pixelColor(x, y).alpha() > 0)
 
 
+def disegna(pose) -> QImage:
+    img = QImage(332, 400, QImage.Format.Format_ARGB32)
+    img.fill(0)
+    painter = QPainter(img)
+    painter.scale(2, 2)
+    draw_robot(painter, pose)
+    painter.end()
+    return img
+
+
+def in_cammino(verso, step=0.1) -> Pose:
+    pose = Pose(); pose.walking = True; pose.look = verso; pose.step = step
+    return pose
+
+
+def test_ogni_immagine_di_lingo_e_nelle_risorse(app):
+    for nome in ('front', 'walk_left_body', 'walk_left_leg', 'walk_right_body', 'walk_right_leg'):
+        img = frame_image(nome, 330)
+        assert not img.isNull() and img.hasAlphaChannel()
+        assert img.pixelColor(0, 0).alpha() == 0                  # lo sfondo e' stato tolto
+
+
+def test_da_fermo_e_di_fronte_e_camminando_di_lato(app):
+    assert view_name(Pose()) == 'front'
+    assert view_name(in_cammino(-1)) == 'left' and view_name(in_cammino(1)) == 'right'
+
+
+def test_le_gambe_vanno_a_turno_e_il_piede_d_appoggio_resta_a_terra(app):
+    (lontana, vicina), _ = legs(in_cammino(-1, math.pi / 2))
+    assert lontana[0] == -vicina[0] and lontana[0] > 20            # una avanti e l'altra indietro
+    (lontana, vicina), giu = legs(in_cammino(-1, 0.0))
+    assert lontana[1] > 0 and vicina[1] == 0 and giu == 0         # si incrociano: un piede su, corpo alto
+    assert legs(in_cammino(-1, math.pi / 2))[1] > 3                # a gambe aperte il corpo scende
+    assert disegna(in_cammino(-1, 0.3)) != disegna(in_cammino(-1, 0.3 + STEP))     # movimento continuo
+
+
+def test_cammina_con_passo_regolare_fino_alla_meta(finestra):
+    a = finestra.assistant
+    a.move(300, 100)
+    a.walk_to(240)
+    for _ in range(80):
+        a.tick()
+    assert a.x() == 240 and not a.walking
+
+
 def test_il_robot_si_disegna_in_ogni_posa(app):
-    pose = []
-    a = Pose(); pose.append(a)
-    b = Pose(); b.happy = True; b.wave = -140; pose.append(b)
-    c = Pose(); c.mouth = 1.0; c.blink = 0.0; c.look = -1; pose.append(c)
-    d = Pose(); d.walking = True; d.step = 2.0; d.bob = 1.6; pose.append(d)
-    for p in pose:
-        img = QImage(200, 260, QImage.Format.Format_ARGB32)
-        img.fill(0)
-        painter = QPainter(img)
-        painter.scale(2, 2)
-        draw_robot(painter, p)
-        painter.end()
-        assert pixel_colorati(img) > 2000                     # qualcosa e' stato disegnato davvero
+    salto = Pose(); salto.lift = 9
+    saluto = Pose(); saluto.tilt = 5
+    for posa in (Pose(), salto, saluto, in_cammino(-1), in_cammino(1, 3.2)):
+        assert pixel_colorati(disegna(posa)) > 2000               # qualcosa e' stato disegnato davvero
+    assert disegna(Pose()) != disegna(in_cammino(-1)) != disegna(in_cammino(1))
 
 
-def test_con_gli_occhi_chiusi_il_disegno_cambia(app):
-    def disegna(blink):
-        pose = Pose(); pose.blink = blink
-        img = QImage(200, 260, QImage.Format.Format_ARGB32); img.fill(0)
-        painter = QPainter(img); painter.scale(2, 2); draw_robot(painter, pose); painter.end()
-        return img
-    assert disegna(1.0) != disegna(0.0)
+def test_saltando_col_cappello_non_esce_dal_riquadro(app):
+    for posa in (Pose(), in_cammino(-1), in_cammino(1)):
+        posa.hat, posa.lift, posa.bob = True, 9, 1.6
+        img = disegna(posa)
+        assert not any(img.pixelColor(x, 0).alpha() for x in range(img.width()))
 
 
 def test_lingo_compare_di_default_e_si_vede_nella_finestra(finestra):
@@ -141,7 +177,7 @@ def test_cammina_fino_al_punto_e_poi_si_ferma(finestra, app):
     a.move(200, a.y())
     a.walk_to(100)
     assert a.walking
-    QTest.qWait(2500)
+    QTest.qWait(3500)
     assert not a.walking and a.x() == 100
 
 

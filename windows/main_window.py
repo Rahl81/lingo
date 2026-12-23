@@ -23,6 +23,7 @@ from .import_dialog import ImportDialog
 from .guide_dialog import GuideDialog
 from .scan_dialog import ScanDialog
 from .about_dialog import AboutDialog
+from .privacy_dialog import PrivacyDialog
 from .assistant_glue import AssistantMixin
 from .update_glue import UpdateMixin
 from .translate_dialog import TranslateDialog, auto_flag
@@ -161,6 +162,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
         self.action_about_qt.triggered.connect(self.about_qt)
         self.action_about.triggered.connect(self.show_about)
+        self.action_privacy.triggered.connect(self.show_privacy)
         self.action_guide.triggered.connect(self.show_guide)
         self.action_guide.setShortcut('F1')
 
@@ -188,6 +190,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.scan_dialog = ScanDialog()          # senza genitore: può andare dietro alla finestra principale e ridursi a icona
         self.scan_dialog.open_requested.connect(self.open_from_scan)
         self.about_dialog = AboutDialog(self)
+        self.privacy_dialog = PrivacyDialog(self)
         self.translate_dialog = TranslateDialog()
 
         self.tableview.set_model()
@@ -260,6 +263,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_export_log.setText(interface.text('MainWindow', 'Export the log...'))
         self.action_open_log_folder.setText(interface.text('MainWindow', 'Open the log folder'))
         self.action_about.setText(interface.text('MainWindow', 'About...'))
+        self.action_privacy.setText(interface.text('Privacy', 'Privacy notice...'))
         self.update_retranslate()
         self.action_about_qt.setText(interface.text('MainWindow', 'About Qt...'))
         self.action_options.setText(interface.text('MainWindow', 'Options...'))
@@ -1128,7 +1132,12 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         undo.restore()
 
     def show_about(self):
+        self.about_dialog.retranslate()      # la lingua puo' essere cambiata
         self.about_dialog.exec()
+
+    def show_privacy(self):
+        self.privacy_dialog.retranslate()      # la lingua puo' essere cambiata
+        self.privacy_dialog.exec()
 
     def show_scan(self):
         self.scan_dialog.show_dialog()

@@ -26,6 +26,12 @@
     <file>images/validate_3.png</file>
     <file>images/validate_4.png</file>
 
+    <file>images/lingo/front.png</file>
+    <file>images/lingo/walk_left_body.png</file>
+    <file>images/lingo/walk_left_leg.png</file>
+    <file>images/lingo/walk_right_body.png</file>
+    <file>images/lingo/walk_right_leg.png</file>
+
     <file>theme.qss</file>
 
     <file>images/light/arrow_down.png</file>

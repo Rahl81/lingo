@@ -102,6 +102,8 @@ class ScanWorker(QThread):
 class ScanDialog(QDialog):
 
     open_requested = Signal(list)      # elenco dei percorsi da aprire
+    scan_progress = Signal(int, int, str)
+    scan_finished = Signal(bool)       # annullata
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -281,10 +283,22 @@ class ScanDialog(QDialog):
 
     # --- uso ---
 
-    def show_dialog(self) -> None:
+    def start_background_scan(self) -> bool:
+        """Scansione senza aprire la finestra (schermata di avvio). False se non c'e' una cartella da leggere."""
+        self.read_settings()
+        if not os.path.isdir(self.txt_folder.text().strip()):
+            return False
+        self.start_scan()
+        return True
+
+    def read_settings(self) -> None:
         self.txt_folder.setText(config.value('scan', 'folder') or ms.default_mods_folder())
         self.cb_subfolders.setChecked(bool(config.value('scan', 'subfolders')))
         self.txt_patterns.setText(config.value('scan', 'ignore_patterns') or '')
+
+    def show_dialog(self) -> None:
+        if not (self.__worker and self.__worker.isRunning()):     # non cambiare i campi a scansione in corso
+            self.read_settings()
         self.show()
         self.load_previous_list()
         self.raise_()
@@ -486,6 +500,7 @@ class ScanDialog(QDialog):
         self.progress.setRange(0, total)
         self.progress.setValue(done)
         self.progress.setFormat(f'{done} / {total}  -  {os.path.basename(path)}')
+        self.scan_progress.emit(done, total, path)
 
     def on_done(self, results: list, cancelled: bool) -> None:
         counts = {}
@@ -505,6 +520,7 @@ class ScanDialog(QDialog):
         if worker:
             worker.wait(2000)
             worker.deleteLater()
+        self.scan_finished.emit(cancelled)
 
     def refresh_view(self) -> None:
         self.fill_table()

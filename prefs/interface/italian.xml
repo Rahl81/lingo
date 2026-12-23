@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="it_IT" name="Italiano (Italian)" version="1.9.2" authors="">
+<ts language="it_IT" name="Italiano (Italian)" version="2.0.0" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -567,6 +567,10 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
     </string>
   </context>
   <context name="OptionsDialog">
+    <string>
+      <source>Startup screen that scans the mods folder</source>
+      <translation>Schermata di avvio con scansione della cartella mod</translation>
+    </string>
     <string>
       <source>Lingo may remind you now and then that you can donate</source>
       <translation>Lingo può ricordare ogni tanto che si può fare una donazione</translation>
@@ -2462,6 +2466,102 @@ Impostazioni, dizionari e glossario non vengono toccati.</translation>
     <string>
       <source>Exported {} files.</source>
       <translation>Esportati {} file.</translation>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation>Informativa sulla privacy</translation>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation>Ultimo aggiornamento: 23 dicembre 2026.</translation>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation>In breve</translation>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation>L'autore di Lingo (Rahl81) non raccoglie, non riceve e non conserva alcun dato attraverso il programma. Non ci sono account, pubblicità, statistiche né tracciamento. Alcune funzioni però usano internet: sono elencate qui sotto.</translation>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation>Cosa resta sul tuo computer</translation>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation>Impostazioni, dizionari, memoria di traduzione, glossario, regole e registri sono file sul tuo computer. Le chiavi API e la password del proxy stanno nella Gestione credenziali di Windows. I registri possono contenere percorsi dei file, quindi anche il tuo nome utente di Windows: non vengono mai inviati da soli.</translation>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation>Quando qualcosa esce dal tuo computer</translation>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation>Traduzione online (Google, MyMemory, DeepL o un servizio IA online che hai configurato): i testi da tradurre vengono inviati a quel servizio, insieme alla tua chiave API quando serve. I servizi IA ricevono anche le tue regole di traduzione e le voci del glossario. Non tradurre testi che contengono dati personali.</translation>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation>Aggiornamenti: all'avvio, al massimo una volta al giorno, il programma chiede a GitHub se c'è una versione nuova. Puoi disattivarlo nelle Opzioni. La versione nuova si scarica solo se accetti.</translation>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation>Ollama: la traduzione avviene sul tuo computer. Controllare gli aggiornamenti di Ollama, installarlo o scaricare modelli contatta GitHub e ollama.com, solo quando lo chiedi tu.</translation>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>I collegamenti (Ko-fi, GitHub, Ollama) e "Invia al progetto" aprono il browser. Quello che carichi o scrivi lì lo decidi tu, e su GitHub è pubblico.</translation>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation>Questi servizi ricevono il tuo indirizzo IP e dati tecnici, come qualsiasi sito, e li trattano secondo le loro informative. Alcuni sono fuori dall'Unione Europea (per esempio DeepSeek è in Cina).</translation>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation>Donazioni</translation>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation>Le donazioni sono volontarie e avvengono su Ko-fi, fuori dal programma. Ko-fi e il servizio di pagamento possono mostrare all'autore il tuo nome, indirizzo email e messaggio: servono solo a gestire la donazione e a ringraziarti.</translation>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation>I tuoi diritti</translation>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation>Il GDPR (Regolamento (UE) 2016/679) ti permette di chiedere di vedere, correggere o cancellare i tuoi dati personali, di limitarne l'uso o di opporti, e di presentare reclamo a un'autorità di controllo (in Italia: Garante per la protezione dei dati personali, www.garanteprivacy.it).</translation>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation>Contatto: apri una segnalazione su https://github.com/Rahl81/lingo/issues (è pubblica: non scriverci dati personali).</translation>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation>Informativa sulla privacy...</translation>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>Created by {}</source>
+      <translation>Creato da {}</translation>
+    </string>
+    <string>
+      <source>version {}</source>
+      <translation>versione {}</translation>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation>Cerco i tuoi mod...</translation>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation>Scansione mod: {} di {}</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Salta</translation>
     </string>
   </context>
 </ts>

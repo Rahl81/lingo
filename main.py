@@ -21,6 +21,7 @@ from PySide6.QtGui import QFontDatabase
 from engines.credentials import migrate_plaintext_deepl_key
 from engines.proxy_secret import migrate_plaintext_password
 from windows.main_window import MainWindow
+from windows.splash_dialog import SplashDialog
 
 from singletons.state import app_state
 
@@ -63,8 +64,23 @@ def main():
     app_icons.apply(app_icons.valid(config.value('interface', 'icon')), window)
     if palettes.current().NAME == 'xmas':
         festive.install(app, window)        # ghirlanda, neve e lucine (tema Natale)
-    window.show()
-    QTimer.singleShot(800, window.offer_first_scan)     # proposta unica al primo avvio
+    def open_window():
+        window.show()
+        QTimer.singleShot(800, window.offer_first_scan)     # proposta unica al primo avvio
+
+    def quit_from_splash():
+        window.scan_dialog.close()      # ferma la scansione
+        app.quit()
+
+    splash = SplashDialog(window.scan_dialog) if config.value('scan', 'on_start') else None
+    if splash:
+        splash.ready.connect(open_window)
+        splash.closed.connect(quit_from_splash)
+    if splash and window.scan_dialog.start_background_scan():
+        config.set_value('scan', 'asked', True)      # la scansione si fa gia': niente proposta
+        splash.show()
+    else:
+        open_window()
 
     exit_status = app.exec()
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 2.0.0 - 2026-12-23
+
+- Privacy notice in the Help menu and in PRIVACY.md
+- Fewer antivirus false positives: own PyInstaller launcher, version and author written in the exe
+- Startup screen with Lingo that scans the mods folder (can be turned off in Options)
+- New Lingo: a redesigned 3D-style robot, bigger, seen from the side while walking
+
 ## Version 1.9.2 - 2026-12-22
 
 - Fixed: starting Ollama from the program could open extra command windows

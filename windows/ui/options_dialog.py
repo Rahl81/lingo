@@ -114,6 +114,8 @@ class Ui_OptionsDialog(object):
         layout_group.addLayout(layout_icon)
         self.cb_update = QCheckBox(self.gb_interface)
         layout_group.addWidget(self.cb_update)
+        self.cb_splash = QCheckBox(self.gb_interface)
+        layout_group.addWidget(self.cb_splash)
         self.cb_donate = QCheckBox(self.gb_interface)
         layout_group.addWidget(self.cb_donate)
 

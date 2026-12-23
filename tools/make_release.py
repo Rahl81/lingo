@@ -23,7 +23,7 @@ from utils.constants import APP_EXE_NAME, APP_VERSION   # noqa: E402
 
 EXCLUDED_DIRS = {'dictionary', 'logs', 'backup_import', '__pycache__'}
 EXCLUDED_FILES = {'config.xml', 'scan_marks.json', 'scan_cache.json', 'scan_last.json', 'glossario_utente.yaml',
-                  'scelte_traduzioni.yaml', 'selftest_out.txt',
+                  'scelte_traduzioni.yaml', 'selftest_out.txt', 'selftest.txt',
                   'regole_it.yaml', 'regole.yaml'}          # le regole di traduzione sono nostre: ognuno si fa le sue
 EXCLUDED_TOP = {os.path.join('prefs', 'interface.bak')}
 

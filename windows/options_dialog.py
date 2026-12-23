@@ -238,6 +238,8 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.cb_icon.currentIndexChanged.connect(self.icon_change)
         self.cb_update.setChecked(bool(config.value('update', 'check')))
         self.cb_update.toggled.connect(lambda on: config.set_value('update', 'check', bool(on)))
+        self.cb_splash.setChecked(bool(config.value('scan', 'on_start')))
+        self.cb_splash.toggled.connect(lambda on: config.set_value('scan', 'on_start', bool(on)))
         self.cb_donate.setChecked(bool(config.value('assistant', 'donations')))
         self.cb_donate.toggled.connect(lambda on: config.set_value('assistant', 'donations', bool(on)))
         self.cb_source.currentIndexChanged.connect(self.language_change)
@@ -282,6 +284,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.setWindowTitle(interface.text('OptionsDialog', 'Options and dictionaries'))
         self.gb_interface.setTitle(interface.text('OptionsDialog', 'Interface'))
         self.cb_update.setText(interface.text('OptionsDialog', 'Check for updates when the program starts'))
+        self.cb_splash.setText(interface.text('OptionsDialog', 'Startup screen that scans the mods folder'))
         self.cb_donate.setText(interface.text('OptionsDialog', 'Lingo may remind you now and then that you can donate'))
         self.cb_backup.setText(interface.text('OptionsDialog', 'Create backup package before finalization'))
         self.cb_experemental.setText(interface.text('OptionsDialog',

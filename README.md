@@ -66,6 +66,10 @@ Tests: `pip install -r requirements-dev.txt` and `pytest`. Build: `powershell -E
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/), [SIL OFL 1.1](fonts/LICENSE-JetBrains.txt).
 - The idea is taken from [xTranslator](https://www.nexusmods.com/skyrimspecialedition/mods/134).
 
+## Privacy
+
+No data is collected by the author; some functions use online services. See [PRIVACY.md](PRIVACY.md).
+
 ## Support the project
 
 Lingo is free. If it is useful to you, you can offer a coffee on [Ko-fi](https://ko-fi.com/rahl81): entirely optional.

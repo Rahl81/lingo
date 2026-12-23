@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="1.9.2" authors="">
+<ts language="en_US" name="English" version="2.0.0" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -1064,6 +1064,10 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
     <string>
       <source>Check for updates when the program starts</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Startup screen that scans the mods folder</source>
       <translation/>
     </string>
   </context>
@@ -2454,6 +2458,102 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
     <string>
       <source>Exported {} files.</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>version {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Created by {}</source>
       <translation/>
     </string>
   </context>

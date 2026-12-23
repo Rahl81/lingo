@@ -40,8 +40,15 @@ foreach ($f in $utente) {
     }
 }
 
+# Nome, versione e autore scritti dentro l'.exe
+$versione = Join-Path $root 'build\version_info.txt'
+& $py (Join-Path $root 'tools\make_version_info.py') $versione
+if ($LASTEXITCODE -ne 0) { throw 'Non riesco a preparare le informazioni di versione.' }
+
 & $py -m PyInstaller --noconfirm --clean --windowed `
     --name $nome `
+    --version-file $versione `
+    --noupx `
     --hidden-import keyring.backends.Windows `
     --collect-submodules keyring.backends `
     --copy-metadata keyring `
@@ -70,7 +77,7 @@ if ($LASTEXITCODE -ne 0) {
 # config.xml (impostazioni e chiavi personali) e sync.py non vengono mai copiati.
 robocopy (Join-Path $root 'prefs') (Join-Path $out 'prefs') /E /XF config.xml sync.py /XD __pycache__ /NFL /NDL /NJH /NJS | Out-Null
 robocopy (Join-Path $root 'fonts') (Join-Path $out 'fonts') /E /NFL /NDL /NJH /NJS | Out-Null
-foreach ($f in 'regole_it.yaml', 'regole_modello.yaml', 'LICENSE', 'README.md', 'GUIDA.md', 'GUIDE.md') {
+foreach ($f in 'regole_it.yaml', 'regole_modello.yaml', 'LICENSE', 'README.md', 'PRIVACY.md', 'GUIDA.md', 'GUIDE.md') {
     if (Test-Path (Join-Path $root $f)) { Copy-Item (Join-Path $root $f) $out -Force }     # regole_it.yaml manca nella copia pubblica
 }
 

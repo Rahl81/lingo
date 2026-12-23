@@ -103,7 +103,8 @@ class ConfigManager:
             'folder': '',          # cartella dei mod da scansionare (vuoto = quella di serie di The Sims 4, se c'è)
             'subfolders': True,    # includere le sottocartelle
             'ignore_patterns': '', # altri pezzi di nome da trattare come "file di traduzione" (separati da virgola)
-            'asked': False         # la proposta al primo avvio è già stata fatta
+            'asked': False,        # la proposta al primo avvio è già stata fatta
+            'on_start': True       # schermata di avvio con la scansione della cartella dei mod
         },
         'proxy': {
             'mode': 'auto',
