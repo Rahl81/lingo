@@ -7,6 +7,7 @@ from PySide6.QtGui import QAction, QIcon
 
 from widgets.colorbar import QColorBar
 from widgets.focus_panel import QFocusPanel
+from widgets.filterbar import QFilterBar
 from widgets.headerbar import QHeaderBar
 from widgets.sidebar import QSideBar
 from widgets.tableview import QMainTableView
@@ -76,6 +77,7 @@ class Ui_MainWindow(object):
         self.action_undo.setIcon(QIcon(':/images/undo.png'))
         self.action_undo.setShortcut('Ctrl+Z')
 
+        self.action_help = QAction(MainWindow)
         self.action_guide = QAction(MainWindow)
         self.action_about = QAction(MainWindow)
         self.action_about_qt = QAction(MainWindow)
@@ -250,6 +252,8 @@ class Ui_MainWindow(object):
         self.menu_group.addAction(self.action_group_original)
         self.menu_group.addAction(self.action_group_highbit)
         self.menu_group.addAction(self.action_group_lowbit)
+        self.menu_help.addAction(self.action_help)
+        self.menu_help.addSeparator()
         self.menu_help.addAction(self.action_guide)
         self.menu_help.addAction(self.action_about)
         self.menu_help.addAction(self.action_privacy)
@@ -288,6 +292,10 @@ class Ui_MainWindow(object):
         self.sidebar.add_action(self.action_load_file, 'open')
         self.sidebar.add_action(self.action_save, 'save')
         self.sidebar.add_action(self.action_translate, 'translate')
+        # sempre visibili sotto Traduzione automatica: le stesse azioni del menu File
+        self.sidebar.add_action(self.action_import_translation, 'import', sub=True)
+        self.sidebar.add_action(self.menu_export_translation.menuAction(), 'export', menu=self.menu_export_translation,
+                                sub=True)
         self.sidebar.add_action(self.action_check_translations, 'check')
         self.sidebar.add_action(self.action_scan_mods, 'scan')
         self.sidebar.add_action(self.action_glossary, 'glossary')
@@ -296,7 +304,7 @@ class Ui_MainWindow(object):
         self.sidebar.add_action(self.action_options, 'options')
         self.sidebar.add_action(self.action_check_updates, 'update', lambda: interface.text('Update', 'Update'))
         self.sidebar.add_action(self.action_donate, 'coffee', lambda: interface.text('Donate', 'Support'))
-        self.sidebar.add_menu(self.menu_help, 'help')
+        self.sidebar.add_action(self.action_help, 'help')
 
         # Le scorciatoie devono funzionare anche con la barra dei menu nascosta
         for action in MainWindow.findChildren(QAction):
@@ -321,6 +329,8 @@ class Ui_MainWindow(object):
 
         layout.addWidget(self.headerbar)
         layout.addWidget(self.colorbar)
+        self.filterbar = QFilterBar(MainWindow)
+        layout.addWidget(self.filterbar)
         self.focuspanel = QFocusPanel(MainWindow)
         self.focuspanel.setVisible(False)
 

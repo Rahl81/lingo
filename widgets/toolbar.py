@@ -41,6 +41,11 @@ class QToolBar(ToolBar):
         self.filter_validate_4 = QAction(icons.filter_icon('flag_diff', 'DIFFERENT'), None)
         self.filter_validate_4.setCheckable(True)
 
+        # Solo le righe segnalate da "Controlla traduzioni" (errori e avvisi), con il loro numero accanto
+        self.filter_issues = QAction(icons.filter_icon('flag_issue', 'ISSUE'), None)
+        self.filter_issues.setCheckable(True)
+        self.__issues = 0
+
         self.edt_search = FixedLineEdit()
         self.cb_files = FilesComboBox()
         self.cb_instances = InstancesComboBox()
@@ -59,6 +64,8 @@ class QToolBar(ToolBar):
 
         self.addSeparator()
 
+        self.addAction(self.filter_issues)
+        self.widgetForAction(self.filter_issues).setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.addAction(self.filter_validate_4)
 
         self.addSeparator()
@@ -75,13 +82,25 @@ class QToolBar(ToolBar):
 
         self.retranslate()
 
+    def set_issue_count(self, count):
+        self.__issues = count
+        self.filter_issues.setText(interface.text('ToolBar', 'Flagged ({})').format(count))
+        button = self.widgetForAction(self.filter_issues)
+        button.setMinimumWidth(button.sizeHint().width())        # la scritta non si accorcia quando la finestra e' stretta
+
     def retranslate(self):
+        self.set_issue_count(self.__issues)
+        self.filter_issues.setToolTip(interface.text('ToolBar', 'Show only the rows flagged by "{}"').format(
+            interface.text('MainWindow', 'Check translations')))
         self.search_toggle.setToolTip(interface.text('ToolBar', 'Search in original'))
         self.filter_validate_0.setToolTip(interface.text('ToolBar', 'Not translated'))
         self.filter_validate_1.setToolTip(interface.text('ToolBar', 'Partial translation'))
         self.filter_validate_2.setToolTip(interface.text('ToolBar', 'Validated translation'))
         self.filter_validate_3.setToolTip(interface.text('ToolBar', 'Translated'))
-        self.filter_validate_4.setToolTip(interface.text('ToolBar', 'Different strings'))
+        self.filter_validate_4.setToolTip(
+            interface.text('ToolBar', 'Different strings') + '\n' +
+            interface.text('ToolBar', 'Rows whose original has changed since your dictionary, or whose imported '
+                                      'translation differs from yours'))
 
         self.edt_search.setPlaceholderText(interface.text('ToolBar', 'Search...'))
         self.cb_instances.setItemText(0, interface.text('ToolBar', '-- All instances --'))
@@ -136,15 +155,14 @@ class FilesComboBox(QComboBox):
 
         self.adjusted_size = 470
 
-        size_policy = QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
-
-        self.setSizePolicy(size_policy)
+        # si stringe quando la finestra e' stretta, altrimenti i menu a tendina finirebbero nascosti dietro la freccia
+        self.setSizePolicy(QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed))
         self.setContentsMargins(0, 0, 0, 0)
 
         self.addItem('')
 
     def sizeHint(self):
-        return self.minimumSizeHint()
+        return QSize(self.adjusted_size, 26)
 
     def minimumSizeHint(self):
-        return QSize(self.adjusted_size, 26)
+        return QSize(150, 26)

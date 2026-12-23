@@ -123,15 +123,18 @@ class ProxyModel(QSortFilterProxyModel):
         self.__mode = SEARCH_IN_SOURCE
         self.__flags = []
         self.__different = False
+        self.__flagged = False
 
         self.__column = COLUMN_MAIN_INDEX
         self.__order = Qt.SortOrder.AscendingOrder
 
-    def filter(self, package: str, instance: Union[str, int], text: str, mode: int, flags: List[int], different: bool):
+    def filter(self, package: str, instance: Union[str, int], text: str, mode: int, flags: List[int], different: bool,
+               flagged: bool = False):
         self.__package = package
         self.__mode = mode
         self.__flags = flags if flags else []
         self.__different = different
+        self.__flagged = flagged
 
         if text:
             if mode == SEARCH_IN_ID:
@@ -171,6 +174,9 @@ class ProxyModel(QSortFilterProxyModel):
             record_main_source_old = item[RECORD_MAIN_SOURCE_OLD]
             if not record_main_translate_old and not record_main_source_old:
                 return False
+
+        if self.__flagged and not rule_issues.get(item):
+            return False
 
         if self.__text:
             if self.__mode == SEARCH_IN_ID:

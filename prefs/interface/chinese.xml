@@ -348,6 +348,10 @@ Errors:
       <source>... and {} other errors</source>
       <translation />
     </string>
+    <string>
+      <source>Show only the flagged rows</source>
+      <translation>只显示已标记的行</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -634,6 +638,18 @@ Errors:
       <source>Search...</source>
       <translation />
     </string>
+    <string>
+      <source>Flagged ({})</source>
+      <translation>已标记 ({})</translation>
+    </string>
+    <string>
+      <source>Show only the rows flagged by "{}"</source>
+      <translation>只显示被“{}”标记的行</translation>
+    </string>
+    <string>
+      <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
+      <translation>原文与词典中的不同，或导入的译文与您的译文不同的行</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -769,6 +785,166 @@ Errors:
     <string>
       <source>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</source>
       <translation>没有订阅，没有套路：只有一个端着空杯子的小机器人。欢迎捐赠，但从不强制。</translation>
+    </string>
+  </context>
+  <context name="FilterBar">
+    <string>
+      <source>Showing only the flagged rows: {} of {}.</source>
+      <translation>目前只显示已标记的行：{} / {}。</translation>
+    </string>
+    <string>
+      <source>Showing only the different strings: {} of {}.</source>
+      <translation>目前只显示特殊词条：{} / {}。</translation>
+    </string>
+    <string>
+      <source>No row matches the active filters.</source>
+      <translation>没有符合当前筛选条件的行。</translation>
+    </string>
+    <string>
+      <source>Show all rows</source>
+      <translation>显示所有行</translation>
+    </string>
+    <string>
+      <source>There are no flagged rows. Use "{}" to look for problems.</source>
+      <translation>没有已标记的行。请使用“{}”查找问题。</translation>
+    </string>
+    <string>
+      <source>No flagged rows left: here are all the rows again.</source>
+      <translation>已没有标记的行：现在重新显示所有行。</translation>
+    </string>
+    <string>
+      <source>There are no different strings: no original has changed since your dictionary and no imported translation differs from yours.</source>
+      <translation>没有特殊词条：原文与您的词典一致，导入的译文也与您的译文相同。</translation>
+    </string>
+  </context>
+  <context name="HelpDialog">
+    <string>
+      <source>Version {}</source>
+      <translation>版本 {}</translation>
+    </string>
+    <string>
+      <source>What's new</source>
+      <translation>新功能</translation>
+    </string>
+    <string>
+      <source>Who is behind Lingo</source>
+      <translation>Lingo 的幕后人员</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Tell me what you need and I'll take you to the right place.</source>
+      <translation>你好，我是 Lingo！告诉我你需要什么，我带你去对的地方。</translation>
+    </string>
+    <string>
+      <source>Here is what I have learned lately.</source>
+      <translation>这是我最近学会的东西。</translation>
+    </string>
+    <string>
+      <source>I wouldn't be here on my own. Meet the people who helped me grow.</source>
+      <translation>只靠自己我不会在这里。来认识一下帮助我成长的人吧。</translation>
+    </string>
+    <string>
+      <source>I want to learn how to use it</source>
+      <translation>我想学习如何使用</translation>
+    </string>
+    <string>
+      <source>Open the guide</source>
+      <translation>打开指南</translation>
+    </string>
+    <string>
+      <source>From the first translation to your own rules, step by step</source>
+      <translation>从第一次翻译到自己的规则，一步一步来</translation>
+    </string>
+    <string>
+      <source>See what's new</source>
+      <translation>查看新功能</translation>
+    </string>
+    <string>
+      <source>What changed in the latest versions</source>
+      <translation>最近几个版本的变化</translation>
+    </string>
+    <string>
+      <source>Something is wrong</source>
+      <translation>出了点问题</translation>
+    </string>
+    <string>
+      <source>Report a problem</source>
+      <translation>报告问题</translation>
+    </string>
+    <string>
+      <source>Opens the reports page on GitHub (an account is needed)</source>
+      <translation>打开 GitHub 上的反馈页面（需要账号）</translation>
+    </string>
+    <string>
+      <source>Save the log</source>
+      <translation>保存日志</translation>
+    </string>
+    <string>
+      <source>Creates the file to attach to your report</source>
+      <translation>生成可附加到报告中的文件</translation>
+    </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>检查更新</translation>
+    </string>
+    <string>
+      <source>Maybe I have already fixed it</source>
+      <translation>也许我已经修复了</translation>
+    </string>
+    <string>
+      <source>I want to lend a hand</source>
+      <translation>我想帮忙</translation>
+    </string>
+    <string>
+      <source>Suggest an idea or a translation</source>
+      <translation>提出想法或提供翻译</translation>
+    </string>
+    <string>
+      <source>Improve Lingo or add your language</source>
+      <translation>改进 Lingo 或添加你的语言</translation>
+    </string>
+    <string>
+      <source>On Ko-fi, always optional</source>
+      <translation>在 Ko-fi 上，完全自愿</translation>
+    </string>
+    <string>
+      <source>People and projects</source>
+      <translation>人员与项目</translation>
+    </string>
+    <string>
+      <source>Creates and looks after Lingo, with the help of Claude Code (Anthropic)</source>
+      <translation>在 Claude Code (Anthropic) 的帮助下制作并维护 Lingo</translation>
+    </string>
+    <string>
+      <source>Author of The Sims 4 Translator, the program Lingo was born from</source>
+      <translation>The Sims 4 Translator 的作者，Lingo 就源自该程序</translation>
+    </string>
+    <string>
+      <source>The original idea, born for Skyrim</source>
+      <translation>最初的创意，为 Skyrim 而生</translation>
+    </string>
+    <string>
+      <source>Who translated the interface</source>
+      <translation>界面翻译者</translation>
+    </string>
+    <string>
+      <source>Good to know</source>
+      <translation>须知</translation>
+    </string>
+    <string>
+      <source>Your privacy</source>
+      <translation>你的隐私</translation>
+    </string>
+    <string>
+      <source>The author collects no data. Read the notice</source>
+      <translation>作者不收集任何数据。阅读声明</translation>
+    </string>
+    <string>
+      <source>MIT license. Fonts: Roboto and JetBrains Mono. The Sims is a trademark of Electronic Arts: Lingo is not affiliated with EA.</source>
+      <translation>MIT 许可证。字体：Roboto 和 JetBrains Mono。The Sims 是 Electronic Arts 的商标：Lingo 与 EA 没有关联。</translation>
+    </string>
+    <string>
+      <source>The news file was not found: {}</source>
+      <translation>找不到新功能文件：{}</translation>
     </string>
   </context>
 </ts>

@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 2.0.1 - 2026-12-23
+
+- New **Help** window (Help button in the sidebar): Lingo takes you to the guide, reports, log and updates; what is new
+  in the latest versions; who is behind the program, including the translators of the interface
+- Sidebar: **Import translation** and **Export translation** are always visible right below **Batch translate**
+- New **Flagged** filter: after **Check translations** one click shows only the rows with problems, with their number;
+  a row leaves the list as soon as it is corrected, and **Show all rows** brings everything back
+- **Different strings** says so when there is nothing to show, instead of leaving an empty table
+
 ## Version 2.0.0 - 2026-12-23
 
 - Privacy notice in the Help menu and in PRIVACY.md

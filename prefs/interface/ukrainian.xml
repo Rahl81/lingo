@@ -347,6 +347,10 @@ Errors:
       <source>... and {} other errors</source>
       <translation>... та {} інших помилок</translation>
     </string>
+    <string>
+      <source>Show only the flagged rows</source>
+      <translation>Показати лише позначені рядки</translation>
+    </string>
   </context>
   <context name="OptionsDialog">
     <string>
@@ -567,6 +571,18 @@ Errors:
       <source>Search...</source>
       <translation>Пошук...</translation>
     </string>
+    <string>
+      <source>Flagged ({})</source>
+      <translation>Позначені ({})</translation>
+    </string>
+    <string>
+      <source>Show only the rows flagged by "{}"</source>
+      <translation>Показати лише рядки, позначені командою «{}»</translation>
+    </string>
+    <string>
+      <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
+      <translation>Рядки, де оригінал змінився порівняно з вашим словником або імпортований переклад відрізняється від вашого</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -768,6 +784,166 @@ Errors:
     <string>
       <source>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</source>
       <translation>Жодних підписок і хитрощів: тільки маленький робот із порожньою чашкою. Пожертви приємні, але ніколи не обовʼязкові.</translation>
+    </string>
+  </context>
+  <context name="FilterBar">
+    <string>
+      <source>Showing only the flagged rows: {} of {}.</source>
+      <translation>Показано лише позначені рядки: {} з {}.</translation>
+    </string>
+    <string>
+      <source>Showing only the different strings: {} of {}.</source>
+      <translation>Показано лише різні стрічки: {} з {}.</translation>
+    </string>
+    <string>
+      <source>No row matches the active filters.</source>
+      <translation>Немає рядків, що відповідають активним фільтрам.</translation>
+    </string>
+    <string>
+      <source>Show all rows</source>
+      <translation>Показати всі рядки</translation>
+    </string>
+    <string>
+      <source>There are no flagged rows. Use "{}" to look for problems.</source>
+      <translation>Позначених рядків немає. Скористайтеся «{}», щоб знайти проблеми.</translation>
+    </string>
+    <string>
+      <source>No flagged rows left: here are all the rows again.</source>
+      <translation>Позначених рядків не залишилося: знову показано всі рядки.</translation>
+    </string>
+    <string>
+      <source>There are no different strings: no original has changed since your dictionary and no imported translation differs from yours.</source>
+      <translation>Різних стрічок немає: жоден оригінал не змінився порівняно з вашим словником, і жоден імпортований переклад не відрізняється від вашого.</translation>
+    </string>
+  </context>
+  <context name="HelpDialog">
+    <string>
+      <source>Version {}</source>
+      <translation>Версія {}</translation>
+    </string>
+    <string>
+      <source>What's new</source>
+      <translation>Що нового</translation>
+    </string>
+    <string>
+      <source>Who is behind Lingo</source>
+      <translation>Хто стоїть за Lingo</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Tell me what you need and I'll take you to the right place.</source>
+      <translation>Привіт, я Lingo! Скажіть, що вам потрібно, і я відведу вас у потрібне місце.</translation>
+    </string>
+    <string>
+      <source>Here is what I have learned lately.</source>
+      <translation>Ось чого я навчився останнім часом.</translation>
+    </string>
+    <string>
+      <source>I wouldn't be here on my own. Meet the people who helped me grow.</source>
+      <translation>Сам я б тут не опинився. Знайомтеся з тими, хто допоміг мені вирости.</translation>
+    </string>
+    <string>
+      <source>I want to learn how to use it</source>
+      <translation>Хочу навчитися користуватися</translation>
+    </string>
+    <string>
+      <source>Open the guide</source>
+      <translation>Відкрити посібник</translation>
+    </string>
+    <string>
+      <source>From the first translation to your own rules, step by step</source>
+      <translation>Від першого перекладу до власних правил, крок за кроком</translation>
+    </string>
+    <string>
+      <source>See what's new</source>
+      <translation>Переглянути новинки</translation>
+    </string>
+    <string>
+      <source>What changed in the latest versions</source>
+      <translation>Що змінилося в останніх версіях</translation>
+    </string>
+    <string>
+      <source>Something is wrong</source>
+      <translation>Щось не так</translation>
+    </string>
+    <string>
+      <source>Report a problem</source>
+      <translation>Повідомити про проблему</translation>
+    </string>
+    <string>
+      <source>Opens the reports page on GitHub (an account is needed)</source>
+      <translation>Відкриває сторінку повідомлень на GitHub (потрібен обліковий запис)</translation>
+    </string>
+    <string>
+      <source>Save the log</source>
+      <translation>Зберегти журнал</translation>
+    </string>
+    <string>
+      <source>Creates the file to attach to your report</source>
+      <translation>Створює файл, який можна додати до повідомлення</translation>
+    </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Перевірити оновлення</translation>
+    </string>
+    <string>
+      <source>Maybe I have already fixed it</source>
+      <translation>Можливо, я це вже виправив</translation>
+    </string>
+    <string>
+      <source>I want to lend a hand</source>
+      <translation>Хочу допомогти</translation>
+    </string>
+    <string>
+      <source>Suggest an idea or a translation</source>
+      <translation>Запропонувати ідею або переклад</translation>
+    </string>
+    <string>
+      <source>Improve Lingo or add your language</source>
+      <translation>Покращіть Lingo або додайте свою мову</translation>
+    </string>
+    <string>
+      <source>On Ko-fi, always optional</source>
+      <translation>На Ko-fi, завжди за бажанням</translation>
+    </string>
+    <string>
+      <source>People and projects</source>
+      <translation>Люди та проєкти</translation>
+    </string>
+    <string>
+      <source>Creates and looks after Lingo, with the help of Claude Code (Anthropic)</source>
+      <translation>Створює та розвиває Lingo за допомогою Claude Code (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Author of The Sims 4 Translator, the program Lingo was born from</source>
+      <translation>Автор The Sims 4 Translator, програми, з якої виріс Lingo</translation>
+    </string>
+    <string>
+      <source>The original idea, born for Skyrim</source>
+      <translation>Початкова ідея, народжена для Skyrim</translation>
+    </string>
+    <string>
+      <source>Who translated the interface</source>
+      <translation>Хто переклав інтерфейс</translation>
+    </string>
+    <string>
+      <source>Good to know</source>
+      <translation>Варто знати</translation>
+    </string>
+    <string>
+      <source>Your privacy</source>
+      <translation>Ваша приватність</translation>
+    </string>
+    <string>
+      <source>The author collects no data. Read the notice</source>
+      <translation>Автор не збирає дані. Прочитати повідомлення</translation>
+    </string>
+    <string>
+      <source>MIT license. Fonts: Roboto and JetBrains Mono. The Sims is a trademark of Electronic Arts: Lingo is not affiliated with EA.</source>
+      <translation>Ліцензія MIT. Шрифти: Roboto та JetBrains Mono. The Sims є торговельною маркою Electronic Arts: Lingo не пов'язаний з EA.</translation>
+    </string>
+    <string>
+      <source>The news file was not found: {}</source>
+      <translation>Файл із новинами не знайдено: {}</translation>
     </string>
   </context>
 </ts>

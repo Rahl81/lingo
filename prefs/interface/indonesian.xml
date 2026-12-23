@@ -347,6 +347,10 @@ Kesalahan:
       <source>... and {} other errors</source>
       <translation>... dan {} kesalahan lainnya</translation>
     </string>
+    <string>
+      <source>Show only the flagged rows</source>
+      <translation>Tampilkan hanya baris yang ditandai</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -633,6 +637,18 @@ Kesalahan:
       <source>Search...</source>
       <translation>Cari...</translation>
     </string>
+    <string>
+      <source>Flagged ({})</source>
+      <translation>Ditandai ({})</translation>
+    </string>
+    <string>
+      <source>Show only the rows flagged by "{}"</source>
+      <translation>Tampilkan hanya baris yang ditandai oleh "{}"</translation>
+    </string>
+    <string>
+      <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
+      <translation>Baris yang teks aslinya berubah dari kamus Anda, atau yang terjemahan impornya berbeda dari milik Anda</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -768,6 +784,166 @@ Kesalahan:
     <string>
       <source>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</source>
       <translation>Tanpa langganan, tanpa trik: cuma robot kecil dengan cangkir kosong. Donasi sangat dihargai, tidak pernah wajib.</translation>
+    </string>
+  </context>
+  <context name="FilterBar">
+    <string>
+      <source>Showing only the flagged rows: {} of {}.</source>
+      <translation>Hanya menampilkan baris yang ditandai: {} dari {}.</translation>
+    </string>
+    <string>
+      <source>Showing only the different strings: {} of {}.</source>
+      <translation>Hanya menampilkan string yang berbeda: {} dari {}.</translation>
+    </string>
+    <string>
+      <source>No row matches the active filters.</source>
+      <translation>Tidak ada baris yang cocok dengan filter aktif.</translation>
+    </string>
+    <string>
+      <source>Show all rows</source>
+      <translation>Tampilkan semua baris</translation>
+    </string>
+    <string>
+      <source>There are no flagged rows. Use "{}" to look for problems.</source>
+      <translation>Tidak ada baris yang ditandai. Gunakan "{}" untuk mencari masalah.</translation>
+    </string>
+    <string>
+      <source>No flagged rows left: here are all the rows again.</source>
+      <translation>Tidak ada lagi baris yang ditandai: semua baris ditampilkan kembali.</translation>
+    </string>
+    <string>
+      <source>There are no different strings: no original has changed since your dictionary and no imported translation differs from yours.</source>
+      <translation>Tidak ada string yang berbeda: tidak ada teks asli yang berubah dari kamus Anda dan tidak ada terjemahan impor yang berbeda dari milik Anda.</translation>
+    </string>
+  </context>
+  <context name="HelpDialog">
+    <string>
+      <source>Version {}</source>
+      <translation>Versi {}</translation>
+    </string>
+    <string>
+      <source>What's new</source>
+      <translation>Yang baru</translation>
+    </string>
+    <string>
+      <source>Who is behind Lingo</source>
+      <translation>Siapa di balik Lingo</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Tell me what you need and I'll take you to the right place.</source>
+      <translation>Hai, saya Lingo! Beri tahu apa yang Anda butuhkan, saya antar ke tempat yang tepat.</translation>
+    </string>
+    <string>
+      <source>Here is what I have learned lately.</source>
+      <translation>Inilah yang baru saya pelajari.</translation>
+    </string>
+    <string>
+      <source>I wouldn't be here on my own. Meet the people who helped me grow.</source>
+      <translation>Sendirian saya tidak akan ada di sini. Kenalkan, mereka yang membantu saya tumbuh.</translation>
+    </string>
+    <string>
+      <source>I want to learn how to use it</source>
+      <translation>Saya ingin belajar menggunakannya</translation>
+    </string>
+    <string>
+      <source>Open the guide</source>
+      <translation>Buka panduan</translation>
+    </string>
+    <string>
+      <source>From the first translation to your own rules, step by step</source>
+      <translation>Dari terjemahan pertama hingga aturan Anda sendiri, langkah demi langkah</translation>
+    </string>
+    <string>
+      <source>See what's new</source>
+      <translation>Lihat yang baru</translation>
+    </string>
+    <string>
+      <source>What changed in the latest versions</source>
+      <translation>Apa yang berubah di versi-versi terakhir</translation>
+    </string>
+    <string>
+      <source>Something is wrong</source>
+      <translation>Ada yang tidak beres</translation>
+    </string>
+    <string>
+      <source>Report a problem</source>
+      <translation>Laporkan masalah</translation>
+    </string>
+    <string>
+      <source>Opens the reports page on GitHub (an account is needed)</source>
+      <translation>Membuka halaman laporan di GitHub (perlu akun)</translation>
+    </string>
+    <string>
+      <source>Save the log</source>
+      <translation>Simpan log</translation>
+    </string>
+    <string>
+      <source>Creates the file to attach to your report</source>
+      <translation>Membuat berkas untuk dilampirkan pada laporan Anda</translation>
+    </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Periksa pembaruan</translation>
+    </string>
+    <string>
+      <source>Maybe I have already fixed it</source>
+      <translation>Mungkin sudah saya perbaiki</translation>
+    </string>
+    <string>
+      <source>I want to lend a hand</source>
+      <translation>Saya ingin membantu</translation>
+    </string>
+    <string>
+      <source>Suggest an idea or a translation</source>
+      <translation>Usulkan ide atau terjemahan</translation>
+    </string>
+    <string>
+      <source>Improve Lingo or add your language</source>
+      <translation>Sempurnakan Lingo atau tambahkan bahasa Anda</translation>
+    </string>
+    <string>
+      <source>On Ko-fi, always optional</source>
+      <translation>Di Ko-fi, selalu sukarela</translation>
+    </string>
+    <string>
+      <source>People and projects</source>
+      <translation>Orang dan proyek</translation>
+    </string>
+    <string>
+      <source>Creates and looks after Lingo, with the help of Claude Code (Anthropic)</source>
+      <translation>Membuat dan merawat Lingo, dengan bantuan Claude Code (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Author of The Sims 4 Translator, the program Lingo was born from</source>
+      <translation>Pembuat The Sims 4 Translator, program asal mula Lingo</translation>
+    </string>
+    <string>
+      <source>The original idea, born for Skyrim</source>
+      <translation>Ide aslinya, lahir untuk Skyrim</translation>
+    </string>
+    <string>
+      <source>Who translated the interface</source>
+      <translation>Penerjemah antarmuka</translation>
+    </string>
+    <string>
+      <source>Good to know</source>
+      <translation>Perlu diketahui</translation>
+    </string>
+    <string>
+      <source>Your privacy</source>
+      <translation>Privasi Anda</translation>
+    </string>
+    <string>
+      <source>The author collects no data. Read the notice</source>
+      <translation>Pembuatnya tidak mengumpulkan data. Baca pemberitahuannya</translation>
+    </string>
+    <string>
+      <source>MIT license. Fonts: Roboto and JetBrains Mono. The Sims is a trademark of Electronic Arts: Lingo is not affiliated with EA.</source>
+      <translation>Lisensi MIT. Fon: Roboto dan JetBrains Mono. The Sims adalah merek dagang Electronic Arts: Lingo tidak berafiliasi dengan EA.</translation>
+    </string>
+    <string>
+      <source>The news file was not found: {}</source>
+      <translation>Berkas berita tidak ditemukan: {}</translation>
     </string>
   </context>
 </ts>

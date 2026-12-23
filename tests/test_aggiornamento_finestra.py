@@ -126,7 +126,7 @@ def test_scarico_fallito_avvisa_e_non_avvia_nulla(finestra, monkeypatch):
 
 def test_pulsante_in_barra_sotto_opzioni_si_colora_quando_c_e_una_versione_nuova(finestra, monkeypatch):
     azioni = [a for _b, a in finestra.sidebar.buttons]
-    assert azioni[-3:] == [finestra.action_options, finestra.action_check_updates, finestra.action_donate]
+    assert azioni[-4:] == [finestra.action_options, finestra.action_check_updates, finestra.action_donate, finestra.action_help]
     vecchia = config.value('update', 'available')
     try:
         monkeypatch.setattr(finestra, 'update_offer', lambda r: None)
@@ -139,7 +139,7 @@ def test_pulsante_in_barra_sotto_opzioni_si_colora_quando_c_e_una_versione_nuova
         assert 'background' in pulsante.styleSheet()                 # resta colorato anche allargando la barra
         finestra.sidebar.set_wide(False)
         finestra.update_on_result(updater.CheckResult(updater.CURRENT), True)
-        assert not finestra.sidebar.alerted(finestra.action_check_updates) and pulsante.styleSheet() == ''
+        assert not finestra.sidebar.alerted(finestra.action_check_updates) and 'background' not in pulsante.styleSheet()
     finally:
         config.set_value('update', 'available', vecchia)
 

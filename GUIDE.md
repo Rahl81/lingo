@@ -1,6 +1,7 @@
 # User guide – Lingo - Sims 4 Translator
 
-This guide is in the repository (`GUIDE.md`) and inside the program (menu **Help > User guide...**).
+This guide is in the repository (`GUIDE.md`) and inside the program (menu **Help > User guide...**, or
+the **Help** button at the bottom of the sidebar: guide, reports, updates, news and credits in one page).
 
 ## 1. First start
 
@@ -16,7 +17,9 @@ This guide is in the repository (`GUIDE.md`) and inside the program (menu **Help
 
 The sidebar on the left holds the everyday commands: open, save, translate, check, scan mods, glossary and (at the
 bottom) options, update and support. Hover an icon to read its name. The first button widens the sidebar and shows
-the labels. The top menu bar is hidden at start: use **Menu > Menu bar** to show it.
+the labels. The top menu bar is hidden at start: use **Menu > Menu bar** to show it. Right below **Batch
+translate** you always find **Import translation** and **Export translation** (the same commands as in the File menu;
+Export lets you pick the format). They are active when a file is open.
 
 **Focus view** (F6): one sentence at a time, with **Skip** and confirm-and-next (Ctrl+Enter).
 
@@ -51,6 +54,11 @@ The program writes `logs\sims4translator.log`. It contains no API keys, no mod t
 ## 6. Quality checks
 
 - **Check translations**: fixes what is certain and highlights cells with problems. Hover a cell to read why.
+  To see **only the flagged rows** press **Show only the flagged rows** in the final message, or the **Flagged** button
+  (yellow triangle, with the number) above the table. A corrected row leaves the list; **Show all rows** brings
+  everything back.
+- **Different strings** (the button next to it) shows the rows whose original has changed since your dictionary (for
+  example after a mod update) or whose imported translation differs from yours. If there are none, the program says so.
 - **Options > Glossary...**: your fixed terms (file `glossario_utente.yaml`), given to AI engines and to the check.
 - **Dictionary inconsistencies...**: the same text translated in different ways; pick the right one.
 - **AI review...**: an AI engine proposes corrections; you accept or reject each row.

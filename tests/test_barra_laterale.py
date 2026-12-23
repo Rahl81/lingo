@@ -6,6 +6,7 @@ import os
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
 import pytest
+from PySide6.QtCore import QCoreApplication, QEvent
 from PySide6.QtGui import QAction
 from PySide6.QtWidgets import QApplication, QWidget
 
@@ -55,10 +56,11 @@ def test_barra_laterale_della_finestra_ha_le_azioni_giuste(app):
     ui = Ui_MainWindow()
     ui.setupUi(w)
     azioni = [a for _b, a in ui.sidebar.buttons]
-    assert [m for _b, m in ui.sidebar.menu_buttons] == [ui.menu_all, ui.menu_help]
-    assert azioni == [ui.action_load_file, ui.action_save, ui.action_translate, ui.action_check_translations,
-                      ui.action_scan_mods, ui.action_glossary, ui.action_focus, ui.action_options,
-                      ui.action_check_updates, ui.action_donate]
+    assert [m for _b, m in ui.sidebar.menu_buttons] == [ui.menu_all]
+    assert azioni == [ui.action_load_file, ui.action_save, ui.action_translate,
+                      ui.action_import_translation, ui.menu_export_translation.menuAction(),
+                      ui.action_check_translations, ui.action_scan_mods, ui.action_glossary, ui.action_focus, ui.action_options,
+                      ui.action_check_updates, ui.action_donate, ui.action_help]
     # le azioni disattivate (nessun file) lo sono anche nella barra
     stati = {a: b.isEnabled() for b, a in ui.sidebar.buttons}
     assert stati[ui.action_save] is False and stati[ui.action_load_file] is True
@@ -196,7 +198,7 @@ def test_icone_dei_filtri_in_ogni_tema(app):
     from utils import icons
     for palette in palettes.PALETTES.values():
         for name, chip in (('flag_0', 'CHIP_UNVALIDATED'), ('flag_1', 'CHIP_PROGRESS'), ('flag_2', 'CHIP_VALIDATED'),
-                           ('flag_3', 'CHIP_TRANSLATED'), ('flag_diff', 'DIFFERENT')):
+                           ('flag_3', 'CHIP_TRANSLATED'), ('flag_diff', 'DIFFERENT'), ('flag_issue', 'ISSUE')):
             ic = icons.filter_icon(name, chip, palette=palette)
             off = ic.pixmap(18, 18, QIcon.Mode.Normal, QIcon.State.Off).toImage()
             on = ic.pixmap(18, 18, QIcon.Mode.Normal, QIcon.State.On).toImage()
@@ -228,3 +230,95 @@ def test_scritte_della_barra_con_maiuscola_a_ogni_parola(app):
     button = bar.add_action(action, 'scan')
     bar.set_wide(True)
     assert button.text().strip() == 'Scansiona Cartella Mod'
+
+
+@pytest.fixture
+def finestra(app):
+    from storages.packages import PackagesStorage
+    from storages.dictionaries import DictionariesStorage
+    from singletons.state import app_state
+    from windows.main_window import MainWindow
+    app_state.set_packages_storage(PackagesStorage())
+    app_state.set_dictionaries_storage(DictionariesStorage())
+    w = MainWindow()
+    yield w
+    w.menu_export_translation.close()
+    w.close()
+    w.deleteLater()
+    QCoreApplication.sendPostedEvents(None, QEvent.Type.DeferredDelete)      # non deve restare viva per le prove dopo
+
+
+def pulsante(w, action):
+    return [b for b, a in w.sidebar.buttons if a is action][0]
+
+
+def attiva(w):
+    for a in (w.action_translate, w.action_import_translation, w.menu_export_translation):
+        a.setEnabled(True)
+
+
+@pytest.mark.parametrize('larga', [False, True])
+def test_importa_ed_esporta_sempre_visibili_sotto_traduzione_automatica(finestra, app, larga):
+    w = finestra
+    w.sidebar.set_wide(larga)
+    w.resize(1180, 900)
+    w.show()
+    app.processEvents()
+    traduci, importa, esporta = (pulsante(w, a) for a in (w.action_translate, w.action_import_translation,
+                                                          w.menu_export_translation.menuAction()))
+    assert all(b.isVisible() and not b.isEnabled() for b in (traduci, importa, esporta))      # nessun file aperto
+    assert traduci.geometry().bottom() < importa.y() < esporta.y() < pulsante(w, w.action_check_translations).y()
+    assert importa.y() - traduci.geometry().bottom() < 10
+    assert importa.height() < traduci.height()                       # voci piu' piccole, rientrate
+    assert (importa.text().strip() != '') == larga and importa.toolTip() and esporta.toolTip()
+    attiva(w)
+    assert all(b.isEnabled() for b in (traduci, importa, esporta))
+    for a in (w.action_import_translation, w.menu_export_translation.menuAction()):
+        assert a in w.menu_file.actions()                            # restano anche nel menu File
+
+
+def test_i_pulsanti_fanno_subito_il_loro_lavoro(finestra, app, monkeypatch):
+    """Traduzione automatica apre la sua finestra, Importa chiede il file, Esporta mostra i cinque formati."""
+    w = finestra
+    from windows import main_window
+    chiamate = []
+    monkeypatch.setattr(w.translate_dialog, 'exec', lambda: chiamate.append('traduci'))
+    monkeypatch.setattr(main_window, 'open_supported', lambda *a: chiamate.append('importa'))
+    for nome in ('stbl', 'xml', 'xml_dp', 'json_s4s', 'binary_s4s'):
+        monkeypatch.setattr(w.export_dialog, nome, lambda n=nome: chiamate.append(n))
+    attiva(w)
+    w.show()
+    app.processEvents()
+    pulsante(w, w.action_translate).click()
+    pulsante(w, w.action_import_translation).click()
+    assert chiamate == ['traduci', 'importa']
+    pulsante(w, w.menu_export_translation.menuAction()).click()
+    assert w.menu_export_translation.isVisible()
+    w.menu_export_translation.close()
+    for a in w.menu_export_translation.actions():
+        a.trigger()
+    assert chiamate[2:] == ['stbl', 'xml', 'xml_dp', 'json_s4s', 'binary_s4s']
+
+
+def test_finestra_bassa_i_pulsanti_si_stringono(finestra, app):
+    """Le due voci in piu' non devono costringere la finestra a essere piu' alta dello schermo di un portatile."""
+    w = finestra
+    w.resize(1000, 620)
+    w.show()
+    app.processEvents()
+    assert w.height() == 620
+    ultimo = w.sidebar.buttons[-1][0]
+    assert ultimo.geometry().bottom() < w.sidebar.height()
+    basso = pulsante(w, w.action_translate).height()
+    w.resize(1000, 950)
+    app.processEvents()
+    assert pulsante(w, w.action_translate).height() > basso
+
+
+@pytest.mark.parametrize('file', sorted(f for f in os.listdir('prefs/interface') if f.endswith('.xml')))
+def test_importa_ed_esporta_tradotte_in_ogni_lingua(file):
+    import xml.etree.ElementTree as ET
+    testi = {m.findtext('source'): m.findtext('translation') for m in ET.parse(f'prefs/interface/{file}').iter()
+             if m.findtext('source')}
+    for voce in ('Import translation...', 'Export translation'):
+        assert voce in testi and (file == 'english.xml' or testi[voce]), (file, voce)

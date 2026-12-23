@@ -23,8 +23,10 @@ file e quante righe sono già tradotte. I menu in alto restano quelli di sempre.
 
 **Barra laterale**: il primo pulsante in alto la allarga mostrando anche le scritte, o la riduce a sole icone.
 Il pulsante **Menu** apre tutti i menu (File, Traduzione, Visualizzazione, Opzioni, Aiuto); **Aiuto** in basso apre la
-guida e le informazioni. La barra dei menu in alto parte nascosta: per mostrarla usa **Menu > Barra dei menu** (o **Visualizzazione >
+pagina di Lingo con guida, segnalazioni, aggiornamenti, novità e crediti. La barra dei menu in alto parte nascosta: per mostrarla usa **Menu > Barra dei menu** (o **Visualizzazione >
 Barra dei menu**). Nascosta, i comandi restano nel pulsante Menu e le scorciatoie funzionano lo stesso.
+Subito sotto **Traduzione Automatica** ci sono sempre **Importa Traduzione** ed **Esporta Traduzione** (gli stessi
+comandi del menu File; Esporta fa scegliere il formato). Sono attivi quando c'è un file aperto.
 
 **Vista focus** (icona col mirino nella barra, oppure **Visualizzazione > Vista focus**, tasto F6): una frase
 alla volta. Scegli una riga dall'elenco a sinistra, correggi la traduzione a destra e premi **Convalida e avanti**
@@ -117,6 +119,12 @@ e dice quante righe ha cambiato.
   le celle della colonna *Traduzione* che hanno problemi (segnaposto rovinati, maiuscole, regole del progetto).
   Passa il mouse su una cella colorata per leggere il motivo. Se la frase va bene così, convalidala a mano (tasto
   destro > *Convalida come [tradotto]*): il colore sparisce e torna solo se cambi il testo.
+  Per vedere **solo le righe segnalate** premi **Mostra solo le righe segnalate** nel messaggio di fine controllo,
+  oppure il pulsante **Segnalate** (triangolo giallo, con il numero) sopra la tabella. Quando correggi una riga
+  sparisce dall'elenco; **Mostra tutte le righe** riporta tutto come prima.
+- **Stringhe diverse** (il pulsante accanto) è un'altra cosa: mostra le righe in cui il testo originale è cambiato
+  rispetto al tuo dizionario (per esempio dopo un aggiornamento del mod) o la traduzione importata è diversa dalla tua.
+  Se non ce ne sono, il programma te lo dice.
 - **Opzioni > Glossario...**: aggiungi i tuoi termini fissi (file `glossario_utente.yaml`); si sommano a quelli di
   `regole_it.yaml` e vengono dati ai motori IA e al controllo.
 - **Traduzione > Incoerenze dei dizionari...**: trova lo stesso testo tradotto in modi diversi nei dizionari e ti
@@ -222,6 +230,7 @@ di `Data\Client`). Senza, si traduce lo stesso: manca solo il suggerimento delle
 - `logs\sims4translator.log`: il registro (si esporta da Aiuto).
 - `prefs\scan_marks.json`: i file che hai segnato come tradotti (non cancellarlo, o le segnalazioni si perdono).
 
-La finestra **Aiuto > Informazioni su...** mostra la versione del programma e i crediti.
+La pagina **Aiuto** (pulsante in fondo alla barra laterale) raccoglie guida, segnalazioni, aggiornamenti, novità e chi ha
+collaborato. La finestra **Aiuto > Informazioni su...** mostra la versione del programma e i crediti tecnici.
 
 Per segnalare un problema o proporre una modifica, apri una segnalazione nel repository del progetto.

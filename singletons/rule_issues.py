@@ -5,7 +5,7 @@
 Non sono salvati da nessuna parte: si ricalcolano con 'Controlla traduzioni' e dopo ogni traduzione o modifica.
 """
 
-from typing import Callable, Dict, Iterable, List, Optional, Tuple
+from typing import Callable, Dict, Iterable, List, Optional, Set, Tuple
 
 from engines import rules
 from engines.rules import Issue, ERROR, WARNING
@@ -22,6 +22,8 @@ class RuleIssues:
         # Righe che l'utente ha convalidato a mano con i problemi in vista: chiave -> testo accettato.
         # Se il testo cambia, la riga torna a essere controllata.
         self.__accepted: Dict[tuple, str] = {}
+        # Righe segnalate almeno una volta: dopo ogni modifica si ricontrollano solo queste
+        self.__seen: Set[tuple] = set()
 
     @staticmethod
     def key(item) -> tuple:
@@ -33,6 +35,7 @@ class RuleIssues:
 
     def clear(self) -> None:
         self.__issues.clear()
+        self.__seen.clear()
 
     def accept(self, items: Iterable) -> None:
         """L'utente ha convalidato queste righe a mano: i problemi attuali non si segnalano più (finché il testo non cambia)."""
@@ -64,6 +67,7 @@ class RuleIssues:
             issues = []
         if issues:
             self.__issues[key] = issues
+            self.__seen.add(key)
         else:
             self.__issues.pop(key, None)
         return issues
@@ -79,6 +83,10 @@ class RuleIssues:
                 else:
                     warnings += 1
         return errors, warnings
+
+    def recheck(self, items: Iterable) -> int:
+        """Ricontrolla le righe già segnalate (corrette, annullate, incollate...) e dice quante lo sono ancora."""
+        return sum(1 for item in items if self.key(item) in self.__seen and self.check_item(item))
 
     @staticmethod
     def fix_items(items: Iterable, on_change: Optional[Callable] = None) -> int:

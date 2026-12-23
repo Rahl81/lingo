@@ -44,7 +44,21 @@ ICONS = {
     'flag_2': '<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5l4.5-5"/>',
     'flag_3': '<circle cx="12" cy="12" r="8" fill="currentColor"/>',
     'flag_diff': '<path d="M6 9h12"/><path d="M6 15h12"/><path d="M14 5l-4 14"/>',
+    'flag_issue': '<path d="M12 4.5l8.5 15h-17z"/><path d="M12 10.5v4"/><path d="M12 17h.01"/>',
+    'import': '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11"/><path d="M11 8l4 4l-4 4"/>',
+    'export': '<path d="M10 4h-4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M9 12h11"/><path d="M16 8l4 4l-4 4"/>',
     'close': '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/>',
+    'news': '<path d="M11 4l2 5.5l5.5 2l-5.5 2l-2 5.5l-2-5.5l-5.5-2l5.5-2z"/><path d="M19 3v4"/><path d="M17 5h4"/>',
+    'problem': '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4 3v-3h-2a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/>'
+               '<path d="M12 8v4"/><path d="M12 14.5h.01"/>',
+    'log': '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/>'
+           '<path d="M9 12h6"/><path d="M9 16h6"/>',
+    'idea': '<path d="M9.5 17c0-2.2-3.5-3.4-3.5-7.2a6 6 0 0 1 12 0c0 3.8-3.5 5-3.5 7.2z"/><path d="M10 20.5h4"/>',
+    'privacy': '<path d="M12 3l7 3v5c0 5-3 8-7 10c-4-2-7-5-7-10v-5z"/><path d="M9 12l2 2l4-4"/>',
+    'person': '<circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>',
+    'origin': '<circle cx="7" cy="5.5" r="2"/><circle cx="7" cy="18.5" r="2"/><circle cx="17" cy="8.5" r="2"/>'
+              '<path d="M7 7.5v9"/><path d="M17 10.5c0 3.5-10 2-10 6"/>',
+    'external': '<path d="M7 17l10-10"/><path d="M9 7h8v8"/>',
     'focus': '<path d="M4 8v-2a2 2 0 0 1 2-2h2"/><path d="M4 16v2a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/>'
              '<path d="M16 20h2a2 2 0 0 0 2-2v-2"/><circle cx="12" cy="12" r="3"/>',
 }
@@ -87,7 +101,7 @@ def icon(name, size=22, palette=None):
     return result
 
 
-def _contrast(a, b):
+def contrast(a, b):
     def lum(color):
         c = QColor(color)
         parts = [v / 255 for v in (c.red(), c.green(), c.blue())]
@@ -100,14 +114,16 @@ def _contrast(a, b):
 def status_color(chip, palette=None):
     """Colore con cui disegnare l'icona di uno stato: quello dell'etichetta (sfondo o testo) che si legge meglio."""
     palette = palette or palettes.current()
-    return max(getattr(palette, chip), key=lambda color: _contrast(color, palette.WINDOW))
+    return max(getattr(palette, chip), key=lambda color: contrast(color, palette.WINDOW))
 
 
 def filter_icon(name, chip, size=18, palette=None):
     """Icona di un pulsante filtro: colore dello stato; spenta (filtro disattivato) e' sbiadita, accesa e' piena."""
     palette = palette or palettes.current()
     if chip == 'DIFFERENT':
-        color = '#e6c04a' if palette.IS_DARK else '#a67c00'          # giallo, come le celle "diverse"
+        color = '#f0b48a' if palette.IS_DARK else '#a8603a'          # marrone, come le celle "diverse"
+    elif chip == 'ISSUE':
+        color = '#e6c04a' if palette.IS_DARK else '#a67c00'          # giallo, come le celle segnalate dal controllo
     else:
         color = status_color(chip, palette)
     result = QIcon()

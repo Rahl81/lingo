@@ -77,7 +77,7 @@ if ($LASTEXITCODE -ne 0) {
 # config.xml (impostazioni e chiavi personali) e sync.py non vengono mai copiati.
 robocopy (Join-Path $root 'prefs') (Join-Path $out 'prefs') /E /XF config.xml sync.py /XD __pycache__ /NFL /NDL /NJH /NJS | Out-Null
 robocopy (Join-Path $root 'fonts') (Join-Path $out 'fonts') /E /NFL /NDL /NJH /NJS | Out-Null
-foreach ($f in 'regole_it.yaml', 'regole_modello.yaml', 'LICENSE', 'README.md', 'PRIVACY.md', 'GUIDA.md', 'GUIDE.md') {
+foreach ($f in 'regole_it.yaml', 'regole_modello.yaml', 'LICENSE', 'README.md', 'PRIVACY.md', 'GUIDA.md', 'GUIDE.md', 'NOVITA.md', 'NEWS.md') {
     if (Test-Path (Join-Path $root $f)) { Copy-Item (Join-Path $root $f) $out -Force }     # regole_it.yaml manca nella copia pubblica
 }
 

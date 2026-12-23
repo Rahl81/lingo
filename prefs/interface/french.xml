@@ -347,6 +347,10 @@ Erreurs :
       <source>... and {} other errors</source>
       <translation>... et {} autres erreurs</translation>
     </string>
+    <string>
+      <source>Show only the flagged rows</source>
+      <translation>Afficher uniquement les lignes signalées</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -633,6 +637,18 @@ Erreurs :
       <source>Search...</source>
       <translation>Chercher...</translation>
     </string>
+    <string>
+      <source>Flagged ({})</source>
+      <translation>Signalées ({})</translation>
+    </string>
+    <string>
+      <source>Show only the rows flagged by "{}"</source>
+      <translation>Afficher uniquement les lignes signalées par « {} »</translation>
+    </string>
+    <string>
+      <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
+      <translation>Lignes dont l'original a changé par rapport à votre dictionnaire, ou dont la traduction importée diffère de la vôtre</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -768,6 +784,166 @@ Erreurs :
     <string>
       <source>No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.</source>
       <translation>Pas d'abonnement, pas de piège : juste un petit robot avec une tasse vide. Les dons sont appréciés, jamais exigés.</translation>
+    </string>
+  </context>
+  <context name="FilterBar">
+    <string>
+      <source>Showing only the flagged rows: {} of {}.</source>
+      <translation>Seules les lignes signalées sont affichées : {} sur {}.</translation>
+    </string>
+    <string>
+      <source>Showing only the different strings: {} of {}.</source>
+      <translation>Seules les chaînes différentes sont affichées : {} sur {}.</translation>
+    </string>
+    <string>
+      <source>No row matches the active filters.</source>
+      <translation>Aucune ligne ne correspond aux filtres actifs.</translation>
+    </string>
+    <string>
+      <source>Show all rows</source>
+      <translation>Afficher toutes les lignes</translation>
+    </string>
+    <string>
+      <source>There are no flagged rows. Use "{}" to look for problems.</source>
+      <translation>Aucune ligne signalée. Utilisez « {} » pour rechercher des problèmes.</translation>
+    </string>
+    <string>
+      <source>No flagged rows left: here are all the rows again.</source>
+      <translation>Il ne reste aucune ligne signalée : voici de nouveau toutes les lignes.</translation>
+    </string>
+    <string>
+      <source>There are no different strings: no original has changed since your dictionary and no imported translation differs from yours.</source>
+      <translation>Aucune chaîne différente : aucun original n'a changé par rapport à votre dictionnaire et aucune traduction importée ne diffère de la vôtre.</translation>
+    </string>
+  </context>
+  <context name="HelpDialog">
+    <string>
+      <source>Version {}</source>
+      <translation>Version {}</translation>
+    </string>
+    <string>
+      <source>What's new</source>
+      <translation>Nouveautés</translation>
+    </string>
+    <string>
+      <source>Who is behind Lingo</source>
+      <translation>Qui est derrière Lingo</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Tell me what you need and I'll take you to the right place.</source>
+      <translation>Bonjour, je suis Lingo ! Dites-moi ce qu'il vous faut et je vous emmène au bon endroit.</translation>
+    </string>
+    <string>
+      <source>Here is what I have learned lately.</source>
+      <translation>Voici ce que j'ai appris récemment.</translation>
+    </string>
+    <string>
+      <source>I wouldn't be here on my own. Meet the people who helped me grow.</source>
+      <translation>Seul, je ne serais pas là. Voici ceux qui m'ont fait grandir.</translation>
+    </string>
+    <string>
+      <source>I want to learn how to use it</source>
+      <translation>Je veux apprendre à l'utiliser</translation>
+    </string>
+    <string>
+      <source>Open the guide</source>
+      <translation>Ouvrir le guide</translation>
+    </string>
+    <string>
+      <source>From the first translation to your own rules, step by step</source>
+      <translation>De la première traduction à vos propres règles, pas à pas</translation>
+    </string>
+    <string>
+      <source>See what's new</source>
+      <translation>Voir les nouveautés</translation>
+    </string>
+    <string>
+      <source>What changed in the latest versions</source>
+      <translation>Ce qui a changé dans les dernières versions</translation>
+    </string>
+    <string>
+      <source>Something is wrong</source>
+      <translation>Quelque chose ne va pas</translation>
+    </string>
+    <string>
+      <source>Report a problem</source>
+      <translation>Signaler un problème</translation>
+    </string>
+    <string>
+      <source>Opens the reports page on GitHub (an account is needed)</source>
+      <translation>Ouvre la page des signalements sur GitHub (un compte est nécessaire)</translation>
+    </string>
+    <string>
+      <source>Save the log</source>
+      <translation>Enregistrer le journal</translation>
+    </string>
+    <string>
+      <source>Creates the file to attach to your report</source>
+      <translation>Crée le fichier à joindre à votre signalement</translation>
+    </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Rechercher des mises à jour</translation>
+    </string>
+    <string>
+      <source>Maybe I have already fixed it</source>
+      <translation>Je l'ai peut-être déjà corrigé</translation>
+    </string>
+    <string>
+      <source>I want to lend a hand</source>
+      <translation>Je veux donner un coup de main</translation>
+    </string>
+    <string>
+      <source>Suggest an idea or a translation</source>
+      <translation>Proposer une idée ou une traduction</translation>
+    </string>
+    <string>
+      <source>Improve Lingo or add your language</source>
+      <translation>Améliorez Lingo ou ajoutez votre langue</translation>
+    </string>
+    <string>
+      <source>On Ko-fi, always optional</source>
+      <translation>Sur Ko-fi, toujours facultatif</translation>
+    </string>
+    <string>
+      <source>People and projects</source>
+      <translation>Les personnes et les projets</translation>
+    </string>
+    <string>
+      <source>Creates and looks after Lingo, with the help of Claude Code (Anthropic)</source>
+      <translation>Crée et entretient Lingo, avec l'aide de Claude Code (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Author of The Sims 4 Translator, the program Lingo was born from</source>
+      <translation>Auteur de The Sims 4 Translator, le programme dont est né Lingo</translation>
+    </string>
+    <string>
+      <source>The original idea, born for Skyrim</source>
+      <translation>L'idée d'origine, née pour Skyrim</translation>
+    </string>
+    <string>
+      <source>Who translated the interface</source>
+      <translation>Qui a traduit l'interface</translation>
+    </string>
+    <string>
+      <source>Good to know</source>
+      <translation>Bon à savoir</translation>
+    </string>
+    <string>
+      <source>Your privacy</source>
+      <translation>Votre vie privée</translation>
+    </string>
+    <string>
+      <source>The author collects no data. Read the notice</source>
+      <translation>L'auteur ne collecte aucune donnée. Lire la notice</translation>
+    </string>
+    <string>
+      <source>MIT license. Fonts: Roboto and JetBrains Mono. The Sims is a trademark of Electronic Arts: Lingo is not affiliated with EA.</source>
+      <translation>Licence MIT. Polices : Roboto et JetBrains Mono. The Sims est une marque d'Electronic Arts : Lingo n'est pas affilié à EA.</translation>
+    </string>
+    <string>
+      <source>The news file was not found: {}</source>
+      <translation>Fichier des nouveautés introuvable : {}</translation>
     </string>
   </context>
 </ts>

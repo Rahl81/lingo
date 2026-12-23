@@ -5,7 +5,7 @@ import re
 import sys
 import pyperclip
 import time
-from PySide6.QtCore import Qt, QTimer, QUrl, Slot
+from PySide6.QtCore import QItemSelectionModel, Qt, QTimer, QUrl, Slot
 from PySide6.QtWidgets import QApplication, QFileDialog, QHeaderView, QMainWindow, QMenu, QMessageBox, QPushButton
 from PySide6.QtGui import QAction, QDesktopServices, QIcon
 
@@ -21,6 +21,8 @@ from .replace_dialog import ReplaceDialog
 from .export_dialog import ExportDialog
 from .import_dialog import ImportDialog
 from .guide_dialog import GuideDialog
+from .help_dialog import HelpDialog
+from themes import palettes
 from .scan_dialog import ScanDialog
 from .about_dialog import AboutDialog
 from .privacy_dialog import PrivacyDialog
@@ -164,6 +166,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_about.triggered.connect(self.show_about)
         self.action_privacy.triggered.connect(self.show_privacy)
         self.action_guide.triggered.connect(self.show_guide)
+        self.action_help.triggered.connect(self.show_help)
         self.action_guide.setShortcut('F1')
 
         self.action_num_standart.triggered.connect(self.num_standart)
@@ -175,7 +178,10 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.toolbar.filter_validate_1.triggered.connect(self.filter_timer_trigger)
         self.toolbar.filter_validate_2.triggered.connect(self.filter_timer_trigger)
         self.toolbar.filter_validate_3.triggered.connect(self.filter_timer_trigger)
-        self.toolbar.filter_validate_4.triggered.connect(self.filter_timer_trigger)
+        self.toolbar.filter_validate_4.triggered.connect(lambda on: self.exclusive_filter(on, self.toolbar.filter_issues))
+        self.toolbar.filter_issues.triggered.connect(lambda on: self.exclusive_filter(on, self.toolbar.filter_validate_4))
+        self.filterbar.show_all_clicked.connect(self.show_all_rows)
+        self.colorbar.counts.connect(lambda *_: self.refresh_issues())      # dopo ogni modifica alle righe
         self.toolbar.edt_search.textChanged.connect(self.search_timer_trigger)
         self.toolbar.cb_files.currentIndexChanged.connect(self.change_file)
         self.toolbar.cb_instances.currentIndexChanged.connect(self.change_instance)
@@ -187,6 +193,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.export_dialog = ExportDialog(self)
         self.import_dialog = ImportDialog()
         self.guide_dialog = GuideDialog(self)
+        self.help_dialog = None                  # si crea la prima volta che serve
         self.scan_dialog = ScanDialog()          # senza genitore: può andare dietro alla finestra principale e ridursi a icona
         self.scan_dialog.open_requested.connect(self.open_from_scan)
         self.about_dialog = AboutDialog(self)
@@ -227,7 +234,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
         self.filter_timer = QTimer()
         self.filter_timer.setSingleShot(True)
-        self.filter_timer.timeout.connect(self.update_proxy)
+        self.filter_timer.timeout.connect(lambda: self.update_proxy())
 
         progress_signals.initiate.connect(self.__initiate_progress)
         progress_signals.increment.connect(self.__increment_progress)
@@ -258,6 +265,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_exit.setText(interface.text('MainWindow', 'Exit'))
         self.action_add_file.setText(interface.text('MainWindow', 'Add file...'))
         self.action_undo.setText(interface.text('MainWindow', 'Undo'))
+        self.action_help.setText(interface.text('MainWindow', 'Help') + '...')
         self.action_guide.setText(interface.text('MainWindow', 'User guide...'))
         self.action_scan_mods.setText(interface.text('MainWindow', 'Scan mods folder...'))
         self.action_export_log.setText(interface.text('MainWindow', 'Export the log...'))
@@ -334,6 +342,8 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
     def closeEvent(self, event):
         if self.check_modified(True):
             config.save()
+            if self.help_dialog is not None:
+                self.help_dialog.close()
             self.scan_dialog.close()       # senza genitore non si chiuderebbe da sola con il programma
             event.accept()
         else:
@@ -443,16 +453,80 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
     def filter_timer_trigger(self):
         self.filter_timer.start(90)
 
-    def update_proxy(self):
-        # Il filtro giallo ("stringhe diverse") mostra da solo tutte le righe colorate di giallo, qualunque sia il loro
-        # stato: i quattro filtri di stato vengono ignorati (e disattivati) finche' e' acceso.
-        different = self.toolbar.filter_validate_4.isChecked()
+    def exclusive_filter(self, on, other):
+        """'Segnalate' e 'Stringhe diverse' si accendono uno alla volta."""
+        if on:
+            other.setChecked(False)
+        self.filter_timer_trigger()
+
+    def show_all_rows(self):
+        """Spegne ogni filtro e svuota la ricerca (il file e l'istanza scelti restano)."""
+        toolbar = self.toolbar
+        toolbar.edt_search.clear()
+        toolbar.filter_issues.setChecked(False)
+        toolbar.filter_validate_4.setChecked(False)
+        for action in (toolbar.filter_validate_0, toolbar.filter_validate_1,
+                       toolbar.filter_validate_2, toolbar.filter_validate_3):
+            action.setChecked(True)
+        self.refilter()
+
+    def show_flagged_rows(self):
+        self.toolbar.filter_validate_4.setChecked(False)
+        self.toolbar.edt_search.clear()
+        self.toolbar.filter_issues.setChecked(True)
+        self.update_proxy()
+
+    def refresh_issues(self):
+        """Aggiorna il numero delle righe segnalate e, se si vedono solo quelle, toglie le righe appena corrette."""
+        storage = app_state.packages_storage
+        count = rule_issues.recheck(storage.items())
+        self.toolbar.set_issue_count(count)
+        self.tableview.viewport().update()
+        if not self.toolbar.filter_issues.isChecked():
+            return
+        if not count:
+            self.toolbar.filter_issues.setChecked(False)
+            self.refilter(interface.text('FilterBar', 'No flagged rows left: here are all the rows again.'))
+        elif [i for i in storage.model.items if storage.proxy.check_filter(i)] != storage.model.filtered:
+            self.refilter()
+
+    def refilter(self, notice=''):
+        """Rifà il filtro tenendo la riga scelta (o quella che ne ha preso il posto)."""
+        table, model = self.tableview, app_state.packages_storage.model
+        chosen = {id(i) for i in table.selected_items()}
+        rows = [r.row() for r in table.selectionModel().selectedRows()]
+        scroll = table.verticalScrollBar().value()
+        self.update_proxy(notice)
+        table.verticalScrollBar().setValue(scroll)
+        if not rows or not model.filtered:
+            return
+        kept = [n for n, i in enumerate(model.filtered) if id(i) in chosen] or [min(rows[0], len(model.filtered) - 1)]
+        table.selectRow(kept[0])
+        for n in kept[1:]:
+            table.selectionModel().select(table.model().index(n, COLUMN_MAIN_INDEX),
+                                          QItemSelectionModel.SelectionFlag.Select | QItemSelectionModel.SelectionFlag.Rows)
+
+    def update_proxy(self, notice=''):
+        # "Stringhe diverse" e "Segnalate" mostrano da soli le loro righe, qualunque sia il loro stato: i quattro
+        # filtri di stato vengono ignorati (e disattivati) finche' uno dei due e' acceso.
+        rows = app_state.packages_storage.items()
+        if rows and self.toolbar.filter_validate_4.isChecked() and not any(i.source_old or i.translate_old for i in rows):
+            self.toolbar.filter_validate_4.setChecked(False)
+            notice = interface.text('FilterBar', 'There are no different strings: no original has changed since your '
+                                                 'dictionary and no imported translation differs from yours.')
+        if rows and self.toolbar.filter_issues.isChecked() and not any(rule_issues.get(i) for i in rows):
+            self.toolbar.filter_issues.setChecked(False)
+            notice = interface.text('FilterBar', 'There are no flagged rows. Use "{}" to look for problems.').format(
+                interface.text('MainWindow', 'Check translations'))
+
+        flagged = self.toolbar.filter_issues.isChecked()
+        different = self.toolbar.filter_validate_4.isChecked() and not flagged
         for action in (self.toolbar.filter_validate_0, self.toolbar.filter_validate_1,
                        self.toolbar.filter_validate_2, self.toolbar.filter_validate_3):
-            action.setEnabled(not different)
+            action.setEnabled(not different and not flagged)
 
         flags = []
-        if not different:
+        if not different and not flagged:
             if not self.toolbar.filter_validate_0.isChecked():
                 flags.append(FLAG_UNVALIDATED)
             if not self.toolbar.filter_validate_1.isChecked():
@@ -471,7 +545,22 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
                              text=self.toolbar.edt_search.text(),
                              mode=self.__search_flag,
                              flags=flags,
-                             different=different)
+                             different=different,
+                             flagged=flagged)
+
+        shown = len(storage.model.filtered)
+        if notice:
+            self.filterbar.show_notice(notice)
+        elif rows and not shown:
+            self.filterbar.show_filter(interface.text('FilterBar', 'No row matches the active filters.'))
+        elif rows and flagged:
+            self.filterbar.show_filter(interface.text('FilterBar', 'Showing only the flagged rows: {} of {}.')
+                                       .format(shown, len(rows)))
+        elif rows and different:
+            self.filterbar.show_filter(interface.text('FilterBar', 'Showing only the different strings: {} of {}.')
+                                       .format(shown, len(rows)))
+        else:
+            self.filterbar.setVisible(False)
 
     def set_state_menu(self):
         state = app_state.packages_storage.enabled
@@ -622,6 +711,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
         self.colorbar.resfesh()
         self.tableview.refresh()
+        self.refresh_issues()
 
         details = []
         for item in items:
@@ -640,7 +730,13 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
                           self.windowTitle(), text, QMessageBox.StandardButton.Ok, self)
         if details:
             box.setDetailedText('\n\n'.join(details))
+        show = None
+        if errors or warnings:
+            show = box.addButton(interface.text('Messages', 'Show only the flagged rows'),
+                                 QMessageBox.ButtonRole.ActionRole)
         box.exec()
+        if show is not None and box.clickedButton() is show:
+            self.show_flagged_rows()
 
     def translate(self):
         items = self.tableview.selected_items()
@@ -1162,6 +1258,17 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         if response == QMessageBox.StandardButton.Yes:
             self.show_scan()
 
+    def show_help(self):
+        if self.help_dialog is not None and self.help_dialog.theme != palettes.current().NAME:
+            self.help_dialog.close()             # i colori si decidono quando nasce: con un altro tema si rifa'
+            self.help_dialog.deleteLater()
+            self.help_dialog = None
+        if self.help_dialog is None:
+            self.help_dialog = HelpDialog(self)
+        elif not self.help_dialog.isVisible():
+            self.help_dialog.retranslate()       # la lingua puo' essere cambiata
+        self.help_dialog.show_help()
+
     def show_guide(self):
         self.guide_dialog.show_guide()
 
@@ -1308,6 +1415,8 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
     @Slot()
     def __packages_cleared(self):
+        rule_issues.clear()                    # le segnalazioni valgono per i file aperti
+        self.toolbar.filter_issues.setChecked(False)
         self.toolbar.cb_files.blockSignals(True)
         self.toolbar.cb_files.clear()
         self.toolbar.cb_files.addItem(interface.text('ToolBar', '-- All files --'))
