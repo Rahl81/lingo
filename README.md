@@ -1,5 +1,53 @@
 # Lingo - Sims 4 Translator
 
+## ⚠️ If Microsoft Defender blocks Lingo 2.0.5
+
+**What happens:** Defender may report `Lingo.exe` as `Trojan:Script/Wacatac.B!ml` or `Trojan:Win32/Wacatac.C!ml` and put it in quarantine, even while you are using it. Lingo then closes or no longer starts. It happened on my own PC too.
+
+**What I think:** I believe it is a false alarm, but Microsoft has not confirmed it yet. On VirusTotal 3 engines out of 54 flag this file. The source code is public in this repository.
+
+**What I have done:** on 29 December 2026 I sent the file to Microsoft for analysis. I will update this note when they answer.
+
+**Your data is safe:** Defender removes only `Lingo.exe`. Dictionaries, glossary, rules and settings stay in the program folder. Do not delete that folder.
+
+**What you can do**
+- **Safest choice:** wait for Microsoft's answer. Meanwhile you can use [version 2.0.1](https://github.com/Rahl81/lingo/releases/tag/v2.0.1), extracted into a separate folder.
+- **If you decide to trust the file and restore it:**
+  1. Open **Windows Security → Virus & threat protection → Protection history**.
+  2. Open the entry about `Lingo.exe` and check that the path is your Lingo folder.
+  3. Choose **Actions → Restore**. Defender may block it again.
+  4. Before opening it, check that it is the original file. In PowerShell, inside the Lingo folder, run `Get-FileHash .\Lingo.exe`. The result must be:
+     `0B6711E8923FB06F29D7DFEAF83593B89261420CDAE8E97FDC672EE6BE6B0CAF`
+     If it is different, do not open it.
+- **Do not turn off your antivirus,** and download Lingo only from this page.
+
+If it happens to you, open an issue and write the name shown by Defender: it helps me report it.
+
+### In italiano: se Microsoft Defender blocca Lingo 2.0.5
+
+**Cosa succede:** Defender può segnalare `Lingo.exe` come `Trojan:Script/Wacatac.B!ml` o `Trojan:Win32/Wacatac.C!ml` e metterlo in quarantena, anche mentre lo usi. Lingo allora si chiude o non parte più. È successo anche sul mio PC.
+
+**Cosa ne penso:** credo sia un falso allarme, ma Microsoft non l'ha ancora confermato. Su VirusTotal lo segnalano 3 antivirus su 54. Il codice è pubblico in questo progetto.
+
+**Cosa ho fatto:** il 29 dicembre 2026 ho inviato il file a Microsoft per l'analisi. Aggiornerò questa nota quando rispondono.
+
+**I tuoi dati sono al sicuro:** Defender toglie solo `Lingo.exe`. Dizionari, glossario, regole e impostazioni restano nella cartella del programma. Non cancellarla.
+
+**Cosa puoi fare**
+- **La scelta più prudente:** aspetta la risposta di Microsoft. Intanto puoi usare la [versione 2.0.1](https://github.com/Rahl81/lingo/releases/tag/v2.0.1), estratta in una cartella separata.
+- **Se decidi di fidarti e ripristinare il file:**
+  1. Apri **Sicurezza di Windows → Protezione da virus e minacce → Cronologia protezione**.
+  2. Apri la voce su `Lingo.exe` e controlla che il percorso sia la tua cartella di Lingo.
+  3. Scegli **Azioni → Ripristina**. Defender potrebbe bloccarlo di nuovo.
+  4. Prima di aprirlo, controlla che sia il file originale. In PowerShell, dentro la cartella di Lingo, scrivi `Get-FileHash .\Lingo.exe`. Il risultato deve essere:
+     `0B6711E8923FB06F29D7DFEAF83593B89261420CDAE8E97FDC672EE6BE6B0CAF`
+     Se è diverso, non aprirlo.
+- **Non spegnere l'antivirus** e scarica Lingo solo da questa pagina.
+
+Se succede anche a te, apri una segnalazione e scrivi il nome indicato da Defender: mi aiuta a segnalarlo.
+
+---
+
 _Created by Rahl81 with the help of [Claude Code](https://claude.com/claude-code) (Anthropic)._
 
 _Fork of [The Sims 4 Translator by voky1](https://github.com/voky1/sims4-translator) (MIT license, see LICENSE):
