@@ -210,8 +210,14 @@ def test_il_clic_apre_il_menu_con_le_azioni(finestra, monkeypatch):
     QTest.mouseClick(a, Qt.MouseButton.LeftButton, pos=QPoint(40, 60))
     testo = ' | '.join(voci)
     for atteso in ('Carica File', 'Scansiona cartella mod', 'Glossario', 'Dammi un consiglio',
-                   'Resta fermo', 'Non parlare da solo', 'Nascondi'):
+                   'Fammi girare per la finestra', 'Non parlare da solo', 'Nascondi'):
         assert atteso in testo, atteso
+    assert 'Resta fermo' not in testo                  # nella sua stanza e' gia' fermo: la voce serve solo quando gira
+    finestra.assistant_free(True)
+    voci.clear()
+    QTest.mouseClick(a, Qt.MouseButton.LeftButton, pos=QPoint(40, 60))
+    assert 'Resta fermo' in ' | '.join(voci)
+    finestra.assistant_free(False)
     assert 'Traduzione Automatica' not in testo        # senza un file aperto non c'e' niente da tradurre: non la propone
 
 

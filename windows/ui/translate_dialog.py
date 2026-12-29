@@ -2,7 +2,7 @@
 
 from PySide6.QtCore import QMetaObject
 from PySide6.QtWidgets import QCheckBox, QComboBox, QGroupBox, QHBoxLayout, QPushButton, QRadioButton, QVBoxLayout, \
-    QLabel, QTextEdit
+    QLabel, QProgressBar, QTextEdit
 
 
 class Ui_TranslateDialog(object):
@@ -72,6 +72,19 @@ class Ui_TranslateDialog(object):
         vlayout3.addWidget(self.edt_log)
 
         layout.addWidget(self.log_box)
+
+        self.progress = QProgressBar(TranslateDialog)
+        self.progress.setObjectName('modernbar')
+        self.progress.setFixedHeight(10)
+        self.progress.setTextVisible(False)
+        self.lbl_progress = QLabel(TranslateDialog)
+        self.lbl_progress.setObjectName('muted')
+        self.lbl_progress.setWordWrap(True)
+        self.progress.setVisible(False)
+        self.lbl_progress.setVisible(False)
+
+        layout.addWidget(self.progress)
+        layout.addWidget(self.lbl_progress)
 
         hlayout = QHBoxLayout()
         hlayout.setContentsMargins(0, 4, 0, 0)

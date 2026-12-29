@@ -32,6 +32,15 @@
     <file>images/lingo/walk_right_body.png</file>
     <file>images/lingo/walk_right_leg.png</file>
 
+    <file>images/rooms/library.jpg</file>
+    <file>images/rooms/classroom.jpg</file>
+    <file>images/rooms/night.jpg</file>
+    <file>images/rooms/garden.jpg</file>
+    <file>images/rooms/plain.jpg</file>
+    <file>images/rooms/christmas.jpg</file>
+
+    <file>images/robots/lingo-3d.webp</file>
+
     <file>theme.qss</file>
 
     <file>images/light/arrow_down.png</file>

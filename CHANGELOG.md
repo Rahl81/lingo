@@ -1,5 +1,49 @@
 # Changelog
 
+## Version 2.0.5 - 2026-12-29
+
+- First start: a welcome window asks for the program language (English preselected), then for the source and target languages
+  (once, also after updating). The target is preselected from Windows when possible; with English or unsupported Windows languages it is no longer silently set to Italian
+- More assistants: optional data-only packages (WebP images and `model.json`, folder `assistenti`), chosen from Lingo's menu or
+  Options; downloaded with a pinned SHA-256 or added from a file. The usual Lingo stays the default and the fallback
+- Lingo walking freely: the room stays visible and he leaves it and returns on his own
+- Lingo's room: realistic images (generated with Gemini) replace the drawn backgrounds, new "Christmas" room, softer shadow under Lingo
+- Add to the rules / glossary: the translation of the row is always filled in, even if it equals the original
+- German default rules: usual terms of the game (as guidance, not enforced) and more examples, suggested by a user;
+  every language: words that fit the topic of the mod
+- `regole.yaml`: a capitalized term with `maiuscole: esatte` ("Lot") is no longer enforced on ordinary words ("a lot of")
+- Fixed a crash on exit while the update check, a download or the mod scan was still running
+
+## Version 2.0.4 - 2026-12-29
+
+- MyMemory: the real translation of the sentence is preferred to a similar one from its archive; HTML tags and entities
+  that the original does not have are removed with every engine and from dictionary matches
+- AI prompts: no Italian text or examples unless the target language is Italian (issue 1)
+- AI review: the model must copy the source of each entry; answers that do not match their row are discarded and asked
+  again one by one; groups of 4 for local models; reasons are written in the interface language (issue 2)
+
+## Version 2.0.3 - 2026-12-29
+
+- Lingo lives in a room on the right side of the window and stands still; drag him out (or use his menu) to let him
+  walk around. Five backgrounds that follow the theme, plus your own images (folder `stanze`)
+- Context menu: **Add to the rules...** and **Add to the glossary...** for one or more rows (`regole_aggiunte.yaml`,
+  `glossario_utente.yaml`); the added rules are listed in Options > AI engines
+- Glossary terms, added rules, placeholders, numbers, `§` and `&` are enforced with every engine, not only checked;
+  texts made only of codes are never sent
+- Translations in ALL CAPS are lowered when the original is not in capitals
+- Rows that already have a translation in the file are **To validate** instead of **Not translated**
+
+## Version 2.0.2 - 2026-12-29
+
+- Ollama: rows appear one by one with the elapsed time, small groups, immediate stop, model reasoning switched off,
+  error messages that say what to do; the engine lists show the name of the service
+- **Use this model** is enabled only when the model is on the computer
+- Default translation rules for every language of the game; `regole.yaml` is added to them and wins
+- Mistakes in the rules and in the glossary are shown with their line; a damaged glossary can no longer be overwritten
+- **Translate** in the context menu opens the translation window instead of blocking the program
+- Export: number of rows next to each choice; Sims 4 Studio binary in a single file contained only the first table
+- Interface complete in all 12 languages (new texts translated with AI, not yet checked by native speakers)
+
 ## Version 2.0.1 - 2026-12-23
 
 - New **Help** window (Help button in the sidebar): Lingo takes you to the guide, reports, log and updates; what is new

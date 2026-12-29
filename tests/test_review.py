@@ -5,11 +5,12 @@ import json
 import pytest
 
 from engines import http, review
-from engines.ai_base import AiEngine, Completion
+from engines.ai_base import AiEngine, Completion, parse_json_object
 
 
 class Revisore(AiEngine):
     name = 'RevisoreFinto'
+    ricopia = True
 
     def __init__(self, funzione):
         self.funzione = funzione
@@ -20,7 +21,13 @@ class Revisore(AiEngine):
         inviati = json.loads(user_message)
         self.chiamate.append(inviati)
         self.sistemi.append(system_prompt)
-        return self.funzione(inviati)
+        risposta = self.funzione(inviati)
+        if self.ricopia and (dati := parse_json_object(risposta.text)):      # un modello ubbidiente ricopia l'originale
+            for k, v in dati.items():
+                if isinstance(v, dict) and k in inviati:
+                    v.setdefault('source', inviati[k]['source'])
+            risposta = risposta._replace(text=json.dumps(dati, ensure_ascii=False))
+        return risposta
 
 
 def risposta(corpo, finish='stop'):
@@ -39,7 +46,7 @@ def test_proposte_invariate_e_motivi():
     def f(inviati):
         return risposta({'1': {'translation': 'Ciao {0.Name}!', 'reason': ''},
                          '2': {'translation': 'Sei {M0.stanco}{F0.stanca}', 'reason': 'tag di genere mancanti'},
-                         '3': 'Tre corretto'})      # il modello a volte risponde con la sola stringa
+                         '3': {'translation': 'Tre corretto', 'reason': ''}})
     e = Revisore(f)
     coppie = [('Hello {0.Name}!', 'Ciao {0.Name}!'), ('You are tired', 'Sei stanco'), ('Three', 'Tre')]
     r = review.review_pairs(e, coppie)
@@ -210,3 +217,56 @@ def test_proposta_con_forma_a_barra_viene_corretta_con_i_tag():
 def test_prompt_ha_esempi_e_divieto_della_barra():
     p = review.review_prompt()
     assert 'REVIEW EXAMPLES' in p and 'Never write gender with a slash' in p
+
+
+# --- righe scambiate dai modelli piccoli (segnalazione 2 su GitHub)
+
+FARMACI = [('Antibiotics', 'Antibiotika'), ('Antihypertensive', 'Blutdruck Katze'), ('Aspirin', 'Aspirin'),
+           ('Apixaban', 'Apixaban Hund'), ('Insulin', 'Insulin')]
+GIUSTE = dict(FARMACI, Antihypertensive='Blutdrucksenker', Apixaban='Apixaban')
+
+
+class Scambia(Revisore):
+    """Con più righe insieme sposta le risposte di un posto; da sole le dà giuste."""
+    def __init__(self, ricopia_originale):
+        super().__init__(None)
+        self.ricopia = False
+        self.ricopia_originale = ricopia_originale
+
+    def complete(self, system_prompt, user_message):
+        inviati = json.loads(user_message)
+        self.chiamate.append(inviati)
+        chiavi, originali = list(inviati), [v['source'] for v in inviati.values()]
+        spostati = originali[1:] + originali[:1]
+        return risposta({k: {'translation': GIUSTE[s], 'reason': 'x', **({'source': s} if self.ricopia_originale else {})}
+                         for k, s in zip(chiavi, spostati)})
+
+
+@pytest.mark.parametrize('ricopia', [True, False])
+def test_risposte_spostate_non_finiscono_sulla_riga_sbagliata(ricopia):
+    e = Scambia(ricopia)
+    r = review.review_pairs(e, FARMACI)
+    assert {p.source: p.proposed for p in r.proposals} == {'Antihypertensive': 'Blutdrucksenker', 'Apixaban': 'Apixaban'}
+    assert r.unchanged == 3 and r.failed == {} and [len(c) for c in e.chiamate] == [5, 1, 1, 1, 1, 1]
+
+
+def test_risposta_uguale_alla_traduzione_di_un_altra_riga_si_richiede_da_sola():
+    def f(inviati):
+        if len(inviati) > 1:
+            return risposta({k: {'translation': 'Aspirina' if v['source'] == 'Apixaban' else v['translation']} for k, v in inviati.items()})
+        return risposta({'1': {'translation': 'Apixaban', 'reason': 'x'}})
+    r = review.review_pairs(Revisore(f), [('Aspirin', 'Aspirina'), ('Apixaban', 'Gatto')])
+    assert [(p.source, p.proposed) for p in r.proposals] == [('Apixaban', 'Apixaban')]
+
+
+def test_riga_sola_che_parla_d_altro_si_scarta():
+    e = Revisore(lambda i: risposta({'1': {'source': 'Aspirin', 'translation': 'Aspirina'}}))
+    r = review.review_pairs(e, [('Apixaban', 'Gatto')])
+    assert r.proposals == [] and len(r.failed) == 1
+
+
+def test_gruppi_piccoli_sul_proprio_pc():
+    e = Revisore(lambda i: risposta({k: {'translation': v['translation']} for k, v in i.items()}))
+    e.slow = True
+    assert review.review_pairs(e, [(f's{i}', f't{i}') for i in range(10)]).unchanged == 10
+    assert max(len(c) for c in e.chiamate) == review.SLOW_PAIRS <= 5

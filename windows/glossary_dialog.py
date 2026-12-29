@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QTableWidget, Q
 from engines import glossary, prompt
 from singletons.interface import interface
 from singletons.config import config
+from themes import palettes
 
 COL_EN, COL_IT, COL_CASE, COL_NOTE, COL_ORIGIN = range(5)
 CASE_VALUES = (glossary.SEGUE, glossary.ESATTE)
@@ -56,6 +57,11 @@ class GlossaryDialog(QDialog):
         row.addWidget(self.btn_cancel)
         layout.addLayout(row)
 
+        self.lbl_problem = QLabel(self)
+        self.lbl_problem.setWordWrap(True)
+        self.lbl_problem.setStyleSheet(f'color: {palettes.current().TEXT_ERROR};')
+        layout.insertWidget(1, self.lbl_problem)
+
         self.btn_add.clicked.connect(self.add_row)
         self.btn_remove.clicked.connect(self.remove_rows)
         self.btn_save.clicked.connect(self.save)
@@ -83,6 +89,13 @@ class GlossaryDialog(QDialog):
     def load(self):
         rules = prompt.rules_for(config.value('translation', 'destination'))
         user = glossary.load_user(self.__path)
+        # un file rovinato si leggerebbe come vuoto: salvando si perderebbe tutto quello che c'è scritto
+        problem = glossary.user_problem(self.__path)
+        self.lbl_problem.setVisible(bool(problem))
+        self.lbl_problem.setText('' if not problem else problem + '\n' + interface.text(
+            'GlossaryDialog', 'Correct the file by hand before saving from here, so your entries are not lost: {}').format(
+            glossary.user_path(self.__path)))
+        self.btn_save.setEnabled(not problem)
         user_keys = {e.en.lower() for e in user}
         entries = [e for e in glossary.entries_from_rules(rules) if e.en.lower() not in user_keys] + user
         self.table.setRowCount(0)

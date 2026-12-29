@@ -21,7 +21,7 @@ Windows may show a warning because the program is not signed with a commercial c
   PC, free) and Claude.
 - Game codes and placeholders are protected and checked; quality check, glossary, AI review.
 - Scan of the Mods folder to see what is still to translate.
-- Your own translation rules: see `regole_modello.yaml`.
+- Default translation rules for every language of the game; you can add your own (see `regole_modello.yaml`).
 - Interface in several languages, with a built-in editor to fix or add one and propose it to the project.
 - Import and export of dictionaries, rules and glossary (also from the original program).
 - Signed automatic updates.
@@ -30,8 +30,8 @@ See the [user guide](GUIDE.md) (also inside the program, Help menu). In Italian:
 
 ## For translators: add or improve your language
 
-The program's interface comes in 12 languages. Many texts were not checked by native speakers, so corrections are
-welcome, and so are new languages. You need a free GitHub account.
+The program's interface comes in 12 languages. Many texts, including all the newer ones, were translated with AI and
+have not been checked by native speakers, so corrections are welcome, and so are new languages. You need a free GitHub account.
 
 **From the program (easiest):**
 

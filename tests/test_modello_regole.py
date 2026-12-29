@@ -34,7 +34,7 @@ def test_modello_compilato_vale_per_la_sua_lingua(tmp_path, monkeypatch):
     assert rules.fix_text('a b', 'a   b', destination='POR_BR') == 'a b'
     assert any(i.code == 'glossario' for i in rules.check_text('woohoo now', 'agora', destination='POR_BR'))
     other = prompt.build_system_prompt(source='ENG_US', destination='FRE_FR')
-    assert 'Address the player' not in other and 'woohoo' not in other
+    assert 'Address the player informally.' not in other and 'woohoo' not in other
 
 
 def test_il_glossario_dell_utente_vale_in_ogni_lingua(tmp_path, monkeypatch):

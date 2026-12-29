@@ -54,7 +54,7 @@ def test_piu_traduzioni_note_prima_valida_e_segnalata():
     m = Finto()
     r = memory.translate_batch(m, ['Hello'], search=dizionario({'Hello': ['Ciao', 'Salve', 'Ciao']}), ready=PRONTO)
     assert r.translations == {'Hello': 'Ciao'} and r.ambiguous == {'Hello'}
-    assert '1 con più traduzioni' in r.memory_summary
+    assert '1 hanno più traduzioni' in r.memory_summary
     # la stessa traduzione ripetuta in più dizionari non è ambigua
     r = memory.translate_batch(m, ['Hello'], search=dizionario({'Hello': ['Ciao', 'Ciao']}), ready=PRONTO)
     assert r.ambiguous == set()

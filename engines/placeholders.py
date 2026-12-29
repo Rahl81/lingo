@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 
+import html
 import re
 from collections import Counter
+from singletons.messages import msg
 
 
 # Codici "puri": devono tornare identici. {0.SimFirstName}, {M0.o}, ma anche {0}, {}, {SimFirstName}, {0?}
@@ -64,24 +66,24 @@ def check_placeholders(original: str, translated: str) -> list:
     tran = Counter(t for t in _TOKEN_RE.findall(translated) if not _GENDER_RE.fullmatch(t))
 
     for token, n in (orig - tran).items():
-        problems.append(f'manca {token}' + (f' (x{n})' if n > 1 else ''))
+        problems.append(msg('missing {}', token) + (f' (x{n})' if n > 1 else ''))
     for token, n in (tran - orig).items():
-        problems.append(f'{token} in più o modificato' + (f' (x{n})' if n > 1 else ''))
+        problems.append(msg('{} added or changed', token) + (f' (x{n})' if n > 1 else ''))
 
     lost = Counter(_WORD_CODE_RE.findall(original))
     found = Counter(_WORD_CODE_RE.findall(translated))
     for code in sorted(set(lost) | set(found)):
         if lost[code] != found[code]:
-            problems.append(f'numero di codici {{{code}.…}} diverso (originale {lost[code]}, traduzione {found[code]})')
+            problems.append(msg('different number of {} codes (original {}, translation {})', '{' + code + '.…}', lost[code], found[code]))
 
     # Resti dei segnaposto temporanei (0), (1)... che il motore ha inventato o spostato male
     resti = Counter(_MARKER_RE.findall(translated)) - Counter(_MARKER_RE.findall(original))
     for marker in resti:
-        problems.append(f'resto di segnaposto temporaneo {marker}')
+        problems.append(msg('leftover temporary placeholder {}', marker))
 
     n_orig, n_tran = _count_newlines(original), _count_newlines(translated)
     if n_orig != n_tran:
-        problems.append(f'numero di a capo diverso (originale {n_orig}, traduzione {n_tran})')
+        problems.append(msg('different number of line breaks (original {}, translation {})', n_orig, n_tran))
 
     return problems
 
@@ -109,6 +111,39 @@ def repair_entities(original: str, translated: str) -> str:
             pieces[i], done = raw.subn(entity, pieces[i], count=need)
             need -= done
         translated = ''.join(pieces)
+    return translated
+
+
+_ENTITY = re.compile(r'&(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);')
+_ANY_TAG = re.compile(r'</?[a-zA-Z][^<>]*>')
+_HTML_TAG = re.compile(r'</?(?:i|b|u|s|em|strong|span|font|p|div|br|a|g|x|bx|ex|ph|bpt|ept|it|sub|sup|small|big)(?:\s[^<>]*)?/?>', re.IGNORECASE)
+_WRAPS = (('(', ')'), ('[', ']'), ('"', '"'), ('“', '”'), ('«', '»'))
+
+
+def remove_invented_codes(original: str, translated: str) -> str:
+    """Toglie entità (&lt; &#10;) e tag HTML che l'originale non ha: arrivano dagli archivi dei traduttori automatici.
+
+    Se l'originale ne contiene, non si tocca niente: lì decide il confronto dei segnaposto.
+    """
+    if not original or not translated:
+        return translated
+    result = translated
+    if not _ENTITY.search(original) and _ENTITY.search(result):
+        result = html.unescape(result).replace('\xa0', ' ').strip()
+    if not _ANY_TAG.search(original) and '&lt;' not in original and _HTML_TAG.search(result):
+        result = re.sub(r'\s*<br\s*/?>\s*', ' ', result, flags=re.IGNORECASE)
+        result = _HTML_TAG.sub('', result).strip()
+    return result if result.strip() else translated
+
+
+def remove_invented_wrapping(original: str, translated: str) -> str:
+    """Toglie parentesi o virgolette messe attorno a tutta la frase, se l'originale non ne ha nessuna."""
+    text = (translated or '').strip()
+    for start, end in _WRAPS:
+        inside = text[1:-1]
+        if len(text) > 2 and text[0] == start and text[-1] == end and start not in inside and end not in inside \
+                and not any(c in (original or '') for c in '()[]"“”«»') and inside.strip():
+            return inside.strip()
     return translated
 
 

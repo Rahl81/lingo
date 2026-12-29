@@ -48,5 +48,14 @@ def test_lettura_lingua_di_windows_non_fallisce():
 
 def test_versione():
     from utils.constants import APP_VERSION
-    assert APP_VERSION == '2.0.1'
+    assert APP_VERSION == '2.0.5'
     assert interface.version is not None
+
+
+def test_versione_delle_lingue_uguale_al_programma():
+    """Se si dimentica, le Opzioni avvisano che l'interfaccia 'potrebbe non essere tradotta'."""
+    import glob
+    import xml.etree.ElementTree as ET
+    from utils.constants import APP_VERSION
+    for path in glob.glob('prefs/interface/*.xml'):
+        assert ET.parse(path).getroot().get('version') == APP_VERSION, path

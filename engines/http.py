@@ -2,19 +2,51 @@
 
 """Richieste HTTP prudenti: una alla volta, con pausa minima e nuovi tentativi con attesa crescente."""
 
+import queue
 import threading
 import time
-from typing import Optional, Tuple
+from typing import Callable, Optional, Tuple
 
 import requests
 
 from engines.base import Response
+from singletons.messages import msg
 from engines.network import make_session, ProxyConfigError
 
 # Impostato da chi vuole interrompere le attese (es. pulsante "Stop" della traduzione batch)
 cancel_event = threading.Event()
 
 CODICE_ANNULLATO = 499
+
+
+class Cancelled(Exception):
+    """L'utente ha premuto Stop mentre si aspettava una risposta."""
+
+
+def interruptible(work: Callable):
+    """Esegue `work` in un altro thread e ne restituisce il risultato, ma smette di aspettare appena parte lo Stop.
+
+    Una richiesta di rete già partita non si può troncare da fuori: la si lascia finire da sola, ignorandone l'esito.
+    """
+    box = queue.Queue(1)
+
+    def run():
+        try:
+            box.put((work(), None))
+        except BaseException as e:
+            box.put((None, e))
+
+    threading.Thread(target=run, daemon=True).start()
+    while True:
+        try:
+            value, error = box.get(timeout=0.1)
+        except queue.Empty:
+            if cancel_event.is_set():
+                raise Cancelled()
+            continue
+        if error is not None:
+            raise error
+        return value
 
 
 def pause(seconds: float) -> bool:
@@ -72,34 +104,36 @@ def request_with_retry(method: str, url: str, headers: dict, throttle: Throttle,
 
     for attempt in range(1, max_attempts + 1):
         if not throttle.wait_turn():
-            return None, Response(CODICE_ANNULLATO, 'Traduzione interrotta.')
+            return None, Response(CODICE_ANNULLATO, msg('Translation stopped.'))
 
         wait = None
         try:
             if method == 'POST':
-                req = session.post(url, json=json_body, headers=headers, timeout=timeout)
+                req = interruptible(lambda: session.post(url, json=json_body, headers=headers, timeout=timeout))
             else:
-                req = session.get(url, params=params, headers=headers, timeout=timeout)
+                req = interruptible(lambda: session.get(url, params=params, headers=headers, timeout=timeout))
             if req.status_code == 429 or req.status_code >= 500:
                 last_status = req.status_code
-                last_error = f'errore {req.status_code}'
+                last_error = msg('error {}', req.status_code)
                 wait = parse_retry_after(req.headers.get('Retry-After'))
             else:
                 return req, None
+        except Cancelled:
+            return None, Response(CODICE_ANNULLATO, msg('Translation stopped.'))
         except (requests.ConnectionError, requests.Timeout) as e:  # include gli errori di proxy
             last_status = 500
-            last_error = f'connessione non riuscita ({e.__class__.__name__})'
+            last_error = msg('connection failed ({})', e.__class__.__name__)
 
         if attempt < max_attempts:
             if not pause(wait if wait is not None else delay):
-                return None, Response(CODICE_ANNULLATO, 'Traduzione interrotta.')
+                return None, Response(CODICE_ANNULLATO, msg('Translation stopped.'))
             delay = min(max_delay, delay * 2)
 
     if last_status == 429:
-        text = (f'{service} ha bloccato temporaneamente le richieste (errore 429) dopo {max_attempts} tentativi. '
-                f'Aspetta qualche minuto e riprova, oppure scegli un altro motore.')
+        text = msg('{} has temporarily blocked the requests (error 429) after {} attempts. '
+                   'Wait a few minutes and try again, or choose another engine.', service, max_attempts)
     else:
-        text = f'{service}: traduzione non riuscita dopo {max_attempts} tentativi ({last_error}).'
+        text = msg('{}: translation failed after {} attempts ({}).', service, max_attempts, last_error)
     return None, Response(last_status, text)
 
 

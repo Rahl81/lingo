@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="da_DK" name="Dansk (Danish)" version="1.4" authors="Marianne Topping">
+<ts language="da_DK" name="Dansk (Danish)" version="2.0.5" authors="Marianne Topping">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -7,7 +7,7 @@
     </string>
     <string>
       <source>OK (Ctrl+Enter)</source>
-      <translation />
+      <translation>OK (Ctrl+Enter)</translation>
     </string>
     <string>
       <source>Original text</source>
@@ -87,11 +87,19 @@
       <source>Selection only</source>
       <translation>Kun valgte</translation>
     </string>
+    <string>
+      <source>Only untranslated strings</source>
+      <translation>Kun uoversatte strenge</translation>
+    </string>
+    <string>
+      <source>There are no strings to export with this choice.</source>
+      <translation>Der er ingen strenge at eksportere med dette valg.</translation>
+    </string>
   </context>
   <context name="MainTableView">
     <string>
       <source>Original</source>
-      <translation />
+      <translation>Original</translation>
     </string>
     <string>
       <source>Translated</source>
@@ -99,7 +107,7 @@
     </string>
     <string>
       <source>LD</source>
-      <translation />
+      <translation/>
     </string>
     <string>
       <source>Instance</source>
@@ -112,6 +120,10 @@
     <string>
       <source>Comment</source>
       <translation>Kommentar</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
     </string>
   </context>
   <context name="MainWindow">
@@ -173,7 +185,7 @@
     </string>
     <string>
       <source>Exit</source>
-      <translation />
+      <translation>Afslut</translation>
     </string>
     <string>
       <source>Undo</source>
@@ -311,6 +323,82 @@
       <source>Color visualization</source>
       <translation>Farve visualisering</translation>
     </string>
+    <string>
+      <source>Menu</source>
+      <translation>Menu</translation>
+    </string>
+    <string>
+      <source>Menu bar</source>
+      <translation>Menulinje</translation>
+    </string>
+    <string>
+      <source>Expand sidebar</source>
+      <translation>Udvid sidepanelet</translation>
+    </string>
+    <string>
+      <source>Collapse sidebar</source>
+      <translation>Skjul sidepanelet</translation>
+    </string>
+    <string>
+      <source>Focus view</source>
+      <translation>Fokusvisning</translation>
+    </string>
+    <string>
+      <source>No file open</source>
+      <translation>Ingen fil åben</translation>
+    </string>
+    <string>
+      <source>{} files open</source>
+      <translation>{} filer åbne</translation>
+    </string>
+    <string>
+      <source>{} of {} strings ({}%)</source>
+      <translation>{} af {} strenge ({}%)</translation>
+    </string>
+    <string>
+      <source>Check translations</source>
+      <translation>Kontrollér oversættelser</translation>
+    </string>
+    <string>
+      <source>Glossary...</source>
+      <translation>Ordliste...</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies...</source>
+      <translation>Uoverensstemmelser i ordbøgerne...</translation>
+    </string>
+    <string>
+      <source>AI review...</source>
+      <translation>AI-gennemgang...</translation>
+    </string>
+    <string>
+      <source>User guide...</source>
+      <translation>Brugervejledning...</translation>
+    </string>
+    <string>
+      <source>About...</source>
+      <translation>Om...</translation>
+    </string>
+    <string>
+      <source>Scan mods folder...</source>
+      <translation>Scan mods-mappen...</translation>
+    </string>
+    <string>
+      <source>Export the log...</source>
+      <translation>Eksportér loggen...</translation>
+    </string>
+    <string>
+      <source>Open the log folder</source>
+      <translation>Åbn logmappen</translation>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation>Føj til ordlisten...</translation>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
+      <translation>Føj til reglerne...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -351,6 +439,100 @@ Fejl:
       <source>Show only the flagged rows</source>
       <translation>Vis kun de markerede rækker</translation>
     </string>
+    <string>
+      <source>Nothing to check: there are no translated strings.</source>
+      <translation>Intet at kontrollere: Der er ingen oversatte strenge.</translation>
+    </string>
+    <string>
+      <source>Check completed.
+
+Checked: {}
+Corrected automatically: {}
+With errors: {}
+With warnings: {}</source>
+      <translation>Kontrollen er færdig.
+
+Kontrolleret: {}
+Rettet automatisk: {}
+Med fejl: {}
+Med advarsler: {}</translation>
+    </string>
+    <string>
+      <source>The cells to review are coloured; hover over one to see the problem.</source>
+      <translation>Cellerne, der skal ses igennem, er farvede; hold musen over en for at se problemet.</translation>
+    </string>
+    <string>
+      <source>No problems found.</source>
+      <translation>Ingen problemer fundet.</translation>
+    </string>
+    <string>
+      <source>The language chosen as original is missing in:</source>
+      <translation>Sproget, der er valgt som original, mangler i:</translation>
+    </string>
+    <string>
+      <source>{file}: there is no {wanted}, the text of {used} was used instead.</source>
+      <translation>{file}: {wanted} findes ikke, teksten på {used} blev brugt i stedet.</translation>
+    </string>
+    <string>
+      <source>You can change the original language in Options.</source>
+      <translation>Du kan ændre originalsproget i Indstillinger.</translation>
+    </string>
+    <string>
+      <source>The file was saved, but the check found problems:</source>
+      <translation>Filen blev gemt, men kontrollen fandt problemer:</translation>
+    </string>
+    <string>
+      <source>See the README, section "The game does not load the translation".</source>
+      <translation>Se README, afsnittet "The game does not load the translation".</translation>
+    </string>
+    <string>
+      <source>Do you want to scan your mods folder now to see which files have text to translate or update?
+
+You can do it later from File &gt; Scan mods folder...</source>
+      <translation>Vil du scanne din mods-mappe nu for at se, hvilke filer der har tekst, som skal oversættes eller opdateres?
+
+Du kan gøre det senere via Fil &gt; Scan mods-mappen...</translation>
+    </string>
+    <string>
+      <source>The file "{}" is in use by another program (probably The Sims 4 is open), so it cannot be overwritten now.
+
+Close the game and press Retry, or Cancel to stop.</source>
+      <translation>Filen "{}" bruges af et andet program (sandsynligvis er The Sims 4 åbent), så den kan ikke overskrives nu.
+
+Luk spillet, og tryk på Prøv igen, eller Annuller for at stoppe.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running and the file "{}" already exists. The game may not see the new version until it is restarted, and it could lock the file.
+
+Save anyway?</source>
+      <translation>The Sims 4 kører, og filen "{}" findes allerede. Spillet ser måske ikke den nye version, før det genstartes, og det kan låse filen.
+
+Vil du gemme alligevel?</translation>
+    </string>
+    <string>
+      <source>The file "{}" could not be saved. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Filen "{}" kunne ikke gemmes. Hvis The Sims 4 er åbent, så luk det, og prøv igen.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Log saved ({} lines).
+
+It contains no API keys, no mod texts and no personal paths.</source>
+      <translation>Loggen er gemt ({} linjer).
+
+Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige stier.</translation>
+    </string>
+    <string>
+      <source>These files are damaged or not readable and were skipped:</source>
+      <translation>Disse filer er beskadigede eller kan ikke læses og blev sprunget over:</translation>
+    </string>
+    <string>
+      <source>Network paths in the list were ignored for safety:</source>
+      <translation>Netværksstier på listen blev ignoreret af sikkerhedsgrunde:</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -372,6 +554,10 @@ Fejl:
     <string>
       <source>There was a temporary problem with the DeepL Service.</source>
       <translation>Der var et midlertidigt problem med DeepL Service</translation>
+    </string>
+    <string>
+      <source>A maximum of 500 characters is allowed.</source>
+      <translation>Der må højst være 500 tegn.</translation>
     </string>
   </context>
   <context name="OptionsDialog">
@@ -413,7 +599,7 @@ Fejl:
     </string>
     <string>
       <source>Build dictionaries</source>
-      <translation />
+      <translation>Opret ordbøger</translation>
     </string>
     <string>
       <source>Languages</source>
@@ -433,7 +619,7 @@ Fejl:
     </string>
     <string>
       <source>...</source>
-      <translation />
+      <translation>...</translation>
     </string>
     <string>
       <source>Create backup package before finalization</source>
@@ -487,6 +673,446 @@ Fejl:
       <source>The translation version differs from the application version, so the interface may not be fully translated</source>
       <translation>Oversættelsesversionen er forskellig fra programmets version, så interfacet bliver måske ikke oversat</translation>
     </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Søg efter opdateringer</translation>
+    </string>
+    <string>
+      <source>Christmas (light, red and green)</source>
+      <translation>Jul (lyst, rødt og grønt)</translation>
+    </string>
+    <string>
+      <source>Lingo with Santa hat</source>
+      <translation>Lingo med nissehue</translation>
+    </string>
+    <string>
+      <source>Lingo, the robot</source>
+      <translation>Robotten Lingo</translation>
+    </string>
+    <string>
+      <source>Speech bubbles</source>
+      <translation>Talebobler</translation>
+    </string>
+    <string>
+      <source>Open book</source>
+      <translation>Åben bog</translation>
+    </string>
+    <string>
+      <source>Globe</source>
+      <translation>Globus</translation>
+    </string>
+    <string>
+      <source>Icon</source>
+      <translation>Ikon</translation>
+    </string>
+    <string>
+      <source>Could not reach GitHub to find the latest Ollama. The official download page opens instead.</source>
+      <translation>GitHub kunne ikke nås for at finde den nyeste Ollama. Den officielle downloadside åbnes i stedet.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. The program restarts now, then you can download the models.</source>
+      <translation>Ollama er installeret. Programmet genstarter nu, og derefter kan du downloade modellerne.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. Close and reopen the program to go on.</source>
+      <translation>Ollama er installeret. Luk programmet, og åbn det igen for at fortsætte.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed and running.</source>
+      <translation>Ollama er installeret og kører.</translation>
+    </string>
+    <string>
+      <source>Ollama is not installed on this computer.</source>
+      <translation>Ollama er ikke installeret på denne computer.</translation>
+    </string>
+    <string>
+      <source>Install Ollama</source>
+      <translation>Installer Ollama</translation>
+    </string>
+    <string>
+      <source>Update Ollama to {}</source>
+      <translation>Opdater Ollama til {}</translation>
+    </string>
+    <string>
+      <source>Update the models</source>
+      <translation>Opdater modellerne</translation>
+    </string>
+    <string>
+      <source>Download and install Ollama {} (about {} GB) from the official Ollama page on GitHub? The file is checked (fingerprint and digital signature) before it runs, and Ollama installs in your Windows profile. You can stop the download.</source>
+      <translation>Vil du downloade og installere Ollama {} (ca. {} GB) fra Ollamas officielle side på GitHub? Filen kontrolleres (fingeraftryk og digital signatur), før den køres, og Ollama installeres i din Windows-profil. Du kan stoppe downloaden.</translation>
+    </string>
+    <string>
+      <source>Looking for the latest version of Ollama...</source>
+      <translation>Søger efter den nyeste version af Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama...</source>
+      <translation>Downloader Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama... {}%</source>
+      <translation>Downloader Ollama... {}%</translation>
+    </string>
+    <string>
+      <source>Installing Ollama (it can take a few minutes)...</source>
+      <translation>Installerer Ollama (det kan tage nogle minutter)...</translation>
+    </string>
+    <string>
+      <source>Waiting for Ollama to start...</source>
+      <translation>Venter på, at Ollama starter...</translation>
+    </string>
+    <string>
+      <source>Ollama is installed, but it did not start yet. Press "Start Ollama".</source>
+      <translation>Ollama er installeret, men er ikke startet endnu. Tryk på "Start Ollama".</translation>
+    </string>
+    <string>
+      <source>Ollama was not installed: {}</source>
+      <translation>Ollama blev ikke installeret: {}</translation>
+    </string>
+    <string>
+      <source>Looking for updates...</source>
+      <translation>Søger efter opdateringer...</translation>
+    </string>
+    <string>
+      <source>Ollama {} is installed; version {} is available.</source>
+      <translation>Ollama {} er installeret; version {} er tilgængelig.</translation>
+    </string>
+    <string>
+      <source>Ollama {}: up to date.</source>
+      <translation>Ollama {}: opdateret.</translation>
+    </string>
+    <string>
+      <source>Could not check the Ollama version.</source>
+      <translation>Ollama-versionen kunne ikke kontrolleres.</translation>
+    </string>
+    <string>
+      <source>Models up to date: {}</source>
+      <translation>Opdaterede modeller: {}</translation>
+    </string>
+    <string>
+      <source>Models with an update: {}</source>
+      <translation>Modeller med en opdatering: {}</translation>
+    </string>
+    <string>
+      <source>Could not check: {}</source>
+      <translation>Kunne ikke kontrollere: {}</translation>
+    </string>
+    <string>
+      <source>No models installed yet.</source>
+      <translation>Ingen modeller installeret endnu.</translation>
+    </string>
+    <string>
+      <source>Update the models "{}"? Ollama downloads only the parts that changed.</source>
+      <translation>Vil du opdatere modellerne "{}"? Ollama downloader kun de dele, der er ændret.</translation>
+    </string>
+    <string>
+      <source>Ollama (local and free)</source>
+      <translation>Ollama (lokalt og gratis)</translation>
+    </string>
+    <string>
+      <source>Start Ollama</source>
+      <translation>Start Ollama</translation>
+    </string>
+    <string>
+      <source>Model for your computer</source>
+      <translation>Model til din computer</translation>
+    </string>
+    <string>
+      <source>Download the model</source>
+      <translation>Download modellen</translation>
+    </string>
+    <string>
+      <source>Use this model</source>
+      <translation>Brug denne model</translation>
+    </string>
+    <string>
+      <source>Check again</source>
+      <translation>Kontrollér igen</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Stop</translation>
+    </string>
+    <string>
+      <source>Looking for Ollama...</source>
+      <translation>Søger efter Ollama...</translation>
+    </string>
+    <string>
+      <source>Video card: {} ({} GB of video memory)</source>
+      <translation>Grafikkort: {} ({} GB grafikhukommelse)</translation>
+    </string>
+    <string>
+      <source>Video card: {} (memory not detected)</source>
+      <translation>Grafikkort: {} (hukommelse ikke fundet)</translation>
+    </string>
+    <string>
+      <source>No video card detected: only the lightest models will run, and slowly.</source>
+      <translation>Intet grafikkort fundet: Kun de letteste modeller kan køre, og langsomt.</translation>
+    </string>
+    <string>
+      <source>Ollama is running. Models already on this computer: {}</source>
+      <translation>Ollama kører. Modeller på denne computer: {}</translation>
+    </string>
+    <string>
+      <source>Ollama is installed but not running.</source>
+      <translation>Ollama er installeret, men kører ikke.</translation>
+    </string>
+    <string>
+      <source>recommended for you</source>
+      <translation>anbefales til dig</translation>
+    </string>
+    <string>
+      <source>too big for your video card</source>
+      <translation>for stor til dit grafikkort</translation>
+    </string>
+    <string>
+      <source>installed</source>
+      <translation>installeret</translation>
+    </string>
+    <string>
+      <source>Starting Ollama...</source>
+      <translation>Starter Ollama...</translation>
+    </string>
+    <string>
+      <source>Download "{}" (about {} GB) from the Ollama website? It needs free disk space and some minutes. You can stop it at any time.</source>
+      <translation>Vil du downloade "{}" (ca. {} GB) fra Ollamas hjemmeside? Det kræver ledig diskplads og nogle minutter. Du kan stoppe når som helst.</translation>
+    </string>
+    <string>
+      <source>Starting the download...</source>
+      <translation>Starter download...</translation>
+    </string>
+    <string>
+      <source>Model downloaded. Press "Use this model".</source>
+      <translation>Modellen er downloadet. Tryk på "Brug denne model".</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Stopper...</translation>
+    </string>
+    <string>
+      <source>Ollama will be used with the model "{}".</source>
+      <translation>Ollama bruges med modellen "{}".</translation>
+    </string>
+    <string>
+      <source>Follow Windows</source>
+      <translation>Følg Windows</translation>
+    </string>
+    <string>
+      <source>Plumbob (light, green)</source>
+      <translation>Plumbob (lyst, grønt)</translation>
+    </string>
+    <string>
+      <source>Midnight (dark, blue)</source>
+      <translation>Midnat (mørkt, blåt)</translation>
+    </string>
+    <string>
+      <source>Warm paper (light, beige)</source>
+      <translation>Varmt papir (lyst, beige)</translation>
+    </string>
+    <string>
+      <source>High contrast (black and yellow)</source>
+      <translation>Høj kontrast (sort og gul)</translation>
+    </string>
+    <string>
+      <source>Proxy for translation</source>
+      <translation>Proxy til oversættelse</translation>
+    </string>
+    <string>
+      <source>Automatic (system proxy)</source>
+      <translation>Automatisk (systemproxy)</translation>
+    </string>
+    <string>
+      <source>None (direct connection)</source>
+      <translation>Ingen (direkte forbindelse)</translation>
+    </string>
+    <string>
+      <source>Manual</source>
+      <translation>Manuel</translation>
+    </string>
+    <string>
+      <source>AI engines</source>
+      <translation>AI-motorer</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible service (DeepSeek, OpenRouter, Ollama, LM Studio)</source>
+      <translation>OpenAI-kompatibel tjeneste (DeepSeek, OpenRouter, Ollama, LM Studio)</translation>
+    </string>
+    <string>
+      <source>Service</source>
+      <translation>Tjeneste</translation>
+    </string>
+    <string>
+      <source>Address</source>
+      <translation>Adresse</translation>
+    </string>
+    <string>
+      <source>Model</source>
+      <translation>Model</translation>
+    </string>
+    <string>
+      <source>API key</source>
+      <translation>API-nøgle</translation>
+    </string>
+    <string>
+      <source>For local services (Ollama, LM Studio) the key can stay empty.</source>
+      <translation>For lokale tjenester (Ollama, LM Studio) kan nøglen være tom.</translation>
+    </string>
+    <string>
+      <source>Claude (Anthropic)</source>
+      <translation>Claude (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Spending and fallback</source>
+      <translation>Forbrug og reservemotor</translation>
+    </string>
+    <string>
+      <source>Spending limit per translation</source>
+      <translation>Forbrugsgrænse pr. oversættelse</translation>
+    </string>
+    <string>
+      <source>No limit</source>
+      <translation>Ingen grænse</translation>
+    </string>
+    <string>
+      <source>Fallback engine</source>
+      <translation>Reservemotor</translation>
+    </string>
+    <string>
+      <source>None</source>
+      <translation>Ingen</translation>
+    </string>
+    <string>
+      <source>Remove key</source>
+      <translation>Fjern nøglen</translation>
+    </string>
+    <string>
+      <source>Type the key and press Enter to save it</source>
+      <translation>Skriv nøglen, og tryk på Enter for at gemme den</translation>
+    </string>
+    <string>
+      <source>Key saved in the Windows Credential Manager</source>
+      <translation>Nøglen er gemt i Windows Legitimationsstyring</translation>
+    </string>
+    <string>
+      <source>No key saved</source>
+      <translation>Ingen nøgle gemt</translation>
+    </string>
+    <string>
+      <source>by {}</source>
+      <translation>af {}</translation>
+    </string>
+    <string>
+      <source>Ignore the translation already inside the file</source>
+      <translation>Ignorer oversættelsen, der allerede er i filen</translation>
+    </string>
+    <string>
+      <source>Applies the next time you open a file: the strings start from the original text, as if the mod had no translation in the destination language.</source>
+      <translation>Gælder, næste gang du åbner en fil: Strengene starter med originalteksten, som om mod'en ikke havde nogen oversættelse på målsproget.</translation>
+    </string>
+    <string>
+      <source>Update the pack list from the game</source>
+      <translation>Opdater listen over pakker fra spillet</translation>
+    </string>
+    <string>
+      <source>Set the game path first.</source>
+      <translation>Angiv først stien til spillet.</translation>
+    </string>
+    <string>
+      <source>Cannot update the pack list: {}</source>
+      <translation>Listen over pakker kan ikke opdateres: {}</translation>
+    </string>
+    <string>
+      <source>Packs added to the list: {}</source>
+      <translation>Pakker føjet til listen: {}</translation>
+    </string>
+    <string>
+      <source>The list is already up to date: every installed pack is in it.</source>
+      <translation>Listen er allerede opdateret: Alle installerede pakker er med.</translation>
+    </string>
+    <string>
+      <source>Not added (name not found): {}</source>
+      <translation>Ikke tilføjet (navn ikke fundet): {}</translation>
+    </string>
+    <string>
+      <source>Validate automatic translations right away</source>
+      <translation>Validér automatiske oversættelser med det samme</translation>
+    </string>
+    <string>
+      <source>On: the rows translated by the engines are marked as validated, as in the original program. Off: they stay marked as translated, to be checked. Rows with problems always stay to be reviewed.</source>
+      <translation>Til: Rækker, som motorerne har oversat, markeres som validerede, ligesom i det oprindelige program. Fra: De forbliver markeret som oversatte og skal kontrolleres. Rækker med problemer skal altid ses igennem.</translation>
+    </string>
+    <string>
+      <source>Missing {}</source>
+      <translation>{} mangler</translation>
+    </string>
+    <string>
+      <source>The game only has the texts of: {found}. Missing: {missing}. To build the dictionaries both languages are needed: install the missing language in the game (see the guide) or choose languages that are installed.</source>
+      <translation>Spillet har kun tekster på: {found}. Mangler: {missing}. Der skal bruges begge sprog for at oprette ordbøgerne: Installer det manglende sprog i spillet (se vejledningen), eller vælg sprog, der er installeret.</translation>
+    </string>
+    <string>
+      <source>No game packs were found: check the game path.</source>
+      <translation>Ingen spilpakker fundet: Kontrollér stien til spillet.</translation>
+    </string>
+    <string>
+      <source>Translate the interface...</source>
+      <translation>Oversæt brugerfladen...</translation>
+    </string>
+    <string>
+      <source>Check for updates when the program starts</source>
+      <translation>Søg efter opdateringer, når programmet starter</translation>
+    </string>
+    <string>
+      <source>Startup screen that scans the mods folder</source>
+      <translation>Startskærm, der scanner mods-mappen</translation>
+    </string>
+    <string>
+      <source>Open my rules</source>
+      <translation>Åbn mine regler</translation>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation>Opret mine regler</translation>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation>Dine regler læses korrekt.</translation>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation>Du har ingen egne regler: Standardreglerne for dit sprog bruges.</translation>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation>Alle spillets sprog har allerede standardregler (tone, store bogstaver, sammensatte ord). Dine egne regler lægges til og går forud.</translation>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation>Kontrollér reglerne</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Oversættelsesregler</translation>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation>Tilføj et billede...</translation>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation>Jeg kan ikke læse billedet: vælg et andet.</translation>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation>Billeder</translation>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation>Lingos værelse</translation>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation>Regler jeg har tilføjet...</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -523,7 +1149,15 @@ Fejl:
     </string>
     <string>
       <source>OK</source>
-      <translation />
+      <translation>OK</translation>
+    </string>
+    <string>
+      <source>Replaced in {} strings.</source>
+      <translation>Erstattet i {} strenge.</translation>
+    </string>
+    <string>
+      <source>Nothing found: no translation contains the searched text.</source>
+      <translation>Intet fundet: Ingen oversættelse indeholder den søgte tekst.</translation>
     </string>
   </context>
   <context name="System">
@@ -649,6 +1283,10 @@ Fejl:
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation>Rækker, hvor originalen er ændret i forhold til din ordbog, eller hvor den importerede oversættelse afviger fra din</translation>
     </string>
+    <string>
+      <source>To validate</source>
+      <translation>Skal godkendes</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -707,7 +1345,7 @@ Fejl:
     </string>
     <string>
       <source>Log</source>
-      <translation />
+      <translation>Log</translation>
     </string>
     <string>
       <source>Line-by-line translation</source>
@@ -732,6 +1370,42 @@ Fejl:
     <string>
       <source>Stop translate</source>
       <translation>Stop oversættelse</translation>
+    </string>
+    <string>
+      <source>Translate from scratch (do not use the dictionaries)</source>
+      <translation>Oversæt fra bunden (brug ikke ordbøgerne)</translation>
+    </string>
+    <string>
+      <source>The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.</source>
+      <translation>Motoren oversætter alle valgte strenge og ser bort fra det, ordbøgerne allerede ved. Ordbøgerne ændres ikke.</translation>
+    </string>
+    <string>
+      <source>Translating from scratch: the dictionaries are not used.</source>
+      <translation>Oversætter fra bunden: Ordbøgerne bruges ikke.</translation>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation>{} af {} rækker - {}</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation>Venter på det første svar ({}). Modellen indlæses i hukommelsen: Første gang kan det tage nogle minutter.</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation>Venter på det første svar ({})...</translation>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation>Oversættelsen er stoppet: Rækkerne, der er færdige, beholdes.</translation>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation>Færdig: {} oversat, {} skal ses igennem, {} ikke oversat.</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Stopper...</translation>
     </string>
   </context>
   <context name="TextEditor">
@@ -944,6 +1618,1910 @@ Fejl:
     <string>
       <source>The news file was not found: {}</source>
       <translation>Filen med nyheder blev ikke fundet: {}</translation>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation>Nyere tekster: oversat med AI</translation>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation>Endnu ikke kontrolleret af modersmålstalende: rettelser er velkomne</translation>
+    </string>
+  </context>
+  <context name="TableView">
+    <string>
+      <source>Translated</source>
+      <translation>Oversat</translation>
+    </string>
+    <string>
+      <source>To translate</source>
+      <translation>Skal oversættes</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Delvis</translation>
+    </string>
+    <string>
+      <source>Validated</source>
+      <translation>Valideret</translation>
+    </string>
+    <string>
+      <source>Replaced</source>
+      <translation>Erstattet</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>Skal godkendes</translation>
+    </string>
+  </context>
+  <context name="FocusView">
+    <string>
+      <source>Different original</source>
+      <translation>Forskel i forhold til originalen</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+    <string>
+      <source>Comment...</source>
+      <translation>Kommentar...</translation>
+    </string>
+    <string>
+      <source>Loading...</source>
+      <translation>Henter...</translation>
+    </string>
+    <string>
+      <source>Previous</source>
+      <translation>Forrige</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Spring over</translation>
+    </string>
+    <string>
+      <source>Propose</source>
+      <translation>Foreslå</translation>
+    </string>
+    <string>
+      <source>Ask the translation engine for a proposal</source>
+      <translation>Bed oversættelsesmotoren om et forslag</translation>
+    </string>
+    <string>
+      <source>Full editor...</source>
+      <translation>Fuld editor...</translation>
+    </string>
+    <string>
+      <source>Validate and next</source>
+      <translation>Validér og næste</translation>
+    </string>
+    <string>
+      <source>Select a row to translate it.</source>
+      <translation>Vælg en række for at oversætte den.</translation>
+    </string>
+    <string>
+      <source>{} rows selected.</source>
+      <translation>{} rækker valgt.</translation>
+    </string>
+    <string>
+      <source>End of the list.</source>
+      <translation>Slut på listen.</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+  </context>
+  <context name="GlossaryDialog">
+    <string>
+      <source>Search...</source>
+      <translation>Søg...</translation>
+    </string>
+    <string>
+      <source>Source</source>
+      <translation>Kilde</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Gem</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Ordliste</translation>
+    </string>
+    <string>
+      <source>Terms translated always in the same way. Your own entries win over the grey ones from regole_it.yaml. Capitalization: "follows" adapts to the text, "exact" keeps it as written.</source>
+      <translation>Termer, der altid oversættes ens. Dine egne poster går forud for de grå fra regole_it.yaml. Store bogstaver: "følger" tilpasser sig teksten, "præcis" beholder det, som det er skrevet.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Engelsk</translation>
+    </string>
+    <string>
+      <source>Italian</source>
+      <translation>Italiensk</translation>
+    </string>
+    <string>
+      <source>Capitalization</source>
+      <translation>Store bogstaver</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Note</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Tilføj</translation>
+    </string>
+    <string>
+      <source>Remove</source>
+      <translation>Fjern</translation>
+    </string>
+    <string>
+      <source>follows</source>
+      <translation>følger</translation>
+    </string>
+    <string>
+      <source>exact</source>
+      <translation>præcis</translation>
+    </string>
+    <string>
+      <source>rules</source>
+      <translation>regler</translation>
+    </string>
+    <string>
+      <source>yours</source>
+      <translation>dine</translation>
+    </string>
+    <string>
+      <source>Every entry needs both the English and the Italian term.</source>
+      <translation>Hver post skal have både den engelske og den italienske term.</translation>
+    </string>
+    <string>
+      <source>The term "{}" appears twice.</source>
+      <translation>Termen "{}" forekommer to gange.</translation>
+    </string>
+    <string>
+      <source>Cannot save the glossary: {}</source>
+      <translation>Ordlisten kan ikke gemmes: {}</translation>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
+      <translation>Ret filen i hånden, før du gemmer herfra, så dine poster ikke går tabt: {}</translation>
+    </string>
+  </context>
+  <context name="ConsistencyDialog">
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>Ordbøger</translation>
+    </string>
+    <string>
+      <source>Search</source>
+      <translation>Søg</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies</source>
+      <translation>Uoverensstemmelser i ordbøgerne</translation>
+    </string>
+    <string>
+      <source>Texts that your dictionaries translate in different ways. Pick the translation to keep: the dictionaries are not modified, your choice is stored and used from now on.</source>
+      <translation>Tekster, som dine ordbøger oversætter på forskellige måder. Vælg den oversættelse, der skal beholdes: Ordbøgerne ændres ikke, dit valg gemmes og bruges fra nu af.</translation>
+    </string>
+    <string>
+      <source>Variants</source>
+      <translation>Varianter</translation>
+    </string>
+    <string>
+      <source>Uses</source>
+      <translation>Anvendelser</translation>
+    </string>
+    <string>
+      <source>Chosen</source>
+      <translation>Valgt</translation>
+    </string>
+    <string>
+      <source>Names</source>
+      <translation>Navne</translation>
+    </string>
+    <string>
+      <source>Use the selected translation</source>
+      <translation>Brug den valgte oversættelse</translation>
+    </string>
+    <string>
+      <source>Choose the most used for all</source>
+      <translation>Vælg den mest brugte for alle</translation>
+    </string>
+    <string>
+      <source>Apply to the open file</source>
+      <translation>Anvend på den åbne fil</translation>
+    </string>
+    <string>
+      <source>Save choices</source>
+      <translation>Gem valgene</translation>
+    </string>
+    <string>
+      <source>Press "Search" to analyse the dictionaries.</source>
+      <translation>Tryk på "Søg" for at analysere ordbøgerne.</translation>
+    </string>
+    <string>
+      <source>Reading the dictionaries...</source>
+      <translation>Læser ordbøgerne...</translation>
+    </string>
+    <string>
+      <source>{} texts with more than one translation.</source>
+      <translation>{} tekster med mere end én oversættelse.</translation>
+    </string>
+    <string>
+      <source>For all {} texts without a choice, keep the translation used by most dictionaries?</source>
+      <translation>Skal den oversættelse, som de fleste ordbøger bruger, beholdes for alle {} tekster uden valg?</translation>
+    </string>
+    <string>
+      <source>Rows updated in the open file: {}</source>
+      <translation>Opdaterede rækker i den åbne fil: {}</translation>
+    </string>
+    <string>
+      <source>Cannot save the choices: {}</source>
+      <translation>Valgene kan ikke gemmes: {}</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+  </context>
+  <context name="ReviewDialog">
+    <string>
+      <source>Selection only</source>
+      <translation>Kun valgte</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>AI review</source>
+      <translation>AI-gennemgang</translation>
+    </string>
+    <string>
+      <source>An AI engine rereads the translations and proposes fixes. Nothing changes until you tick the proposals you agree with and press "Apply selected".</source>
+      <translation>En AI-motor læser oversættelserne igen og foreslår rettelser. Intet ændres, før du sætter flueben ved de forslag, du er enig i, og trykker på "Anvend valgte".</translation>
+    </string>
+    <string>
+      <source>Review:</source>
+      <translation>Gennemgå:</translation>
+    </string>
+    <string>
+      <source>Rows with problems (Check translations)</source>
+      <translation>Rækker med problemer (Kontrollér oversættelser)</translation>
+    </string>
+    <string>
+      <source>Automatic and partial translations (not validated)</source>
+      <translation>Automatiske og delvise oversættelser (ikke validerede)</translation>
+    </string>
+    <string>
+      <source>All translated rows, even validated</source>
+      <translation>Alle oversatte rækker, også validerede</translation>
+    </string>
+    <string>
+      <source>Engine:</source>
+      <translation>Motor:</translation>
+    </string>
+    <string>
+      <source>Start review</source>
+      <translation>Start gennemgang</translation>
+    </string>
+    <string>
+      <source>Select all</source>
+      <translation>Vælg alle</translation>
+    </string>
+    <string>
+      <source>Deselect all</source>
+      <translation>Fravælg alle</translation>
+    </string>
+    <string>
+      <source>Apply selected</source>
+      <translation>Anvend valgte</translation>
+    </string>
+    <string>
+      <source>Current</source>
+      <translation>Nuværende</translation>
+    </string>
+    <string>
+      <source>Proposed</source>
+      <translation>Forslag</translation>
+    </string>
+    <string>
+      <source>Reason</source>
+      <translation>Årsag</translation>
+    </string>
+    <string>
+      <source>Choose what to review and press "Start review".</source>
+      <translation>Vælg, hvad der skal gennemgås, og tryk på "Start gennemgang".</translation>
+    </string>
+    <string>
+      <source>The selected engine is not ready: set it up in Options, "AI engines" tab.</source>
+      <translation>Den valgte motor er ikke klar: Sæt den op i Indstillinger under fanen "AI-motorer".</translation>
+    </string>
+    <string>
+      <source>There are no rows to review with this choice.</source>
+      <translation>Der er ingen rækker at gennemgå med dette valg.</translation>
+    </string>
+    <string>
+      <source>Reviewing...</source>
+      <translation>Gennemgår...</translation>
+    </string>
+    <string>
+      <source>Reviewing... {} of {}</source>
+      <translation>Gennemgår... {} af {}</translation>
+    </string>
+    <string>
+      <source>Review finished: {} proposals, {} rows already fine, {} not reviewed.</source>
+      <translation>Gennemgangen er færdig: {} forslag, {} rækker var allerede i orden, {} ikke gennemgået.</translation>
+    </string>
+    <string>
+      <source>{} rejected by the service.</source>
+      <translation>{} afvist af tjenesten.</translation>
+    </string>
+    <string>
+      <source>Rows updated: {}</source>
+      <translation>Opdaterede rækker: {}</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Stop</translation>
+    </string>
+  </context>
+  <context name="GuideDialog">
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>User guide</source>
+      <translation>Brugervejledning</translation>
+    </string>
+    <string>
+      <source>The guide file was not found: {}</source>
+      <translation>Vejledningsfilen blev ikke fundet: {}</translation>
+    </string>
+  </context>
+  <context name="AboutDialog">
+    <string>
+      <source>About Qt...</source>
+      <translation>Om Qt...</translation>
+    </string>
+    <string>
+      <source>About</source>
+      <translation>Om</translation>
+    </string>
+    <string>
+      <source>Translator for The Sims 4 mods and packages.</source>
+      <translation>Oversætter til mods og packages til The Sims 4.</translation>
+    </string>
+    <string>
+      <source>Fork of the project by voky1, released under the MIT license (see the LICENSE file).</source>
+      <translation>Afledt af projektet fra voky1, udgivet under MIT-licensen (se filen LICENSE).</translation>
+    </string>
+    <string>
+      <source>The original idea comes from xTranslator. Fonts: Roboto and JetBrains Mono.</source>
+      <translation>Den oprindelige idé kommer fra xTranslator. Skrifttyper: Roboto og JetBrains Mono.</translation>
+    </string>
+    <string>
+      <source>Added in this version: AI engines, translation memory, rules and glossary, quality checks, AI review.</source>
+      <translation>Tilføjet i denne version: AI-motorer, oversættelseshukommelse, regler og ordliste, kvalitetskontrol, AI-gennemgang.</translation>
+    </string>
+    <string>
+      <source>The Sims is a trademark of Electronic Arts. This program is not affiliated with or endorsed by EA.</source>
+      <translation>The Sims er et varemærke tilhørende Electronic Arts. Dette program er ikke tilknyttet eller godkendt af EA.</translation>
+    </string>
+    <string>
+      <source>Created by Rahl81, with the help of Claude Code (Anthropic).</source>
+      <translation>Skabt af Rahl81 med hjælp fra Claude Code (Anthropic).</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>OK</translation>
+    </string>
+  </context>
+  <context name="ScanDialog">
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>File</source>
+      <translation>Fil</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Oversat</translation>
+    </string>
+    <string>
+      <source>Not translated</source>
+      <translation>Ikke oversat</translation>
+    </string>
+    <string>
+      <source>Scan the mods folder</source>
+      <translation>Scan mods-mappen</translation>
+    </string>
+    <string>
+      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Ser på hver .package-fil i mappen og viser, hvilke der har tekst, som skal oversættes, gøres færdig eller opdateres. Intet ændres i dine filer. "Allerede oversat" er et skøn: En sætning, der skrives ens på begge sprog, tæller som ikke oversat.</translation>
+    </string>
+    <string>
+      <source>Mods folder:</source>
+      <translation>Mods-mappe:</translation>
+    </string>
+    <string>
+      <source>Browse...</source>
+      <translation>Gennemse...</translation>
+    </string>
+    <string>
+      <source>Include subfolders</source>
+      <translation>Medtag undermapper</translation>
+    </string>
+    <string>
+      <source>Also show completed files</source>
+      <translation>Vis også færdige filer</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Scan</translation>
+    </string>
+    <string>
+      <source>Open selected files</source>
+      <translation>Åbn valgte filer</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Status</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>Strenge</translation>
+    </string>
+    <string>
+      <source>To do</source>
+      <translation>Mangler</translation>
+    </string>
+    <string>
+      <source>Done %</source>
+      <translation>Færdig %</translation>
+    </string>
+    <string>
+      <source>Incomplete</source>
+      <translation>Ufuldstændig</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Skal opdateres</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Færdig</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Ingen tekst</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Kan ikke læses</translation>
+    </string>
+    <string>
+      <source>The folder does not exist.</source>
+      <translation>Mappen findes ikke.</translation>
+    </string>
+    <string>
+      <source>{} files scanned, {} to look at.</source>
+      <translation>{} filer scannet, {} at se på.</translation>
+    </string>
+    <string>
+      <source>(Stopped before the end.)</source>
+      <translation>(Stoppet før slutningen.)</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} filer kunne ikke læses.</translation>
+    </string>
+    <string>
+      <source>Only files with at least this many lines to do:</source>
+      <translation>Kun filer med mindst så mange linjer tilbage:</translation>
+    </string>
+    <string>
+      <source>{} have no text.</source>
+      <translation>{} har ingen tekst.</translation>
+    </string>
+    <string>
+      <source>Also show translated files (green)</source>
+      <translation>Vis også oversatte filer (grønne)</translation>
+    </string>
+    <string>
+      <source>Other name parts to treat as translation files (comma separated):</source>
+      <translation>Andre dele af navnet, der kendetegner oversættelsesfiler (adskilt af kommaer):</translation>
+    </string>
+    <string>
+      <source>Files whose name contains the destination language (for example _ITA_IT) are always treated as translation files.</source>
+      <translation>Filer, hvis navn indeholder målsproget (for eksempel _ITA_IT), behandles altid som oversættelsesfiler.</translation>
+    </string>
+    <string>
+      <source>Marked as translated</source>
+      <translation>Markeret som oversat</translation>
+    </string>
+    <string>
+      <source>Mark as translated</source>
+      <translation>Markér som oversat</translation>
+    </string>
+    <string>
+      <source>Remove the mark</source>
+      <translation>Fjern markeringen</translation>
+    </string>
+    <string>
+      <source>The selected files are left out of the scans until they change.</source>
+      <translation>De valgte filer udelades af scanningerne, indtil de ændres.</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Gå til filen</translation>
+    </string>
+    <string>
+      <source>Opens the folder that contains the file.</source>
+      <translation>Åbner mappen, der indeholder filen.</translation>
+    </string>
+    <string>
+      <source>Rename...</source>
+      <translation>Omdøb...</translation>
+    </string>
+    <string>
+      <source>Rename file</source>
+      <translation>Omdøb fil</translation>
+    </string>
+    <string>
+      <source>New name (the extension .package is added if missing):</source>
+      <translation>Nyt navn (endelsen .package tilføjes, hvis den mangler):</translation>
+    </string>
+    <string>
+      <source>The file could not be renamed. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Filen kunne ikke omdøbes. Hvis The Sims 4 er åbent, så luk det, og prøv igen.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Search in the list:</source>
+      <translation>Søg på listen:</translation>
+    </string>
+    <string>
+      <source>Type one or more words: the list narrows as you type</source>
+      <translation>Skriv et eller flere ord: Listen indsnævres, mens du skriver</translation>
+    </string>
+    <string>
+      <source>List from the last scan ({}): checking for changes...</source>
+      <translation>Liste fra den seneste scanning ({}): søger efter ændringer...</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Stop</translation>
+    </string>
+  </context>
+  <context name="Buttons">
+    <string>
+      <source>Cancel</source>
+      <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Gem</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>Help</source>
+      <translation>Hjælp</translation>
+    </string>
+    <string>
+      <source>Yes</source>
+      <translation>Ja</translation>
+    </string>
+    <string>
+      <source>No</source>
+      <translation>Nej</translation>
+    </string>
+    <string>
+      <source>Discard</source>
+      <translation>Gem ikke</translation>
+    </string>
+    <string>
+      <source>Open</source>
+      <translation>Åbn</translation>
+    </string>
+    <string>
+      <source>Apply</source>
+      <translation>Anvend</translation>
+    </string>
+    <string>
+      <source>Retry</source>
+      <translation>Prøv igen</translation>
+    </string>
+    <string>
+      <source>Ignore</source>
+      <translation>Ignorer</translation>
+    </string>
+    <string>
+      <source>Abort</source>
+      <translation>Afbryd</translation>
+    </string>
+    <string>
+      <source>Yes to All</source>
+      <translation>Ja til alle</translation>
+    </string>
+    <string>
+      <source>No to All</source>
+      <translation>Nej til alle</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>OK</translation>
+    </string>
+  </context>
+  <context name="TranslationEditor">
+    <string>
+      <source>Save</source>
+      <translation>Gem</translation>
+    </string>
+    <string>
+      <source>Save as...</source>
+      <translation>Gem som...</translation>
+    </string>
+    <string>
+      <source>Search...</source>
+      <translation>Søg...</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>Interface translation editor</source>
+      <translation>Editor til oversættelse af brugerfladen</translation>
+    </string>
+    <string>
+      <source>Code</source>
+      <translation>Kode</translation>
+    </string>
+    <string>
+      <source>Name</source>
+      <translation>Navn</translation>
+    </string>
+    <string>
+      <source>Authors</source>
+      <translation>Forfattere</translation>
+    </string>
+    <string>
+      <source>Load current translation</source>
+      <translation>Indlæs nuværende oversættelse</translation>
+    </string>
+    <string>
+      <source>Open...</source>
+      <translation>Åbn...</translation>
+    </string>
+    <string>
+      <source>New language...</source>
+      <translation>Nyt sprog...</translation>
+    </string>
+    <string>
+      <source>Send to the project...</source>
+      <translation>Send til projektet...</translation>
+    </string>
+    <string>
+      <source>Only untranslated</source>
+      <translation>Kun uoversatte</translation>
+    </string>
+    <string>
+      <source>{} of {} strings translated ({}%)</source>
+      <translation>{} af {} strenge oversat ({}%)</translation>
+    </string>
+    <string>
+      <source>Context</source>
+      <translation>Kontekst</translation>
+    </string>
+    <string>
+      <source>New language</source>
+      <translation>Nyt sprog</translation>
+    </string>
+    <string>
+      <source>Code like es_ES (language and country). Name like "Español (Spanish)".</source>
+      <translation>Kode som es_ES (sprog og land). Navn som "Español (Spanish)".</translation>
+    </string>
+    <string>
+      <source>The code must look like es_ES: two or three lowercase letters, an underscore and two capital letters.</source>
+      <translation>Koden skal ligne es_ES: to eller tre små bogstaver, en understregning og to store bogstaver.</translation>
+    </string>
+    <string>
+      <source>Fill in the language name first.</source>
+      <translation>Udfyld først sprogets navn.</translation>
+    </string>
+    <string>
+      <source>This language already exists: it has been opened for you.</source>
+      <translation>Dette sprog findes allerede: Det er åbnet for dig.</translation>
+    </string>
+    <string>
+      <source>This file is not a translation of the program.</source>
+      <translation>Denne fil er ikke en oversættelse af programmet.</translation>
+    </string>
+    <string>
+      <source>Save the changes to the translation?</source>
+      <translation>Vil du gemme ændringerne i oversættelsen?</translation>
+    </string>
+    <string>
+      <source>Saved: {}. The new texts appear the next time you start the program.</source>
+      <translation>Gemt: {}. De nye tekster vises, næste gang du starter programmet.</translation>
+    </string>
+    <string>
+      <source>Nothing is translated yet.</source>
+      <translation>Intet er oversat endnu.</translation>
+    </string>
+    <string>
+      <source>Some rows (in red) lose or change the codes in curly brackets of the original, so they would break the text on screen. Send anyway?</source>
+      <translation>Nogle rækker (med rødt) mister eller ændrer koderne i krøllede parenteser fra originalen og ville ødelægge teksten på skærmen. Send alligevel?</translation>
+    </string>
+    <string>
+      <source>Send your translation to the project</source>
+      <translation>Send din oversættelse til projektet</translation>
+    </string>
+    <string>
+      <source>The program sends nothing by itself. It will now save the file, copy a title to the clipboard, show the file in Explorer and open the project page on GitHub. There, drag the file into the page, paste the title as the description of the change and press the green button: GitHub proposes your translation to the project. You need a free GitHub account. Continue?</source>
+      <translation>Programmet sender intet af sig selv. Det gemmer nu filen, kopierer en titel til udklipsholderen, viser filen i Stifinder og åbner projektets side på GitHub. Træk filen ind på siden, indsæt titlen som beskrivelse af ændringen, og tryk på den grønne knap: GitHub foreslår din oversættelse til projektet. Du skal have en gratis GitHub-konto. Fortsæt?</translation>
+    </string>
+    <string>
+      <source>Title copied to the clipboard. Drop "{}" on the GitHub page.</source>
+      <translation>Titlen er kopieret til udklipsholderen. Slip "{}" på GitHub-siden.</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+  </context>
+  <context name="Update">
+    <string>
+      <source>Cancel</source>
+      <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Check for updates...</source>
+      <translation>Søg efter opdateringer...</translation>
+    </string>
+    <string>
+      <source>Updates</source>
+      <translation>Opdateringer</translation>
+    </string>
+    <string>
+      <source>You have the latest version ({}).</source>
+      <translation>Du har den nyeste version ({}).</translation>
+    </string>
+    <string>
+      <source>Version {} is out, but it has no download for this program yet. Open the releases page?</source>
+      <translation>Version {} er udkommet, men har endnu ingen download til dette program. Vil du åbne siden med versioner?</translation>
+    </string>
+    <string>
+      <source>Could not check for updates now. Check the internet connection and try again later.</source>
+      <translation>Der kunne ikke søges efter opdateringer nu. Kontrollér internetforbindelsen, og prøv igen senere.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). Download and install it now?
+
+Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Version {} er tilgængelig (du har {}). Vil du downloade og installere den nu?
+
+Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
+      <translation>Version {} er tilgængelig (du har {}). Denne kopi kører fra kildekoden og kan ikke opdatere sig selv. Vil du åbne downloadsiden?</translation>
+    </string>
+    <string>
+      <source>Downloading version {}...</source>
+      <translation>Downloader version {}...</translation>
+    </string>
+    <string>
+      <source>Preparing the new version...</source>
+      <translation>Forbereder den nye version...</translation>
+    </string>
+    <string>
+      <source>The update could not be downloaded or did not pass the safety checks, so nothing was changed.
+
+{}</source>
+      <translation>Opdateringen kunne ikke downloades eller bestod ikke sikkerhedskontrollen, så intet er ændret.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Version {} is ready. {} will close (asking to save, if needed), update and open again by itself. Continue?</source>
+      <translation>Version {} er klar. {} lukker (og spørger, om der skal gemmes, hvis det er nødvendigt), opdaterer og åbner igen af sig selv. Fortsæt?</translation>
+    </string>
+    <string>
+      <source>The update could not be started. Nothing was changed.</source>
+      <translation>Opdateringen kunne ikke startes. Intet er ændret.</translation>
+    </string>
+    <string>
+      <source>Update</source>
+      <translation>Opdater</translation>
+    </string>
+    <string>
+      <source>Version {} is available: click to update.</source>
+      <translation>Version {} er tilgængelig: Klik for at opdatere.</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Dictionaries</source>
+      <translation>Ordbøger</translation>
+    </string>
+    <string>
+      <source>Import</source>
+      <translation>Importér</translation>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation>Eksportér</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Import data...</source>
+      <translation>Importér data...</translation>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation>Eksportér data...</translation>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation>Importér data</translation>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation>Eksportér data</translation>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation>Vælg, hvor dataene skal hentes fra: mappen med en anden installation (også af det oprindelige program) eller en .zip lavet med "Eksportér data".</translation>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation>Gem dine data i én .zip-fil. API-nøgler medtages aldrig.</translation>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation>Mappe...</translation>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation>Zip-fil...</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Oversættelsesregler</translation>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation>Valgte oversættelser</translation>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation>Filer markeret som oversat</translation>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation>Indstillinger (de erstatter de nuværende)</translation>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation>Ved dubletter vinder den importerede oversættelse (ellers beholdes din)</translation>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation>Der blev ikke fundet data at importere der.</translation>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation>Der laves først en sikkerhedskopi af dine data. Vil du importere nu?</translation>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation>Importen mislykkedes: Intet er ændret.</translation>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation>Tilføjet: {}. Erstattet: {}. Dubletter, hvor din er beholdt: {}.</translation>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation>Filer, der ikke kunne læses: {}</translation>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation>Luk programmet, og åbn det igen nu for at bruge de importerede data.</translation>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation>Eksporten mislykkedes.</translation>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation>{} filer eksporteret.</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Ordliste</translation>
+    </string>
+  </context>
+  <context name="Assistant">
+    <string>
+      <source>Merry Christmas! Shall we translate something under the tree?</source>
+      <translation>Glædelig jul! Skal vi oversætte noget under træet?</translation>
+    </string>
+    <string>
+      <source>Ask Lingo...</source>
+      <translation>Spørg Lingo...</translation>
+    </string>
+    <string>
+      <source>Type a question and press Enter...</source>
+      <translation>Skriv et spørgsmål, og tryk på Enter...</translation>
+    </string>
+    <string>
+      <source>Let me think...</source>
+      <translation>Lad mig tænke...</translation>
+    </string>
+    <string>
+      <source>I am still thinking about the last question!</source>
+      <translation>Jeg tænker stadig over det sidste spørgsmål!</translation>
+    </string>
+    <string>
+      <source>To answer questions I need Ollama. You can install it in Options, tab "AI engines".</source>
+      <translation>For at svare på spørgsmål har jeg brug for Ollama. Du kan installere det i Indstillinger under fanen "AI-motorer".</translation>
+    </string>
+    <string>
+      <source>Ollama has no model yet. You can download one in Options, tab "AI engines".</source>
+      <translation>Ollama har ingen model endnu. Du kan downloade en i Indstillinger under fanen "AI-motorer".</translation>
+    </string>
+    <string>
+      <source>Sorry, I could not answer. Try again in a moment.</source>
+      <translation>Beklager, jeg kunne ikke svare. Prøv igen om lidt.</translation>
+    </string>
+    <string>
+      <source>Open: {}</source>
+      <translation>Åbn: {}</translation>
+    </string>
+    <string>
+      <source>Show assistant</source>
+      <translation>Vis assistenten</translation>
+    </string>
+    <string>
+      <source>Hello! I am {}, your translation helper. Click me and I will help; you can drag me wherever you like.</source>
+      <translation>Hej! Jeg er {}, din oversættelseshjælper. Klik på mig, så hjælper jeg; du kan trække mig hen, hvor du vil.</translation>
+    </string>
+    <string>
+      <source>Good morning! Shall we translate something?</source>
+      <translation>Godmorgen! Skal vi oversætte noget?</translation>
+    </string>
+    <string>
+      <source>Good afternoon! Shall we translate something?</source>
+      <translation>God eftermiddag! Skal vi oversætte noget?</translation>
+    </string>
+    <string>
+      <source>Good evening! Shall we translate something?</source>
+      <translation>Godaften! Skal vi oversætte noget?</translation>
+    </string>
+    <string>
+      <source>Tip: press F6 for the focus view, one string at a time.</source>
+      <translation>Tip: Tryk på F6 for fokusvisning, én streng ad gangen.</translation>
+    </string>
+    <string>
+      <source>Tip: "Scan mods" tells you which of your mods still need a translation.</source>
+      <translation>Tip: "Scan mods-mappen" viser, hvilke af dine mods der stadig mangler en oversættelse.</translation>
+    </string>
+    <string>
+      <source>Tip: the dictionaries translate for free the strings you already translated before.</source>
+      <translation>Tip: Ordbøgerne oversætter gratis de strenge, du allerede har oversat før.</translation>
+    </string>
+    <string>
+      <source>Tip: after translating, "Check translations" fixes the gender tags and spots problems.</source>
+      <translation>Tip: Efter oversættelsen retter "Kontrollér oversættelser" kønsmærkerne og finder problemer.</translation>
+    </string>
+    <string>
+      <source>Tip: save often, so nothing gets lost!</source>
+      <translation>Tip: Gem tit, så intet går tabt!</translation>
+    </string>
+    <string>
+      <source>Tip: you can drag a .package file onto the window to open it.</source>
+      <translation>Tip: Du kan trække en .package-fil ind i vinduet for at åbne den.</translation>
+    </string>
+    <string>
+      <source>Tip: in Options, tab "AI engines", you can set up Ollama: free, on your own computer.</source>
+      <translation>Tip: I Indstillinger under fanen "AI-motorer" kan du sætte Ollama op: gratis, på din egen computer.</translation>
+    </string>
+    <string>
+      <source>Tip: right-click a string to see more actions.</source>
+      <translation>Tip: Højreklik på en streng for at se flere handlinger.</translation>
+    </string>
+    <string>
+      <source>Saved! Good work.</source>
+      <translation>Gemt! Godt arbejde.</translation>
+    </string>
+    <string>
+      <source>Saved. Nothing is lost!</source>
+      <translation>Gemt. Intet går tabt!</translation>
+    </string>
+    <string>
+      <source>All safe on disk.</source>
+      <translation>Alt er i sikkerhed på disken.</translation>
+    </string>
+    <string>
+      <source>Nothing open yet. Press "Load file" or drag a .package here!</source>
+      <translation>Intet er åbent endnu. Tryk på "Hent fil", eller træk en .package herind!</translation>
+    </string>
+    <string>
+      <source>Great, I opened {} strings. Where shall we start?</source>
+      <translation>Fint, jeg har åbnet {} strenge. Hvor skal vi begynde?</translation>
+    </string>
+    <string>
+      <source>Here I am again!</source>
+      <translation>Her er jeg igen!</translation>
+    </string>
+    <string>
+      <source>I will be in the View menu if you need me!</source>
+      <translation>Jeg er i menuen Se, hvis du får brug for mig!</translation>
+    </string>
+    <string>
+      <source>Give me a tip</source>
+      <translation>Giv mig et tip</translation>
+    </string>
+    <string>
+      <source>Stay still</source>
+      <translation>Stå stille</translation>
+    </string>
+    <string>
+      <source>Do not talk on your own</source>
+      <translation>Tal ikke af dig selv</translation>
+    </string>
+    <string>
+      <source>Hide</source>
+      <translation>Skjul</translation>
+    </string>
+    <string>
+      <source>Here we go!</source>
+      <translation>Så går vi i gang!</translation>
+    </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation>Lad mig gå rundt i vinduet</translation>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation>Meddelelse om beskyttelse af personlige oplysninger</translation>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation>Senest opdateret: 23. december 2026.</translation>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation>Kort fortalt</translation>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation>Forfatteren til Lingo (Rahl81) indsamler, modtager og gemmer ingen data gennem programmet. Der er ingen konto, ingen reklamer, ingen statistik og ingen sporing. Nogle funktioner kræver internet: De er nævnt nedenfor.</translation>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation>Det, der bliver på din computer</translation>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation>Indstillinger, ordbøger, oversættelseshukommelse, ordliste, regler og logge er filer på din computer. API-nøgler og proxyadgangskoden opbevares i Windows Legitimationsstyring. Logge kan indeholde filstier, hvor dit Windows-brugernavn kan indgå: De sendes aldrig automatisk.</translation>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation>Når data forlader din computer</translation>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation>Onlineoversættelse (Google, MyMemory, DeepL eller en online AI-tjeneste, du har sat op): Teksterne, der skal oversættes, sendes til tjenesten, om nødvendigt med din API-nøgle. AI-tjenester modtager også dine oversættelsesregler og termer fra ordlisten. Oversæt ikke tekster med personlige oplysninger.</translation>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation>Opdateringer: Når programmet starter, spørger det højst én gang om dagen GitHub, om der findes en ny version. Du kan slå det fra i Indstillinger. En ny version downloades kun, hvis du siger ja.</translation>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation>Ollama: Oversættelsen kører på din computer. Når du søger efter opdateringer til Ollama, installerer det eller downloader modeller, kontaktes GitHub og ollama.com, kun når du beder om det.</translation>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Links (Ko-fi, GitHub, Ollama) og "Send til projektet" åbner din browser. Hvad du uploader eller skriver der, bestemmer du selv, og på GitHub er det offentligt.</translation>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation>Disse tjenester modtager din IP-adresse og tekniske data, som alle hjemmesider gør, og behandler dem efter deres egne privatlivspolitikker. Nogle ligger uden for EU (DeepSeek ligger for eksempel i Kina).</translation>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation>Donationer</translation>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation>Donationer er frivillige og foregår på Ko-fi, uden for programmet. Ko-fi og betalingstjenesten kan vise forfatteren dit navn, din e-mailadresse og din besked: De bruges kun til at håndtere donationen og takke dig.</translation>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation>Dine rettigheder</translation>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation>Efter GDPR (forordning (EU) 2016/679) kan du bede om at få indsigt i, rettet eller slettet dine personlige oplysninger, begrænse eller gøre indsigelse mod brugen af dem, og du kan klage til en tilsynsmyndighed (i Italien: Garante per la protezione dei dati personali, www.garanteprivacy.it).</translation>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation>Kontakt: Opret en henvendelse på https://github.com/Rahl81/lingo/issues (den er offentlig: Skriv ikke personlige oplysninger der).</translation>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation>Beskyttelse af personlige oplysninger...</translation>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>version {}</source>
+      <translation>version {}</translation>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation>Søger efter dine mods...</translation>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation>Scanner dine mods: {} af {}</translation>
+    </string>
+    <string>
+      <source>Created by {}</source>
+      <translation>Skabt af {}</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Spring over</translation>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation>afvist af tjenesten</translation>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation>mangler i svaret</translation>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation>ugyldig i svaret</translation>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation>tom oversættelse</translation>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation>ikke oversat</translation>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation>Oversættelsen mislykkedes: {}.</translation>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation>Oversættelsen er stoppet.</translation>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation>ukendt årsag</translation>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation>svaret kan ikke læses (ugyldig JSON)</translation>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation>ændrede pladsholdere: {}</translation>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation>modellen havde ændret en pladsholder: gendannet, kontrollér sætningen</translation>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation>Anden</translation>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation>{} (lokal)</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation>OpenAI-kompatibel</translation>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation>Claude svarede ikke.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation>API-nøglen til Claude mangler: Indtast den i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation>API-nøglen til Claude er ugyldig.</translation>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation>API-nøglen til Claude har ikke tilladelse til denne anmodning ({}).</translation>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation>Modellen "{}" blev ikke fundet: Kontrollér navnet i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation>Ikke nok kredit hos Anthropic ({}).</translation>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation>Claude afviste anmodningen ({}).</translation>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation>Der kunne ikke oprettes forbindelse til Claude (netværk eller proxy). Kontrollér forbindelsen.</translation>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation>Fejl {} fra Claude ({}).</translation>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>Claude har begrænset anmodningerne (fejl 429): for mange på kort tid. Vent et par minutter, og prøv igen, eller vælg en anden motor.</translation>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation>Claude er ikke tilgængelig lige nu (fejl {}).</translation>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation>Windows Legitimationsstyring kan ikke bruges: {}</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation>{} strenge afvist af AI'en: {} oversat med {} (skal ses igennem).</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation>{} strenge afvist af tjenesten og ingen reservemotor: ikke oversat.</translation>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation>ingen brugbar reservemotor (den vælges i Indstillinger &gt; AI-motorer)</translation>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation>reservemotoren {} mislykkedes også: {}</translation>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation>afvist af AI'en, oversat med {}</translation>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>{} har midlertidigt blokeret anmodningerne (fejl 429) efter {} forsøg. Vent et par minutter, og prøv igen, eller vælg en anden motor.</translation>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation>{}: Oversættelsen mislykkedes efter {} forsøg ({}).</translation>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation>fejl {}</translation>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation>forbindelsen mislykkedes ({})</translation>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation>Oversættelseshukommelse: {} fundet, {} skal oversættes med motoren.</translation>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation>Ordbøgerne er ikke indlæst endnu: Oversættelseshukommelsen blev ikke brugt.</translation>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation>{} har mere end én oversættelse: Kontrollér dem.</translation>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation>{} kasseret, fordi pladsholderne ikke svarer til originalen.</translation>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation>MyMemory: Dagens gratis oversættelser er brugt op. Prøv igen i morgen, eller vælg en anden motor.</translation>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation>MyMemory afviste anmodningen: {}</translation>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation>Du har valgt manuel proxy, men adressen mangler (eksempel: http://127.0.0.1:8080). Kontrollér Indstillinger.</translation>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation>Proxyadressen er ugyldig: {}</translation>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation>Modellen "{}" er ikke på denne computer. Åbn Indstillinger &gt; AI-motorer, vælg en model markeret "installeret" (eller tryk på "Download modellen") og derefter "Brug denne model".</translation>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation>Ollama svarede med fejl {}.</translation>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation>Modellen "{}" kan ikke være i computerens hukommelse: Vælg en mindre i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation>Ollama stoppede før slutningen af svaret. Prøv igen.</translation>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation>Ollama var for længe om at svare. En mindre model kan hjælpe (Indstillinger &gt; AI-motorer).</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation>Ollama svarer ikke. Det kan være lukket eller i gang med at opdatere sig: Åbn Indstillinger &gt; AI-motorer, tryk på "Kontrollér igen" og om nødvendigt "Start Ollama".</translation>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation>Svaret fra AI-tjenesten blev ikke forstået: Kontrollér, at adressen tilhører en OpenAI-kompatibel tjeneste.</translation>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation>let, til små eller ingen grafikkort</translation>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation>let, god til sprog</translation>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation>lavet til mange sprog, meget godt italiensk</translation>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation>afbalanceret</translation>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation>høj kvalitet</translation>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation>høj kvalitet, få afvisninger</translation>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation>meget god</translation>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation>den bedste, kræver et stort grafikkort</translation>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation>kode {}</translation>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation>Downloaden stoppede før slutningen.</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation>Ollama svarer ikke: {}</translation>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation>Den downloadede fil svarer ikke til det fingeraftryk, Ollama har offentliggjort: Den installeres ikke.</translation>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation>Den downloadede fil har ingen gyldig digital signatur fra Ollama: Den installeres ikke.</translation>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation>Downloaden er stoppet.</translation>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation>Modellen er downloadet.</translation>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation>AI-tjenestens adresse mangler: Angiv den i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation>Modellens navn mangler: Angiv det i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation>AI-tjenestens API-nøgle mangler: Indtast den i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation>API-nøglen er ugyldig eller har ingen tilladelser{}.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation>Ikke nok kredit hos AI-tjenesten{}.</translation>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation>Adresse eller model ikke fundet: Kontrollér Indstillinger{}.</translation>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation>Fejl {} fra AI-tjenesten{}.</translation>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation>efterladt midlertidig pladsholder {}</translation>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation>forskelligt antal linjeskift (original {}, oversættelse {})</translation>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation>{} mangler</translation>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation>{} tilføjet eller ændret</translation>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation>forskelligt antal {}-koder (original {}, oversættelse {})</translation>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation>{} kan ikke læses: {}</translation>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation>{} har en fejl i linje {}: {}</translation>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation>Regelfilen blev ikke fundet ({}): Standardreglerne bruges.</translation>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation>{} er skrevet til {}, men du oversætter til {}: Den bruges ikke. Ret linjen "lingua_destinazione".</translation>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation>den indeholder ikke en liste med regler</translation>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation>Standardreglerne bruges, indtil den er rettet.</translation>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation>{}: Afsnittet "{}" er ikke en liste (hver linje skal begynde med "- "), så det ignoreres.</translation>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation>{}: Mønstret "{}" er ugyldigt ({}), så det ignoreres.</translation>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation>Gennemgangen er stoppet.</translation>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation>forslag kasseret: form med skråstreg i stedet for kønsmærkerne</translation>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation>forslag kasseret, ændrede pladsholdere: {}</translation>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation>store og små bogstaver afviger fra originalen</translation>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation>samme som originalen: måske ikke oversat</translation>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation>ordliste: "{}" burde være "{}"</translation>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation>kønsmærkerne er ikke parvise for sim {0} (der skal bruges {{M{0}.x}}{{F{0}.y}})</translation>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation>ugyldig syntaks</translation>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation>kontrollen mislykkedes ({})</translation>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation>navnet blev ikke fundet i installationsdataene</translation>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation>den indeholder kun målsproget</translation>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation>originalen mangler: Sproget {} blev brugt</translation>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation>{} rækker oversat i andre oversættelsesfiler</translation>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation>oversættelse også i:</translation>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation>Navnet er tomt.</translation>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation>Navnet indeholder tegn, der ikke er tilladt: {}</translation>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation>Navnet er det samme som før.</translation>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation>Der findes allerede en fil med dette navn.</translation>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation>filen findes ikke, efter at der er gemt</translation>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation>filen er tom eller for lille til at være en package</translation>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation>package-filen indeholder ingen teksttabel (STBL)</translation>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation>filen er ikke en gyldig Sims 4-package (DBPF-headeren mangler)</translation>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation>package-filen kan ikke læses igen ({})</translation>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation>ingen teksttabel er på målsproget {} (kode {}): Spillet ville ikke bruge den</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation>teksttabellen 0x{} forekommer {} gange med forskellige grupper: Spillet kan komme til at bruge den forkerte</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation>teksttabellen 0x{}, som programmet har skrevet, mangler</translation>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation>tabellen 0x{} har {} strenge i stedet for {}</translation>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation>Kontrollér oversættelsen: {}</translation>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation>Uventet fejl: {}</translation>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation>Skal ses igennem "{}": {}</translation>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation>Ikke oversat "{}": {}</translation>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation>oversat i stykker for at bevare koderne: tjek sætningen</translation>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation>Føj til ordlisten</translation>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation>Føj til reglerne</translation>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation>Regler jeg har tilføjet</translation>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation>Store bogstaver</translation>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation>Vil du forklare en regel med dine egne ord? (valgfrit)</translation>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation>Eksempel: brug korte sætninger i beskrivelser. Til et enkelt ord skal du i stedet bruge "Føj til ordlisten": den bliver altid overholdt.</translation>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation>Jeg kunne ikke gemme: {}</translation>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation>Fjern de valgte rækker</translation>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation>Række {}: både originalen og oversættelsen er nødvendige.</translation>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation>Række {}: {}</translation>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation>Regel med dine egne ord</translation>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation>Der er intet at tilføje.</translation>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation>Disse ord bliver altid oversat sådan, også i længere sætninger. Dobbeltklik på en celle for at forkorte den til det vigtige ord.</translation>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation>Disse tekster bliver altid oversat præcis sådan, og lignende tekster følger dem som eksempel. Dobbeltklik på en celle for at rette den.</translation>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation>De gælder for alle oversættelsestjenester og går forud for alle andre regler. Dobbeltklik på en celle for at rette den.</translation>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation>præcis som skrevet</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Tilføj</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Gem</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation>Klasseværelse</translation>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation>Have</translation>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>Jul</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation>Bibliotek</translation>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation>Enkel</translation>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation>Arbejdsværelse om natten</translation>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation>Vælg din assistent</translation>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation>Vælg din assistent...</translation>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation>Lingo er her altid. De andre assistenter fylder kun, hvis du vil have dem.</translation>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation>Standardassistenten</translation>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation>Brug</translation>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation>I brug</translation>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation>Hent</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Stop</translation>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation>Slet</translation>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation>Tilføj fra en fil...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation>Assistenter</translation>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation>Slet {}? Du kan tilføje den igen senere.</translation>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation>Denne fil er ikke en assistent til Lingo, eller den er beskadiget.</translation>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation>Denne assistent er ikke tilgængelig online endnu.</translation>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation>Hentningen mislykkedes. Tjek forbindelsen, og prøv igen.</translation>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation>Velkommen til Lingo</translation>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation>Hvilket sprog skal programmet bruge?</translation>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation>Hvilket sprog vil du oversætte til?</translation>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation>Du kan ændre disse sprog senere under Indstillinger.</translation>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation>Fortsæt</translation>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation>Tilbage</translation>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation>Programmets sprog</translation>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation>Oversæt fra</translation>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation>Oversæt til</translation>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation>Modsenes originalsprog, næsten altid engelsk</translation>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation>Vælg et sprog</translation>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation>De to sprog skal være forskellige</translation>
+    </string>
+    <string>
+      <source>Start</source>
+      <translation>Start</translation>
     </string>
   </context>
 </ts>

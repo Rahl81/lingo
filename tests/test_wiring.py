@@ -70,12 +70,12 @@ def test_worker_ia_segnaposto_persi_da_rivedere(qapp):
     import windows.translate_dialog as td
     ia = IaFinta()
     ia.risposta = lambda k, v: 'Ciao'      # perde sempre il segnaposto
-    r = record('Hello {0.SimFirstName}')
+    r = record('Hello {0.SimFirstName} my friend')
     w = td.AiBatchWorker([r], ia)
     avvisi = []
     w.signals.warning.connect(avvisi.append)
     w.run()
-    assert r.flag == FLAG_PROGRESS and r.translate == 'Ciao' and 'Da rivedere' in avvisi[0]
+    assert r.flag == FLAG_PROGRESS and r.translate == 'Ciao {0.SimFirstName} Ciao' and 'Da rivedere' in avvisi[0]
 
 
 def test_worker_ia_errore_del_servizio(qapp):

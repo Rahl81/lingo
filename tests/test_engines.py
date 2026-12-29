@@ -39,7 +39,7 @@ def test_translate_ripristina_segnaposto_e_a_capo(monkeypatch):
     assert r.status_code == 200
     # il motore riceve (0) e un vero a capo; il risultato torna con \n letterale e segnaposto originale
     assert fake.received == 'Hi (0)\nbye'
-    assert r.text == 'HI {0.SimFirstName}\\nBYE'
+    assert r.text == 'Hi {0.SimFirstName}\\nbye'          # il TUTTO MAIUSCOLO che l'originale non ha si toglie
 
 
 def test_errore_del_motore_restituito_senza_modifiche(monkeypatch):
@@ -51,7 +51,7 @@ def test_errore_del_motore_restituito_senza_modifiche(monkeypatch):
 def test_motore_sconosciuto_usa_google(monkeypatch):
     fake = FakeEngine()
     monkeypatch.setitem(engines.ENGINES, 'google', fake)
-    assert engines.translate('inesistente', 'Hello').text == 'HELLO'
+    assert engines.translate('inesistente', 'Hello').text == 'Hello' and fake.received == 'Hello'
 
 
 def test_motori_disponibili_senza_chiave_deepl():

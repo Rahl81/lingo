@@ -62,9 +62,14 @@ def test_riga_per_riga_ok_e_riga_da_rivedere(worker_env):
     assert esegui(worker_env, buona) == []
     assert buona.translate == 'Ciao {0.SimFirstName}' and buona.flag == FLAG_VALIDATED
 
-    avvisi = esegui(worker_env, persa)
-    assert persa.flag == FLAG_PROGRESS
-    assert len(avvisi) == 1 and 'manca {0.SimFirstName}' in avvisi[0]
+    # il motore butta via il codice: il programma traduce le parole e lo rimette al suo posto
+    assert esegui(worker_env, persa) == []
+    assert persa.translate == 'Ciao lost {0.SimFirstName}' and persa.flag == FLAG_VALIDATED
+
+    spezzata = record('Hello lost {0.SimFirstName} friend')
+    avvisi = esegui(worker_env, spezzata)                  # tradotta in due parti: i codici ci sono, ma va riletta
+    assert spezzata.translate == 'Ciao lost {0.SimFirstName} friend' and spezzata.flag == FLAG_PROGRESS
+    assert len(avvisi) == 1 and 'pezzi' in avvisi[0]
 
 
 def test_multilinea_controlla_ogni_riga(worker_env):
@@ -75,5 +80,5 @@ def test_multilinea_controlla_ogni_riga(worker_env):
 
     assert [r.translate for r in righe][0] == 'Ciao {0.SimFirstName}'
     assert righe[2].translate == 'Ciao <b>you</b>'
-    assert [r.flag for r in righe] == [FLAG_VALIDATED, FLAG_PROGRESS, FLAG_VALIDATED]
-    assert len(avvisi) == 1 and 'lost' in avvisi[0]
+    assert righe[1].translate == 'Ciao lost {0.SimFirstName}'
+    assert [r.flag for r in righe] == [FLAG_VALIDATED] * 3 and avvisi == []

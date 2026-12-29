@@ -96,7 +96,7 @@ class QToolBar(ToolBar):
         self.filter_validate_0.setToolTip(interface.text('ToolBar', 'Not translated'))
         self.filter_validate_1.setToolTip(interface.text('ToolBar', 'Partial translation'))
         self.filter_validate_2.setToolTip(interface.text('ToolBar', 'Validated translation'))
-        self.filter_validate_3.setToolTip(interface.text('ToolBar', 'Translated'))
+        self.filter_validate_3.setToolTip(interface.text('ToolBar', 'To validate'))
         self.filter_validate_4.setToolTip(
             interface.text('ToolBar', 'Different strings') + '\n' +
             interface.text('ToolBar', 'Rows whose original has changed since your dictionary, or whose imported '

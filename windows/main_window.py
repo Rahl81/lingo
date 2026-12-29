@@ -6,13 +6,14 @@ import sys
 import pyperclip
 import time
 from PySide6.QtCore import QItemSelectionModel, Qt, QTimer, QUrl, Slot
-from PySide6.QtWidgets import QApplication, QFileDialog, QHeaderView, QMainWindow, QMenu, QMessageBox, QPushButton
+from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QHeaderView, QMainWindow, QMenu, QMessageBox, QPushButton
 from PySide6.QtGui import QAction, QDesktopServices, QIcon
 
 from .ui.main_window import Ui_MainWindow
 
 from .edit_dialog import EditDialog
 from .consistency_dialog import ConsistencyDialog
+from windows import teach_dialog
 from windows.data_dialog import DataDialog
 from .glossary_dialog import GlossaryDialog
 from .review_dialog import ReviewDialog
@@ -28,13 +29,15 @@ from .about_dialog import AboutDialog
 from .privacy_dialog import PrivacyDialog
 from .assistant_glue import AssistantMixin
 from .update_glue import UpdateMixin
-from .translate_dialog import TranslateDialog, auto_flag
+from .translate_dialog import TranslateDialog
 from .edit_dialog import commit_translation
 
+from engines import prompt
 from singletons.config import config
 from utils import app_log, game_guard, icons
 from utils.app_log import log
 from singletons.interface import interface
+from singletons.messages import msg
 from singletons.translator import translator
 from singletons.rule_issues import rule_issues
 from singletons.signals import progress_signals, window_signals
@@ -726,7 +729,11 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         else:
             text += '\n\n' + interface.text('Messages', 'No problems found.')
 
-        box = QMessageBox(QMessageBox.Icon.Warning if errors else QMessageBox.Icon.Information,
+        problems = prompt.problems()
+        if problems:
+            text += '\n\n' + '\n'.join(problems)
+
+        box = QMessageBox(QMessageBox.Icon.Warning if errors or problems else QMessageBox.Icon.Information,
                           self.windowTitle(), text, QMessageBox.StandardButton.Ok, self)
         if details:
             box.setDetailedText('\n\n'.join(details))
@@ -739,64 +746,11 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
             self.show_flagged_rows()
 
     def translate(self):
+        """Traduce le righe selezionate: con la finestra della traduzione, che mostra a che punto è e si può fermare."""
         items = self.tableview.selected_items()
-
         if items:
             log.info('Traduzione delle righe selezionate: motore %s, %d stringhe', config.value('api', 'engine'), len(items))
-            progress_signals.initiate.emit(interface.text('System', 'Translating...'), len(items))
-
-            success_count = 0
-            error_messages = []
-            review_messages = []     # traduzioni riuscite ma da rivedere (segnaposto...): non sono errori
-
-            for item in items:
-                # Pause e nuovi tentativi (errore 429 compreso) sono gestiti dal motore in engines/
-                response = translator.translate(config.value('api', 'engine'), item.source)
-
-                if response.status_code == 200:
-                    undo.wrap(item)
-                    item.translate = response.text
-                    item.flag = auto_flag()      # convalidata subito o solo 'tradotta', secondo l'opzione
-                    success_count += 1
-                    if response.warnings:
-                        item.flag = FLAG_PROGRESS  # segnaposto alterati: da rivedere, non convalidata
-                        review_messages.append(f"Da rivedere '{item.source[:50]}...': " + '; '.join(response.warnings))
-                else:
-                    error_messages.append(f"'{item.source[:50]}...': {response.text}")
-                    if response.status_code == 429:
-                        break  # il servizio ci ha bloccato: inutile insistere con le altre righe
-
-                progress_signals.increment.emit()
-
-            if success_count > 0:
-                rule_issues.check_items(items)
-                self.colorbar.resfesh()
-                self.tableview.refresh()
-                undo.commit()
-
-            progress_signals.finished.emit()
-            log.info('Traduzione finita: %d riuscite, %d da rivedere, %d errori', success_count, len(review_messages),
-                     len(error_messages))
-
-            def short_list(messages):
-                text = "\n".join(messages[:5])
-                if len(messages) > 5:
-                    text += "\n" + interface.text('Messages', '... and {} other errors').format(len(messages) - 5)
-                return text
-
-            if error_messages:
-                # errori veri (servizio non raggiungibile, blocco 429...): finestra rossa
-                QMessageBox.critical(self, self.windowTitle(),
-                                     interface.text('Messages',
-                                                    'Translation completed with {} successes.\n\nErrors:\n{}').format(
-                                         success_count, short_list(error_messages + review_messages)))
-            elif review_messages:
-                # tutto tradotto, ma alcune righe sono da rivedere: avviso, non errore
-                QMessageBox.warning(self, self.windowTitle(),
-                                    interface.text('Messages',
-                                                   'Translation completed: {} rows translated.\n\nRows to review '
-                                                   '(marked in the table):\n{}').format(
-                                        success_count, short_list(review_messages)))
+            self.translate_dialog.translate_selection()
 
     @staticmethod
     def save_dictionary():
@@ -1034,7 +988,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         if response.status_code == 200:
             panel.set_translation(response.text)
             if response.warnings:
-                panel.set_status('Attenzione, controlla la traduzione: ' + '; '.join(response.warnings), error=True)
+                panel.set_status(msg('Check the translation: {}', '; '.join(response.warnings)), error=True)
             else:
                 panel.set_status('')
         else:
@@ -1276,6 +1230,19 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
     def about_qt():
         QApplication.instance().aboutQt()
 
+    def teach(self, mode):
+        """Le righe scelte diventano regole o voci del glossario: valgono subito, per tutti i motori."""
+        items = self.tableview.selected_items()
+        if not items:
+            return
+        dialog = teach_dialog.TeachDialog(items, mode, self)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        log.info('Aggiunte %d righe: %s', len(items), mode)
+        rule_issues.check_items(app_state.packages_storage.items())       # si vede subito quali righe non le rispettano
+        self.refresh_issues()
+        self.tableview.refresh()
+
     def generate_item_context_menu(self, position):
         index = self.sender().indexAt(position)
         if not index.isValid():
@@ -1315,6 +1282,10 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         translate_action = context_menu.addAction(QIcon(':/images/api.png'), interface.text('MainWindow', 'Translate'))
         translate_action.setShortcut('Ctrl+T')
 
+        context_menu.addSeparator()
+        rules_action = context_menu.addAction(interface.text('MainWindow', 'Add to the rules...'))
+        glossary_action = context_menu.addAction(interface.text('MainWindow', 'Add to the glossary...'))
+
         action = context_menu.exec_(self.sender().mapToGlobal(position))
         if action is None:
             return
@@ -1330,6 +1301,12 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
         if action == translate_action:
             self.translate()
+
+        if action == rules_action:
+            self.teach(teach_dialog.RULES)
+
+        if action == glossary_action:
+            self.teach(teach_dialog.GLOSSARY)
 
         if action == validate_2_action:
             self.validate_2()

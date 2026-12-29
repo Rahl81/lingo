@@ -11,6 +11,7 @@ from engines import http, review
 from engines.ai_base import AiEngine
 from singletons.config import config
 from singletons.interface import interface
+from singletons.messages import msg
 from singletons.rule_issues import rule_issues
 from singletons.signals import color_signals
 from singletons.state import app_state
@@ -37,7 +38,7 @@ class ReviewWorker(QRunnable):
         try:
             result = review.review_pairs(self.engine, self.pairs, on_progress=self.signals.progress.emit)
         except Exception as exc:     # un errore imprevisto non deve far sparire la finestra
-            result = review.ReviewResult(error=f'Errore imprevisto: {exc}', status_code=500)
+            result = review.ReviewResult(error=msg('Unexpected error: {}', exc), status_code=500)
         self.signals.finished.emit(result)
 
 
@@ -132,10 +133,11 @@ class ReviewDialog(QDialog):
 
     def fill_engines(self):
         self.cb_engine.clear()
-        names = [e.name for e in engines.ENGINES.values() if isinstance(e, AiEngine)]
-        self.cb_engine.addItems(names)
+        for e in engines.ENGINES.values():
+            if isinstance(e, AiEngine):
+                self.cb_engine.addItem(e.label, e.name)
         saved = config.value('api', 'engine')
-        index = self.cb_engine.findText(saved)
+        index = self.cb_engine.findData(saved)
         self.cb_engine.setCurrentIndex(index if index >= 0 else 0)
 
     # --- scelta delle righe
@@ -159,7 +161,7 @@ class ReviewDialog(QDialog):
             http.cancel_event.set()
             return
 
-        engine = engines.get_engine(self.cb_engine.currentText())
+        engine = engines.get_engine(self.cb_engine.currentData())
         t = lambda s: interface.text('ReviewDialog', s)
         if not isinstance(engine, AiEngine) or not engine.available:
             QMessageBox.warning(self, self.windowTitle(), t('The selected engine is not ready: set it up in Options, '

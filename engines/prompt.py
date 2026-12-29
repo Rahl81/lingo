@@ -3,19 +3,23 @@
 """Prompt di sistema dei motori IA, costruito da regole_it.yaml (regole, esempi, epiceni, glossario).
 
 Modificando regole_it.yaml cambia anche il comportamento dei motori IA, senza toccare il codice.
-Se il file manca o non si legge, si usa un prompt di base e `rules_warning()` spiega perché.
+Senza file, o se non si legge, valgono le regole predefinite della lingua (default_rules.py) e `rules_warning()` spiega
+perché. regole_it.yaml è un elenco completo e le sostituisce; regole.yaml invece si aggiunge, e vince.
 """
 
 import os
+import re
 from typing import Dict, List, Optional, Tuple
 
 import yaml
 
-from engines import glossary
+from engines import default_rules, glossary, user_rules
 from engines.ai_base import FORMAT_RULES
 from singletons.config import config
+from singletons.messages import msg
 
 RULES_FILE = 'regole_it.yaml'
+TEMPLATE_FILE = 'regole_modello.yaml'
 USER_RULES_FILE = 'regole.yaml'      # quelle che chi usa il programma si scrive partendo da regole_modello.yaml
 
 # Nome inglese della lingua a partire dal prefisso del codice (ENG_US, ITA_IT...)
@@ -46,6 +50,70 @@ def rules_file() -> str:
     return RULES_FILE
 
 
+def defaults_active(path: Optional[str] = None) -> bool:
+    """Valgono le regole predefinite della lingua? No con regole_it.yaml (completo) o con 'regole_predefinite: no'."""
+    path = path or rules_file()
+    rules = load_rules(path)
+    if not rules:
+        return True
+    return os.path.basename(path) != RULES_FILE and rules.get('regole_predefinite', True) is not False
+
+
+def yaml_problem(name: str, e: Exception) -> str:
+    """Che cosa non va in un file .yaml, con la riga."""
+    mark = getattr(e, 'problem_mark', None)
+    detail = getattr(e, 'problem', None) or str(e)
+    if mark is not None:
+        return msg('{} has an error at line {}: {}', name, mark.line + 1, detail)
+    return msg('{} cannot be read: {}', name, detail)
+
+
+def problems(destination: Optional[str] = None) -> List[str]:
+    """Tutto quello che nei file di regole e glossario non funziona, da mostrare a chi traduce (vuoto = a posto)."""
+    destination = destination or config.value('translation', 'destination')
+    found = []
+    path = rules_file()
+    name = os.path.basename(path)
+    if os.path.isfile(path):
+        rules = load_rules(path)
+        if rules_warning():
+            found.append(rules_warning())
+        for key in ('istruzioni', 'glossario', 'esempi_traduzione', 'correzioni', 'errori'):
+            if rules.get(key) is not None and not isinstance(rules[key], list):
+                found.append(msg('{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.',
+                                 name, key))
+        for key in ('correzioni', 'errori'):
+            for rule in _list(rules.get(key)):
+                pattern = rule.get('cerca') if isinstance(rule, dict) else None
+                try:
+                    re.compile(str(pattern or ''))
+                except re.error as e:
+                    found.append(msg('{}: the pattern "{}" is not valid ({}), so it is ignored.', name, pattern, e))
+        written_for = str(rules.get('lingua_destinazione') or 'ITA_IT')
+        if rules and name == os.path.basename(USER_RULES_FILE) and written_for[:3].upper() != str(destination or '')[:3].upper():
+            found.append(msg('{} is written for {}, but you are translating into {}: it is not used. Change the line '
+                             '"lingua_destinazione".', name, written_for, destination))
+    glossary_problem = glossary.user_problem()
+    if glossary_problem:
+        found.append(glossary_problem)
+    if user_rules.problem():
+        found.append(user_rules.problem())
+    return found
+
+
+def create_user_rules(destination: Optional[str] = None) -> str:
+    """Crea regole.yaml dal modello, già con la lingua giusta. Se esiste non lo tocca. Restituisce il percorso."""
+    destination = destination or config.value('translation', 'destination')
+    path = os.path.abspath(USER_RULES_FILE)
+    if not os.path.exists(path):
+        with open(TEMPLATE_FILE, 'r', encoding='utf-8') as fp:
+            text = fp.read()
+        text = re.sub(r'(?m)^lingua_destinazione:.*$', f'lingua_destinazione: {destination}', text)
+        with open(path, 'x', encoding='utf-8') as fp:
+            fp.write(text)
+    return path
+
+
 def rules_for(destination: Optional[str], path: Optional[str] = None) -> dict:
     """Le regole, solo se sono scritte per la lingua di destinazione (senza indicazione valgono per l'italiano)."""
     rules = load_rules(path)
@@ -60,7 +128,7 @@ def load_rules(path: Optional[str] = None) -> dict:
     try:
         stat = os.stat(path)
     except OSError:
-        _warning = f'File delle regole non trovato ({path}): uso regole di base.'
+        _warning = msg('Rules file not found ({}): the default rules are used.', path)
         return {}
 
     signature = (stat.st_mtime_ns, stat.st_size)
@@ -73,9 +141,9 @@ def load_rules(path: Optional[str] = None) -> dict:
         with open(path, 'r', encoding='utf-8') as fp:
             data = yaml.safe_load(fp)
         if not isinstance(data, dict):
-            raise ValueError('il file non contiene un elenco di regole')
+            raise ValueError(msg('it does not contain a list of rules'))
     except (OSError, ValueError, yaml.YAMLError) as e:
-        _warning = f'Impossibile leggere {os.path.basename(path)} ({e}): uso regole di base.'
+        _warning = yaml_problem(os.path.basename(path), e) + '. ' + msg('Until it is corrected, the default rules are used.')
         return {}
 
     _cache[path] = (signature, data)
@@ -138,6 +206,30 @@ def _italian_section(rules: dict) -> List[str]:
     return parts
 
 
+def _capitalization(destination: Optional[str]) -> str:
+    keep = 'Do not translate proper names of people or places, or numbers.'
+    style = default_rules.title_style(destination)
+    if style == default_rules.TITLE:
+        return ('Follow the capitalization of the original: Title Case stays Title Case, ALL CAPS stays ALL CAPS, '
+                'a lowercase start stays lowercase. ' + keep)
+    if style == default_rules.NO_CAPITALS:
+        return keep
+    name = language_name(destination)
+    rule = ('nouns take a capital letter, adjectives, verbs and prepositions do not' if style == default_rules.NOUNS
+            else 'only the first word and proper names take a capital letter')
+    return (f'English Title Case Does Not Carry Over: use normal {name} spelling, where {rule}. ALL CAPS stays ALL CAPS, '
+            f'a lowercase start stays lowercase. {keep}')
+
+
+def _placeholder_example(italian: bool) -> str:
+    """L'esempio in italiano solo a chi traduce in italiano: un modello piccolo copia la lingua degli esempi."""
+    if italian:
+        return ('E.g. "Choose {0.String} Enemies for {1.String}" -> "Scegli {0.String} nemici per {1.String}" '
+                '(never "{0.Nemici}" or "{0.Impostazioni}").')
+    return ('E.g. in "Choose {0.String} Enemies for {1.String}" translate "Choose", "Enemies" and "for", and copy '
+            '"{0.String}" and "{1.String}" as they are.')
+
+
 def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] = None,
                         destination: Optional[str] = None) -> str:
     """Prompt di sistema completo per i motori IA."""
@@ -156,26 +248,33 @@ def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] 
         'KEEP EXACTLY AS IN THE ORIGINAL (same characters, same number of occurrences)',
         '- Game placeholders in curly braces, such as {0.SimFirstName}, {1.SimName}, {0.Number}, {M0.text}{F0.text}.',
         '- HTML tags such as <b>, </b>, <i>, </i>, and HTML entities such as &quot; and &amp;.',
+        '- The characters & and §: "Bed & Bath" keeps the "&", never replace it with the word for "and".',
         '- The literal two-character sequence \\n (backslash + n), and double spaces.',
         'Never translate, rename or reword what is inside curly braces or angle brackets: '
-        '"{0.String} Settings" must keep "{0.String}" exactly (not "{0.Impostazioni}"); only the words around it are translated. '
-        'A word written right next to a placeholder is NOT part of it: translate it outside the braces, '
-        'e.g. "Choose {0.String} Enemies for {1.String}" -> "Scegli {0.String} nemici per {1.String}" '
-        '(never "{0.Nemici}", and never drop the word).',
+        '"{0.String} Settings" must keep "{0.String}" exactly; only the words around it are translated. '
+        'A word written right next to a placeholder is NOT part of it: translate it outside the braces, and never drop it. '
+        + _placeholder_example(italian),
         'Only the human-readable words around them are translated; the position of a placeholder may change to fit '
         'the grammar of the target language.',
         '',
         'CAPITALIZATION',
-        'Follow the capitalization of the original: Title Case stays Title Case, ALL CAPS stays ALL CAPS, '
-        'a lowercase start stays lowercase. Do not translate proper names of people or places, or numbers.',
+        _capitalization(destination),
+        'Never write in ALL CAPS a text that is not in ALL CAPS in the original, even if the texts around it are.',
     ]
 
     if italian:
         parts += [''] + _italian_section(rules)
 
+    defaults = default_rules.for_language(destination) if defaults_active(rules_path) else None
+    if defaults:
+        name = language_name(destination)
+        parts += ['', f'HOW TO WRITE IN {name.upper()}']
+        parts += [f'- {line}' for line in default_rules.COMMON + defaults.instructions]
+        parts += ['Examples of the style to follow:'] + [f'- "{en}" -> "{text}"' for en, text in defaults.examples]
+
     instructions = [f'- {line}' for line in _list(rules.get('istruzioni')) if isinstance(line, str) and line.strip()]
     if instructions:
-        parts += ['', 'TRANSLATION INSTRUCTIONS'] + instructions
+        parts += ['', 'TRANSLATION INSTRUCTIONS' + (' (they win over every rule above)' if defaults else '')] + instructions
 
     examples = []
     for entry in _list(rules.get('esempi_traduzione')):
@@ -190,6 +289,15 @@ def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] 
     glossary = _glossary_lines(rules)         # anche il glossario dell'utente, in qualunque lingua
     if glossary:
         parts += ['', 'MANDATORY GLOSSARY (always use these translations for these terms)'] + glossary
+
+    added = user_rules.for_language(destination)          # "Aggiungi alle regole": per ultime e più forti di tutte
+    if added:
+        parts += ['', 'RULES DECIDED BY THE USER (mandatory: they win over everything above)']
+        parts += [f'- {r.instruction.strip()}' for r in added if r.instruction.strip()]
+        examples = [r for r in added if r.en.strip() and r.text.strip()][-user_rules.MAX_EXAMPLES:]
+        if examples:
+            parts += ['Translate these texts exactly like this, and similar texts in the same way:']
+            parts += [f'- "{r.en.strip()}" -> "{r.text.strip()}"' for r in examples]
 
     parts += ['', 'OUTPUT FORMAT', FORMAT_RULES]
     return '\n'.join(parts)

@@ -26,6 +26,14 @@ def _keep(thread):
     thread.finished.connect(lambda t=thread: _threads.remove(t) if t in _threads else None)
 
 
+def stop_threads() -> None:
+    """All'uscita: il controllo in corso si lascia finire (ha un tempo massimo), lo scaricamento si interrompe."""
+    for thread in list(_threads):
+        if isinstance(thread, DownloadWorker):
+            thread.stop = True
+        thread.wait(30000)
+
+
 class CheckWorker(QThread):
     done = Signal(object)
 
@@ -63,6 +71,7 @@ class UpdateMixin:
     def update_setup(self) -> None:
         self.__update_busy = False
         self.__update_release = None
+        QApplication.instance().aboutToQuit.connect(stop_threads)
         self.action_check_updates.triggered.connect(self.update_clicked)
 
     def update_t(self, text: str) -> str:

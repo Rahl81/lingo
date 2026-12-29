@@ -9,6 +9,7 @@ from widgets.colorbar import QColorBar
 from widgets.focus_panel import QFocusPanel
 from widgets.filterbar import QFilterBar
 from widgets.headerbar import QHeaderBar
+from widgets.room import QRoom
 from widgets.sidebar import QSideBar
 from widgets.tableview import QMainTableView
 from widgets.toolbar import QToolBar
@@ -326,6 +327,8 @@ class Ui_MainWindow(object):
 
         outer.addWidget(self.sidebar)
         outer.addLayout(layout, 1)
+        self.room = QRoom(MainWindow)                # la stanza di Lingo
+        outer.addWidget(self.room)
 
         layout.addWidget(self.headerbar)
         layout.addWidget(self.colorbar)

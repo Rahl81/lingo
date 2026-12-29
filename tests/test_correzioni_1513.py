@@ -6,6 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
+from finestra_traduzione_aiuto import traduci_dal_tasto_destro
+
 from engines.base import Response
 from engines.casing import match_case
 from engines.placeholders import check_placeholders, repair_entities, repair_placeholders
@@ -127,37 +129,17 @@ def test_il_comando_menu_convalida_e_accetta(monkeypatch):
     assert r2.flag == FLAG_PROGRESS
 
 
-# --- la finestra di fine traduzione: avviso, non errore ---------------------------------------------------------------
+# --- tasto destro > Traduci: il resoconto è nel registro della finestra, non in un avviso alla fine -------------------
 
-def finestra_traduzione(monkeypatch, risposte):
-    from PySide6.QtWidgets import QApplication
-    QApplication.instance() or QApplication([])
-    import windows.main_window as mw
-    chiamate = []
-    monkeypatch.setattr(mw.translator, 'translate', lambda eng, src: risposte[src])
-    monkeypatch.setattr(mw.rule_issues, 'check_items', lambda items: None)
-    monkeypatch.setattr(mw.QMessageBox, 'critical', lambda *a, **k: chiamate.append('critical'))
-    monkeypatch.setattr(mw.QMessageBox, 'warning', lambda *a, **k: chiamate.append('warning'))
-    monkeypatch.setattr(mw.QMessageBox, 'information', lambda *a, **k: chiamate.append('information'))
-    righe = [riga(s, s, FLAG_UNVALIDATED, i) for i, s in enumerate(risposte, 1)]
-    monkeypatch.setattr(mw, 'undo', SimpleNamespace(wrap=lambda i: None, commit=lambda: None))
-    falso = SimpleNamespace(tableview=SimpleNamespace(selected_items=lambda: righe, refresh=lambda: None),
-                            colorbar=SimpleNamespace(resfesh=lambda: None), windowTitle=lambda: 't')
-    mw.MainWindow.translate(falso)
-    return chiamate, righe
+def test_righe_da_rivedere_scritte_nel_registro_non_come_errore(monkeypatch):
+    righe, testo, html = traduci_dal_tasto_destro(
+        monkeypatch, ['A', 'B'], {'A': Response(200, 'a', ()), 'B': Response(200, 'b', ('manca {0.X}',))})
+    assert righe[1].flag == FLAG_PROGRESS and 'Da rivedere "B": manca {0.X}' in testo
+    assert 'Finito: 1 tradotte, 1 da rivedere, 0 non tradotte.' in testo and html.count('color:#') <= 1
 
 
-def test_solo_righe_da_rivedere_apre_un_avviso_non_un_errore(monkeypatch):
-    chiamate, righe = finestra_traduzione(monkeypatch, {'A': Response(200, 'a', ()), 'B': Response(200, 'b', ('manca {0.X}',))})
-    assert chiamate == ['warning']
-    assert [r.flag for r in righe][1] == FLAG_PROGRESS
-
-
-def test_errore_vero_resta_rosso(monkeypatch):
-    chiamate, _ = finestra_traduzione(monkeypatch, {'A': Response(200, 'a', ()), 'B': Response(500, 'servizio giù', ())})
-    assert chiamate == ['critical']
-
-
-def test_tutto_bene_nessuna_finestra(monkeypatch):
-    chiamate, _ = finestra_traduzione(monkeypatch, {'A': Response(200, 'a', ())})
-    assert chiamate == []
+def test_errore_vero_scritto_in_rosso_e_si_ferma(monkeypatch):
+    righe, testo, html = traduci_dal_tasto_destro(
+        monkeypatch, ['A', 'B', 'C'], {'A': Response(200, 'a', ()), 'B': Response(500, 'servizio giù', ()), 'C': Response(200, 'c', ())})
+    assert 'servizio giù' in testo and '1 tradotte, 0 da rivedere, 1 non tradotte' in testo
+    assert righe[0].translate == 'a' and righe[2].translate == 'C'          # quelle dopo l'errore non partono

@@ -114,6 +114,7 @@ class ScanDialog(QDialog):
         self.setWindowIcon(QApplication.windowIcon())
         self.resize(980, 600)
         self.__worker: Optional[ScanWorker] = None
+        QApplication.instance().aboutToQuit.connect(self.finish_scan)
         self.__results: List[ms.ScanResult] = []
         self.marks = ms.ScanMarks(MARKS_FILE)
 
@@ -491,6 +492,12 @@ class ScanDialog(QDialog):
         self.__worker.done.connect(self.on_done)
         self.__worker.start()
 
+    def finish_scan(self) -> None:
+        """All'uscita: la scansione si ferma e si aspetta che finisca davvero (Qt va in errore se la si butta via prima)."""
+        if self.__worker:
+            self.__worker.cancel()
+            self.__worker.wait(30000)
+
     def stop_scan(self) -> None:
         if self.__worker:
             self.__worker.cancel()
@@ -577,11 +584,11 @@ class ScanDialog(QDialog):
                 name = r.path
             file_item = QTableWidgetItem(name)
             file_item.setData(Qt.ItemDataRole.UserRole, r.path)
-            file_item.setToolTip(r.note or r.path)
+            file_item.setToolTip(ms.note_text(r.note) or r.path)
             status_item = _NumItem(STATUS_ORDER.get(r.status, 9), status_text(r.status))
             status_item.setTextAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
             if r.note:
-                status_item.setToolTip(r.note)
+                status_item.setToolTip(ms.note_text(r.note))
             self.table.setItem(row, 0, file_item)
             self.table.setItem(row, 1, status_item)
             self.table.setItem(row, 2, _NumItem(r.total))

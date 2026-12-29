@@ -16,6 +16,7 @@ from collections import namedtuple
 from typing import Callable, List, Optional, Tuple
 
 import requests
+from singletons.messages import msg
 
 BASE_URL = 'http://localhost:11434'
 OPENAI_URL = BASE_URL + '/v1'
@@ -24,16 +25,32 @@ DOWNLOAD_PAGE = 'https://ollama.com/download'
 # tag: nome per Ollama; size_gb: peso del download (circa); vram_gb: memoria video che serve per andare veloce
 Model = namedtuple('Model', 'tag name size_gb vram_gb note')
 
+
+def model_note(model: Model) -> str:
+    """La nota nella lingua dell'interfaccia (elencate qui per esteso, così il controllo delle traduzioni le vede)."""
+    notes = {
+        'light, for small video cards or none': msg('light, for small video cards or none'),
+        'light, good with languages': msg('light, good with languages'),
+        'made for many languages, very good Italian': msg('made for many languages, very good Italian'),
+        'balanced': msg('balanced'),
+        'high quality': msg('high quality'),
+        'high quality, few refusals': msg('high quality, few refusals'),
+        'very good': msg('very good'),
+        'the best, needs a large video card': msg('the best, needs a large video card'),
+    }
+    return notes.get(model.note, model.note)
+
+
 # Modelli adatti a tradurre in italiano (multilingue). Dal piu' leggero al piu' pesante.
 RECOMMENDED: List[Model] = [
-    Model('qwen3:4b', 'Qwen3 4B', 2.6, 3.5, 'leggero, per schede video piccole o senza scheda'),
-    Model('gemma3:4b', 'Gemma3 4B', 3.3, 4.0, 'leggero, buono con le lingue'),
-    Model('aya-expanse:8b', 'Aya Expanse 8B', 5.1, 6.0, 'pensato per molte lingue, ottimo italiano'),
-    Model('qwen3:8b', 'Qwen3 8B', 5.2, 6.0, 'equilibrato'),
-    Model('gemma3:12b', 'Gemma3 12B', 8.1, 9.5, 'qualita\' alta'),
-    Model('mistral-nemo:12b', 'Mistral Nemo 12B', 7.1, 9.0, 'qualita\' alta, poche censure'),
-    Model('qwen3:14b', 'Qwen3 14B', 9.3, 11.0, 'molto buono'),
-    Model('aya-expanse:32b', 'Aya Expanse 32B', 20.0, 22.0, 'il migliore, serve una scheda grande'),
+    Model('qwen3:4b', 'Qwen3 4B', 2.6, 3.5, 'light, for small video cards or none'),
+    Model('gemma3:4b', 'Gemma3 4B', 3.3, 4.0, 'light, good with languages'),
+    Model('aya-expanse:8b', 'Aya Expanse 8B', 5.1, 6.0, 'made for many languages, very good Italian'),
+    Model('qwen3:8b', 'Qwen3 8B', 5.2, 6.0, 'balanced'),
+    Model('gemma3:12b', 'Gemma3 12B', 8.1, 9.5, 'high quality'),
+    Model('mistral-nemo:12b', 'Mistral Nemo 12B', 7.1, 9.0, 'high quality, few refusals'),
+    Model('qwen3:14b', 'Qwen3 14B', 9.3, 11.0, 'very good'),
+    Model('aya-expanse:32b', 'Aya Expanse 32B', 20.0, 22.0, 'the best, needs a large video card'),
 ]
 
 
@@ -196,10 +213,10 @@ def pull_model(tag: str, on_progress: Callable[[str, Optional[float]], None],
         with _session().post(base_url + '/api/pull', json={'model': tag, 'stream': True}, stream=True,
                              timeout=(5, 120)) as r:
             if r.status_code != 200:
-                return False, f'Ollama ha risposto con errore {r.status_code}.'
+                return False, msg('Ollama answered with error {}.', r.status_code)
             for raw in r.iter_lines(decode_unicode=True):
                 if should_stop():
-                    return False, 'Scaricamento interrotto.'
+                    return False, msg('Download stopped.')
                 if not raw:
                     continue
                 status, percent, error = parse_pull_line(raw)
@@ -207,10 +224,10 @@ def pull_model(tag: str, on_progress: Callable[[str, Optional[float]], None],
                     return False, error
                 on_progress(status, percent)
                 if status == 'success':
-                    return True, 'Modello scaricato.'
-        return False, 'Lo scaricamento si e\' fermato prima della fine.'
+                    return True, msg('Model downloaded.')
+        return False, msg('The download stopped before the end.')
     except requests.RequestException as e:
-        return False, f'Ollama non risponde: {e}'
+        return False, msg('Ollama does not answer: {}', e)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -370,14 +387,14 @@ def download_installer(release: Release, on_progress: Callable[[float], None],
             with open(path, 'wb') as f:
                 for chunk in r.iter_content(chunk_size=256 * 1024):
                     if should_stop():
-                        raise InterruptedError('Scaricamento interrotto.')
+                        raise InterruptedError(msg('Download stopped.'))
                     f.write(chunk)
                     done += len(chunk)
                     on_progress(100.0 * done / total if total else -1.0)
         if release.sha256 and file_sha256(path) != release.sha256:
-            raise ValueError("Il file scaricato non corrisponde all'impronta pubblicata da Ollama: non lo installo.")
+            raise ValueError(msg('The downloaded file does not match the fingerprint published by Ollama: it will not be installed.'))
         if not signature_ok(path):
-            raise ValueError("Il file scaricato non ha una firma digitale valida di Ollama: non lo installo.")
+            raise ValueError(msg('The downloaded file has no valid Ollama digital signature: it will not be installed.'))
         return path, 'ok'
     except InterruptedError as e:
         message = str(e)
@@ -396,7 +413,7 @@ def run_installer(path: str, timeout: float = 900.0) -> Tuple[bool, str]:
                               cwd=os.path.expanduser('~'), creationflags=_no_window(), check=False)
     except (OSError, subprocess.SubprocessError) as e:
         return False, str(e)
-    return done.returncode == 0, f'codice {done.returncode}'
+    return done.returncode == 0, msg('code {}', done.returncode)
 
 
 def wait_for_server(seconds: float = 40.0, base_url: str = BASE_URL) -> bool:

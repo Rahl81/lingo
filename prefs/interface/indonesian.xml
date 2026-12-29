@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="id_ID" name="Indonesia (Indonesian)" version="1.4" authors="wahyudiZulhaidar">
+<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.5" authors="wahyudiZulhaidar">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -87,6 +87,14 @@
       <source>Selection only</source>
       <translation>Hanya pilihan</translation>
     </string>
+    <string>
+      <source>Only untranslated strings</source>
+      <translation>Hanya string yang belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>There are no strings to export with this choice.</source>
+      <translation>Tidak ada string untuk diekspor dengan pilihan ini.</translation>
+    </string>
   </context>
   <context name="MainTableView">
     <string>
@@ -112,6 +120,10 @@
     <string>
       <source>Comment</source>
       <translation>Komentar</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
     </string>
   </context>
   <context name="MainWindow">
@@ -311,6 +323,82 @@
       <source>Color visualization</source>
       <translation>Visualisasi warna</translation>
     </string>
+    <string>
+      <source>Menu</source>
+      <translation>Menu</translation>
+    </string>
+    <string>
+      <source>Menu bar</source>
+      <translation>Bilah menu</translation>
+    </string>
+    <string>
+      <source>Expand sidebar</source>
+      <translation>Bentangkan bilah samping</translation>
+    </string>
+    <string>
+      <source>Collapse sidebar</source>
+      <translation>Ciutkan bilah samping</translation>
+    </string>
+    <string>
+      <source>Focus view</source>
+      <translation>Tampilan fokus</translation>
+    </string>
+    <string>
+      <source>No file open</source>
+      <translation>Tidak ada berkas yang terbuka</translation>
+    </string>
+    <string>
+      <source>{} files open</source>
+      <translation>{} berkas terbuka</translation>
+    </string>
+    <string>
+      <source>{} of {} strings ({}%)</source>
+      <translation>{} dari {} string ({}%)</translation>
+    </string>
+    <string>
+      <source>Check translations</source>
+      <translation>Periksa terjemahan</translation>
+    </string>
+    <string>
+      <source>Glossary...</source>
+      <translation>Glosarium...</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies...</source>
+      <translation>Ketidakkonsistenan kamus...</translation>
+    </string>
+    <string>
+      <source>AI review...</source>
+      <translation>Tinjauan AI...</translation>
+    </string>
+    <string>
+      <source>User guide...</source>
+      <translation>Panduan pengguna...</translation>
+    </string>
+    <string>
+      <source>About...</source>
+      <translation>Tentang...</translation>
+    </string>
+    <string>
+      <source>Scan mods folder...</source>
+      <translation>Pindai folder mod...</translation>
+    </string>
+    <string>
+      <source>Export the log...</source>
+      <translation>Ekspor log...</translation>
+    </string>
+    <string>
+      <source>Open the log folder</source>
+      <translation>Buka folder log</translation>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation>Tambahkan ke glosarium...</translation>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
+      <translation>Tambahkan ke aturan...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -351,6 +439,100 @@ Kesalahan:
       <source>Show only the flagged rows</source>
       <translation>Tampilkan hanya baris yang ditandai</translation>
     </string>
+    <string>
+      <source>Nothing to check: there are no translated strings.</source>
+      <translation>Tidak ada yang perlu diperiksa: belum ada string yang diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Check completed.
+
+Checked: {}
+Corrected automatically: {}
+With errors: {}
+With warnings: {}</source>
+      <translation>Pemeriksaan selesai.
+
+Diperiksa: {}
+Diperbaiki otomatis: {}
+Dengan kesalahan: {}
+Dengan peringatan: {}</translation>
+    </string>
+    <string>
+      <source>The cells to review are coloured; hover over one to see the problem.</source>
+      <translation>Sel yang perlu ditinjau diberi warna; arahkan kursor ke sel untuk melihat masalahnya.</translation>
+    </string>
+    <string>
+      <source>No problems found.</source>
+      <translation>Tidak ada masalah yang ditemukan.</translation>
+    </string>
+    <string>
+      <source>The language chosen as original is missing in:</source>
+      <translation>Bahasa yang dipilih sebagai asli tidak ada di:</translation>
+    </string>
+    <string>
+      <source>{file}: there is no {wanted}, the text of {used} was used instead.</source>
+      <translation>{file}: tidak ada {wanted}, teks {used} digunakan sebagai gantinya.</translation>
+    </string>
+    <string>
+      <source>You can change the original language in Options.</source>
+      <translation>Anda dapat mengubah bahasa asli di Opsi.</translation>
+    </string>
+    <string>
+      <source>The file was saved, but the check found problems:</source>
+      <translation>Berkas telah disimpan, tetapi pemeriksaan menemukan masalah:</translation>
+    </string>
+    <string>
+      <source>See the README, section "The game does not load the translation".</source>
+      <translation>Lihat README, bagian "The game does not load the translation".</translation>
+    </string>
+    <string>
+      <source>Do you want to scan your mods folder now to see which files have text to translate or update?
+
+You can do it later from File &gt; Scan mods folder...</source>
+      <translation>Ingin memindai folder mod Anda sekarang untuk melihat berkas mana yang memiliki teks untuk diterjemahkan atau diperbarui?
+
+Anda dapat melakukannya nanti dari Berkas &gt; Pindai folder mod...</translation>
+    </string>
+    <string>
+      <source>The file "{}" is in use by another program (probably The Sims 4 is open), so it cannot be overwritten now.
+
+Close the game and press Retry, or Cancel to stop.</source>
+      <translation>Berkas "{}" sedang digunakan oleh program lain (mungkin The Sims 4 sedang terbuka), jadi sekarang tidak dapat ditimpa.
+
+Tutup permainan lalu tekan Coba lagi, atau Batal untuk berhenti.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running and the file "{}" already exists. The game may not see the new version until it is restarted, and it could lock the file.
+
+Save anyway?</source>
+      <translation>The Sims 4 sedang berjalan dan berkas "{}" sudah ada. Permainan mungkin tidak melihat versi baru sampai dimulai ulang, dan dapat mengunci berkas itu.
+
+Tetap simpan?</translation>
+    </string>
+    <string>
+      <source>The file "{}" could not be saved. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Berkas "{}" tidak dapat disimpan. Jika The Sims 4 terbuka, tutuplah lalu coba lagi.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Log saved ({} lines).
+
+It contains no API keys, no mod texts and no personal paths.</source>
+      <translation>Log disimpan ({} baris).
+
+Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
+    </string>
+    <string>
+      <source>These files are damaged or not readable and were skipped:</source>
+      <translation>Berkas berikut rusak atau tidak dapat dibaca dan telah dilewati:</translation>
+    </string>
+    <string>
+      <source>Network paths in the list were ignored for safety:</source>
+      <translation>Jalur jaringan dalam daftar diabaikan demi keamanan:</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -372,6 +554,10 @@ Kesalahan:
     <string>
       <source>There was a temporary problem with the DeepL Service.</source>
       <translation>Ada masalah sementara dengan Layanan DeepL.</translation>
+    </string>
+    <string>
+      <source>A maximum of 500 characters is allowed.</source>
+      <translation>Maksimum 500 karakter yang diizinkan.</translation>
     </string>
   </context>
   <context name="OptionsDialog">
@@ -487,6 +673,446 @@ Kesalahan:
       <source>The translation version differs from the application version, so the interface may not be fully translated</source>
       <translation>Versi terjemahan berbeda dari versi aplikasi, sehingga antarmuka mungkin tidak sepenuhnya diterjemahkan</translation>
     </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Periksa pembaruan</translation>
+    </string>
+    <string>
+      <source>Christmas (light, red and green)</source>
+      <translation>Natal (terang, merah dan hijau)</translation>
+    </string>
+    <string>
+      <source>Lingo with Santa hat</source>
+      <translation>Lingo dengan topi Santa</translation>
+    </string>
+    <string>
+      <source>Lingo, the robot</source>
+      <translation>Lingo, si robot</translation>
+    </string>
+    <string>
+      <source>Speech bubbles</source>
+      <translation>Balon percakapan</translation>
+    </string>
+    <string>
+      <source>Open book</source>
+      <translation>Buku terbuka</translation>
+    </string>
+    <string>
+      <source>Globe</source>
+      <translation>Globe</translation>
+    </string>
+    <string>
+      <source>Icon</source>
+      <translation>Ikon</translation>
+    </string>
+    <string>
+      <source>Could not reach GitHub to find the latest Ollama. The official download page opens instead.</source>
+      <translation>Tidak dapat menghubungi GitHub untuk mencari Ollama terbaru. Halaman unduhan resmi akan dibuka sebagai gantinya.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. The program restarts now, then you can download the models.</source>
+      <translation>Ollama sudah terpasang. Program akan dimulai ulang sekarang, lalu Anda dapat mengunduh model.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. Close and reopen the program to go on.</source>
+      <translation>Ollama sudah terpasang. Tutup dan buka kembali program untuk melanjutkan.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed and running.</source>
+      <translation>Ollama sudah terpasang dan berjalan.</translation>
+    </string>
+    <string>
+      <source>Ollama is not installed on this computer.</source>
+      <translation>Ollama belum terpasang di komputer ini.</translation>
+    </string>
+    <string>
+      <source>Install Ollama</source>
+      <translation>Pasang Ollama</translation>
+    </string>
+    <string>
+      <source>Update Ollama to {}</source>
+      <translation>Perbarui Ollama ke {}</translation>
+    </string>
+    <string>
+      <source>Update the models</source>
+      <translation>Perbarui model</translation>
+    </string>
+    <string>
+      <source>Download and install Ollama {} (about {} GB) from the official Ollama page on GitHub? The file is checked (fingerprint and digital signature) before it runs, and Ollama installs in your Windows profile. You can stop the download.</source>
+      <translation>Unduh dan pasang Ollama {} (sekitar {} GB) dari halaman resmi Ollama di GitHub? Berkas diperiksa (sidik jari dan tanda tangan digital) sebelum dijalankan, dan Ollama dipasang di profil Windows Anda. Anda dapat menghentikan unduhan.</translation>
+    </string>
+    <string>
+      <source>Looking for the latest version of Ollama...</source>
+      <translation>Mencari versi terbaru Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama...</source>
+      <translation>Mengunduh Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama... {}%</source>
+      <translation>Mengunduh Ollama... {}%</translation>
+    </string>
+    <string>
+      <source>Installing Ollama (it can take a few minutes)...</source>
+      <translation>Memasang Ollama (bisa memakan waktu beberapa menit)...</translation>
+    </string>
+    <string>
+      <source>Waiting for Ollama to start...</source>
+      <translation>Menunggu Ollama mulai...</translation>
+    </string>
+    <string>
+      <source>Ollama is installed, but it did not start yet. Press "Start Ollama".</source>
+      <translation>Ollama sudah terpasang, tetapi belum berjalan. Tekan "Jalankan Ollama".</translation>
+    </string>
+    <string>
+      <source>Ollama was not installed: {}</source>
+      <translation>Ollama tidak terpasang: {}</translation>
+    </string>
+    <string>
+      <source>Looking for updates...</source>
+      <translation>Mencari pembaruan...</translation>
+    </string>
+    <string>
+      <source>Ollama {} is installed; version {} is available.</source>
+      <translation>Ollama {} terpasang; versi {} tersedia.</translation>
+    </string>
+    <string>
+      <source>Ollama {}: up to date.</source>
+      <translation>Ollama {}: sudah terbaru.</translation>
+    </string>
+    <string>
+      <source>Could not check the Ollama version.</source>
+      <translation>Tidak dapat memeriksa versi Ollama.</translation>
+    </string>
+    <string>
+      <source>Models up to date: {}</source>
+      <translation>Model yang sudah terbaru: {}</translation>
+    </string>
+    <string>
+      <source>Models with an update: {}</source>
+      <translation>Model yang memiliki pembaruan: {}</translation>
+    </string>
+    <string>
+      <source>Could not check: {}</source>
+      <translation>Tidak dapat memeriksa: {}</translation>
+    </string>
+    <string>
+      <source>No models installed yet.</source>
+      <translation>Belum ada model yang terpasang.</translation>
+    </string>
+    <string>
+      <source>Update the models "{}"? Ollama downloads only the parts that changed.</source>
+      <translation>Perbarui model "{}"? Ollama hanya mengunduh bagian yang berubah.</translation>
+    </string>
+    <string>
+      <source>Ollama (local and free)</source>
+      <translation>Ollama (lokal dan gratis)</translation>
+    </string>
+    <string>
+      <source>Start Ollama</source>
+      <translation>Jalankan Ollama</translation>
+    </string>
+    <string>
+      <source>Model for your computer</source>
+      <translation>Model untuk komputer Anda</translation>
+    </string>
+    <string>
+      <source>Download the model</source>
+      <translation>Unduh model</translation>
+    </string>
+    <string>
+      <source>Use this model</source>
+      <translation>Gunakan model ini</translation>
+    </string>
+    <string>
+      <source>Check again</source>
+      <translation>Periksa lagi</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Hentikan</translation>
+    </string>
+    <string>
+      <source>Looking for Ollama...</source>
+      <translation>Mencari Ollama...</translation>
+    </string>
+    <string>
+      <source>Video card: {} ({} GB of video memory)</source>
+      <translation>Kartu grafis: {} ({} GB memori video)</translation>
+    </string>
+    <string>
+      <source>Video card: {} (memory not detected)</source>
+      <translation>Kartu grafis: {} (memori tidak terdeteksi)</translation>
+    </string>
+    <string>
+      <source>No video card detected: only the lightest models will run, and slowly.</source>
+      <translation>Tidak ada kartu grafis yang terdeteksi: hanya model paling ringan yang dapat berjalan, dan lambat.</translation>
+    </string>
+    <string>
+      <source>Ollama is running. Models already on this computer: {}</source>
+      <translation>Ollama sedang berjalan. Model yang sudah ada di komputer ini: {}</translation>
+    </string>
+    <string>
+      <source>Ollama is installed but not running.</source>
+      <translation>Ollama sudah terpasang tetapi tidak berjalan.</translation>
+    </string>
+    <string>
+      <source>recommended for you</source>
+      <translation>disarankan untuk Anda</translation>
+    </string>
+    <string>
+      <source>too big for your video card</source>
+      <translation>terlalu besar untuk kartu grafis Anda</translation>
+    </string>
+    <string>
+      <source>installed</source>
+      <translation>terpasang</translation>
+    </string>
+    <string>
+      <source>Starting Ollama...</source>
+      <translation>Menjalankan Ollama...</translation>
+    </string>
+    <string>
+      <source>Download "{}" (about {} GB) from the Ollama website? It needs free disk space and some minutes. You can stop it at any time.</source>
+      <translation>Unduh "{}" (sekitar {} GB) dari situs Ollama? Diperlukan ruang kosong di disk dan beberapa menit. Anda dapat menghentikannya kapan saja.</translation>
+    </string>
+    <string>
+      <source>Starting the download...</source>
+      <translation>Memulai unduhan...</translation>
+    </string>
+    <string>
+      <source>Model downloaded. Press "Use this model".</source>
+      <translation>Model telah diunduh. Tekan "Gunakan model ini".</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Menghentikan...</translation>
+    </string>
+    <string>
+      <source>Ollama will be used with the model "{}".</source>
+      <translation>Ollama akan digunakan dengan model "{}".</translation>
+    </string>
+    <string>
+      <source>Follow Windows</source>
+      <translation>Ikuti Windows</translation>
+    </string>
+    <string>
+      <source>Plumbob (light, green)</source>
+      <translation>Plumbob (terang, hijau)</translation>
+    </string>
+    <string>
+      <source>Midnight (dark, blue)</source>
+      <translation>Tengah malam (gelap, biru)</translation>
+    </string>
+    <string>
+      <source>Warm paper (light, beige)</source>
+      <translation>Kertas hangat (terang, krem)</translation>
+    </string>
+    <string>
+      <source>High contrast (black and yellow)</source>
+      <translation>Kontras tinggi (hitam dan kuning)</translation>
+    </string>
+    <string>
+      <source>Proxy for translation</source>
+      <translation>Proksi untuk terjemahan</translation>
+    </string>
+    <string>
+      <source>Automatic (system proxy)</source>
+      <translation>Otomatis (proksi sistem)</translation>
+    </string>
+    <string>
+      <source>None (direct connection)</source>
+      <translation>Tidak ada (koneksi langsung)</translation>
+    </string>
+    <string>
+      <source>Manual</source>
+      <translation>Manual</translation>
+    </string>
+    <string>
+      <source>AI engines</source>
+      <translation>Mesin AI</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible service (DeepSeek, OpenRouter, Ollama, LM Studio)</source>
+      <translation>Layanan yang kompatibel dengan OpenAI (DeepSeek, OpenRouter, Ollama, LM Studio)</translation>
+    </string>
+    <string>
+      <source>Service</source>
+      <translation>Layanan</translation>
+    </string>
+    <string>
+      <source>Address</source>
+      <translation>Alamat</translation>
+    </string>
+    <string>
+      <source>Model</source>
+      <translation>Model</translation>
+    </string>
+    <string>
+      <source>API key</source>
+      <translation>Kunci API</translation>
+    </string>
+    <string>
+      <source>For local services (Ollama, LM Studio) the key can stay empty.</source>
+      <translation>Untuk layanan lokal (Ollama, LM Studio), kunci boleh dikosongkan.</translation>
+    </string>
+    <string>
+      <source>Claude (Anthropic)</source>
+      <translation>Claude (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Spending and fallback</source>
+      <translation>Biaya dan mesin cadangan</translation>
+    </string>
+    <string>
+      <source>Spending limit per translation</source>
+      <translation>Batas biaya per terjemahan</translation>
+    </string>
+    <string>
+      <source>No limit</source>
+      <translation>Tanpa batas</translation>
+    </string>
+    <string>
+      <source>Fallback engine</source>
+      <translation>Mesin cadangan</translation>
+    </string>
+    <string>
+      <source>None</source>
+      <translation>Tidak ada</translation>
+    </string>
+    <string>
+      <source>Remove key</source>
+      <translation>Hapus kunci</translation>
+    </string>
+    <string>
+      <source>Type the key and press Enter to save it</source>
+      <translation>Ketik kunci lalu tekan Enter untuk menyimpannya</translation>
+    </string>
+    <string>
+      <source>Key saved in the Windows Credential Manager</source>
+      <translation>Kunci disimpan di Pengelola Kredensial Windows</translation>
+    </string>
+    <string>
+      <source>No key saved</source>
+      <translation>Tidak ada kunci yang disimpan</translation>
+    </string>
+    <string>
+      <source>by {}</source>
+      <translation>oleh {}</translation>
+    </string>
+    <string>
+      <source>Ignore the translation already inside the file</source>
+      <translation>Abaikan terjemahan yang sudah ada di dalam berkas</translation>
+    </string>
+    <string>
+      <source>Applies the next time you open a file: the strings start from the original text, as if the mod had no translation in the destination language.</source>
+      <translation>Berlaku saat Anda membuka berkas berikutnya: string dimulai dari teks asli, seolah-olah mod tidak memiliki terjemahan dalam bahasa tujuan.</translation>
+    </string>
+    <string>
+      <source>Update the pack list from the game</source>
+      <translation>Perbarui daftar paket dari permainan</translation>
+    </string>
+    <string>
+      <source>Set the game path first.</source>
+      <translation>Atur dulu jalur permainan.</translation>
+    </string>
+    <string>
+      <source>Cannot update the pack list: {}</source>
+      <translation>Tidak dapat memperbarui daftar paket: {}</translation>
+    </string>
+    <string>
+      <source>Packs added to the list: {}</source>
+      <translation>Paket yang ditambahkan ke daftar: {}</translation>
+    </string>
+    <string>
+      <source>The list is already up to date: every installed pack is in it.</source>
+      <translation>Daftar sudah terbaru: semua paket yang terpasang ada di dalamnya.</translation>
+    </string>
+    <string>
+      <source>Not added (name not found): {}</source>
+      <translation>Tidak ditambahkan (nama tidak ditemukan): {}</translation>
+    </string>
+    <string>
+      <source>Validate automatic translations right away</source>
+      <translation>Langsung validasi terjemahan otomatis</translation>
+    </string>
+    <string>
+      <source>On: the rows translated by the engines are marked as validated, as in the original program. Off: they stay marked as translated, to be checked. Rows with problems always stay to be reviewed.</source>
+      <translation>Aktif: baris yang diterjemahkan mesin ditandai sudah divalidasi, seperti pada program asli. Nonaktif: tetap ditandai sudah diterjemahkan, untuk diperiksa. Baris yang bermasalah selalu tetap perlu ditinjau.</translation>
+    </string>
+    <string>
+      <source>Missing {}</source>
+      <translation>{} tidak ada</translation>
+    </string>
+    <string>
+      <source>The game only has the texts of: {found}. Missing: {missing}. To build the dictionaries both languages are needed: install the missing language in the game (see the guide) or choose languages that are installed.</source>
+      <translation>Permainan hanya memiliki teks dalam: {found}. Yang tidak ada: {missing}. Untuk membangun kamus diperlukan kedua bahasa: pasang bahasa yang kurang di permainan (lihat panduan) atau pilih bahasa yang terpasang.</translation>
+    </string>
+    <string>
+      <source>No game packs were found: check the game path.</source>
+      <translation>Tidak ada paket permainan yang ditemukan: periksa jalur permainan.</translation>
+    </string>
+    <string>
+      <source>Translate the interface...</source>
+      <translation>Terjemahkan antarmuka...</translation>
+    </string>
+    <string>
+      <source>Check for updates when the program starts</source>
+      <translation>Periksa pembaruan saat program dimulai</translation>
+    </string>
+    <string>
+      <source>Startup screen that scans the mods folder</source>
+      <translation>Layar awal yang memindai folder mod</translation>
+    </string>
+    <string>
+      <source>Open my rules</source>
+      <translation>Buka aturan saya</translation>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation>Buat aturan saya</translation>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation>Aturan Anda terbaca dengan benar.</translation>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation>Anda tidak memiliki aturan sendiri: aturan bawaan untuk bahasa Anda digunakan.</translation>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation>Setiap bahasa permainan sudah memiliki aturan bawaan (nada, huruf besar, kata majemuk). Aturan Anda ditambahkan dan diutamakan.</translation>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation>Periksa aturan</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Aturan terjemahan</translation>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation>Tambahkan gambar...</translation>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation>Gambar ini tidak dapat dibaca: pilih yang lain.</translation>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation>Gambar</translation>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation>Kamar Lingo</translation>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation>Aturan yang saya tambahkan...</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -524,6 +1150,14 @@ Kesalahan:
     <string>
       <source>OK</source>
       <translation>OK</translation>
+    </string>
+    <string>
+      <source>Replaced in {} strings.</source>
+      <translation>Diganti di {} string.</translation>
+    </string>
+    <string>
+      <source>Nothing found: no translation contains the searched text.</source>
+      <translation>Tidak ditemukan: tidak ada terjemahan yang berisi teks yang dicari.</translation>
     </string>
   </context>
   <context name="System">
@@ -649,6 +1283,10 @@ Kesalahan:
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation>Baris yang teks aslinya berubah dari kamus Anda, atau yang terjemahan impornya berbeda dari milik Anda</translation>
     </string>
+    <string>
+      <source>To validate</source>
+      <translation>Perlu divalidasi</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -732,6 +1370,42 @@ Kesalahan:
     <string>
       <source>Stop translate</source>
       <translation>Hentikan terjemahan</translation>
+    </string>
+    <string>
+      <source>Translate from scratch (do not use the dictionaries)</source>
+      <translation>Terjemahkan dari awal (tanpa kamus)</translation>
+    </string>
+    <string>
+      <source>The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.</source>
+      <translation>Mesin menerjemahkan semua string yang dipilih tanpa memperhatikan yang sudah diketahui kamus. Kamus tidak diubah.</translation>
+    </string>
+    <string>
+      <source>Translating from scratch: the dictionaries are not used.</source>
+      <translation>Menerjemahkan dari awal: kamus tidak digunakan.</translation>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation>{} dari {} baris - {}</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation>Menunggu jawaban pertama ({}). Model sedang dimuat ke memori: pertama kali bisa memakan waktu beberapa menit.</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation>Menunggu jawaban pertama ({})...</translation>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation>Terjemahan dihentikan: baris yang sudah selesai tetap disimpan.</translation>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation>Selesai: {} diterjemahkan, {} perlu ditinjau, {} tidak diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Menghentikan...</translation>
     </string>
   </context>
   <context name="TextEditor">
@@ -944,6 +1618,1910 @@ Kesalahan:
     <string>
       <source>The news file was not found: {}</source>
       <translation>Berkas berita tidak ditemukan: {}</translation>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation>Teks yang lebih baru: diterjemahkan dengan AI</translation>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation>Belum diperiksa oleh penutur asli: koreksi sangat diterima</translation>
+    </string>
+  </context>
+  <context name="TableView">
+    <string>
+      <source>Translated</source>
+      <translation>Diterjemahkan</translation>
+    </string>
+    <string>
+      <source>To translate</source>
+      <translation>Perlu diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Sebagian</translation>
+    </string>
+    <string>
+      <source>Validated</source>
+      <translation>Divalidasi</translation>
+    </string>
+    <string>
+      <source>Replaced</source>
+      <translation>Diganti</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>Perlu divalidasi</translation>
+    </string>
+  </context>
+  <context name="FocusView">
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>Different original</source>
+      <translation>Asli yang berbeda</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Terjemahan</translation>
+    </string>
+    <string>
+      <source>Comment...</source>
+      <translation>Komentar...</translation>
+    </string>
+    <string>
+      <source>Loading...</source>
+      <translation>Memuat...</translation>
+    </string>
+    <string>
+      <source>Previous</source>
+      <translation>Sebelumnya</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Lewati</translation>
+    </string>
+    <string>
+      <source>Propose</source>
+      <translation>Usulkan</translation>
+    </string>
+    <string>
+      <source>Ask the translation engine for a proposal</source>
+      <translation>Minta usulan dari mesin terjemahan</translation>
+    </string>
+    <string>
+      <source>Full editor...</source>
+      <translation>Editor lengkap...</translation>
+    </string>
+    <string>
+      <source>Validate and next</source>
+      <translation>Validasi dan lanjut</translation>
+    </string>
+    <string>
+      <source>Select a row to translate it.</source>
+      <translation>Pilih sebuah baris untuk menerjemahkannya.</translation>
+    </string>
+    <string>
+      <source>{} rows selected.</source>
+      <translation>{} baris dipilih.</translation>
+    </string>
+    <string>
+      <source>End of the list.</source>
+      <translation>Akhir daftar.</translation>
+    </string>
+  </context>
+  <context name="GlossaryDialog">
+    <string>
+      <source>Search...</source>
+      <translation>Cari...</translation>
+    </string>
+    <string>
+      <source>Source</source>
+      <translation>Sumber</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Simpan</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Glosarium</translation>
+    </string>
+    <string>
+      <source>Terms translated always in the same way. Your own entries win over the grey ones from regole_it.yaml. Capitalization: "follows" adapts to the text, "exact" keeps it as written.</source>
+      <translation>Istilah yang selalu diterjemahkan dengan cara yang sama. Entri Anda diutamakan daripada entri abu-abu dari regole_it.yaml. Huruf besar: "mengikuti" menyesuaikan dengan teks, "persis" mempertahankannya seperti yang ditulis.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Inggris</translation>
+    </string>
+    <string>
+      <source>Italian</source>
+      <translation>Italia</translation>
+    </string>
+    <string>
+      <source>Capitalization</source>
+      <translation>Huruf besar</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Catatan</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Tambah</translation>
+    </string>
+    <string>
+      <source>Remove</source>
+      <translation>Hapus</translation>
+    </string>
+    <string>
+      <source>follows</source>
+      <translation>mengikuti</translation>
+    </string>
+    <string>
+      <source>exact</source>
+      <translation>persis</translation>
+    </string>
+    <string>
+      <source>rules</source>
+      <translation>aturan</translation>
+    </string>
+    <string>
+      <source>yours</source>
+      <translation>milik Anda</translation>
+    </string>
+    <string>
+      <source>Every entry needs both the English and the Italian term.</source>
+      <translation>Setiap entri memerlukan istilah Inggris dan istilah Italia.</translation>
+    </string>
+    <string>
+      <source>The term "{}" appears twice.</source>
+      <translation>Istilah "{}" muncul dua kali.</translation>
+    </string>
+    <string>
+      <source>Cannot save the glossary: {}</source>
+      <translation>Tidak dapat menyimpan glosarium: {}</translation>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
+      <translation>Perbaiki berkas secara manual sebelum menyimpan dari sini, agar entri Anda tidak hilang: {}</translation>
+    </string>
+  </context>
+  <context name="ConsistencyDialog">
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Terjemahan</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>Kamus</translation>
+    </string>
+    <string>
+      <source>Search</source>
+      <translation>Cari</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies</source>
+      <translation>Ketidakkonsistenan kamus</translation>
+    </string>
+    <string>
+      <source>Texts that your dictionaries translate in different ways. Pick the translation to keep: the dictionaries are not modified, your choice is stored and used from now on.</source>
+      <translation>Teks yang diterjemahkan kamus Anda dengan cara berbeda. Pilih terjemahan yang ingin dipertahankan: kamus tidak diubah, pilihan Anda disimpan dan dipakai mulai sekarang.</translation>
+    </string>
+    <string>
+      <source>Variants</source>
+      <translation>Varian</translation>
+    </string>
+    <string>
+      <source>Uses</source>
+      <translation>Pemakaian</translation>
+    </string>
+    <string>
+      <source>Chosen</source>
+      <translation>Dipilih</translation>
+    </string>
+    <string>
+      <source>Names</source>
+      <translation>Nama</translation>
+    </string>
+    <string>
+      <source>Use the selected translation</source>
+      <translation>Gunakan terjemahan yang dipilih</translation>
+    </string>
+    <string>
+      <source>Choose the most used for all</source>
+      <translation>Pilih yang paling sering dipakai untuk semua</translation>
+    </string>
+    <string>
+      <source>Apply to the open file</source>
+      <translation>Terapkan ke berkas yang terbuka</translation>
+    </string>
+    <string>
+      <source>Save choices</source>
+      <translation>Simpan pilihan</translation>
+    </string>
+    <string>
+      <source>Press "Search" to analyse the dictionaries.</source>
+      <translation>Tekan "Cari" untuk menganalisis kamus.</translation>
+    </string>
+    <string>
+      <source>Reading the dictionaries...</source>
+      <translation>Membaca kamus...</translation>
+    </string>
+    <string>
+      <source>{} texts with more than one translation.</source>
+      <translation>{} teks dengan lebih dari satu terjemahan.</translation>
+    </string>
+    <string>
+      <source>For all {} texts without a choice, keep the translation used by most dictionaries?</source>
+      <translation>Untuk semua {} teks tanpa pilihan, pertahankan terjemahan yang dipakai sebagian besar kamus?</translation>
+    </string>
+    <string>
+      <source>Rows updated in the open file: {}</source>
+      <translation>Baris yang diperbarui di berkas yang terbuka: {}</translation>
+    </string>
+    <string>
+      <source>Cannot save the choices: {}</source>
+      <translation>Tidak dapat menyimpan pilihan: {}</translation>
+    </string>
+  </context>
+  <context name="ReviewDialog">
+    <string>
+      <source>Selection only</source>
+      <translation>Hanya pilihan</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>AI review</source>
+      <translation>Tinjauan AI</translation>
+    </string>
+    <string>
+      <source>An AI engine rereads the translations and proposes fixes. Nothing changes until you tick the proposals you agree with and press "Apply selected".</source>
+      <translation>Mesin AI membaca ulang terjemahan dan mengusulkan perbaikan. Tidak ada yang berubah sampai Anda mencentang usulan yang Anda setujui dan menekan "Terapkan yang dipilih".</translation>
+    </string>
+    <string>
+      <source>Review:</source>
+      <translation>Tinjau:</translation>
+    </string>
+    <string>
+      <source>Rows with problems (Check translations)</source>
+      <translation>Baris bermasalah (Periksa terjemahan)</translation>
+    </string>
+    <string>
+      <source>Automatic and partial translations (not validated)</source>
+      <translation>Terjemahan otomatis dan sebagian (belum divalidasi)</translation>
+    </string>
+    <string>
+      <source>All translated rows, even validated</source>
+      <translation>Semua baris yang diterjemahkan, termasuk yang sudah divalidasi</translation>
+    </string>
+    <string>
+      <source>Engine:</source>
+      <translation>Mesin:</translation>
+    </string>
+    <string>
+      <source>Start review</source>
+      <translation>Mulai tinjauan</translation>
+    </string>
+    <string>
+      <source>Select all</source>
+      <translation>Pilih semua</translation>
+    </string>
+    <string>
+      <source>Deselect all</source>
+      <translation>Batalkan semua pilihan</translation>
+    </string>
+    <string>
+      <source>Apply selected</source>
+      <translation>Terapkan yang dipilih</translation>
+    </string>
+    <string>
+      <source>Current</source>
+      <translation>Saat ini</translation>
+    </string>
+    <string>
+      <source>Proposed</source>
+      <translation>Usulan</translation>
+    </string>
+    <string>
+      <source>Reason</source>
+      <translation>Alasan</translation>
+    </string>
+    <string>
+      <source>Choose what to review and press "Start review".</source>
+      <translation>Pilih yang ingin ditinjau lalu tekan "Mulai tinjauan".</translation>
+    </string>
+    <string>
+      <source>The selected engine is not ready: set it up in Options, "AI engines" tab.</source>
+      <translation>Mesin yang dipilih belum siap: atur di Opsi, tab "Mesin AI".</translation>
+    </string>
+    <string>
+      <source>There are no rows to review with this choice.</source>
+      <translation>Tidak ada baris untuk ditinjau dengan pilihan ini.</translation>
+    </string>
+    <string>
+      <source>Reviewing...</source>
+      <translation>Meninjau...</translation>
+    </string>
+    <string>
+      <source>Reviewing... {} of {}</source>
+      <translation>Meninjau... {} dari {}</translation>
+    </string>
+    <string>
+      <source>Review finished: {} proposals, {} rows already fine, {} not reviewed.</source>
+      <translation>Tinjauan selesai: {} usulan, {} baris sudah baik, {} tidak ditinjau.</translation>
+    </string>
+    <string>
+      <source>{} rejected by the service.</source>
+      <translation>{} ditolak oleh layanan.</translation>
+    </string>
+    <string>
+      <source>Rows updated: {}</source>
+      <translation>Baris yang diperbarui: {}</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Hentikan</translation>
+    </string>
+  </context>
+  <context name="GuideDialog">
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>User guide</source>
+      <translation>Panduan pengguna</translation>
+    </string>
+    <string>
+      <source>The guide file was not found: {}</source>
+      <translation>Berkas panduan tidak ditemukan: {}</translation>
+    </string>
+  </context>
+  <context name="AboutDialog">
+    <string>
+      <source>About Qt...</source>
+      <translation>Tentang Qt...</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>OK</translation>
+    </string>
+    <string>
+      <source>About</source>
+      <translation>Tentang</translation>
+    </string>
+    <string>
+      <source>Translator for The Sims 4 mods and packages.</source>
+      <translation>Penerjemah untuk mod dan package The Sims 4.</translation>
+    </string>
+    <string>
+      <source>Fork of the project by voky1, released under the MIT license (see the LICENSE file).</source>
+      <translation>Turunan dari proyek voky1, dirilis dengan lisensi MIT (lihat berkas LICENSE).</translation>
+    </string>
+    <string>
+      <source>The original idea comes from xTranslator. Fonts: Roboto and JetBrains Mono.</source>
+      <translation>Ide aslinya berasal dari xTranslator. Fon: Roboto dan JetBrains Mono.</translation>
+    </string>
+    <string>
+      <source>Added in this version: AI engines, translation memory, rules and glossary, quality checks, AI review.</source>
+      <translation>Ditambahkan di versi ini: mesin AI, memori terjemahan, aturan dan glosarium, pemeriksaan kualitas, tinjauan AI.</translation>
+    </string>
+    <string>
+      <source>The Sims is a trademark of Electronic Arts. This program is not affiliated with or endorsed by EA.</source>
+      <translation>The Sims adalah merek dagang Electronic Arts. Program ini tidak berafiliasi dengan EA dan tidak didukung oleh EA.</translation>
+    </string>
+    <string>
+      <source>Created by Rahl81, with the help of Claude Code (Anthropic).</source>
+      <translation>Dibuat oleh Rahl81, dengan bantuan Claude Code (Anthropic).</translation>
+    </string>
+  </context>
+  <context name="ScanDialog">
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>File</source>
+      <translation>Berkas</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Not translated</source>
+      <translation>Belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Scan the mods folder</source>
+      <translation>Pindai folder mod</translation>
+    </string>
+    <string>
+      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Memeriksa setiap berkas .package di folder dan menunjukkan mana yang memiliki teks untuk diterjemahkan, diselesaikan, atau diperbarui. Tidak ada yang diubah di berkas Anda. "Sudah diterjemahkan" adalah perkiraan: kalimat yang ditulis sama dalam kedua bahasa dihitung belum diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Mods folder:</source>
+      <translation>Folder mod:</translation>
+    </string>
+    <string>
+      <source>Browse...</source>
+      <translation>Telusuri...</translation>
+    </string>
+    <string>
+      <source>Include subfolders</source>
+      <translation>Sertakan subfolder</translation>
+    </string>
+    <string>
+      <source>Also show completed files</source>
+      <translation>Tampilkan juga berkas yang sudah selesai</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Pindai</translation>
+    </string>
+    <string>
+      <source>Open selected files</source>
+      <translation>Buka berkas yang dipilih</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Status</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>String</translation>
+    </string>
+    <string>
+      <source>To do</source>
+      <translation>Tersisa</translation>
+    </string>
+    <string>
+      <source>Done %</source>
+      <translation>Selesai %</translation>
+    </string>
+    <string>
+      <source>Incomplete</source>
+      <translation>Belum lengkap</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Perlu diperbarui</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Lengkap</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Tanpa teks</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Tidak terbaca</translation>
+    </string>
+    <string>
+      <source>The folder does not exist.</source>
+      <translation>Folder tidak ada.</translation>
+    </string>
+    <string>
+      <source>{} files scanned, {} to look at.</source>
+      <translation>{} berkas dipindai, {} perlu dilihat.</translation>
+    </string>
+    <string>
+      <source>(Stopped before the end.)</source>
+      <translation>(Dihentikan sebelum selesai.)</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} berkas tidak dapat dibaca.</translation>
+    </string>
+    <string>
+      <source>Only files with at least this many lines to do:</source>
+      <translation>Hanya berkas dengan sisa baris minimal sebanyak ini:</translation>
+    </string>
+    <string>
+      <source>{} have no text.</source>
+      <translation>{} tidak memiliki teks.</translation>
+    </string>
+    <string>
+      <source>Also show translated files (green)</source>
+      <translation>Tampilkan juga berkas yang sudah diterjemahkan (hijau)</translation>
+    </string>
+    <string>
+      <source>Other name parts to treat as translation files (comma separated):</source>
+      <translation>Bagian nama lain yang menandakan berkas terjemahan (dipisahkan koma):</translation>
+    </string>
+    <string>
+      <source>Files whose name contains the destination language (for example _ITA_IT) are always treated as translation files.</source>
+      <translation>Berkas yang namanya berisi bahasa tujuan (misalnya _ITA_IT) selalu dianggap berkas terjemahan.</translation>
+    </string>
+    <string>
+      <source>Marked as translated</source>
+      <translation>Ditandai sudah diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Mark as translated</source>
+      <translation>Tandai sudah diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Remove the mark</source>
+      <translation>Hapus tanda</translation>
+    </string>
+    <string>
+      <source>The selected files are left out of the scans until they change.</source>
+      <translation>Berkas yang dipilih tidak disertakan dalam pemindaian sampai berubah.</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Buka lokasi berkas</translation>
+    </string>
+    <string>
+      <source>Opens the folder that contains the file.</source>
+      <translation>Membuka folder yang berisi berkas itu.</translation>
+    </string>
+    <string>
+      <source>Rename...</source>
+      <translation>Ganti nama...</translation>
+    </string>
+    <string>
+      <source>Rename file</source>
+      <translation>Ganti nama berkas</translation>
+    </string>
+    <string>
+      <source>New name (the extension .package is added if missing):</source>
+      <translation>Nama baru (ekstensi .package ditambahkan jika belum ada):</translation>
+    </string>
+    <string>
+      <source>The file could not be renamed. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Nama berkas tidak dapat diganti. Jika The Sims 4 terbuka, tutuplah lalu coba lagi.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Search in the list:</source>
+      <translation>Cari dalam daftar:</translation>
+    </string>
+    <string>
+      <source>Type one or more words: the list narrows as you type</source>
+      <translation>Ketik satu kata atau lebih: daftar menyempit saat Anda mengetik</translation>
+    </string>
+    <string>
+      <source>List from the last scan ({}): checking for changes...</source>
+      <translation>Daftar dari pemindaian terakhir ({}): memeriksa perubahan...</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Hentikan</translation>
+    </string>
+  </context>
+  <context name="Buttons">
+    <string>
+      <source>OK</source>
+      <translation>OK</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Simpan</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>Help</source>
+      <translation>Bantuan</translation>
+    </string>
+    <string>
+      <source>Yes</source>
+      <translation>Ya</translation>
+    </string>
+    <string>
+      <source>No</source>
+      <translation>Tidak</translation>
+    </string>
+    <string>
+      <source>Discard</source>
+      <translation>Buang</translation>
+    </string>
+    <string>
+      <source>Open</source>
+      <translation>Buka</translation>
+    </string>
+    <string>
+      <source>Apply</source>
+      <translation>Terapkan</translation>
+    </string>
+    <string>
+      <source>Retry</source>
+      <translation>Coba lagi</translation>
+    </string>
+    <string>
+      <source>Ignore</source>
+      <translation>Abaikan</translation>
+    </string>
+    <string>
+      <source>Abort</source>
+      <translation>Gugurkan</translation>
+    </string>
+    <string>
+      <source>Yes to All</source>
+      <translation>Ya untuk semua</translation>
+    </string>
+    <string>
+      <source>No to All</source>
+      <translation>Tidak untuk semua</translation>
+    </string>
+  </context>
+  <context name="TranslationEditor">
+    <string>
+      <source>Save</source>
+      <translation>Simpan</translation>
+    </string>
+    <string>
+      <source>Save as...</source>
+      <translation>Simpan sebagai...</translation>
+    </string>
+    <string>
+      <source>Search...</source>
+      <translation>Cari...</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Terjemahan</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>Interface translation editor</source>
+      <translation>Editor terjemahan antarmuka</translation>
+    </string>
+    <string>
+      <source>Code</source>
+      <translation>Kode</translation>
+    </string>
+    <string>
+      <source>Name</source>
+      <translation>Nama</translation>
+    </string>
+    <string>
+      <source>Authors</source>
+      <translation>Penulis</translation>
+    </string>
+    <string>
+      <source>Load current translation</source>
+      <translation>Muat terjemahan saat ini</translation>
+    </string>
+    <string>
+      <source>Open...</source>
+      <translation>Buka...</translation>
+    </string>
+    <string>
+      <source>New language...</source>
+      <translation>Bahasa baru...</translation>
+    </string>
+    <string>
+      <source>Send to the project...</source>
+      <translation>Kirim ke proyek...</translation>
+    </string>
+    <string>
+      <source>Only untranslated</source>
+      <translation>Hanya yang belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>{} of {} strings translated ({}%)</source>
+      <translation>{} dari {} string diterjemahkan ({}%)</translation>
+    </string>
+    <string>
+      <source>Context</source>
+      <translation>Konteks</translation>
+    </string>
+    <string>
+      <source>New language</source>
+      <translation>Bahasa baru</translation>
+    </string>
+    <string>
+      <source>Code like es_ES (language and country). Name like "Español (Spanish)".</source>
+      <translation>Kode seperti es_ES (bahasa dan negara). Nama seperti "Español (Spanish)".</translation>
+    </string>
+    <string>
+      <source>The code must look like es_ES: two or three lowercase letters, an underscore and two capital letters.</source>
+      <translation>Kode harus seperti es_ES: dua atau tiga huruf kecil, garis bawah, dan dua huruf besar.</translation>
+    </string>
+    <string>
+      <source>Fill in the language name first.</source>
+      <translation>Isi dulu nama bahasanya.</translation>
+    </string>
+    <string>
+      <source>This language already exists: it has been opened for you.</source>
+      <translation>Bahasa ini sudah ada: sudah dibuka untuk Anda.</translation>
+    </string>
+    <string>
+      <source>This file is not a translation of the program.</source>
+      <translation>Berkas ini bukan terjemahan program.</translation>
+    </string>
+    <string>
+      <source>Save the changes to the translation?</source>
+      <translation>Simpan perubahan terjemahan?</translation>
+    </string>
+    <string>
+      <source>Saved: {}. The new texts appear the next time you start the program.</source>
+      <translation>Tersimpan: {}. Teks baru muncul saat program dijalankan lagi.</translation>
+    </string>
+    <string>
+      <source>Nothing is translated yet.</source>
+      <translation>Belum ada yang diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Some rows (in red) lose or change the codes in curly brackets of the original, so they would break the text on screen. Send anyway?</source>
+      <translation>Beberapa baris (merah) kehilangan atau mengubah kode dalam kurung kurawal dari teks asli, sehingga teks di layar akan rusak. Tetap kirim?</translation>
+    </string>
+    <string>
+      <source>Send your translation to the project</source>
+      <translation>Kirim terjemahan Anda ke proyek</translation>
+    </string>
+    <string>
+      <source>The program sends nothing by itself. It will now save the file, copy a title to the clipboard, show the file in Explorer and open the project page on GitHub. There, drag the file into the page, paste the title as the description of the change and press the green button: GitHub proposes your translation to the project. You need a free GitHub account. Continue?</source>
+      <translation>Program tidak mengirim apa pun dengan sendirinya. Sekarang program akan menyimpan berkas, menyalin judul ke papan klip, menampilkan berkas di Explorer, dan membuka halaman proyek di GitHub. Di sana, seret berkas ke halaman, tempel judul sebagai deskripsi perubahan, lalu tekan tombol hijau: GitHub mengusulkan terjemahan Anda ke proyek. Anda memerlukan akun GitHub gratis. Lanjutkan?</translation>
+    </string>
+    <string>
+      <source>Title copied to the clipboard. Drop "{}" on the GitHub page.</source>
+      <translation>Judul disalin ke papan klip. Lepaskan "{}" di halaman GitHub.</translation>
+    </string>
+  </context>
+  <context name="Update">
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Check for updates...</source>
+      <translation>Periksa pembaruan...</translation>
+    </string>
+    <string>
+      <source>Updates</source>
+      <translation>Pembaruan</translation>
+    </string>
+    <string>
+      <source>You have the latest version ({}).</source>
+      <translation>Anda memiliki versi terbaru ({}).</translation>
+    </string>
+    <string>
+      <source>Version {} is out, but it has no download for this program yet. Open the releases page?</source>
+      <translation>Versi {} sudah keluar, tetapi belum ada unduhan untuk program ini. Buka halaman rilis?</translation>
+    </string>
+    <string>
+      <source>Could not check for updates now. Check the internet connection and try again later.</source>
+      <translation>Tidak dapat memeriksa pembaruan sekarang. Periksa koneksi internet dan coba lagi nanti.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). Download and install it now?
+
+Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Versi {} tersedia (Anda memiliki {}). Unduh dan pasang sekarang?
+
+Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
+      <translation>Versi {} tersedia (Anda memiliki {}). Salinan ini berjalan dari kode sumber, jadi tidak dapat memperbarui dirinya sendiri. Buka halaman unduhan?</translation>
+    </string>
+    <string>
+      <source>Downloading version {}...</source>
+      <translation>Mengunduh versi {}...</translation>
+    </string>
+    <string>
+      <source>Preparing the new version...</source>
+      <translation>Menyiapkan versi baru...</translation>
+    </string>
+    <string>
+      <source>The update could not be downloaded or did not pass the safety checks, so nothing was changed.
+
+{}</source>
+      <translation>Pembaruan tidak dapat diunduh atau tidak lolos pemeriksaan keamanan, jadi tidak ada yang diubah.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Version {} is ready. {} will close (asking to save, if needed), update and open again by itself. Continue?</source>
+      <translation>Versi {} siap. {} akan ditutup (menanyakan penyimpanan bila perlu), diperbarui, lalu terbuka lagi dengan sendirinya. Lanjutkan?</translation>
+    </string>
+    <string>
+      <source>The update could not be started. Nothing was changed.</source>
+      <translation>Pembaruan tidak dapat dimulai. Tidak ada yang diubah.</translation>
+    </string>
+    <string>
+      <source>Update</source>
+      <translation>Perbarui</translation>
+    </string>
+    <string>
+      <source>Version {} is available: click to update.</source>
+      <translation>Versi {} tersedia: klik untuk memperbarui.</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Dictionaries</source>
+      <translation>Kamus</translation>
+    </string>
+    <string>
+      <source>Import</source>
+      <translation>Impor</translation>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation>Ekspor</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Import data...</source>
+      <translation>Impor data...</translation>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation>Ekspor data...</translation>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation>Impor data</translation>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation>Ekspor data</translation>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation>Pilih dari mana data diambil: folder pemasangan lain (juga program asli) atau .zip yang dibuat dengan "Ekspor data".</translation>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation>Simpan data Anda dalam satu berkas .zip. Kunci API tidak pernah disertakan.</translation>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation>Folder...</translation>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation>Berkas zip...</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Aturan terjemahan</translation>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation>Terjemahan yang dipilih</translation>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation>Berkas yang ditandai sudah diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation>Pengaturan (menggantikan yang sekarang)</translation>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation>Jika ada duplikat, terjemahan yang diimpor diutamakan (jika tidak, milik Anda dipertahankan)</translation>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation>Tidak ada data untuk diimpor di sana.</translation>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation>Salinan pengaman data Anda dibuat lebih dulu. Impor sekarang?</translation>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation>Impor gagal: tidak ada yang diubah.</translation>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation>Ditambahkan: {}. Diganti: {}. Duplikat yang tetap memakai milik Anda: {}.</translation>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation>Berkas yang tidak dapat dibaca: {}</translation>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation>Tutup dan buka kembali program sekarang untuk memakai data yang diimpor.</translation>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation>Ekspor gagal.</translation>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation>{} berkas diekspor.</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Glosarium</translation>
+    </string>
+  </context>
+  <context name="Assistant">
+    <string>
+      <source>Merry Christmas! Shall we translate something under the tree?</source>
+      <translation>Selamat Natal! Mau menerjemahkan sesuatu di bawah pohon?</translation>
+    </string>
+    <string>
+      <source>Ask Lingo...</source>
+      <translation>Tanya Lingo...</translation>
+    </string>
+    <string>
+      <source>Type a question and press Enter...</source>
+      <translation>Ketik pertanyaan lalu tekan Enter...</translation>
+    </string>
+    <string>
+      <source>Let me think...</source>
+      <translation>Biar kupikirkan...</translation>
+    </string>
+    <string>
+      <source>I am still thinking about the last question!</source>
+      <translation>Aku masih memikirkan pertanyaan terakhir!</translation>
+    </string>
+    <string>
+      <source>To answer questions I need Ollama. You can install it in Options, tab "AI engines".</source>
+      <translation>Untuk menjawab pertanyaan aku butuh Ollama. Kamu bisa memasangnya di Opsi, tab "Mesin AI".</translation>
+    </string>
+    <string>
+      <source>Ollama has no model yet. You can download one in Options, tab "AI engines".</source>
+      <translation>Ollama belum punya model. Kamu bisa mengunduhnya di Opsi, tab "Mesin AI".</translation>
+    </string>
+    <string>
+      <source>Sorry, I could not answer. Try again in a moment.</source>
+      <translation>Maaf, aku tidak bisa menjawab. Coba lagi sebentar lagi.</translation>
+    </string>
+    <string>
+      <source>Open: {}</source>
+      <translation>Buka: {}</translation>
+    </string>
+    <string>
+      <source>Show assistant</source>
+      <translation>Tampilkan asisten</translation>
+    </string>
+    <string>
+      <source>Hello! I am {}, your translation helper. Click me and I will help; you can drag me wherever you like.</source>
+      <translation>Halo! Aku {}, pembantu terjemahanmu. Klik aku dan aku akan membantu; kamu bisa menyeretku ke mana saja.</translation>
+    </string>
+    <string>
+      <source>Good morning! Shall we translate something?</source>
+      <translation>Selamat pagi! Mau menerjemahkan sesuatu?</translation>
+    </string>
+    <string>
+      <source>Good afternoon! Shall we translate something?</source>
+      <translation>Selamat siang! Mau menerjemahkan sesuatu?</translation>
+    </string>
+    <string>
+      <source>Good evening! Shall we translate something?</source>
+      <translation>Selamat malam! Mau menerjemahkan sesuatu?</translation>
+    </string>
+    <string>
+      <source>Tip: press F6 for the focus view, one string at a time.</source>
+      <translation>Tips: tekan F6 untuk tampilan fokus, satu string setiap kali.</translation>
+    </string>
+    <string>
+      <source>Tip: "Scan mods" tells you which of your mods still need a translation.</source>
+      <translation>Tips: "Pindai folder mod" memberi tahu mod mana yang masih perlu diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Tip: the dictionaries translate for free the strings you already translated before.</source>
+      <translation>Tips: kamus menerjemahkan secara gratis string yang sudah pernah kamu terjemahkan.</translation>
+    </string>
+    <string>
+      <source>Tip: after translating, "Check translations" fixes the gender tags and spots problems.</source>
+      <translation>Tips: setelah menerjemahkan, "Periksa terjemahan" memperbaiki tag gender dan menemukan masalah.</translation>
+    </string>
+    <string>
+      <source>Tip: save often, so nothing gets lost!</source>
+      <translation>Tips: sering-seringlah menyimpan, supaya tidak ada yang hilang!</translation>
+    </string>
+    <string>
+      <source>Tip: you can drag a .package file onto the window to open it.</source>
+      <translation>Tips: kamu bisa menyeret berkas .package ke jendela untuk membukanya.</translation>
+    </string>
+    <string>
+      <source>Tip: in Options, tab "AI engines", you can set up Ollama: free, on your own computer.</source>
+      <translation>Tips: di Opsi, tab "Mesin AI", kamu bisa menyiapkan Ollama: gratis, di komputermu sendiri.</translation>
+    </string>
+    <string>
+      <source>Tip: right-click a string to see more actions.</source>
+      <translation>Tips: klik kanan sebuah string untuk melihat tindakan lain.</translation>
+    </string>
+    <string>
+      <source>Saved! Good work.</source>
+      <translation>Tersimpan! Kerja bagus.</translation>
+    </string>
+    <string>
+      <source>Saved. Nothing is lost!</source>
+      <translation>Tersimpan. Tidak ada yang hilang!</translation>
+    </string>
+    <string>
+      <source>All safe on disk.</source>
+      <translation>Semua aman di disk.</translation>
+    </string>
+    <string>
+      <source>Nothing open yet. Press "Load file" or drag a .package here!</source>
+      <translation>Belum ada yang terbuka. Tekan "Muat berkas" atau seret sebuah .package ke sini!</translation>
+    </string>
+    <string>
+      <source>Great, I opened {} strings. Where shall we start?</source>
+      <translation>Bagus, aku membuka {} string. Mulai dari mana?</translation>
+    </string>
+    <string>
+      <source>Here I am again!</source>
+      <translation>Aku kembali!</translation>
+    </string>
+    <string>
+      <source>I will be in the View menu if you need me!</source>
+      <translation>Aku ada di menu Tampilan kalau kamu membutuhkanku!</translation>
+    </string>
+    <string>
+      <source>Give me a tip</source>
+      <translation>Beri aku tips</translation>
+    </string>
+    <string>
+      <source>Stay still</source>
+      <translation>Diam di tempat</translation>
+    </string>
+    <string>
+      <source>Do not talk on your own</source>
+      <translation>Jangan bicara sendiri</translation>
+    </string>
+    <string>
+      <source>Hide</source>
+      <translation>Sembunyikan</translation>
+    </string>
+    <string>
+      <source>Here we go!</source>
+      <translation>Ayo mulai!</translation>
+    </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation>Biarkan aku berjalan-jalan di jendela</translation>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation>Pemberitahuan privasi</translation>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation>Terakhir diperbarui: 23 Desember 2026.</translation>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation>Singkatnya</translation>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation>Pembuat Lingo (Rahl81) tidak mengumpulkan, menerima, atau menyimpan data apa pun melalui program ini. Tidak ada akun, iklan, statistik, atau pelacakan. Beberapa fungsi memerlukan internet: daftarnya ada di bawah.</translation>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation>Yang tetap di komputer Anda</translation>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation>Pengaturan, kamus, memori terjemahan, glosarium, aturan, dan log adalah berkas di komputer Anda. Kunci API dan kata sandi proksi disimpan di Pengelola Kredensial Windows. Log dapat berisi jalur berkas, yang mungkin memuat nama pengguna Windows Anda: log tidak pernah dikirim otomatis.</translation>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation>Kapan data keluar dari komputer Anda</translation>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation>Terjemahan daring (Google, MyMemory, DeepL, atau layanan AI daring yang Anda siapkan): teks yang akan diterjemahkan dikirim ke layanan itu, dengan kunci API Anda bila diperlukan. Layanan AI juga menerima aturan terjemahan dan istilah glosarium Anda. Jangan menerjemahkan teks yang berisi data pribadi.</translation>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation>Pembaruan: saat dimulai, paling banyak sekali sehari, program menanyakan ke GitHub apakah ada versi baru. Anda dapat mematikannya di Opsi. Versi baru hanya diunduh jika Anda setuju.</translation>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation>Ollama: terjemahan berjalan di komputer Anda. Memeriksa pembaruan Ollama, memasangnya, atau mengunduh model akan menghubungi GitHub dan ollama.com, hanya saat Anda memintanya.</translation>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Tautan (Ko-fi, GitHub, Ollama) dan "Kirim ke proyek" membuka peramban Anda. Apa yang Anda unggah atau tulis di sana terserah Anda, dan di GitHub bersifat publik.</translation>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation>Layanan ini menerima alamat IP dan data teknis Anda, seperti situs web mana pun, dan mengelolanya menurut kebijakan privasi masing-masing. Beberapa berada di luar Uni Eropa (misalnya DeepSeek berada di Tiongkok).</translation>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation>Donasi</translation>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation>Donasi bersifat sukarela dan dilakukan di Ko-fi, di luar program. Ko-fi dan layanan pembayaran dapat menampilkan nama, alamat email, dan pesan Anda kepada pembuat: data itu hanya dipakai untuk mengurus donasi dan berterima kasih kepada Anda.</translation>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation>Hak Anda</translation>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation>Menurut GDPR (Peraturan (UE) 2016/679) Anda dapat meminta akses, perbaikan, atau penghapusan data pribadi Anda, membatasi atau menolak penggunaannya, dan mengadu kepada otoritas pengawas (di Italia: Garante per la protezione dei dati personali, www.garanteprivacy.it).</translation>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation>Kontak: buka permintaan di https://github.com/Rahl81/lingo/issues (bersifat publik: jangan menulis data pribadi di sana).</translation>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation>Pemberitahuan privasi...</translation>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>version {}</source>
+      <translation>versi {}</translation>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation>Mencari mod Anda...</translation>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation>Memindai mod Anda: {} dari {}</translation>
+    </string>
+    <string>
+      <source>Created by {}</source>
+      <translation>Dibuat oleh {}</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Lewati</translation>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation>ditolak oleh layanan</translation>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation>tidak ada dalam jawaban</translation>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation>tidak valid dalam jawaban</translation>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation>terjemahan kosong</translation>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation>tidak diterjemahkan</translation>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation>Terjemahan gagal: {}.</translation>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation>Terjemahan dihentikan.</translation>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation>alasan tidak diketahui</translation>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation>jawaban tidak terbaca (JSON tidak valid)</translation>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation>placeholder berubah: {}</translation>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation>model telah mengubah placeholder: sudah dipulihkan, periksa kalimatnya</translation>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation>Lainnya</translation>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation>{} (lokal)</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation>Kompatibel dengan OpenAI</translation>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation>Claude tidak menjawab.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Kunci API Claude belum ada: masukkan di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation>Kunci API Claude tidak valid.</translation>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation>Kunci API Claude tidak memiliki izin untuk permintaan ini ({}).</translation>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation>Model "{}" tidak ditemukan: periksa namanya di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation>Kredit di Anthropic tidak cukup ({}).</translation>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation>Claude menolak permintaan ({}).</translation>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation>Tidak dapat terhubung ke Claude (jaringan atau proksi). Periksa koneksinya.</translation>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation>Kesalahan {} dari Claude ({}).</translation>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>Claude membatasi permintaan (kesalahan 429): terlalu banyak dalam waktu singkat. Tunggu beberapa menit lalu coba lagi, atau pilih mesin lain.</translation>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation>Claude sedang tidak tersedia (kesalahan {}).</translation>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation>Pengelola Kredensial Windows tidak dapat digunakan: {}</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation>{} string ditolak oleh AI: {} diterjemahkan dengan {} (perlu ditinjau).</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation>{} string ditolak oleh layanan dan tidak ada mesin cadangan: tidak diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation>tidak ada mesin cadangan yang dapat dipakai (dipilih di Opsi &gt; Mesin AI)</translation>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation>mesin cadangan {} juga gagal: {}</translation>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation>ditolak oleh AI, diterjemahkan dengan {}</translation>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>{} memblokir permintaan untuk sementara (kesalahan 429) setelah {} percobaan. Tunggu beberapa menit lalu coba lagi, atau pilih mesin lain.</translation>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation>{}: terjemahan gagal setelah {} percobaan ({}).</translation>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation>kesalahan {}</translation>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation>koneksi gagal ({})</translation>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation>Memori terjemahan: {} ditemukan, {} untuk diterjemahkan dengan mesin.</translation>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation>Kamus belum dimuat: memori terjemahan tidak digunakan.</translation>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation>{} memiliki lebih dari satu terjemahan: periksalah.</translation>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation>{} dibuang karena placeholder tidak cocok dengan teks asli.</translation>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation>MyMemory: terjemahan gratis untuk hari ini sudah habis. Coba lagi besok atau pilih mesin lain.</translation>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation>MyMemory menolak permintaan: {}</translation>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation>Anda memilih proksi manual tetapi alamatnya belum diisi (contoh: http://127.0.0.1:8080). Periksa Opsi.</translation>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation>Alamat proksi tidak valid: {}</translation>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation>Model "{}" tidak ada di komputer ini. Buka Opsi &gt; Mesin AI, pilih model bertanda "terpasang" (atau tekan "Unduh model"), lalu "Gunakan model ini".</translation>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation>Ollama menjawab dengan kesalahan {}.</translation>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation>Model "{}" tidak muat di memori komputer ini: pilih yang lebih kecil di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation>Ollama berhenti sebelum jawaban selesai. Coba lagi.</translation>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation>Ollama terlalu lama menjawab. Model yang lebih kecil dapat membantu (Opsi &gt; Mesin AI).</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation>Ollama tidak menjawab. Mungkin sedang tertutup atau memperbarui diri: buka Opsi &gt; Mesin AI, tekan "Periksa lagi" dan, bila perlu, "Jalankan Ollama".</translation>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation>Jawaban layanan AI tidak dipahami: periksa apakah alamatnya milik layanan yang kompatibel dengan OpenAI.</translation>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation>ringan, untuk kartu grafis kecil atau tanpa kartu</translation>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation>ringan, bagus dalam berbagai bahasa</translation>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation>dibuat untuk banyak bahasa, bahasa Italianya sangat bagus</translation>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation>seimbang</translation>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation>kualitas tinggi</translation>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation>kualitas tinggi, sedikit penolakan</translation>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation>sangat bagus</translation>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation>yang terbaik, memerlukan kartu grafis besar</translation>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation>kode {}</translation>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation>Unduhan berhenti sebelum selesai.</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation>Ollama tidak menjawab: {}</translation>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation>Berkas yang diunduh tidak cocok dengan sidik jari yang diterbitkan Ollama: berkas tidak akan dipasang.</translation>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation>Berkas yang diunduh tidak memiliki tanda tangan digital Ollama yang valid: berkas tidak akan dipasang.</translation>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation>Unduhan dihentikan.</translation>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation>Model telah diunduh.</translation>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation>Alamat layanan AI belum ada: atur di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation>Nama model belum ada: atur di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Kunci API layanan AI belum ada: masukkan di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation>Kunci API tidak valid atau tidak memiliki izin{}.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation>Kredit di layanan AI tidak cukup{}.</translation>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation>Alamat atau model tidak ditemukan: periksa Opsi{}.</translation>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation>Kesalahan {} dari layanan AI{}.</translation>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation>sisa placeholder sementara {}</translation>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation>jumlah baris baru berbeda (asli {}, terjemahan {})</translation>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation>{} tidak ada</translation>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation>{} ditambahkan atau diubah</translation>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation>jumlah kode {} berbeda (asli {}, terjemahan {})</translation>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation>{} tidak dapat dibaca: {}</translation>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation>{} memiliki kesalahan di baris {}: {}</translation>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation>Berkas aturan tidak ditemukan ({}): aturan bawaan digunakan.</translation>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation>{} ditulis untuk {}, tetapi Anda menerjemahkan ke {}: berkas ini tidak digunakan. Ubah baris "lingua_destinazione".</translation>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation>tidak berisi daftar aturan</translation>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation>Sampai diperbaiki, aturan bawaan yang digunakan.</translation>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation>{}: bagian "{}" bukan daftar (setiap baris harus dimulai dengan "- "), jadi diabaikan.</translation>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation>{}: pola "{}" tidak valid ({}), jadi diabaikan.</translation>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation>Tinjauan dihentikan.</translation>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation>usulan dibuang: bentuk dengan garis miring sebagai ganti tag gender</translation>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation>usulan dibuang, placeholder berubah: {}</translation>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation>huruf besar berbeda dari teks asli</translation>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation>sama dengan teks asli: mungkin belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation>glosarium: "{}" seharusnya "{}"</translation>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation>tag gender tidak berpasangan untuk Sim {0} (diperlukan {{M{0}.x}}{{F{0}.y}})</translation>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation>sintaks tidak valid</translation>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation>pemeriksaan gagal ({})</translation>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation>nama tidak ditemukan dalam data pemasang</translation>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation>hanya berisi bahasa tujuan</translation>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation>teks asli tidak ada: bahasa {} digunakan</translation>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation>{} baris diterjemahkan di berkas terjemahan lain</translation>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation>terjemahan juga ada di:</translation>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation>Namanya kosong.</translation>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation>Nama berisi karakter yang tidak diizinkan: {}</translation>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation>Namanya sama seperti sebelumnya.</translation>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation>Berkas dengan nama ini sudah ada.</translation>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation>berkas tidak ada setelah disimpan</translation>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation>berkas kosong atau terlalu kecil untuk sebuah package</translation>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation>package tidak berisi tabel teks (STBL)</translation>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation>berkas bukan package Sims 4 yang valid (header DBPF tidak ada)</translation>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation>package tidak dapat dibaca lagi ({})</translation>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation>tidak ada tabel teks dalam bahasa tujuan {} (kode {}): permainan tidak akan memakainya</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation>tabel teks 0x{} muncul {} kali dengan grup berbeda: permainan mungkin memakai yang salah</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation>tabel teks 0x{} yang ditulis program tidak ada</translation>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation>tabel 0x{} memiliki {} string, bukan {}</translation>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation>Periksa terjemahannya: {}</translation>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation>Kesalahan tak terduga: {}</translation>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation>Perlu ditinjau "{}": {}</translation>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation>Tidak diterjemahkan "{}": {}</translation>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation>diterjemahkan sebagian-sebagian agar kode tetap utuh: periksa kalimatnya</translation>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation>Tambahkan ke glosarium</translation>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation>Tambahkan ke aturan</translation>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation>Aturan yang saya tambahkan</translation>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation>Huruf besar</translation>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation>Ingin menjelaskan aturan dengan kata-katamu sendiri? (opsional)</translation>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation>Contoh: gunakan kalimat pendek dalam deskripsi. Untuk satu kata, gunakan "Tambahkan ke glosarium": itu selalu dipatuhi.</translation>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation>Tidak dapat menyimpan: {}</translation>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation>Hapus baris yang dipilih</translation>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation>Baris {}: teks asli dan terjemahannya sama-sama diperlukan.</translation>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation>Baris {}: {}</translation>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation>Aturan dengan kata-katamu sendiri</translation>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation>Tidak ada yang perlu ditambahkan.</translation>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation>Istilah ini akan selalu diterjemahkan seperti ini, juga di dalam kalimat yang lebih panjang. Klik dua kali sebuah sel untuk menyisakan kata yang penting saja.</translation>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation>Teks ini akan selalu diterjemahkan persis seperti ini, dan teks serupa akan mengikuti contohnya. Klik dua kali sebuah sel untuk memperbaikinya.</translation>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation>Berlaku untuk semua mesin terjemahan dan mengalahkan semua aturan lain. Klik dua kali sebuah sel untuk memperbaikinya.</translation>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation>persis seperti yang ditulis</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Tambah</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Batal</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Simpan</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Terjemahan</translation>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation>Ruang kelas</translation>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation>Taman</translation>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>Natal</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation>Perpustakaan</translation>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation>Sederhana</translation>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation>Ruang belajar malam hari</translation>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation>Pilih asistenmu</translation>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation>Pilih asistenmu...</translation>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation>Lingo selalu ada. Asisten lain hanya memakan ruang jika kamu menginginkannya.</translation>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation>Asisten dasar</translation>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation>Gunakan</translation>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation>Digunakan</translation>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation>Unduh</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Hentikan</translation>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation>Hapus</translation>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation>Tambahkan dari berkas...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation>Asisten</translation>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation>Hapus {}? Kamu bisa menambahkannya lagi nanti.</translation>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation>Berkas ini bukan asisten untuk Lingo, atau rusak.</translation>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation>Asisten ini belum tersedia secara online.</translation>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation>Unduhan gagal. Periksa koneksi lalu coba lagi.</translation>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation>Selamat datang di Lingo</translation>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation>Program ingin ditampilkan dalam bahasa apa?</translation>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation>Kamu ingin menerjemahkan ke bahasa apa?</translation>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation>Kamu bisa mengubah bahasa ini nanti di Opsi.</translation>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation>Lanjut</translation>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation>Kembali</translation>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation>Bahasa program</translation>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation>Terjemahkan dari</translation>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation>Terjemahkan ke</translation>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation>Bahasa asli mod, hampir selalu bahasa Inggris</translation>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation>Pilih bahasa</translation>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation>Kedua bahasa harus berbeda</translation>
+    </string>
+    <string>
+      <source>Start</source>
+      <translation>Mulai</translation>
     </string>
   </context>
 </ts>

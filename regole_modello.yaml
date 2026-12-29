@@ -4,6 +4,11 @@
 #   1. make a copy of this file and name it  regole.yaml  (same folder as Lingo)
 #   2. set lingua_destinazione to your language
 #   3. remove the "#" in front of the lines you want to use and write your own text
+# Lingo already has default rules for every language of the game (informal tone, capital letters, compound words, gender tags).
+# What you write here is added to them and wins. To switch the default ones off, remove the # in front of this line:
+# regole_predefinite: no
+# In Lingo: Options > AI engines > Translation rules creates this file for you and tells you the line of any mistake.
+#
 # Updates never overwrite regole.yaml. This template may be replaced by updates: don't write in it.
 # The key names are Italian: keep them as they are. Spaces matter (YAML): don't use tabs.
 

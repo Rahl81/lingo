@@ -45,6 +45,7 @@ class Entry:
 
 
 _cache: Dict[str, Tuple[tuple, List[Entry]]] = {}
+_problems: Dict[str, str] = {}         # percorso -> che cosa non va nel file
 
 
 def user_path(path: Optional[str] = None) -> str:
@@ -72,20 +73,30 @@ def load_user(path: Optional[str] = None) -> List[Entry]:
     try:
         stat = os.stat(path)
     except OSError:
+        _problems.pop(path, None)
         return []
     signature = (stat.st_mtime_ns, stat.st_size)
     cached = _cache.get(path)
     if cached and cached[0] == signature:
         return cached[1]
+    _problems.pop(path, None)
     try:
         with open(path, 'r', encoding='utf-8') as fp:
             data = yaml.safe_load(fp) or {}
         raw = data.get('glossario') if isinstance(data, dict) else data
         entries = [e for e in (_entry(r, ORIGIN_USER) for r in (raw if isinstance(raw, list) else [])) if e]
-    except (OSError, yaml.YAMLError):
+    except (OSError, ValueError, yaml.YAMLError) as e:
+        from engines.prompt import yaml_problem      # qui: prompt importa questo modulo
+        _problems[path] = yaml_problem(os.path.basename(path), e)
         entries = []
     _cache[path] = (signature, entries)
     return entries
+
+
+def user_problem(path: Optional[str] = None) -> Optional[str]:
+    """Che cosa non va nel glossario dell'utente, con la riga (None = a posto o file assente)."""
+    load_user(path)
+    return _problems.get(user_path(path))
 
 
 def merged(rules: dict, path: Optional[str] = None) -> List[Entry]:

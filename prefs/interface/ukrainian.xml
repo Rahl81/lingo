@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="uk_UA" name="Українська (Ukrainian)" version="1.4" authors="Roman Kozin">
+<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.5" authors="Roman Kozin">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -7,7 +7,7 @@
     </string>
     <string>
       <source>OK (Ctrl+Enter)</source>
-      <translation />
+      <translation>OK (Ctrl+Enter)</translation>
     </string>
     <string>
       <source>Original text</source>
@@ -87,6 +87,14 @@
       <source>Selection only</source>
       <translation>Тільки обрані</translation>
     </string>
+    <string>
+      <source>Only untranslated strings</source>
+      <translation>Лише неперекладені стрічки</translation>
+    </string>
+    <string>
+      <source>There are no strings to export with this choice.</source>
+      <translation>За такого вибору немає стрічок для експорту.</translation>
+    </string>
   </context>
   <context name="MainTableView">
     <string>
@@ -112,6 +120,10 @@
     <string>
       <source>Comment</source>
       <translation>Коментар</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
     </string>
   </context>
   <context name="MainWindow">
@@ -311,6 +323,82 @@
       <source>Color visualization</source>
       <translation>Кольорова візуалізація</translation>
     </string>
+    <string>
+      <source>Menu</source>
+      <translation>Меню</translation>
+    </string>
+    <string>
+      <source>Menu bar</source>
+      <translation>Рядок меню</translation>
+    </string>
+    <string>
+      <source>Expand sidebar</source>
+      <translation>Розгорнути бічну панель</translation>
+    </string>
+    <string>
+      <source>Collapse sidebar</source>
+      <translation>Згорнути бічну панель</translation>
+    </string>
+    <string>
+      <source>Focus view</source>
+      <translation>Режим фокусу</translation>
+    </string>
+    <string>
+      <source>No file open</source>
+      <translation>Немає відкритого файлу</translation>
+    </string>
+    <string>
+      <source>{} files open</source>
+      <translation>Відкрито файлів: {}</translation>
+    </string>
+    <string>
+      <source>{} of {} strings ({}%)</source>
+      <translation>{} з {} стрічок ({}%)</translation>
+    </string>
+    <string>
+      <source>Check translations</source>
+      <translation>Перевірити переклади</translation>
+    </string>
+    <string>
+      <source>Glossary...</source>
+      <translation>Глосарій...</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies...</source>
+      <translation>Розбіжності у словниках...</translation>
+    </string>
+    <string>
+      <source>AI review...</source>
+      <translation>Перевірка з ШІ...</translation>
+    </string>
+    <string>
+      <source>User guide...</source>
+      <translation>Посібник користувача...</translation>
+    </string>
+    <string>
+      <source>About...</source>
+      <translation>Про програму...</translation>
+    </string>
+    <string>
+      <source>Scan mods folder...</source>
+      <translation>Сканувати теку модів...</translation>
+    </string>
+    <string>
+      <source>Export the log...</source>
+      <translation>Експортувати журнал...</translation>
+    </string>
+    <string>
+      <source>Open the log folder</source>
+      <translation>Відкрити теку журналу</translation>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation>Додати до глосарія...</translation>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
+      <translation>Додати до правил...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -327,7 +415,7 @@
     </string>
     <string>
       <source>Not found text records in this files!</source>
-      <translation />
+      <translation>У цих файлах не знайдено текстових записів!</translation>
     </string>
     <string>
       <source>Not found text records in following files:</source>
@@ -350,6 +438,100 @@ Errors:
     <string>
       <source>Show only the flagged rows</source>
       <translation>Показати лише позначені рядки</translation>
+    </string>
+    <string>
+      <source>Nothing to check: there are no translated strings.</source>
+      <translation>Немає чого перевіряти: немає перекладених стрічок.</translation>
+    </string>
+    <string>
+      <source>Check completed.
+
+Checked: {}
+Corrected automatically: {}
+With errors: {}
+With warnings: {}</source>
+      <translation>Перевірку завершено.
+
+Перевірено: {}
+Виправлено автоматично: {}
+З помилками: {}
+Із попередженнями: {}</translation>
+    </string>
+    <string>
+      <source>The cells to review are coloured; hover over one to see the problem.</source>
+      <translation>Комірки для перевірки виділено кольором; наведіть мишу, щоб побачити проблему.</translation>
+    </string>
+    <string>
+      <source>No problems found.</source>
+      <translation>Проблем не знайдено.</translation>
+    </string>
+    <string>
+      <source>The language chosen as original is missing in:</source>
+      <translation>Мова, вибрана як оригінал, відсутня в:</translation>
+    </string>
+    <string>
+      <source>{file}: there is no {wanted}, the text of {used} was used instead.</source>
+      <translation>{file}: немає мови {wanted}, натомість використано текст мовою {used}.</translation>
+    </string>
+    <string>
+      <source>You can change the original language in Options.</source>
+      <translation>Мову оригіналу можна змінити в Опціях.</translation>
+    </string>
+    <string>
+      <source>The file was saved, but the check found problems:</source>
+      <translation>Файл збережено, але перевірка знайшла проблеми:</translation>
+    </string>
+    <string>
+      <source>See the README, section "The game does not load the translation".</source>
+      <translation>Дивіться README, розділ "The game does not load the translation".</translation>
+    </string>
+    <string>
+      <source>Do you want to scan your mods folder now to see which files have text to translate or update?
+
+You can do it later from File &gt; Scan mods folder...</source>
+      <translation>Хочете зараз просканувати теку модів і побачити, у яких файлах є текст для перекладу чи оновлення?
+
+Це можна зробити пізніше: Файли &gt; Сканувати теку модів...</translation>
+    </string>
+    <string>
+      <source>The file "{}" is in use by another program (probably The Sims 4 is open), so it cannot be overwritten now.
+
+Close the game and press Retry, or Cancel to stop.</source>
+      <translation>Файл "{}" використовує інша програма (ймовірно, відкрито The Sims 4), тому зараз його не можна перезаписати.
+
+Закрийте гру й натисніть «Повторити» або «Скасувати», щоб припинити.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running and the file "{}" already exists. The game may not see the new version until it is restarted, and it could lock the file.
+
+Save anyway?</source>
+      <translation>The Sims 4 запущено, а файл "{}" уже існує. Гра може не побачити нову версію до перезапуску й може заблокувати файл.
+
+Усе одно зберегти?</translation>
+    </string>
+    <string>
+      <source>The file "{}" could not be saved. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Не вдалося зберегти файл "{}". Якщо The Sims 4 відкрито, закрийте гру й спробуйте ще раз.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Log saved ({} lines).
+
+It contains no API keys, no mod texts and no personal paths.</source>
+      <translation>Журнал збережено (рядків: {}).
+
+У ньому немає ключів API, текстів модів та особистих шляхів.</translation>
+    </string>
+    <string>
+      <source>These files are damaged or not readable and were skipped:</source>
+      <translation>Ці файли пошкоджені або не читаються, їх пропущено:</translation>
+    </string>
+    <string>
+      <source>Network paths in the list were ignored for safety:</source>
+      <translation>Мережеві шляхи зі списку пропущено з міркувань безпеки:</translation>
     </string>
   </context>
   <context name="OptionsDialog">
@@ -465,6 +647,446 @@ Errors:
       <source>The translation version differs from the application version, so the interface may not be fully translated</source>
       <translation>Версія перекладу відрізняється від версії програми, Тому інтерфейс може бути не до кінця перекладеним</translation>
     </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Перевірити оновлення</translation>
+    </string>
+    <string>
+      <source>Christmas (light, red and green)</source>
+      <translation>Різдво (світла, червоний і зелений)</translation>
+    </string>
+    <string>
+      <source>Lingo with Santa hat</source>
+      <translation>Lingo в шапці Санти</translation>
+    </string>
+    <string>
+      <source>Lingo, the robot</source>
+      <translation>Робот Lingo</translation>
+    </string>
+    <string>
+      <source>Speech bubbles</source>
+      <translation>Мовні бульбашки</translation>
+    </string>
+    <string>
+      <source>Open book</source>
+      <translation>Розгорнута книга</translation>
+    </string>
+    <string>
+      <source>Globe</source>
+      <translation>Глобус</translation>
+    </string>
+    <string>
+      <source>Icon</source>
+      <translation>Значок</translation>
+    </string>
+    <string>
+      <source>Could not reach GitHub to find the latest Ollama. The official download page opens instead.</source>
+      <translation>Не вдалося звʼязатися з GitHub, щоб знайти найновішу Ollama. Натомість відкриється офіційна сторінка завантаження.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. The program restarts now, then you can download the models.</source>
+      <translation>Ollama встановлено. Зараз програма перезапуститься, після чого можна буде завантажити моделі.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. Close and reopen the program to go on.</source>
+      <translation>Ollama встановлено. Закрийте й знову відкрийте програму, щоб продовжити.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed and running.</source>
+      <translation>Ollama встановлено, вона працює.</translation>
+    </string>
+    <string>
+      <source>Ollama is not installed on this computer.</source>
+      <translation>Ollama не встановлено на цьому компʼютері.</translation>
+    </string>
+    <string>
+      <source>Install Ollama</source>
+      <translation>Встановити Ollama</translation>
+    </string>
+    <string>
+      <source>Update Ollama to {}</source>
+      <translation>Оновити Ollama до {}</translation>
+    </string>
+    <string>
+      <source>Update the models</source>
+      <translation>Оновити моделі</translation>
+    </string>
+    <string>
+      <source>Download and install Ollama {} (about {} GB) from the official Ollama page on GitHub? The file is checked (fingerprint and digital signature) before it runs, and Ollama installs in your Windows profile. You can stop the download.</source>
+      <translation>Завантажити та встановити Ollama {} (приблизно {} ГБ) з офіційної сторінки Ollama на GitHub? Файл перевіряється (контрольна сума й цифровий підпис) перед запуском, а Ollama встановлюється у ваш профіль Windows. Завантаження можна зупинити.</translation>
+    </string>
+    <string>
+      <source>Looking for the latest version of Ollama...</source>
+      <translation>Пошук найновішої версії Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama...</source>
+      <translation>Завантаження Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama... {}%</source>
+      <translation>Завантаження Ollama... {}%</translation>
+    </string>
+    <string>
+      <source>Installing Ollama (it can take a few minutes)...</source>
+      <translation>Встановлення Ollama (може тривати кілька хвилин)...</translation>
+    </string>
+    <string>
+      <source>Waiting for Ollama to start...</source>
+      <translation>Очікування запуску Ollama...</translation>
+    </string>
+    <string>
+      <source>Ollama is installed, but it did not start yet. Press "Start Ollama".</source>
+      <translation>Ollama встановлено, але вона ще не запустилася. Натисніть "Запустити Ollama".</translation>
+    </string>
+    <string>
+      <source>Ollama was not installed: {}</source>
+      <translation>Ollama не встановлено: {}</translation>
+    </string>
+    <string>
+      <source>Looking for updates...</source>
+      <translation>Пошук оновлень...</translation>
+    </string>
+    <string>
+      <source>Ollama {} is installed; version {} is available.</source>
+      <translation>Встановлено Ollama {}; доступна версія {}.</translation>
+    </string>
+    <string>
+      <source>Ollama {}: up to date.</source>
+      <translation>Ollama {}: найновіша версія.</translation>
+    </string>
+    <string>
+      <source>Could not check the Ollama version.</source>
+      <translation>Не вдалося перевірити версію Ollama.</translation>
+    </string>
+    <string>
+      <source>Models up to date: {}</source>
+      <translation>Актуальні моделі: {}</translation>
+    </string>
+    <string>
+      <source>Models with an update: {}</source>
+      <translation>Моделі з оновленням: {}</translation>
+    </string>
+    <string>
+      <source>Could not check: {}</source>
+      <translation>Не вдалося перевірити: {}</translation>
+    </string>
+    <string>
+      <source>No models installed yet.</source>
+      <translation>Ще не встановлено жодної моделі.</translation>
+    </string>
+    <string>
+      <source>Update the models "{}"? Ollama downloads only the parts that changed.</source>
+      <translation>Оновити моделі "{}"? Ollama завантажить лише змінені частини.</translation>
+    </string>
+    <string>
+      <source>Ollama (local and free)</source>
+      <translation>Ollama (локально й безкоштовно)</translation>
+    </string>
+    <string>
+      <source>Start Ollama</source>
+      <translation>Запустити Ollama</translation>
+    </string>
+    <string>
+      <source>Model for your computer</source>
+      <translation>Модель для вашого компʼютера</translation>
+    </string>
+    <string>
+      <source>Download the model</source>
+      <translation>Завантажити модель</translation>
+    </string>
+    <string>
+      <source>Use this model</source>
+      <translation>Використовувати цю модель</translation>
+    </string>
+    <string>
+      <source>Check again</source>
+      <translation>Перевірити знову</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+    <string>
+      <source>Looking for Ollama...</source>
+      <translation>Пошук Ollama...</translation>
+    </string>
+    <string>
+      <source>Video card: {} ({} GB of video memory)</source>
+      <translation>Відеокарта: {} ({} ГБ відеопамʼяті)</translation>
+    </string>
+    <string>
+      <source>Video card: {} (memory not detected)</source>
+      <translation>Відеокарта: {} (памʼять не визначено)</translation>
+    </string>
+    <string>
+      <source>No video card detected: only the lightest models will run, and slowly.</source>
+      <translation>Відеокарту не виявлено: працюватимуть лише найлегші моделі, і повільно.</translation>
+    </string>
+    <string>
+      <source>Ollama is running. Models already on this computer: {}</source>
+      <translation>Ollama працює. Моделі на цьому компʼютері: {}</translation>
+    </string>
+    <string>
+      <source>Ollama is installed but not running.</source>
+      <translation>Ollama встановлено, але не запущено.</translation>
+    </string>
+    <string>
+      <source>recommended for you</source>
+      <translation>рекомендовано вам</translation>
+    </string>
+    <string>
+      <source>too big for your video card</source>
+      <translation>завелика для вашої відеокарти</translation>
+    </string>
+    <string>
+      <source>installed</source>
+      <translation>встановлено</translation>
+    </string>
+    <string>
+      <source>Starting Ollama...</source>
+      <translation>Запуск Ollama...</translation>
+    </string>
+    <string>
+      <source>Download "{}" (about {} GB) from the Ollama website? It needs free disk space and some minutes. You can stop it at any time.</source>
+      <translation>Завантажити "{}" (приблизно {} ГБ) із сайту Ollama? Потрібні вільне місце на диску й кілька хвилин. Можна зупинити будь-коли.</translation>
+    </string>
+    <string>
+      <source>Starting the download...</source>
+      <translation>Початок завантаження...</translation>
+    </string>
+    <string>
+      <source>Model downloaded. Press "Use this model".</source>
+      <translation>Модель завантажено. Натисніть "Використовувати цю модель".</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Зупинка...</translation>
+    </string>
+    <string>
+      <source>Ollama will be used with the model "{}".</source>
+      <translation>Ollama використовуватиметься з моделлю "{}".</translation>
+    </string>
+    <string>
+      <source>Follow Windows</source>
+      <translation>Як у Windows</translation>
+    </string>
+    <string>
+      <source>Plumbob (light, green)</source>
+      <translation>Пламбоб (світла, зелений)</translation>
+    </string>
+    <string>
+      <source>Midnight (dark, blue)</source>
+      <translation>Північ (темна, синій)</translation>
+    </string>
+    <string>
+      <source>Warm paper (light, beige)</source>
+      <translation>Теплий папір (світла, бежевий)</translation>
+    </string>
+    <string>
+      <source>High contrast (black and yellow)</source>
+      <translation>Високий контраст (чорний і жовтий)</translation>
+    </string>
+    <string>
+      <source>Proxy for translation</source>
+      <translation>Проксі для перекладу</translation>
+    </string>
+    <string>
+      <source>Automatic (system proxy)</source>
+      <translation>Автоматично (системний проксі)</translation>
+    </string>
+    <string>
+      <source>None (direct connection)</source>
+      <translation>Немає (пряме зʼєднання)</translation>
+    </string>
+    <string>
+      <source>Manual</source>
+      <translation>Вручну</translation>
+    </string>
+    <string>
+      <source>AI engines</source>
+      <translation>Рушії ШІ</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible service (DeepSeek, OpenRouter, Ollama, LM Studio)</source>
+      <translation>Сервіс, сумісний з OpenAI (DeepSeek, OpenRouter, Ollama, LM Studio)</translation>
+    </string>
+    <string>
+      <source>Service</source>
+      <translation>Сервіс</translation>
+    </string>
+    <string>
+      <source>Address</source>
+      <translation>Адреса</translation>
+    </string>
+    <string>
+      <source>Model</source>
+      <translation>Модель</translation>
+    </string>
+    <string>
+      <source>API key</source>
+      <translation>Ключ API</translation>
+    </string>
+    <string>
+      <source>For local services (Ollama, LM Studio) the key can stay empty.</source>
+      <translation>Для локальних сервісів (Ollama, LM Studio) ключ можна не вказувати.</translation>
+    </string>
+    <string>
+      <source>Claude (Anthropic)</source>
+      <translation>Claude (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Spending and fallback</source>
+      <translation>Витрати й резервний рушій</translation>
+    </string>
+    <string>
+      <source>Spending limit per translation</source>
+      <translation>Ліміт витрат на один переклад</translation>
+    </string>
+    <string>
+      <source>No limit</source>
+      <translation>Без ліміту</translation>
+    </string>
+    <string>
+      <source>Fallback engine</source>
+      <translation>Резервний рушій</translation>
+    </string>
+    <string>
+      <source>None</source>
+      <translation>Немає</translation>
+    </string>
+    <string>
+      <source>Remove key</source>
+      <translation>Видалити ключ</translation>
+    </string>
+    <string>
+      <source>Type the key and press Enter to save it</source>
+      <translation>Введіть ключ і натисніть Enter, щоб зберегти його</translation>
+    </string>
+    <string>
+      <source>Key saved in the Windows Credential Manager</source>
+      <translation>Ключ збережено в Диспетчері облікових даних Windows</translation>
+    </string>
+    <string>
+      <source>No key saved</source>
+      <translation>Ключ не збережено</translation>
+    </string>
+    <string>
+      <source>by {}</source>
+      <translation>автор: {}</translation>
+    </string>
+    <string>
+      <source>Ignore the translation already inside the file</source>
+      <translation>Ігнорувати переклад, який уже є у файлі</translation>
+    </string>
+    <string>
+      <source>Applies the next time you open a file: the strings start from the original text, as if the mod had no translation in the destination language.</source>
+      <translation>Діє з наступного відкриття файлу: стрічки починаються з оригінального тексту, ніби мод не має перекладу цільовою мовою.</translation>
+    </string>
+    <string>
+      <source>Update the pack list from the game</source>
+      <translation>Оновити список доповнень із гри</translation>
+    </string>
+    <string>
+      <source>Set the game path first.</source>
+      <translation>Спершу вкажіть шлях до гри.</translation>
+    </string>
+    <string>
+      <source>Cannot update the pack list: {}</source>
+      <translation>Не вдалося оновити список доповнень: {}</translation>
+    </string>
+    <string>
+      <source>Packs added to the list: {}</source>
+      <translation>Додано доповнень до списку: {}</translation>
+    </string>
+    <string>
+      <source>The list is already up to date: every installed pack is in it.</source>
+      <translation>Список уже актуальний: у ньому є всі встановлені доповнення.</translation>
+    </string>
+    <string>
+      <source>Not added (name not found): {}</source>
+      <translation>Не додано (назву не знайдено): {}</translation>
+    </string>
+    <string>
+      <source>Validate automatic translations right away</source>
+      <translation>Одразу валідувати автоматичні переклади</translation>
+    </string>
+    <string>
+      <source>On: the rows translated by the engines are marked as validated, as in the original program. Off: they stay marked as translated, to be checked. Rows with problems always stay to be reviewed.</source>
+      <translation>Увімкнено: рядки, перекладені рушіями, позначаються як провалідовані, як у початковій програмі. Вимкнено: вони лишаються позначеними як перекладені, для перевірки. Рядки з проблемами завжди лишаються на перевірку.</translation>
+    </string>
+    <string>
+      <source>Missing {}</source>
+      <translation>Відсутнє: {}</translation>
+    </string>
+    <string>
+      <source>The game only has the texts of: {found}. Missing: {missing}. To build the dictionaries both languages are needed: install the missing language in the game (see the guide) or choose languages that are installed.</source>
+      <translation>У грі є лише тексти мовами: {found}. Відсутня: {missing}. Щоб створити словники, потрібні обидві мови: встановіть у грі ту, якої бракує (див. посібник), або виберіть встановлені мови.</translation>
+    </string>
+    <string>
+      <source>No game packs were found: check the game path.</source>
+      <translation>Доповнень гри не знайдено: перевірте шлях до гри.</translation>
+    </string>
+    <string>
+      <source>Translate the interface...</source>
+      <translation>Перекласти інтерфейс...</translation>
+    </string>
+    <string>
+      <source>Check for updates when the program starts</source>
+      <translation>Перевіряти оновлення під час запуску програми</translation>
+    </string>
+    <string>
+      <source>Startup screen that scans the mods folder</source>
+      <translation>Стартовий екран, що сканує теку модів</translation>
+    </string>
+    <string>
+      <source>Open my rules</source>
+      <translation>Відкрити мої правила</translation>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation>Створити мої правила</translation>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation>Ваші правила читаються правильно.</translation>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation>У вас немає власних правил: використовуються типові для вашої мови.</translation>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation>Для кожної мови гри вже є типові правила (тон, великі літери, складні слова). Ваші правила додаються до них і важливіші за них.</translation>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation>Перевірити правила</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Правила перекладу</translation>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation>Додати зображення...</translation>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation>Не вдається прочитати це зображення: виберіть інше.</translation>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation>Зображення</translation>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation>Кімната Lingo</translation>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation>Додані мною правила...</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -486,6 +1108,10 @@ Errors:
     <string>
       <source>There was a temporary problem with the DeepL Service.</source>
       <translation>DeepL сервіс тимчасово не працює або виникли тимчасові труднощі. Спробуйте знову..</translation>
+    </string>
+    <string>
+      <source>A maximum of 500 characters is allowed.</source>
+      <translation>Дозволено щонайбільше 500 символів.</translation>
     </string>
   </context>
   <context name="ReplaceDialog">
@@ -524,6 +1150,14 @@ Errors:
     <string>
       <source>OK</source>
       <translation>ОК</translation>
+    </string>
+    <string>
+      <source>Replaced in {} strings.</source>
+      <translation>Замінено у стрічках: {}.</translation>
+    </string>
+    <string>
+      <source>Nothing found: no translation contains the searched text.</source>
+      <translation>Нічого не знайдено: жоден переклад не містить шуканого тексту.</translation>
     </string>
   </context>
   <context name="ToolBar">
@@ -582,6 +1216,10 @@ Errors:
     <string>
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation>Рядки, де оригінал змінився порівняно з вашим словником або імпортований переклад відрізняється від вашого</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>На підтвердження</translation>
     </string>
   </context>
   <context name="ImportDialog">
@@ -732,6 +1370,42 @@ Errors:
     <string>
       <source>Stop translate</source>
       <translation>Зупинити переклад</translation>
+    </string>
+    <string>
+      <source>Translate from scratch (do not use the dictionaries)</source>
+      <translation>Перекласти з нуля (без словників)</translation>
+    </string>
+    <string>
+      <source>The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.</source>
+      <translation>Рушій перекладає всі вибрані стрічки, не зважаючи на те, що вже знають словники. Словники не змінюються.</translation>
+    </string>
+    <string>
+      <source>Translating from scratch: the dictionaries are not used.</source>
+      <translation>Переклад з нуля: словники не використовуються.</translation>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation>{} з {} рядків - {}</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation>Очікування першої відповіді ({}). Модель завантажується в памʼять: уперше це може тривати кілька хвилин.</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation>Очікування першої відповіді ({})...</translation>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation>Переклад зупинено: готові рядки збережено.</translation>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation>Готово. Перекладено: {}, на перевірку: {}, не перекладено: {}.</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Зупинка...</translation>
     </string>
   </context>
   <context name="TextEditor">
@@ -944,6 +1618,1910 @@ Errors:
     <string>
       <source>The news file was not found: {}</source>
       <translation>Файл із новинами не знайдено: {}</translation>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation>Нові тексти: перекладено за допомогою ШІ</translation>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation>Носії мови їх ще не перевірили: будемо раді виправленням</translation>
+    </string>
+  </context>
+  <context name="TableView">
+    <string>
+      <source>Translated</source>
+      <translation>Перекладено</translation>
+    </string>
+    <string>
+      <source>To translate</source>
+      <translation>Перекласти</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Частково</translation>
+    </string>
+    <string>
+      <source>Validated</source>
+      <translation>Провалідовано</translation>
+    </string>
+    <string>
+      <source>Replaced</source>
+      <translation>Замінено</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>На підтвердження</translation>
+    </string>
+  </context>
+  <context name="FocusView">
+    <string>
+      <source>Original</source>
+      <translation>Оригінал</translation>
+    </string>
+    <string>
+      <source>Different original</source>
+      <translation>Альтернативний оригінал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклади</translation>
+    </string>
+    <string>
+      <source>Comment...</source>
+      <translation>Коментувати...</translation>
+    </string>
+    <string>
+      <source>Loading...</source>
+      <translation>Завантаження...</translation>
+    </string>
+    <string>
+      <source>Previous</source>
+      <translation>Назад</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Пропустити</translation>
+    </string>
+    <string>
+      <source>Propose</source>
+      <translation>Запропонувати</translation>
+    </string>
+    <string>
+      <source>Ask the translation engine for a proposal</source>
+      <translation>Попросити варіант у рушія перекладу</translation>
+    </string>
+    <string>
+      <source>Full editor...</source>
+      <translation>Повний редактор...</translation>
+    </string>
+    <string>
+      <source>Validate and next</source>
+      <translation>Валідувати й далі</translation>
+    </string>
+    <string>
+      <source>Select a row to translate it.</source>
+      <translation>Виберіть рядок, щоб перекласти його.</translation>
+    </string>
+    <string>
+      <source>{} rows selected.</source>
+      <translation>Вибрано рядків: {}.</translation>
+    </string>
+    <string>
+      <source>End of the list.</source>
+      <translation>Кінець списку.</translation>
+    </string>
+  </context>
+  <context name="GlossaryDialog">
+    <string>
+      <source>Search...</source>
+      <translation>Пошук...</translation>
+    </string>
+    <string>
+      <source>Source</source>
+      <translation>Джерело</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Зберегти</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Глосарій</translation>
+    </string>
+    <string>
+      <source>Terms translated always in the same way. Your own entries win over the grey ones from regole_it.yaml. Capitalization: "follows" adapts to the text, "exact" keeps it as written.</source>
+      <translation>Терміни, які завжди перекладаються однаково. Ваші записи важливіші за сірі з regole_it.yaml. Регістр: "за текстом" підлаштовується під текст, "точно" лишає як написано.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Англійська</translation>
+    </string>
+    <string>
+      <source>Italian</source>
+      <translation>Італійська</translation>
+    </string>
+    <string>
+      <source>Capitalization</source>
+      <translation>Регістр</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Примітка</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Додати</translation>
+    </string>
+    <string>
+      <source>Remove</source>
+      <translation>Видалити</translation>
+    </string>
+    <string>
+      <source>follows</source>
+      <translation>за текстом</translation>
+    </string>
+    <string>
+      <source>exact</source>
+      <translation>точно</translation>
+    </string>
+    <string>
+      <source>rules</source>
+      <translation>правила</translation>
+    </string>
+    <string>
+      <source>yours</source>
+      <translation>ваші</translation>
+    </string>
+    <string>
+      <source>Every entry needs both the English and the Italian term.</source>
+      <translation>У кожному записі потрібні й англійський, й італійський термін.</translation>
+    </string>
+    <string>
+      <source>The term "{}" appears twice.</source>
+      <translation>Термін "{}" трапляється двічі.</translation>
+    </string>
+    <string>
+      <source>Cannot save the glossary: {}</source>
+      <translation>Не вдалося зберегти глосарій: {}</translation>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
+      <translation>Виправте файл вручну, перш ніж зберігати звідси, щоб не втратити ваші записи: {}</translation>
+    </string>
+  </context>
+  <context name="ConsistencyDialog">
+    <string>
+      <source>Original</source>
+      <translation>Оригінал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклади</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>Словники</translation>
+    </string>
+    <string>
+      <source>Search</source>
+      <translation>Пошук</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies</source>
+      <translation>Розбіжності у словниках</translation>
+    </string>
+    <string>
+      <source>Texts that your dictionaries translate in different ways. Pick the translation to keep: the dictionaries are not modified, your choice is stored and used from now on.</source>
+      <translation>Тексти, які ваші словники перекладають по-різному. Виберіть переклад, який слід залишити: словники не змінюються, ваш вибір зберігається й використовується надалі.</translation>
+    </string>
+    <string>
+      <source>Variants</source>
+      <translation>Варіанти</translation>
+    </string>
+    <string>
+      <source>Uses</source>
+      <translation>Використання</translation>
+    </string>
+    <string>
+      <source>Chosen</source>
+      <translation>Вибрано</translation>
+    </string>
+    <string>
+      <source>Names</source>
+      <translation>Імена</translation>
+    </string>
+    <string>
+      <source>Use the selected translation</source>
+      <translation>Використати вибраний переклад</translation>
+    </string>
+    <string>
+      <source>Choose the most used for all</source>
+      <translation>Вибрати найчастіший для всіх</translation>
+    </string>
+    <string>
+      <source>Apply to the open file</source>
+      <translation>Застосувати до відкритого файлу</translation>
+    </string>
+    <string>
+      <source>Save choices</source>
+      <translation>Зберегти вибір</translation>
+    </string>
+    <string>
+      <source>Press "Search" to analyse the dictionaries.</source>
+      <translation>Натисніть "Пошук", щоб проаналізувати словники.</translation>
+    </string>
+    <string>
+      <source>Reading the dictionaries...</source>
+      <translation>Читання словників...</translation>
+    </string>
+    <string>
+      <source>{} texts with more than one translation.</source>
+      <translation>Текстів із кількома перекладами: {}.</translation>
+    </string>
+    <string>
+      <source>For all {} texts without a choice, keep the translation used by most dictionaries?</source>
+      <translation>Для всіх текстів без вибору ({}) залишити переклад, який використовує більшість словників?</translation>
+    </string>
+    <string>
+      <source>Rows updated in the open file: {}</source>
+      <translation>Оновлено рядків у відкритому файлі: {}</translation>
+    </string>
+    <string>
+      <source>Cannot save the choices: {}</source>
+      <translation>Не вдалося зберегти вибір: {}</translation>
+    </string>
+  </context>
+  <context name="ReviewDialog">
+    <string>
+      <source>Selection only</source>
+      <translation>Тільки обрані</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригінал</translation>
+    </string>
+    <string>
+      <source>AI review</source>
+      <translation>Перевірка з ШІ</translation>
+    </string>
+    <string>
+      <source>An AI engine rereads the translations and proposes fixes. Nothing changes until you tick the proposals you agree with and press "Apply selected".</source>
+      <translation>Рушій ШІ перечитує переклади й пропонує виправлення. Нічого не зміниться, доки ви не позначите слушні варіанти й не натиснете "Застосувати вибрані".</translation>
+    </string>
+    <string>
+      <source>Review:</source>
+      <translation>Перевірити:</translation>
+    </string>
+    <string>
+      <source>Rows with problems (Check translations)</source>
+      <translation>Рядки з проблемами (Перевірити переклади)</translation>
+    </string>
+    <string>
+      <source>Automatic and partial translations (not validated)</source>
+      <translation>Автоматичні й часткові переклади (непровалідовані)</translation>
+    </string>
+    <string>
+      <source>All translated rows, even validated</source>
+      <translation>Усі перекладені рядки, навіть провалідовані</translation>
+    </string>
+    <string>
+      <source>Engine:</source>
+      <translation>Рушій:</translation>
+    </string>
+    <string>
+      <source>Start review</source>
+      <translation>Почати перевірку</translation>
+    </string>
+    <string>
+      <source>Select all</source>
+      <translation>Вибрати все</translation>
+    </string>
+    <string>
+      <source>Deselect all</source>
+      <translation>Зняти вибір</translation>
+    </string>
+    <string>
+      <source>Apply selected</source>
+      <translation>Застосувати вибрані</translation>
+    </string>
+    <string>
+      <source>Current</source>
+      <translation>Зараз</translation>
+    </string>
+    <string>
+      <source>Proposed</source>
+      <translation>Запропоновано</translation>
+    </string>
+    <string>
+      <source>Reason</source>
+      <translation>Причина</translation>
+    </string>
+    <string>
+      <source>Choose what to review and press "Start review".</source>
+      <translation>Виберіть, що перевірити, і натисніть "Почати перевірку".</translation>
+    </string>
+    <string>
+      <source>The selected engine is not ready: set it up in Options, "AI engines" tab.</source>
+      <translation>Вибраний рушій не готовий: налаштуйте його в Опціях, вкладка "Рушії ШІ".</translation>
+    </string>
+    <string>
+      <source>There are no rows to review with this choice.</source>
+      <translation>За такого вибору немає рядків для перевірки.</translation>
+    </string>
+    <string>
+      <source>Reviewing...</source>
+      <translation>Перевірка...</translation>
+    </string>
+    <string>
+      <source>Reviewing... {} of {}</source>
+      <translation>Перевірка... {} з {}</translation>
+    </string>
+    <string>
+      <source>Review finished: {} proposals, {} rows already fine, {} not reviewed.</source>
+      <translation>Перевірку завершено. Пропозицій: {}, рядків уже гаразд: {}, не перевірено: {}.</translation>
+    </string>
+    <string>
+      <source>{} rejected by the service.</source>
+      <translation>Відхилено сервісом: {}.</translation>
+    </string>
+    <string>
+      <source>Rows updated: {}</source>
+      <translation>Оновлено рядків: {}</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+  </context>
+  <context name="GuideDialog">
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>User guide</source>
+      <translation>Посібник користувача</translation>
+    </string>
+    <string>
+      <source>The guide file was not found: {}</source>
+      <translation>Файл посібника не знайдено: {}</translation>
+    </string>
+  </context>
+  <context name="AboutDialog">
+    <string>
+      <source>About Qt...</source>
+      <translation>Про Qt</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>ОК</translation>
+    </string>
+    <string>
+      <source>About</source>
+      <translation>Про програму</translation>
+    </string>
+    <string>
+      <source>Translator for The Sims 4 mods and packages.</source>
+      <translation>Перекладач модів і файлів package для The Sims 4.</translation>
+    </string>
+    <string>
+      <source>Fork of the project by voky1, released under the MIT license (see the LICENSE file).</source>
+      <translation>Відгалуження проєкту voky1, випущене за ліцензією MIT (див. файл LICENSE).</translation>
+    </string>
+    <string>
+      <source>The original idea comes from xTranslator. Fonts: Roboto and JetBrains Mono.</source>
+      <translation>Початкова ідея належить xTranslator. Шрифти: Roboto та JetBrains Mono.</translation>
+    </string>
+    <string>
+      <source>Added in this version: AI engines, translation memory, rules and glossary, quality checks, AI review.</source>
+      <translation>Додано в цій версії: рушії ШІ, памʼять перекладів, правила й глосарій, перевірка якості, перевірка з ШІ.</translation>
+    </string>
+    <string>
+      <source>The Sims is a trademark of Electronic Arts. This program is not affiliated with or endorsed by EA.</source>
+      <translation>The Sims — торговельна марка Electronic Arts. Ця програма не повʼязана з EA і не схвалена нею.</translation>
+    </string>
+    <string>
+      <source>Created by Rahl81, with the help of Claude Code (Anthropic).</source>
+      <translation>Автор: Rahl81, за допомогою Claude Code (Anthropic).</translation>
+    </string>
+  </context>
+  <context name="ScanDialog">
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>File</source>
+      <translation>Файли</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Переклад</translation>
+    </string>
+    <string>
+      <source>Not translated</source>
+      <translation>Не перекладено</translation>
+    </string>
+    <string>
+      <source>Scan the mods folder</source>
+      <translation>Сканування теки модів</translation>
+    </string>
+    <string>
+      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Переглядає кожен файл .package у теці й показує, де є текст, який треба перекласти, завершити чи оновити. У ваших файлах нічого не змінюється. "Уже перекладено" — це оцінка: фраза, що однаково пишеться обома мовами, вважається неперекладеною.</translation>
+    </string>
+    <string>
+      <source>Mods folder:</source>
+      <translation>Тека модів:</translation>
+    </string>
+    <string>
+      <source>Browse...</source>
+      <translation>Огляд...</translation>
+    </string>
+    <string>
+      <source>Include subfolders</source>
+      <translation>Разом із вкладеними теками</translation>
+    </string>
+    <string>
+      <source>Also show completed files</source>
+      <translation>Показувати й готові файли</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Сканувати</translation>
+    </string>
+    <string>
+      <source>Open selected files</source>
+      <translation>Відкрити вибрані файли</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Стан</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>Стрічки</translation>
+    </string>
+    <string>
+      <source>To do</source>
+      <translation>Лишилося</translation>
+    </string>
+    <string>
+      <source>Done %</source>
+      <translation>Готово %</translation>
+    </string>
+    <string>
+      <source>Incomplete</source>
+      <translation>Не завершено</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Потрібно оновити</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Готово</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Немає тексту</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Не читається</translation>
+    </string>
+    <string>
+      <source>The folder does not exist.</source>
+      <translation>Тека не існує.</translation>
+    </string>
+    <string>
+      <source>{} files scanned, {} to look at.</source>
+      <translation>Проскановано файлів: {}, потребують уваги: {}.</translation>
+    </string>
+    <string>
+      <source>(Stopped before the end.)</source>
+      <translation>(Зупинено до завершення.)</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>Не вдалося прочитати файлів: {}.</translation>
+    </string>
+    <string>
+      <source>Only files with at least this many lines to do:</source>
+      <translation>Лише файли, де лишилося щонайменше стільки рядків:</translation>
+    </string>
+    <string>
+      <source>{} have no text.</source>
+      <translation>Без тексту: {}.</translation>
+    </string>
+    <string>
+      <source>Also show translated files (green)</source>
+      <translation>Показувати й перекладені файли (зелені)</translation>
+    </string>
+    <string>
+      <source>Other name parts to treat as translation files (comma separated):</source>
+      <translation>Інші частини назви, що позначають файли перекладу (через кому):</translation>
+    </string>
+    <string>
+      <source>Files whose name contains the destination language (for example _ITA_IT) are always treated as translation files.</source>
+      <translation>Файли, у назві яких є цільова мова (наприклад, _ITA_IT), завжди вважаються файлами перекладу.</translation>
+    </string>
+    <string>
+      <source>Marked as translated</source>
+      <translation>Позначено як перекладений</translation>
+    </string>
+    <string>
+      <source>Mark as translated</source>
+      <translation>Позначити як перекладений</translation>
+    </string>
+    <string>
+      <source>Remove the mark</source>
+      <translation>Зняти позначку</translation>
+    </string>
+    <string>
+      <source>The selected files are left out of the scans until they change.</source>
+      <translation>Вибрані файли не скануються, доки не зміняться.</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Перейти до файлу</translation>
+    </string>
+    <string>
+      <source>Opens the folder that contains the file.</source>
+      <translation>Відкриває теку, у якій міститься файл.</translation>
+    </string>
+    <string>
+      <source>Rename...</source>
+      <translation>Перейменувати...</translation>
+    </string>
+    <string>
+      <source>Rename file</source>
+      <translation>Перейменувати файл</translation>
+    </string>
+    <string>
+      <source>New name (the extension .package is added if missing):</source>
+      <translation>Нова назва (розширення .package додасться, якщо його немає):</translation>
+    </string>
+    <string>
+      <source>The file could not be renamed. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Не вдалося перейменувати файл. Якщо The Sims 4 відкрито, закрийте гру й спробуйте ще раз.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Search in the list:</source>
+      <translation>Пошук у списку:</translation>
+    </string>
+    <string>
+      <source>Type one or more words: the list narrows as you type</source>
+      <translation>Введіть одне або кілька слів: список звужується під час введення</translation>
+    </string>
+    <string>
+      <source>List from the last scan ({}): checking for changes...</source>
+      <translation>Список останнього сканування ({}): перевірка змін...</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+  </context>
+  <context name="Buttons">
+    <string>
+      <source>OK</source>
+      <translation>ОК</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Зберегти</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>Help</source>
+      <translation>Допомога</translation>
+    </string>
+    <string>
+      <source>Yes</source>
+      <translation>Так</translation>
+    </string>
+    <string>
+      <source>No</source>
+      <translation>Ні</translation>
+    </string>
+    <string>
+      <source>Discard</source>
+      <translation>Не зберігати</translation>
+    </string>
+    <string>
+      <source>Open</source>
+      <translation>Відкрити</translation>
+    </string>
+    <string>
+      <source>Apply</source>
+      <translation>Застосувати</translation>
+    </string>
+    <string>
+      <source>Retry</source>
+      <translation>Повторити</translation>
+    </string>
+    <string>
+      <source>Ignore</source>
+      <translation>Ігнорувати</translation>
+    </string>
+    <string>
+      <source>Abort</source>
+      <translation>Перервати</translation>
+    </string>
+    <string>
+      <source>Yes to All</source>
+      <translation>Так для всіх</translation>
+    </string>
+    <string>
+      <source>No to All</source>
+      <translation>Ні для всіх</translation>
+    </string>
+  </context>
+  <context name="TranslationEditor">
+    <string>
+      <source>Save</source>
+      <translation>Зберегти</translation>
+    </string>
+    <string>
+      <source>Save as...</source>
+      <translation>Зберегти як...</translation>
+    </string>
+    <string>
+      <source>Search...</source>
+      <translation>Пошук...</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригінал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклади</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>Interface translation editor</source>
+      <translation>Редактор перекладу інтерфейсу</translation>
+    </string>
+    <string>
+      <source>Code</source>
+      <translation>Код</translation>
+    </string>
+    <string>
+      <source>Name</source>
+      <translation>Назва</translation>
+    </string>
+    <string>
+      <source>Authors</source>
+      <translation>Автори</translation>
+    </string>
+    <string>
+      <source>Load current translation</source>
+      <translation>Завантажити поточний переклад</translation>
+    </string>
+    <string>
+      <source>Open...</source>
+      <translation>Відкрити...</translation>
+    </string>
+    <string>
+      <source>New language...</source>
+      <translation>Нова мова...</translation>
+    </string>
+    <string>
+      <source>Send to the project...</source>
+      <translation>Надіслати до проєкту...</translation>
+    </string>
+    <string>
+      <source>Only untranslated</source>
+      <translation>Лише неперекладені</translation>
+    </string>
+    <string>
+      <source>{} of {} strings translated ({}%)</source>
+      <translation>Перекладено {} з {} стрічок ({}%)</translation>
+    </string>
+    <string>
+      <source>Context</source>
+      <translation>Контекст</translation>
+    </string>
+    <string>
+      <source>New language</source>
+      <translation>Нова мова</translation>
+    </string>
+    <string>
+      <source>Code like es_ES (language and country). Name like "Español (Spanish)".</source>
+      <translation>Код на зразок es_ES (мова й країна). Назва на зразок "Español (Spanish)".</translation>
+    </string>
+    <string>
+      <source>The code must look like es_ES: two or three lowercase letters, an underscore and two capital letters.</source>
+      <translation>Код має виглядати як es_ES: дві або три малі літери, підкреслення й дві великі літери.</translation>
+    </string>
+    <string>
+      <source>Fill in the language name first.</source>
+      <translation>Спершу вкажіть назву мови.</translation>
+    </string>
+    <string>
+      <source>This language already exists: it has been opened for you.</source>
+      <translation>Ця мова вже існує: її відкрито для вас.</translation>
+    </string>
+    <string>
+      <source>This file is not a translation of the program.</source>
+      <translation>Цей файл не є перекладом програми.</translation>
+    </string>
+    <string>
+      <source>Save the changes to the translation?</source>
+      <translation>Зберегти зміни перекладу?</translation>
+    </string>
+    <string>
+      <source>Saved: {}. The new texts appear the next time you start the program.</source>
+      <translation>Збережено: {}. Нові тексти зʼявляться під час наступного запуску програми.</translation>
+    </string>
+    <string>
+      <source>Nothing is translated yet.</source>
+      <translation>Ще нічого не перекладено.</translation>
+    </string>
+    <string>
+      <source>Some rows (in red) lose or change the codes in curly brackets of the original, so they would break the text on screen. Send anyway?</source>
+      <translation>У деяких рядках (червоних) загублено або змінено коди у фігурних дужках з оригіналу, і текст на екрані зіпсується. Усе одно надіслати?</translation>
+    </string>
+    <string>
+      <source>Send your translation to the project</source>
+      <translation>Надіслати ваш переклад до проєкту</translation>
+    </string>
+    <string>
+      <source>The program sends nothing by itself. It will now save the file, copy a title to the clipboard, show the file in Explorer and open the project page on GitHub. There, drag the file into the page, paste the title as the description of the change and press the green button: GitHub proposes your translation to the project. You need a free GitHub account. Continue?</source>
+      <translation>Програма нічого не надсилає сама. Зараз вона збереже файл, скопіює заголовок у буфер обміну, покаже файл у Провіднику й відкриє сторінку проєкту на GitHub. Перетягніть туди файл, вставте заголовок як опис зміни й натисніть зелену кнопку: GitHub запропонує ваш переклад проєкту. Потрібен безкоштовний обліковий запис GitHub. Продовжити?</translation>
+    </string>
+    <string>
+      <source>Title copied to the clipboard. Drop "{}" on the GitHub page.</source>
+      <translation>Заголовок скопійовано в буфер обміну. Перетягніть "{}" на сторінку GitHub.</translation>
+    </string>
+  </context>
+  <context name="Update">
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Check for updates...</source>
+      <translation>Перевірити оновлення...</translation>
+    </string>
+    <string>
+      <source>Updates</source>
+      <translation>Оновлення</translation>
+    </string>
+    <string>
+      <source>You have the latest version ({}).</source>
+      <translation>У вас найновіша версія ({}).</translation>
+    </string>
+    <string>
+      <source>Version {} is out, but it has no download for this program yet. Open the releases page?</source>
+      <translation>Вийшла версія {}, але для цієї програми ще немає завантаження. Відкрити сторінку випусків?</translation>
+    </string>
+    <string>
+      <source>Could not check for updates now. Check the internet connection and try again later.</source>
+      <translation>Зараз не вдалося перевірити оновлення. Перевірте зʼєднання з інтернетом і спробуйте пізніше.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). Download and install it now?
+
+Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Доступна версія {} (у вас {}). Завантажити й установити її зараз?
+
+Ваші налаштування, словники й глосарій не зміняться.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
+      <translation>Доступна версія {} (у вас {}). Цю копію запущено з вихідного коду, тому вона не може оновитися сама. Відкрити сторінку завантаження?</translation>
+    </string>
+    <string>
+      <source>Downloading version {}...</source>
+      <translation>Завантаження версії {}...</translation>
+    </string>
+    <string>
+      <source>Preparing the new version...</source>
+      <translation>Підготовка нової версії...</translation>
+    </string>
+    <string>
+      <source>The update could not be downloaded or did not pass the safety checks, so nothing was changed.
+
+{}</source>
+      <translation>Оновлення не вдалося завантажити або воно не пройшло перевірку безпеки, тому нічого не змінено.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Version {} is ready. {} will close (asking to save, if needed), update and open again by itself. Continue?</source>
+      <translation>Версія {} готова. {} закриється (за потреби запропонувавши зберегти), оновиться й знову відкриється. Продовжити?</translation>
+    </string>
+    <string>
+      <source>The update could not be started. Nothing was changed.</source>
+      <translation>Не вдалося запустити оновлення. Нічого не змінено.</translation>
+    </string>
+    <string>
+      <source>Update</source>
+      <translation>Оновити</translation>
+    </string>
+    <string>
+      <source>Version {} is available: click to update.</source>
+      <translation>Доступна версія {}: натисніть, щоб оновити.</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Dictionaries</source>
+      <translation>Словники</translation>
+    </string>
+    <string>
+      <source>Import</source>
+      <translation>Імпортувати</translation>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation>Експортувати</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Import data...</source>
+      <translation>Імпортувати дані...</translation>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation>Експортувати дані...</translation>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation>Імпорт даних</translation>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation>Експорт даних</translation>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation>Виберіть, звідки взяти дані: тека іншого встановлення (також початкової програми) або файл .zip, створений через "Експорт даних".</translation>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation>Збережіть ваші дані в одному файлі .zip. Ключі API ніколи не додаються.</translation>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation>Тека...</translation>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation>Файл zip...</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Правила перекладу</translation>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation>Вибрані переклади</translation>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation>Файли, позначені як перекладені</translation>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation>Налаштування (замінять поточні)</translation>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation>У разі збігів важливіший імпортований переклад (інакше лишається ваш)</translation>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation>Даних для імпорту там не знайдено.</translation>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation>Спершу створюється резервна копія ваших даних. Імпортувати зараз?</translation>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation>Імпорт не вдався: нічого не змінено.</translation>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation>Додано: {}. Замінено: {}. Збігів, де залишено ваш переклад: {}.</translation>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation>Файли, які не вдалося прочитати: {}</translation>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation>Закрийте й знову відкрийте програму, щоб використати імпортовані дані.</translation>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation>Експорт не вдався.</translation>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation>Експортовано файлів: {}.</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Глосарій</translation>
+    </string>
+  </context>
+  <context name="Assistant">
+    <string>
+      <source>Merry Christmas! Shall we translate something under the tree?</source>
+      <translation>З Різдвом! Перекладемо щось під ялинкою?</translation>
+    </string>
+    <string>
+      <source>Ask Lingo...</source>
+      <translation>Запитати Lingo...</translation>
+    </string>
+    <string>
+      <source>Type a question and press Enter...</source>
+      <translation>Введіть запитання й натисніть Enter...</translation>
+    </string>
+    <string>
+      <source>Let me think...</source>
+      <translation>Дайте подумати...</translation>
+    </string>
+    <string>
+      <source>I am still thinking about the last question!</source>
+      <translation>Я ще думаю над останнім запитанням!</translation>
+    </string>
+    <string>
+      <source>To answer questions I need Ollama. You can install it in Options, tab "AI engines".</source>
+      <translation>Щоб відповідати на запитання, мені потрібна Ollama. Її можна встановити в Опціях, вкладка "Рушії ШІ".</translation>
+    </string>
+    <string>
+      <source>Ollama has no model yet. You can download one in Options, tab "AI engines".</source>
+      <translation>В Ollama ще немає моделей. Завантажити модель можна в Опціях, вкладка "Рушії ШІ".</translation>
+    </string>
+    <string>
+      <source>Sorry, I could not answer. Try again in a moment.</source>
+      <translation>Вибачте, відповісти не вдалося. Спробуйте ще раз за мить.</translation>
+    </string>
+    <string>
+      <source>Open: {}</source>
+      <translation>Відкрити: {}</translation>
+    </string>
+    <string>
+      <source>Show assistant</source>
+      <translation>Показати помічника</translation>
+    </string>
+    <string>
+      <source>Hello! I am {}, your translation helper. Click me and I will help; you can drag me wherever you like.</source>
+      <translation>Привіт! Я {}, ваш помічник у перекладі. Натисніть на мене, і я допоможу; мене можна перетягнути куди завгодно.</translation>
+    </string>
+    <string>
+      <source>Good morning! Shall we translate something?</source>
+      <translation>Доброго ранку! Перекладемо щось?</translation>
+    </string>
+    <string>
+      <source>Good afternoon! Shall we translate something?</source>
+      <translation>Добрий день! Перекладемо щось?</translation>
+    </string>
+    <string>
+      <source>Good evening! Shall we translate something?</source>
+      <translation>Добрий вечір! Перекладемо щось?</translation>
+    </string>
+    <string>
+      <source>Tip: press F6 for the focus view, one string at a time.</source>
+      <translation>Порада: натисніть F6 для режиму фокусу — по одній стрічці за раз.</translation>
+    </string>
+    <string>
+      <source>Tip: "Scan mods" tells you which of your mods still need a translation.</source>
+      <translation>Порада: "Сканувати теку модів" покаже, яким із ваших модів ще потрібен переклад.</translation>
+    </string>
+    <string>
+      <source>Tip: the dictionaries translate for free the strings you already translated before.</source>
+      <translation>Порада: словники безкоштовно перекладають стрічки, які ви вже перекладали раніше.</translation>
+    </string>
+    <string>
+      <source>Tip: after translating, "Check translations" fixes the gender tags and spots problems.</source>
+      <translation>Порада: після перекладу "Перевірити переклади" виправляє теги роду й знаходить проблеми.</translation>
+    </string>
+    <string>
+      <source>Tip: save often, so nothing gets lost!</source>
+      <translation>Порада: зберігайте частіше, щоб нічого не втратити!</translation>
+    </string>
+    <string>
+      <source>Tip: you can drag a .package file onto the window to open it.</source>
+      <translation>Порада: щоб відкрити файл .package, його можна перетягнути у вікно.</translation>
+    </string>
+    <string>
+      <source>Tip: in Options, tab "AI engines", you can set up Ollama: free, on your own computer.</source>
+      <translation>Порада: в Опціях, вкладка "Рушії ШІ", можна налаштувати Ollama: безкоштовно, на вашому компʼютері.</translation>
+    </string>
+    <string>
+      <source>Tip: right-click a string to see more actions.</source>
+      <translation>Порада: натисніть стрічку правою кнопкою миші, щоб побачити інші дії.</translation>
+    </string>
+    <string>
+      <source>Saved! Good work.</source>
+      <translation>Збережено! Чудова робота.</translation>
+    </string>
+    <string>
+      <source>Saved. Nothing is lost!</source>
+      <translation>Збережено. Нічого не загубиться!</translation>
+    </string>
+    <string>
+      <source>All safe on disk.</source>
+      <translation>Усе надійно записано на диск.</translation>
+    </string>
+    <string>
+      <source>Nothing open yet. Press "Load file" or drag a .package here!</source>
+      <translation>Ще нічого не відкрито. Натисніть "Завантажити файл" або перетягніть сюди .package!</translation>
+    </string>
+    <string>
+      <source>Great, I opened {} strings. Where shall we start?</source>
+      <translation>Чудово, відкрито стрічок: {}. З чого почнемо?</translation>
+    </string>
+    <string>
+      <source>Here I am again!</source>
+      <translation>А ось і я знову!</translation>
+    </string>
+    <string>
+      <source>I will be in the View menu if you need me!</source>
+      <translation>Я буду в меню «Вигляд», якщо знадоблюся!</translation>
+    </string>
+    <string>
+      <source>Give me a tip</source>
+      <translation>Дай пораду</translation>
+    </string>
+    <string>
+      <source>Stay still</source>
+      <translation>Стій на місці</translation>
+    </string>
+    <string>
+      <source>Do not talk on your own</source>
+      <translation>Не говорити без запиту</translation>
+    </string>
+    <string>
+      <source>Hide</source>
+      <translation>Сховати</translation>
+    </string>
+    <string>
+      <source>Here we go!</source>
+      <translation>Поїхали!</translation>
+    </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation>Дозволити мені гуляти вікном</translation>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation>Повідомлення про конфіденційність</translation>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation>Останнє оновлення: 23 грудня 2026 р.</translation>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation>Коротко</translation>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation>Автор Lingo (Rahl81) не збирає, не отримує й не зберігає жодних даних через програму. Немає облікових записів, реклами, статистики та відстеження. Деяким функціям потрібен інтернет: їх перелічено нижче.</translation>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation>Що лишається на вашому компʼютері</translation>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation>Налаштування, словники, памʼять перекладів, глосарій, правила й журнали — це файли на вашому компʼютері. Ключі API та пароль проксі зберігаються в Диспетчері облікових даних Windows. Журнали можуть містити шляхи до файлів, де може бути імʼя користувача Windows: вони ніколи не надсилаються автоматично.</translation>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation>Коли дані залишають ваш компʼютер</translation>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation>Онлайн-переклад (Google, MyMemory, DeepL або налаштований вами онлайн-сервіс ШІ): тексти для перекладу надсилаються цьому сервісу, за потреби з вашим ключем API. Сервіси ШІ отримують також ваші правила перекладу й терміни глосарія. Не перекладайте тексти з особистими даними.</translation>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation>Оновлення: під час запуску, щонайбільше раз на день, програма запитує в GitHub, чи є нова версія. Це можна вимкнути в Опціях. Нова версія завантажується лише за вашою згодою.</translation>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation>Ollama: переклад виконується на вашому компʼютері. Перевірка оновлень Ollama, її встановлення й завантаження моделей звертаються до GitHub та ollama.com, лише коли ви про це просите.</translation>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Посилання (Ko-fi, GitHub, Ollama) та "Надіслати до проєкту" відкривають ваш браузер. Що ви там завантажите чи напишете, вирішуєте ви, і на GitHub це загальнодоступне.</translation>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation>Ці сервіси, як будь-який сайт, отримують вашу IP-адресу й технічні дані та обробляють їх за власними правилами конфіденційності. Деякі розташовані за межами Європейського Союзу (наприклад, DeepSeek — у Китаї).</translation>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation>Пожертви</translation>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation>Пожертви добровільні й відбуваються на Ko-fi, поза програмою. Ko-fi та платіжний сервіс можуть показати автору ваше імʼя, адресу ел. пошти й повідомлення: вони використовуються лише для обробки пожертви та щоб подякувати вам.</translation>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation>Ваші права</translation>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation>Згідно з GDPR (Регламент (ЄС) 2016/679) ви можете попросити доступ до своїх персональних даних, їх виправлення чи видалення, обмежити їх використання або заперечити проти нього, а також подати скаргу до наглядового органу (в Італії: Garante per la protezione dei dati personali, www.garanteprivacy.it).</translation>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation>Звʼязок: створіть звернення на https://github.com/Rahl81/lingo/issues (воно загальнодоступне: не пишіть там особистих даних).</translation>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation>Повідомлення про конфіденційність...</translation>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>version {}</source>
+      <translation>версія {}</translation>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation>Пошук ваших модів...</translation>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation>Сканування ваших модів: {} з {}</translation>
+    </string>
+    <string>
+      <source>Created by {}</source>
+      <translation>Автор: {}</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Пропустити</translation>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation>відхилено сервісом</translation>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation>відсутнє у відповіді</translation>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation>неприпустиме у відповіді</translation>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation>порожній переклад</translation>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation>не перекладено</translation>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation>Переклад не вдався: {}.</translation>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation>Переклад зупинено.</translation>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation>невідома причина</translation>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation>нечитабельна відповідь (неправильний JSON)</translation>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation>змінено мітки: {}</translation>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation>модель змінила мітку: її відновлено, перевірте фразу</translation>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation>Інший</translation>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation>{} (локально)</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation>Сумісний з OpenAI</translation>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation>Claude не відповів.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Немає ключа API Claude: введіть його в Опції &gt; Рушії ШІ.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation>Неправильний ключ API Claude.</translation>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation>Ключ API Claude не має прав на цей запит ({}).</translation>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation>Модель "{}" не знайдено: перевірте назву в Опції &gt; Рушії ШІ.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation>Недостатньо коштів в Anthropic ({}).</translation>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation>Claude відхилив запит ({}).</translation>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation>Не вдалося підключитися до Claude (мережа або проксі). Перевірте зʼєднання.</translation>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation>Помилка {} від Claude ({}).</translation>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>Claude обмежив запити (помилка 429): забагато за короткий час. Зачекайте кілька хвилин і спробуйте ще раз або виберіть інший рушій.</translation>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation>Claude зараз недоступний (помилка {}).</translation>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation>Не вдається використати Диспетчер облікових даних Windows: {}</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation>Стрічок відхилено ШІ: {}; перекладено: {}, рушій: {} (на перевірку).</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation>Стрічок відхилено сервісом, резервного рушія немає: {}; не перекладено.</translation>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation>немає доступного резервного рушія (його вибирають в Опції &gt; Рушії ШІ)</translation>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation>резервний рушій {} теж не впорався: {}</translation>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation>відхилено ШІ, переклад виконав {}</translation>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>{} тимчасово блокує запити (помилка 429); спроб: {}. Зачекайте кілька хвилин і спробуйте ще раз або виберіть інший рушій.</translation>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation>{}: переклад не вдався, спроб: {} ({}).</translation>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation>помилка {}</translation>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation>збій зʼєднання ({})</translation>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation>Памʼять перекладів: знайдено {}, лишилося перекласти рушієм: {}.</translation>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation>Словники ще не завантажено: памʼять перекладів не використовувалася.</translation>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation>Із кількома перекладами: {}. Перевірте їх.</translation>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation>Відкинуто, бо мітки не збігаються з оригіналом: {}.</translation>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation>MyMemory: безкоштовні переклади на сьогодні закінчилися. Спробуйте завтра або виберіть інший рушій.</translation>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation>MyMemory відхилив запит: {}</translation>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation>Вибрано ручний проксі, але адресу не вказано (приклад: http://127.0.0.1:8080). Перевірте Опції.</translation>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation>Неправильна адреса проксі: {}</translation>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation>Моделі "{}" немає на цьому компʼютері. Відкрийте Опції &gt; Рушії ШІ, виберіть модель із позначкою "встановлено" (або натисніть "Завантажити модель"), а потім "Використовувати цю модель".</translation>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation>Ollama відповіла помилкою {}.</translation>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation>Модель "{}" не вміщається в памʼять цього компʼютера: виберіть меншу в Опції &gt; Рушії ШІ.</translation>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation>Ollama зупинилася до кінця відповіді. Спробуйте ще раз.</translation>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation>Ollama відповідала надто довго. Може допомогти менша модель (Опції &gt; Рушії ШІ).</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation>Ollama не відповідає. Можливо, її закрито або вона оновлюється: відкрийте Опції &gt; Рушії ШІ, натисніть "Перевірити знову" і за потреби "Запустити Ollama".</translation>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation>Відповідь сервісу ШІ не розпізнано: перевірте, чи адреса належить сервісу, сумісному з OpenAI.</translation>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation>легка, для слабких відеокарт або без них</translation>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation>легка, добра в мовах</translation>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation>створена для багатьох мов, дуже добра італійська</translation>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation>збалансована</translation>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation>висока якість</translation>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation>висока якість, мало відмов</translation>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation>дуже добра</translation>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation>найкраща, потрібна потужна відеокарта</translation>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation>код {}</translation>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation>Завантаження перервалося до завершення.</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation>Ollama не відповідає: {}</translation>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation>Завантажений файл не збігається з контрольною сумою, опублікованою Ollama: його не буде встановлено.</translation>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation>Завантажений файл не має дійсного цифрового підпису Ollama: його не буде встановлено.</translation>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation>Завантаження зупинено.</translation>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation>Модель завантажено.</translation>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation>Немає адреси сервісу ШІ: вкажіть її в Опції &gt; Рушії ШІ.</translation>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation>Немає назви моделі: вкажіть її в Опції &gt; Рушії ШІ.</translation>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Немає ключа API сервісу ШІ: введіть його в Опції &gt; Рушії ШІ.</translation>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation>Ключ API неправильний або не має прав{}.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation>Недостатньо коштів у сервісі ШІ{}.</translation>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation>Адресу або модель не знайдено: перевірте Опції{}.</translation>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation>Помилка {} сервісу ШІ{}.</translation>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation>залишилася тимчасова мітка {}</translation>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation>інша кількість переносів рядка (оригінал {}, переклад {})</translation>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation>відсутнє {}</translation>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation>{}: додано або змінено</translation>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation>інша кількість кодів {} (оригінал {}, переклад {})</translation>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation>Не вдається прочитати {}: {}</translation>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation>У файлі {} помилка в рядку {}: {}</translation>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation>Файл правил не знайдено ({}): використовуються типові правила.</translation>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation>{} написано для {}, а ви перекладаєте на {}: він не використовується. Змініть рядок "lingua_destinazione".</translation>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation>у ньому немає списку правил</translation>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation>Доки його не виправлено, використовуються типові правила.</translation>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation>{}: розділ "{}" не є списком (кожен рядок має починатися з "- "), тому його пропущено.</translation>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation>{}: шаблон "{}" неправильний ({}), тому його пропущено.</translation>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation>Перевірку зупинено.</translation>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation>варіант відкинуто: форма зі скісною рискою замість тегів роду</translation>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation>варіант відкинуто, змінено мітки: {}</translation>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation>великі й малі літери відрізняються від оригіналу</translation>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation>збігається з оригіналом: можливо, не перекладено</translation>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation>глосарій: замість "{}" має бути "{}"</translation>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation>непарні теги роду для сіма {0} (потрібно {{M{0}.x}}{{F{0}.y}})</translation>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation>неправильний синтаксис</translation>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation>перевірка не вдалася ({})</translation>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation>назву не знайдено в даних інсталятора</translation>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation>містить лише цільову мову</translation>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation>оригіналу немає: використано мову {}</translation>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation>рядків перекладено в інших файлах перекладу: {}</translation>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation>переклад також у:</translation>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation>Назва порожня.</translation>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation>Назва містить неприпустимі символи: {}</translation>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation>Назва така сама, як раніше.</translation>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation>Файл із такою назвою вже існує.</translation>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation>після збереження файл не існує</translation>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation>файл порожній або замалий для package</translation>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation>у package немає таблиці тексту (STBL)</translation>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation>файл не є дійсним package для Sims 4 (немає заголовка DBPF)</translation>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation>не вдається знову прочитати package ({})</translation>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation>жодна таблиця тексту не є цільовою мовою {} (код {}): гра її не використає</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation>таблиця тексту 0x{} трапляється кілька разів ({}) з різними групами: гра може використати не ту</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation>відсутня таблиця тексту 0x{}, записана програмою</translation>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation>у таблиці 0x{} стрічок: {}, а має бути {}</translation>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation>Перевірте переклад: {}</translation>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation>Неочікувана помилка: {}</translation>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation>На перевірку "{}": {}</translation>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation>Не перекладено "{}": {}</translation>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation>перекладено частинами, щоб зберегти коди: перевірте фразу</translation>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation>Додати до глосарія</translation>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation>Додати до правил</translation>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation>Додані мною правила</translation>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation>Великі літери</translation>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation>Хочете пояснити правило своїми словами? (необов'язково)</translation>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation>Приклад: в описах використовуй короткі речення. Для одного слова краще «Додати до глосарія»: його завжди дотримуються.</translation>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation>Не вдалося зберегти: {}</translation>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation>Прибрати вибрані рядки</translation>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation>Рядок {}: потрібні й оригінал, і переклад.</translation>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation>Рядок {}: {}</translation>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation>Правило своїми словами</translation>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation>Немає чого додавати.</translation>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation>Ці терміни завжди перекладатимуться так, зокрема всередині довших фраз. Двічі клацніть клітинку, щоб залишити лише потрібне слово.</translation>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation>Ці тексти завжди перекладатимуться саме так, а схожі тексти наслідуватимуть їхній приклад. Двічі клацніть клітинку, щоб виправити її.</translation>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation>Діють для всіх систем перекладу й важливіші за всі інші правила. Двічі клацніть клітинку, щоб виправити її.</translation>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation>точно як написано</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Додати</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригінал</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Зберегти</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклади</translation>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation>Клас</translation>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation>Сад</translation>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>Різдво</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation>Бібліотека</translation>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation>Проста</translation>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation>Нічний кабінет</translation>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation>Виберіть помічника</translation>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation>Виберіть помічника...</translation>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation>Lingo завжди тут. Інші помічники займають місце, лише якщо вони вам потрібні.</translation>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation>Основний помічник</translation>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation>Використати</translation>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation>Використовується</translation>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation>Завантажити</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Зупинити</translation>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation>Видалити</translation>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation>Додати з файлу...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрити</translation>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation>Помічники</translation>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation>Видалити {}? Пізніше його можна буде додати знову.</translation>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation>Цей файл не є помічником для Lingo або пошкоджений.</translation>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation>Цей помічник поки що недоступний в мережі.</translation>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation>Не вдалося завантажити. Перевірте з'єднання та спробуйте ще раз.</translation>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation>Ласкаво просимо до Lingo</translation>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation>Якою мовою має бути програма?</translation>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation>Якою мовою ви хочете перекладати?</translation>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation>Пізніше ці мови можна змінити в Опціях.</translation>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation>Продовжити</translation>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation>Назад</translation>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation>Мова програми</translation>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation>Перекладати з</translation>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation>Перекладати на</translation>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation>Мова оригіналу модів, майже завжди англійська</translation>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation>Виберіть мову</translation>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation>Мови мають бути різними</translation>
+    </string>
+    <string>
+      <source>Start</source>
+      <translation>Почати</translation>
     </string>
   </context>
 </ts>

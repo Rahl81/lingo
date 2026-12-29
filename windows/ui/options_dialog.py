@@ -10,8 +10,8 @@ from widgets.key_field import KeyField
 class Ui_OptionsDialog(object):
 
     def setupUi(self, OptionsDialog):
-        OptionsDialog.resize(545, 520)
-        OptionsDialog.setMinimumSize(545, 520)
+        OptionsDialog.resize(600, 620)
+        OptionsDialog.setMinimumWidth(545)          # l'altezza minima la decide il contenuto
 
         layout = QVBoxLayout(OptionsDialog)
 
@@ -44,7 +44,7 @@ class Ui_OptionsDialog(object):
         self.cb_icon = QComboBox(self.gb_interface)
         self.lbl_icon.setMinimumHeight(26)
         self.lbl_icon.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        self.lbl_icon.setMinimumWidth(75)
+        self.lbl_icon.setMinimumWidth(95)
         layout_icon.addWidget(self.lbl_icon)
         layout_icon.addWidget(self.cb_icon)
         layout_icon.addStretch()
@@ -106,12 +106,33 @@ class Ui_OptionsDialog(object):
         self.lbl_language.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         self.lbl_theme.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
 
-        self.lbl_language.setMinimumWidth(75)
-        self.lbl_theme.setMinimumWidth(75)
+        self.lbl_language.setMinimumWidth(95)
+        self.lbl_theme.setMinimumWidth(95)
 
         layout_group.addLayout(layout_lang)
         layout_group.addLayout(layout_theme)
         layout_group.addLayout(layout_icon)
+
+        layout_room = QHBoxLayout()
+        self.lbl_room = QLabel(self.gb_interface)
+        self.lbl_room.setMinimumHeight(26)
+        self.lbl_room.setMinimumWidth(95)
+        self.lbl_room.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+        self.cb_room = QComboBox(self.gb_interface)
+        self.btn_room = QPushButton(self.gb_interface)
+        self.btn_room.setAutoDefault(False)
+        layout_room.addWidget(self.lbl_room)
+        layout_room.addWidget(self.cb_room)
+        layout_room.addWidget(self.btn_room)
+        self.btn_robot = QPushButton(self.gb_interface)
+        self.btn_robot.setAutoDefault(False)
+        layout_room.addStretch()
+        layout_group.addLayout(layout_room)
+        layout_robot = QHBoxLayout()                 # una riga sua: in alcune lingue il testo è lungo
+        layout_robot.addSpacing(102)
+        layout_robot.addWidget(self.btn_robot)
+        layout_robot.addStretch()
+        layout_group.addLayout(layout_robot)
         self.cb_update = QCheckBox(self.gb_interface)
         layout_group.addWidget(self.cb_update)
         self.cb_splash = QCheckBox(self.gb_interface)

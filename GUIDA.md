@@ -6,8 +6,8 @@ l'interfaccia in italiano.
 
 ## 1. Primo avvio
 
-1. **Opzioni > Opzioni...**, scheda *Generale*: scegli la lingua **Fonte** (di solito `ENG_US`) e la lingua di
-   **Destinazione** (`ITA_IT`).
+1. La prima volta Lingo ti chiede prima la lingua del programma, poi quella **da** cui tradurre (di solito inglese) e quella **in**
+   cui tradurre. Le cambi quando vuoi in **Opzioni > Opzioni...**, scheda *Generale* (**Fonte** e **Destinazione**).
 2. Scheda *Dizionari*: indica il **Percorso del Gioco** (es. `C:\Program Files (x86)\Steam\steamapps\common\The Sims 4`).
    Premi **Aggiorna l'elenco dei pacchetti dal gioco** per aggiungere espansioni, game pack e kit installati che il
    programma ancora non conosce, poi **Costruisci Dizionari**: il programma legge le traduzioni ufficiali del gioco e
@@ -36,7 +36,8 @@ bene qui: togli la spunta a tutto tranne «Non tradotte» e scorri solo quelle.
 
 
 1. **File > Carica File...** e scegli il `.package` del mod (con **Aggiungi File...** ne affianchi un altro).
-2. Il colore della riga indica lo stato: non tradotta, in lavorazione, convalidata, tradotta in automatico.
+2. L'etichetta a destra indica lo stato: *Da tradurre* (la traduzione è uguale all'originale), *Da convalidare* (la
+   traduzione c'è già, ma non l'hai ancora controllata), *Parziale*, *Convalidata*.
 3. **Traduzione > Traduci dai Dizionari** riempie le righe di cui esiste già una traduzione nei dizionari.
 4. **Traduzione > Traduzione Automatica...** manda le righe a un motore (Google, MyMemory, DeepL, IA).
    Le righe tradotte risultano **convalidate subito** (come nel programma originale); se preferisci che restino
@@ -97,7 +98,7 @@ Utile se vuoi far tradurre a mano o con un altro strumento soltanto ciò che man
    per identificativo e **non tocca** quelle già tradotte.
 
 Le altre scelte: **Tutto**, **Tutto tranne le stringhe non tradotte** (la scelta di prima), **Solo Selezione**
-(le righe selezionate, qualunque stato abbiano). Se con la scelta fatta non c'è niente da esportare, il programma
+(le righe selezionate, qualunque stato abbiano). Accanto a ogni scelta c'è **quante righe** finiranno nel file. Se con la scelta fatta non c'è niente da esportare, il programma
 te lo dice e non crea il file.
 
 ## 5. Se qualcosa non va: il registro
@@ -165,10 +166,16 @@ e dice quante righe ha cambiato.
   Globo. Il cambio è **immediato** (finestra e barra delle applicazioni). L'icona del file `.exe` nella cartella resta
   quella di Lingo: è incisa nel file e non si può cambiare da dentro il programma.
 - **Proxy**: automatico (di sistema), nessuno o manuale.
-- **Lingo, il robottino assistente**: sta in un angolo della finestra, saluta, ogni tanto va a fare un giretto e dà
+- **Lingo, il robottino assistente**: sta fermo nella sua stanza, a destra della tabella. Lo sfondo si sceglie con il
+  tasto destro sulla stanza o in **Opzioni > Generale > Stanza di Lingo**, dove puoi anche aggiungere un'immagine tua.
+  Se lo trascini fuori, o scegli *Fammi girare per la finestra* nel suo menu, va in giro liberamente: la stanza
+  resta al suo posto e lui ci torna a riposarsi quando vuole. La stessa voce lo fa restare sempre a casa. Saluta e dà
   qualche consiglio. Cliccalo: ti propone le azioni più semplici (Carica File, Scansione cartella mod, Glossario,
   Opzioni, Guida...). Puoi **trascinarlo** dove vuoi (si ricorda il posto), e nel suo menu trovi **Resta fermo**,
   **Non parlare da solo** e **Nascondi**. Per farlo tornare: menu **Visualizzazione > Mostra assistente**.
+- **Scegliere un altro assistente**: clicca su Lingo e poi **Scegli il tuo assistente...** (oppure **Opzioni > Generale**).
+  Il Lingo di base c'è sempre; gli altri si scaricano o si aggiungono da un file `.zip`, e si possono eliminare. I pacchetti
+  contengono solo immagini: Lingo rifiuta quelli con dentro altro.
 - **Chiedere a Lingo**: nel suo menu scegli **Chiedi a Lingo...**, scrivi la domanda e premi Invio. Risponde con
   **Ollama in locale** (gratis, nulla esce dal tuo computer): serve Ollama con almeno un modello (vedi sezione 9).
   Se nella domanda nomini un'azione (aprire un file, la scansione, il glossario...), nel fumetto compare un
@@ -202,7 +209,7 @@ Se il programma non segnala problemi e in gioco vedi comunque l'inglese, di soli
 | Dizionari (`.dct`) | gratis | Si usano sempre per primi (memoria di traduzione). |
 | MyMemory | gratis | Con limite giornaliero; di solito raggiungibile. |
 | Google | gratis | Può rispondere 429 (accesso bloccato) da alcune reti. |
-| Ollama (locale) | gratis | Opzioni > *Motori IA* > riquadro **Ollama**: il programma guarda la tua scheda video, ti propone il modello adatto, lo scarica (dopo la tua conferma) e con **Usa questo modello** imposta tutto da solo. Se Ollama non è installato, **Scarica Ollama...** apre la pagina ufficiale. Serve un PC con scheda video. |
+| Ollama (locale) | gratis | Opzioni > *Motori IA* > riquadro **Ollama**: il programma guarda la tua scheda video, ti propone il modello adatto, lo scarica (dopo la tua conferma) e con **Usa questo modello** imposta tutto da solo (il pulsante si accende quando il modello è sul PC). Negli elenchi dei motori lo trovi con il nome **Ollama**. La prima volta il modello deve caricarsi in memoria e può volerci qualche minuto; poi le righe arrivano a gruppi piccoli e **Interrompi** ferma subito, tenendo quelle già fatte. Se Ollama non è installato, **Scarica Ollama...** apre la pagina ufficiale. Serve un PC con scheda video. |
 | LM Studio (locale) | gratis | Opzioni > *Motori IA* > servizio compatibile OpenAI; indirizzo `http://localhost:1234/v1`, un modello a tua scelta, chiave vuota. |
 | DeepL, DeepSeek, OpenRouter, Claude | a pagamento | Facoltativi. |
 
@@ -222,8 +229,13 @@ di `Data\Client`). Senza, si traduce lo stesso: manca solo il suggerimento delle
 
 - `prefs\dlc.ini`: elenco dei pacchetti del gioco (nomi nelle varie lingue).
 - `regole_it.yaml` (se presente): regole e glossario di base; `glossario_utente.yaml`: i tuoi termini.
-- Regole tue, per qualunque lingua: copia `regole_modello.yaml`, chiamalo `regole.yaml` e compilalo (le spiegazioni
-  sono dentro, in inglese). Vale quando `lingua_destinazione` è quella in cui stai traducendo.
+- Ogni lingua del gioco ha già **regole predefinite** per i motori IA (tono, maiuscole, parole composte, generi).
+- **Insegnare al programma**: seleziona una o più righe, tasto destro, **Aggiungi alle Regole...** (il testo intero sarà
+  sempre tradotto così) o **Aggiungi al Glossario...** (la parola vale anche dentro le frasi). Valgono subito, con tutti
+  i motori. Le regole aggiunte si rivedono in **Opzioni > Motori IA > Regole aggiunte da me...**.
+- Regole tue, per qualunque lingua: **Opzioni > Motori IA > Regole di traduzione > Crea le mie regole** crea
+  `regole.yaml` e lo apre (le spiegazioni sono dentro, in inglese). Si aggiungono a quelle predefinite e vincono. Se nel
+  file c'è un errore, il programma ti dice in quale riga. Vale quando `lingua_destinazione` è quella in cui stai traducendo.
 - `*.dct`: i dizionari (formato invariato, compatibile con quelli già in uso).
 - `prefs\config.xml`: le tue impostazioni (non va condiviso).
 - `prefs\scan_cache.json`: la memoria della scansione dei mod (si può cancellare, si rifà da sola).

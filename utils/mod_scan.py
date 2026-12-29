@@ -24,6 +24,7 @@ from typing import Callable, Dict, Iterable, List, Optional
 
 from packer.dbpf import DbpfPackage
 from packer.stbl import Stbl
+from singletons.messages import msg
 
 NO_TEXT = 'no_text'
 NOT_TRANSLATED = 'not_translated'
@@ -76,7 +77,7 @@ def has_letters(text: str) -> bool:
 TranslationIndex = Dict[int, Dict[int, str]]
 
 
-def build_translation_index(files: Iterable[str], dest: str) -> TranslationIndex:
+def build_translation_index(files: Iterable[str], dest: str, cancelled: Optional[Callable[[], bool]] = None) -> TranslationIndex:
     """Legge i file di traduzione e raccoglie le righe tradotte, qualunque sia il nome del file o la cartella.
 
     Il programma salva le traduzioni con gli stessi identificativi (gruppo/istanza/id) dell'originale: così una
@@ -84,6 +85,8 @@ def build_translation_index(files: Iterable[str], dest: str) -> TranslationIndex
     """
     index: TranslationIndex = {}
     for path in files:
+        if cancelled and cancelled():
+            break
         try:
             tables = _read_tables(path, dest).get(dest, {})
         except Exception:
@@ -246,12 +249,14 @@ def find_companions(path: str, dest: str, patterns: Iterable[str] = ()) -> List[
                   and is_translation_file(n, dest, patterns) and translation_key(n, dest, patterns) == key)
 
 
-def find_packages(folder: str, subfolders: bool = True) -> List[str]:
+def find_packages(folder: str, subfolders: bool = True, cancelled: Optional[Callable[[], bool]] = None) -> List[str]:
     found: List[str] = []
     if not folder or not os.path.isdir(folder):
         return found
     if subfolders:
         for root, _dirs, files in os.walk(folder):
+            if cancelled and cancelled():
+                break
             found.extend(os.path.join(root, f) for f in files if f.lower().endswith('.package'))
     else:
         found = [os.path.join(folder, f) for f in os.listdir(folder)
@@ -374,9 +379,9 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
                 patterns: Iterable[str] = (), marks: Optional[ScanMarks] = None, progress: Optional[Callable[[int, int, str], None]] = None,
                 cancelled: Optional[Callable[[], bool]] = None) -> List[ScanResult]:
     """Scansiona la cartella. `progress(fatti, totale, file)`; `cancelled()` per interrompere."""
-    files = find_packages(folder, subfolders)
+    files = find_packages(folder, subfolders, cancelled)
     translation_files = [f for f in files if dest and is_translation_file(f, dest, patterns)]
-    index = build_translation_index(translation_files, dest) if translation_files else {}
+    index = build_translation_index(translation_files, dest, cancelled) if translation_files else {}
     idx = index_stamp(translation_files)
     results: List[ScanResult] = []
     for i, path in enumerate(files, 1):
@@ -409,6 +414,20 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
 _BAD_NAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 
 
+def note_text(note: str) -> str:
+    """La nota di un risultato nella lingua dell'interfaccia.
+
+    Nei risultati (e nella memoria della scansione, che resta su disco) le note sono scritte in una forma fissa: si
+    traducono solo quando si mostrano, così cambiare lingua non obbliga a rifare la scansione.
+    """
+    note = note.replace('contiene solo la lingua di destinazione', msg('it contains only the target language'))
+    note = re.sub(r'originale non presente: usata la lingua (\S+)',
+                  lambda m: msg('the original is missing: the language {} was used', m.group(1)), note)
+    note = re.sub(r'(\d+) righe tradotte in altri file di traduzione',
+                  lambda m: msg('{} rows translated in other translation files', m.group(1)), note)
+    return note.replace('traduzione anche in: ', msg('translation also in:') + ' ')
+
+
 def rename_package(path: str, new_name: str) -> str:
     """Rinomina un .package nella sua cartella. Restituisce il nuovo percorso.
 
@@ -417,16 +436,16 @@ def rename_package(path: str, new_name: str) -> str:
     """
     new_name = (new_name or '').strip()
     if not new_name:
-        raise ValueError('Il nome è vuoto.')
+        raise ValueError(msg('The name is empty.'))
     if _BAD_NAME.search(new_name):
-        raise ValueError('Il nome contiene caratteri non ammessi ( \\ / : * ? " < > | ).')
+        raise ValueError(msg('The name contains characters that are not allowed: {}', '\\ / : * ? " < > |'))
     if not new_name.lower().endswith('.package'):
         new_name += '.package'
     target = os.path.join(os.path.dirname(path), new_name)
     if os.path.normcase(target) == os.path.normcase(path):
-        raise ValueError('Il nome è uguale a quello di prima.')
+        raise ValueError(msg('The name is the same as before.'))
     if os.path.exists(target) and os.path.normcase(target) != os.path.normcase(path):
-        raise ValueError('Esiste già un file con questo nome.')
+        raise ValueError(msg('A file with this name already exists.'))
     os.rename(path, target)
     return target
 

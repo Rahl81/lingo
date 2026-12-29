@@ -11,6 +11,7 @@ from engines import ai_config, credentials, http
 from engines.ai_base import AiEngine, Completion
 from engines.http import Throttle, parse_retry_after
 from engines.network import httpx_client_kwargs, ProxyConfigError
+from singletons.messages import msg
 
 MAX_TOKENS = 16000     # una risposta per gruppo: i gruppi da 80 stringhe stanno largamente sotto
 MAX_ATTEMPTS = 4       # tentativi totali sugli errori temporanei (oltre ai 2 interni dell'SDK)
@@ -57,7 +58,7 @@ class ClaudeEngine(AiEngine):
         except credentials.CredentialError as e:
             return Completion(500, str(e))
         if not key:
-            return Completion(401, 'Manca la chiave API di Claude: inseriscila in Opzioni > Motori IA.')
+            return Completion(401, msg('The Claude API key is missing: enter it in Options > AI engines.'))
 
         model = ai_config.claude_model()
         try:
@@ -71,42 +72,46 @@ class ClaudeEngine(AiEngine):
             params['output_config'] = {'effort': 'low'}
 
         delay = FIRST_DELAY
-        last = Completion(500, 'Claude non ha risposto.')
+        last = Completion(500, msg('Claude did not answer.'))
         for attempt in range(1, MAX_ATTEMPTS + 1):
             if not self._throttle.wait_turn():
-                return Completion(http.CODICE_ANNULLATO, 'Traduzione interrotta.')
+                return Completion(http.CODICE_ANNULLATO, msg('Translation stopped.'))
 
             wait = None
             try:
-                with anthropic.Anthropic(api_key=key, base_url=self.base_url, max_retries=self.sdk_retries,
-                                         timeout=anthropic.Timeout(self.timeout, connect=15.0),
-                                         http_client=anthropic.DefaultHttpxClient(**proxy)) as client:
-                    response = client.messages.create(**params)
-                return self._read(response)
+                def ask():
+                    with anthropic.Anthropic(api_key=key, base_url=self.base_url, max_retries=self.sdk_retries,
+                                             timeout=anthropic.Timeout(self.timeout, connect=15.0),
+                                             http_client=anthropic.DefaultHttpxClient(**proxy)) as client:
+                        return client.messages.create(**params)
+
+                return self._read(http.interruptible(ask))
+            except http.Cancelled:
+                return Completion(http.CODICE_ANNULLATO, msg('Translation stopped.'))
             except anthropic.AuthenticationError:
-                return Completion(401, 'Chiave API di Claude non valida.')
+                return Completion(401, msg('The Claude API key is not valid.'))
             except anthropic.PermissionDeniedError as e:
-                return Completion(403, f'La chiave API di Claude non ha i permessi per questa richiesta ({e.message}).')
+                return Completion(403, msg('The Claude API key has no permission for this request ({}).', e.message))
             except anthropic.NotFoundError:
-                return Completion(404, f'Modello "{model}" non trovato: controlla il nome in Opzioni > Motori IA.')
+                return Completion(404, msg('Model "{}" not found: check the name in Options > AI engines.', model))
             except anthropic.PaymentRequiredError as e:
-                return Completion(402, f'Credito insufficiente su Anthropic ({e.message}).')
+                return Completion(402, msg('Not enough credit with Anthropic ({}).', e.message))
             except anthropic.BadRequestError as e:
-                return Completion(400, f'Claude ha rifiutato la richiesta ({e.message}).')
+                return Completion(400, msg('Claude refused the request ({}).', e.message))
             except anthropic.APIStatusError as e:
                 if e.status_code != 429 and e.status_code < 500:
-                    return Completion(e.status_code, f'Errore {e.status_code} da Claude ({e.message}).')
+                    return Completion(e.status_code, msg('Error {} from Claude ({}).', e.status_code, e.message))
                 wait = _retry_after(e)
-                last = (Completion(429, 'Claude ha limitato le richieste (errore 429): troppe in poco tempo. '
-                                        'Aspetta qualche minuto e riprova, oppure scegli un altro motore.')
+                last = (Completion(429, msg('Claude has limited the requests (error 429): too many in a short time. '
+                                            'Wait a few minutes and try again, or choose another engine.'))
                         if e.status_code == 429 else
-                        Completion(e.status_code, f'Claude non è disponibile in questo momento (errore {e.status_code}).'))
+                        Completion(e.status_code, msg('Claude is not available at the moment (error {}).', e.status_code)))
             except anthropic.APIConnectionError:  # include i timeout
-                last = Completion(500, 'Connessione a Claude non riuscita (rete o proxy). Controlla la connessione.')
+                last = Completion(500, msg('Could not connect to Claude (network or proxy). Check the connection.'))
 
             if attempt < MAX_ATTEMPTS:
                 if not http.pause(wait if wait is not None else delay):
-                    return Completion(http.CODICE_ANNULLATO, 'Traduzione interrotta.')
+                    return Completion(http.CODICE_ANNULLATO, msg('Translation stopped.'))
                 delay = min(MAX_DELAY, delay * 2)
         return last
 

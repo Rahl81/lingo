@@ -119,8 +119,9 @@ def test_valori_non_validi_e_numeri():
     def strano(inviati):
         return Completion(200, json.dumps({'1': ['lista'], '2': 7, '3': True, '4': '   '}))
     m = Finto([strano])
-    r = m.translate_texts(['a', '7', 'c', 'd'])
-    assert r.translations['7'] == '7'                     # un numero diventa testo
+    r = m.translate_texts(['a', 'b', 'c', 'd', '7'])
+    assert r.translations['b'] == '7'                     # un numero diventa testo
+    assert r.translations['7'] == '7' and '5' not in m.chiamate[0]     # senza parole non si chiede al motore
     assert m.chiamate[1] == {'1': 'a', '2': 'c', '3': 'd'}  # gli altri 3 sono rifatti
     assert r.failed == {}
 
@@ -162,9 +163,9 @@ def test_segnaposto_sempre_alterati_accettata_da_rivedere():
     perso = lambda inv: Completion(200, json.dumps({k: 'Ciao' for k in inv}))
     m = Finto([perso, perso, perso])
     r = m.translate_texts(['Hello {0.SimFirstName}'])
-    assert r.translations == {'Hello {0.SimFirstName}': 'Ciao'}
-    assert r.warnings == {'Hello {0.SimFirstName}': ['manca {0.SimFirstName}']}
-    assert r.failed == {} and len(m.chiamate) == 3
+    # il modello insiste: gli si manda solo la parola, il codice lo rimette il programma
+    assert r.translations == {'Hello {0.SimFirstName}': 'IT:Ciao {0.SimFirstName}'} and m.chiamate[3] == {'1': 'Hello'}
+    assert r.warnings == {} and r.failed == {} and len(m.chiamate) == 4
 
 
 def test_segnaposto_alterati_poi_id_mancante_tiene_la_prima_versione():
@@ -248,7 +249,10 @@ def test_engines_translate_motore_ia_segnala_segnaposto_persi(monkeypatch):
     perso = lambda inv: Completion(200, json.dumps({k: 'Ciao' for k in inv}))
     monkeypatch.setitem(engines.ENGINES, 'fintoia', Finto([perso, perso, perso]))
     r = engines.translate('FintoIA', 'Hello {0.SimFirstName}')
-    assert r.status_code == 200 and r.warnings == ('manca {0.SimFirstName}',)
+    assert r.status_code == 200 and r.warnings == () and r.text == 'IT:Ciao {0.SimFirstName}'
+    vuota = lambda inv: Completion(500, 'giù')                 # se nemmeno a pezzi si riesce, si dice che cosa manca
+    monkeypatch.setitem(engines.ENGINES, 'fintoia', Finto([perso, perso, perso, vuota]))
+    assert engines.translate('FintoIA', 'Hello {0.SimFirstName}').warnings == ('manca {0.SimFirstName}',)
 
 
 # ---------- POST con nuovi tentativi

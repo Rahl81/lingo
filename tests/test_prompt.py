@@ -65,7 +65,7 @@ def test_file_non_valido_prompt_di_base_e_avviso(tmp_path, contenuto):
     f = tmp_path / 'regole.yaml'
     scrivi(f, contenuto)
     p = prompt.build_system_prompt(str(f), 'ENG_US', 'ITA_IT')
-    assert 'Impossibile leggere' in prompt.rules_warning()
+    assert 'regole.yaml' in prompt.rules_warning() and 'regole predefinite' in prompt.rules_warning()
     assert FORMAT_RULES in p
 
 

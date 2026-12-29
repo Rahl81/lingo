@@ -83,7 +83,7 @@ def test_di_solito_si_usa_il_dizionario(ambiente):
     d.translate()
     attendi(d)
     assert chiamate and righe[0].translate == 'DIZIONARIO:Apri'          # preso dal dizionario
-    assert motore.inviati == ['Close'] and righe[1].translate == 'MOTORE:Close'
+    assert motore.inviati == ['Close'] and righe[1].translate == 'Motore:Close'
 
 
 def test_da_zero_non_guarda_i_dizionari_e_traduce_tutto(ambiente):
@@ -93,7 +93,7 @@ def test_da_zero_non_guarda_i_dizionari_e_traduce_tutto(ambiente):
     attendi(d)
     assert chiamate == []                                                 # nessuna ricerca nei dizionari
     assert sorted(motore.inviati) == ['Close', 'Open']
-    assert [r.translate for r in righe] == ['MOTORE:Open', 'MOTORE:Close']
+    assert [r.translate for r in righe] == ['Motore:Open', 'Motore:Close']
     assert all(r.flag == FLAG_VALIDATED for r in righe)
 
 
@@ -138,24 +138,10 @@ def test_opzione_spenta_le_righe_restano_tradotte(ambiente):
 
 def test_tradurre_dal_tasto_destro_convalida_come_il_menu(monkeypatch):
     """Il comando 'Tradurre' sulle righe selezionate usa la stessa regola della Traduzione Automatica."""
-    from types import SimpleNamespace
-    from PySide6.QtWidgets import QApplication
-    QApplication.instance() or QApplication([])
-    from utils.constants import FLAG_PROGRESS, FLAG_VALIDATED
-    import windows.main_window as mw
+    from finestra_traduzione_aiuto import traduci_dal_tasto_destro
     from engines.base import Response
-    righe = [riga(1, 'Open'), riga(2, 'Close'), riga(3, 'Save')]
-    antiche = {'Open': Response(200, 'Apri', ()), 'Close': Response(200, 'Chiudi', ('segnaposto',)),
-               'Save': Response(200, 'Salva', ())}
-    monkeypatch.setattr(mw.translator, 'translate', lambda eng, src: antiche[src])
-    monkeypatch.setattr(mw.rule_issues, 'check_items', lambda items: None)
-    falso = SimpleNamespace(tableview=SimpleNamespace(selected_items=lambda: righe, refresh=lambda: None),
-                            colorbar=SimpleNamespace(resfesh=lambda: None), windowTitle=lambda: 't')
-    monkeypatch.setattr(mw.QMessageBox, 'warning', lambda *a, **k: None)
-    monkeypatch.setattr(mw.QMessageBox, 'critical', lambda *a, **k: None)
-    monkeypatch.setattr(mw.QMessageBox, 'information', lambda *a, **k: None)
-    from storages.dictionaries import DictionariesStorage  # noqa: F401  (solo per avere app_state coerente)
-    monkeypatch.setattr(app_state, 'packages_storage', Storage(righe), raising=False)
-    mw.MainWindow.translate(falso)
+    from utils.constants import FLAG_PROGRESS, FLAG_VALIDATED
+    righe, _testo, _html = traduci_dal_tasto_destro(monkeypatch, ['Open', 'Close', 'Save'], {
+        'Open': Response(200, 'Apri', ()), 'Close': Response(200, 'Chiudi', ('segnaposto',)), 'Save': Response(200, 'Salva', ())})
     assert [r.translate for r in righe] == ['Apri', 'Chiudi', 'Salva']
     assert [r.flag for r in righe] == [FLAG_VALIDATED, FLAG_PROGRESS, FLAG_VALIDATED]    # con problemi: da rivedere

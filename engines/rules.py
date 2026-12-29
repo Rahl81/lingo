@@ -12,10 +12,11 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional
 
-from engines import glossary
-from engines.casing import match_case, _split, _WORD
-from engines.placeholders import check_placeholders
-from engines.prompt import rules_for
+from engines import default_rules, obey
+from engines.casing import match_case, unshout, _split, _WORD
+from engines.placeholders import check_placeholders, remove_invented_codes, remove_invented_wrapping
+from engines.prompt import defaults_active, rules_for
+from singletons.messages import msg
 
 ERROR = 'errore'
 WARNING = 'avviso'
@@ -95,33 +96,28 @@ def fix_gender_forms(source: str, translation: str) -> str:
 
 
 def fix_text(source: str, translation: str, rules_path: Optional[str] = None, destination: Optional[str] = None) -> str:
-    """Applica le correzioni automatiche del file. Solo per l'italiano; negli altri casi il testo resta com'è."""
+    """Applica le correzioni automatiche: quelle predefinite della lingua e poi quelle del file."""
     if not translation:
         return translation
+    imposed = obey.imposed(source, destination)       # testo intero deciso dall'utente (regola aggiunta o glossario)
+    if imposed is not None:
+        return imposed
+    translation = remove_invented_wrapping(source, remove_invented_codes(source, translation))
     italian = _is_italian(destination)
     rules = rules_for(_destination(destination), rules_path)
     text = fix_gender_forms(source, translation) if italian else translation
+    if defaults_active(rules_path):
+        text = default_rules.fix(source, text, _destination(destination))
     for pattern, repl in _regex_corrections(rules):
         text = pattern.sub(repl, text)
     for pattern, word in _epicene_corrections(rules):
         # mantiene la maiuscola/minuscola iniziale di come era scritto
         text = pattern.sub(lambda m, w=word: (w[0].upper() if m.group(1)[:1].isupper() else w[0].lower()) + w[1:], text)
-    return text
+    return unshout(source, obey.keep_symbols(source, text, destination), destination)
 
 
 def _glossary_issues(source: str, translation: str, rules: dict) -> List[Issue]:
-    issues = []
-    for entry in glossary.merged(rules):      # regole_it.yaml + glossario dell'utente
-        if not entry.usable:
-            continue
-        en, it = entry.en, entry.it
-        if not re.search(rf'(?<![^\W\d_]){re.escape(en)}(?![^\W\d_])', source, re.IGNORECASE):
-            continue
-        exact = entry.maiuscole == glossary.ESATTE
-        found = it in translation if exact else it.lower() in translation.lower()
-        if not found:
-            issues.append(Issue('glossario', f'glossario: "{en}" dovrebbe essere "{it}"', WARNING))
-    return issues
+    return [Issue('glossario', obey.term_message(e), WARNING) for e in obey.missing_terms(source, translation, rules=rules)]
 
 
 def _untranslated(source: str, translation: str) -> bool:
@@ -141,6 +137,9 @@ def check_text(source: str, translation: str, rules_path: Optional[str] = None,
     if not translation or not translation.strip():
         return []
 
+    if translation == obey.imposed(source, destination):
+        return []                                     # l'ha deciso l'utente: niente da segnalare
+
     rules = rules_for(_destination(destination), rules_path)
     issues: List[Issue] = []
 
@@ -148,23 +147,24 @@ def check_text(source: str, translation: str, rules_path: Optional[str] = None,
         if isinstance(rule, dict) and rule.get('cerca'):
             try:
                 if re.search(str(rule['cerca']), translation):
-                    issues.append(Issue('sintassi_genere', str(rule.get('nome') or 'sintassi non valida')))
+                    issues.append(Issue('sintassi_genere', str(rule.get('nome') or msg('invalid syntax'))))
             except re.error:
                 continue
 
     issues += [Issue('segnaposto', p) for p in check_placeholders(source, translation)]
+    issues += [Issue('segnaposto', p) for p in obey.lost_symbols(source, translation, destination)]
 
     # Tag di genere: {M0.o} vuole {F0.a} (stesso numero di Sim) e viceversa
     genders = re.findall(r'\{([MF])(\d+)\.[^{}]*\}', translation)
     for n in sorted({n for _, n in genders}):
         if sum(1 for g, i in genders if g == 'M' and i == n) != sum(1 for g, i in genders if g == 'F' and i == n):
-            issues.append(Issue('sintassi_genere', f'tag di genere non in coppia per il Sim {n} (serve {{M{n}.x}}{{F{n}.y}})'))
+            issues.append(Issue('sintassi_genere', msg('gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})', n)))
 
-    if match_case(source, translation, italian=_is_italian(destination)) != translation:
-        issues.append(Issue('maiuscole', 'maiuscole diverse dall\'originale', WARNING))
+    if match_case(source, translation, destination=_destination(destination)) != translation:
+        issues.append(Issue('maiuscole', msg('capital letters different from the original'), WARNING))
 
     if _untranslated(source, translation):
-        issues.append(Issue('non_tradotta', 'uguale all\'originale: forse non tradotta', WARNING))
+        issues.append(Issue('non_tradotta', msg('same as the original: perhaps not translated'), WARNING))
 
     issues += _glossary_issues(source, translation, rules)
     return issues

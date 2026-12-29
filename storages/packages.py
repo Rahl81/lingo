@@ -24,6 +24,7 @@ from models.main import Model, ProxyModel
 
 from singletons.config import config
 from singletons.interface import interface
+from singletons.messages import msg
 from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
@@ -182,8 +183,10 @@ class PackagesStorage:
                     old = None
 
                     if not package.is_package:
-                        flag = FLAG_TRANSLATED
+                        flag = FLAG_TRANSLATED if dest != source else FLAG_UNVALIDATED
                     else:
+                        if dest != source:            # la traduzione è già dentro il file: c'è, va solo convalidata
+                            flag = FLAG_TRANSLATED
                         _translated = dictionaries_storage.search(sid=sid)
                         if _translated:
                             translated = [t for t in _translated if t[0].lower() == package.name.lower()]
@@ -430,7 +433,7 @@ class PackagesStorage:
         try:
             problems = verify_package(path, expected, config.value('translation', 'destination'))
         except Exception as exc:     # la verifica non deve mai rovinare un salvataggio riuscito
-            problems = [f'verifica non riuscita ({exc})']
+            problems = [msg('the check failed ({})', exc)]
         if problems:
             text = interface.text('Messages', 'The file was saved, but the check found problems:') + '\n\n'
             text += '\n'.join('• ' + p for p in problems)

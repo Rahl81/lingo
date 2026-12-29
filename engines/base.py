@@ -22,6 +22,11 @@ class TranslationEngine(ABC):
     protects_placeholders = True
 
     @property
+    def label(self) -> str:
+        """Nome da mostrare; `name` resta quello interno, salvato nelle impostazioni."""
+        return self.name
+
+    @property
     def available(self) -> bool:
         """True se il motore è utilizzabile (es. chiave API presente)."""
         return True

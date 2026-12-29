@@ -5,8 +5,8 @@ the **Help** button at the bottom of the sidebar: guide, reports, updates, news 
 
 ## 1. First start
 
-1. **Options > Options...**, *General* tab: choose the **Source** language (usually `ENG_US`) and the **Destination**
-   language (yours). Check the destination: it is preset from your Windows language.
+1. The first time, Lingo asks first for the language of the program, then the one to translate **from** (usually English) and the one
+   to translate **into**. Change them any time in **Options > Options...**, *General* tab (**Source** and **Destination**).
 2. *Dictionaries* tab: set the **Game path** (for example `C:\Program Files (x86)\Steam\steamapps\common\The Sims 4`).
    Press **Update the pack list from the game** to add installed packs the program does not know yet, then
    **Build dictionaries**: the program reads the official game translations and uses them as suggestions.
@@ -24,7 +24,8 @@ Export lets you pick the format). They are active when a file is open.
 **Focus view** (F6): one sentence at a time, with **Skip** and confirm-and-next (Ctrl+Enter).
 
 1. **File > Load file...** and pick the mod's `.package` (**Add file...** opens another next to it).
-2. The colour of a row shows its status: not translated, work in progress, validated, translated automatically.
+2. The label on the right shows the status: not translated (same as the original), to validate (a translation is already
+   there, but you have not checked it yet), partial, validated.
 3. **Translate from dictionaries** fills the rows that already have a translation in your dictionaries.
 4. **Batch translate...** sends rows to an engine (Google, MyMemory, DeepL, AI). Rows with problems (for example
    damaged placeholders) always stay to be reviewed.
@@ -43,7 +44,7 @@ translated** hides a file you consider finished until the file changes. "Already
 ## 4. Exporting only what is missing
 
 **File > Export translation**: choose STBL, XML, XML (Deaderpool), JSON or Sims 4 Studio binary, then **Only
-untranslated strings**. Translate the texts without changing the IDs and bring them back with **Import
+untranslated strings**. Next to each choice you see **how many rows** will go into the file. Translate the texts without changing the IDs and bring them back with **Import
 translation...**.
 
 ## 5. If something goes wrong: the log
@@ -68,8 +69,15 @@ them and warns you if one is lost or changed.
 
 ### Your own translation rules
 
-Copy `regole_modello.yaml`, name the copy `regole.yaml` and fill it in (the explanations are inside). It is used when
-`lingua_destinazione` matches the language you translate into. Updates never overwrite it.
+Select one or more rows, right click, **Add to the rules...** (the whole text will always be translated like that) or
+**Add to the glossary...** (the term also counts inside sentences). They work at once, with every engine; the added
+rules are listed in **Options > AI engines > Rules I added...**.
+
+Every language of the game already has **default rules** for the AI engines (tone, capital letters, compound words,
+gender). To add your own, use **Options > AI engines > Translation rules > Create my rules**: it creates `regole.yaml`
+and opens it (the explanations are inside). Your rules are added to the default ones and win. They are used when
+`lingua_destinazione` matches the language you translate into. If the file has a mistake, the program tells you the line.
+Updates never overwrite it.
 
 ## 7. Other options
 
@@ -80,8 +88,11 @@ Copy `regole_modello.yaml`, name the copy `regole.yaml` and fill it in (the expl
 - **Updates**: once a day at startup the program looks for a new release. **Nothing is downloaded or installed without
   your yes.** The download must match its checksum and carry the author's **signature**, otherwise it is refused.
   Your settings, dictionaries, glossary and rules are never touched. You can turn the check off.
-- **Lingo, the assistant robot**: click it for quick actions; drag it anywhere. **Ask Lingo...** answers using Ollama
+- **Lingo, the assistant robot**: he stands in his room, to the right of the table (background: right click on the room,
+  or **Options > General**). Drag him out to let him walk around: the room stays, and he goes back there whenever he likes. Click him for quick actions. **Ask Lingo...** answers using Ollama
   on your PC, so nothing leaves your computer. Small models can be wrong: this guide counts.
+- **Choose another assistant**: click Lingo, then **Choose your assistant...** (or **Options > General**). The usual Lingo is
+  always there; the others are downloaded or added from a `.zip` file, and can be deleted. The packages hold only images.
 - **Support Lingo**: the program is free. Lingo may remind you now and then that you can offer a coffee; you can turn
   the reminder off in Options.
 
@@ -108,7 +119,7 @@ Settings are imported only if you tick them; API keys never. Restart the program
 | Dictionaries (`.dct`) | free | Always used first (translation memory). |
 | MyMemory | free | Daily limit. |
 | Google | free | May answer 429 (blocked) from some networks. |
-| Ollama (local) | free | *Options > AI engines*: suggests a model for your graphics card and downloads it after you confirm. |
+| Ollama (local) | free | *Options > AI engines*: suggests a model for your graphics card and downloads it after you confirm; **Use this model** lights up when the model is on your PC. The first time the model has to load into memory, which can take a few minutes; then rows arrive in small groups and **Stop translate** stops at once, keeping the rows already done. |
 | LM Studio (local) | free | OpenAI-compatible service at `http://localhost:1234/v1`, empty key. |
 | DeepL, DeepSeek, OpenRouter, Claude | paid | Optional. |
 

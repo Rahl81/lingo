@@ -1,15 +1,21 @@
 # -*- coding: utf-8 -*-
 
+import os
+import subprocess
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QGroupBox, QLabel, QLineEdit, QComboBox, \
-    QDoubleSpinBox, QScrollArea, QFrame
+    QDoubleSpinBox, QScrollArea, QFrame, QPushButton, QHBoxLayout
 
 import engines
-from engines import ai_config, credentials
+from engines import ai_config, credentials, prompt
 from singletons.config import config
 from singletons.interface import interface
+from themes import palettes
+from utils import winpaths
 from widgets.key_field import KeyField
 from windows.ollama_panel import OllamaPanel
+from windows.teach_dialog import AddedRulesDialog
 
 
 class AiSettingsTab(QWidget):
@@ -45,6 +51,30 @@ class AiSettingsTab(QWidget):
                   self.lbl_key_openai, self.key_openai, self.lbl_hint):
             form.addWidget(w)
         layout.addWidget(self.gb_openai)
+
+        # --- regole di traduzione
+        self.gb_rules = QGroupBox(self)
+        form = QVBoxLayout(self.gb_rules)
+        self.lbl_rules = QLabel(self.gb_rules)
+        self.lbl_rules.setWordWrap(True)
+        self.lbl_rules.setObjectName('muted')
+        self.lbl_rules_problem = QLabel(self.gb_rules)
+        self.lbl_rules_problem.setWordWrap(True)
+        self.btn_rules = QPushButton(self.gb_rules)
+        self.btn_rules_check = QPushButton(self.gb_rules)
+        row_rules = QHBoxLayout()
+        row_rules.addWidget(self.btn_rules)
+        row_rules.addWidget(self.btn_rules_check)
+        self.btn_rules_added = QPushButton(self.gb_rules)
+        self.btn_rules_added.clicked.connect(self.added_rules)
+        row_rules.addWidget(self.btn_rules_added)
+        row_rules.addStretch()
+        form.addWidget(self.lbl_rules)
+        form.addWidget(self.lbl_rules_problem)
+        form.addLayout(row_rules)
+        self.btn_rules.clicked.connect(self.open_rules)
+        self.btn_rules_check.clicked.connect(self.check_rules)
+        layout.addWidget(self.gb_rules)
 
         # --- Claude
         self.gb_claude = QGroupBox(self)
@@ -85,7 +115,7 @@ class AiSettingsTab(QWidget):
 
         # valori salvati (prima di collegare i segnali, così il caricamento non riscrive nulla)
         for p in ai_config.PRESETS:
-            self.cb_preset.addItem(p.name, p.id)
+            self.cb_preset.addItem(ai_config.preset_label(p), p.id)
         self.cb_preset.setCurrentIndex(max(0, self.cb_preset.findData(ai_config.openai_settings()['preset'])))
         self.txt_url.setText(config.value('ai_openai', 'base_url') or '')
         self.txt_model.setText(config.value('ai_openai', 'model') or '')
@@ -110,7 +140,7 @@ class AiSettingsTab(QWidget):
         self.cb_fallback.clear()
         self.cb_fallback.addItem(interface.text('OptionsDialog', 'None'), '')
         for name in engines.available_engines():
-            self.cb_fallback.addItem(name, name)
+            self.cb_fallback.addItem(engines.engine_label(name), name)
         self.cb_fallback.setCurrentIndex(max(0, self.cb_fallback.findData(ai_config.fallback_engine())))
         self.cb_fallback.blockSignals(False)
 
@@ -127,15 +157,55 @@ class AiSettingsTab(QWidget):
         if preset.id != 'other':
             self.txt_url.setText(preset.base_url)
             self.txt_model.setText(preset.model)
+        self.fill_fallback()                       # il nome del servizio cambia anche nell'elenco dei motori
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.check_rules()
+
+    def check_rules(self):
+        """Dice se i file delle regole e del glossario si leggono; se no, che cosa non va e in quale riga."""
+        t = lambda s: interface.text('OptionsDialog', s)
+        exists = os.path.isfile(prompt.rules_file())
+        self.btn_rules.setText(t('Open my rules') if exists else t('Create my rules'))
+        found = prompt.problems()
+        palette = palettes.current()
+        self.lbl_rules_problem.setStyleSheet(f'color: {palette.TEXT_ERROR};' if found else '')
+        self.lbl_rules_problem.setText('\n'.join(found) if found else
+                                       t('Your rules are read correctly.') if exists else
+                                       t('You have no rules of your own: the default ones for your language are used.'))
+
+    def added_rules(self):
+        AddedRulesDialog(self).exec()
+        self.check_rules()
+
+    def open_rules(self):
+        path = prompt.rules_file()
+        try:
+            if not os.path.isfile(path):
+                path = prompt.create_user_rules()
+            subprocess.Popen([winpaths.system32('notepad'), os.path.abspath(path)])
+        except OSError as e:
+            self.lbl_rules_problem.setText(str(e))
+            return
+        self.check_rules()
 
     def retranslate(self):
         t = lambda s: interface.text('OptionsDialog', s)
         self.gb_openai.setTitle(t('OpenAI-compatible service (DeepSeek, OpenRouter, Ollama, LM Studio)'))
         self.lbl_preset.setText(t('Service'))
+        for i in range(self.cb_preset.count()):
+            self.cb_preset.setItemText(i, ai_config.preset_label(ai_config.preset_by_id(self.cb_preset.itemData(i))))
         self.lbl_url.setText(t('Address'))
         self.lbl_model.setText(t('Model'))
         self.lbl_key_openai.setText(t('API key'))
         self.lbl_hint.setText(t('For local services (Ollama, LM Studio) the key can stay empty.'))
+        self.gb_rules.setTitle(t('Translation rules'))
+        self.lbl_rules.setText(t('Every language of the game already has default rules (tone, capital letters, compound words). '
+                                 'Your own rules are added to them and win.'))
+        self.btn_rules_check.setText(t('Check the rules'))
+        self.btn_rules_added.setText(t('Rules I added...'))
+        self.check_rules()
         self.gb_claude.setTitle(t('Claude (Anthropic)'))
         self.lbl_model_claude.setText(t('Model'))
         self.lbl_key_claude.setText(t('API key'))

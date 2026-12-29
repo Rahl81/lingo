@@ -36,7 +36,7 @@ def test_destinazione_dalla_lingua_di_windows():
     from singletons.config import destination_for
     assert destination_for('it_IT') == 'ITA_IT' and destination_for('pt_BR') == 'POR_BR'
     assert destination_for('fr-FR') == 'FRE_FR' and destination_for('zh_TW') == 'CHT_CN'
-    assert destination_for('en_US') == 'ITA_IT' and destination_for('') == 'ITA_IT'
+    assert destination_for('en_US') == destination_for('tr_TR') == destination_for('') == ''      # mai italiano a caso
 
 
 def test_la_guida_segue_la_lingua_dell_interfaccia():

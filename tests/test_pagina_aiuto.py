@@ -93,7 +93,7 @@ def test_tastiera(finestra):
     d = finestra
     d.show_help()
     for chiave, riga in d.rows.items():
-        solo_testo = chiave in ('rahl81', 'xtranslator')
+        solo_testo = chiave in ('rahl81', 'xtranslator', 'ai_texts')
         assert riga.focusPolicy() == (Qt.FocusPolicy.NoFocus if solo_testo else Qt.FocusPolicy.TabFocus), chiave
         assert riga.accessibleName() and riga.accessibleDescription()
     QTest.keyClick(d.rows['guide'], Qt.Key.Key_Return)

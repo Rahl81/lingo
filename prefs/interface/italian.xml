@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="it_IT" name="Italiano (Italian)" version="2.0.0" authors="">
+<ts language="it_IT" name="Italiano (Italian)" version="2.0.5" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -87,7 +87,7 @@
       <source>Selection only</source>
       <translation>Solo Selezione</translation>
     </string>
-      <string>
+    <string>
       <source>Only untranslated strings</source>
       <translation>Solo le stringhe non tradotte</translation>
     </string>
@@ -121,7 +121,7 @@
       <source>Comment</source>
       <translation>Commento</translation>
     </string>
-      <string>
+    <string>
       <source>ID</source>
       <translation>ID</translation>
     </string>
@@ -355,35 +355,35 @@
       <source>Color visualization</source>
       <translation>Visualizzazione del Colore</translation>
     </string>
-      <string>
+    <string>
       <source>Check translations</source>
       <translation>Controlla traduzioni</translation>
     </string>
-      <string>
+    <string>
       <source>Glossary...</source>
       <translation>Glossario...</translation>
     </string>
-      <string>
+    <string>
       <source>Dictionary inconsistencies...</source>
       <translation>Incoerenze dei dizionari...</translation>
     </string>
-      <string>
+    <string>
       <source>AI review...</source>
       <translation>Revisione IA...</translation>
     </string>
-      <string>
+    <string>
       <source>User guide...</source>
       <translation>Guida...</translation>
     </string>
-      <string>
+    <string>
       <source>About...</source>
       <translation>Informazioni su...</translation>
     </string>
-      <string>
+    <string>
       <source>Scan mods folder...</source>
       <translation>Scansiona cartella mod...</translation>
     </string>
-      <string>
+    <string>
       <source>Mods scan</source>
       <translation>Scansione mod</translation>
     </string>
@@ -391,13 +391,21 @@
       <source>Open the window that scans your mods folder</source>
       <translation>Apre la finestra che scansiona la cartella dei mod</translation>
     </string>
-      <string>
+    <string>
       <source>Export the log...</source>
       <translation>Esporta il registro (log)...</translation>
     </string>
     <string>
       <source>Open the log folder</source>
       <translation>Apri la cartella del registro</translation>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation>Aggiungi al Glossario...</translation>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
+      <translation>Aggiungi alle Regole...</translation>
     </string>
   </context>
   <context name="Messages">
@@ -443,7 +451,7 @@ Errori:
       <source>... and {} other errors</source>
       <translation>... e altri {} errori</translation>
     </string>
-      <string>
+    <string>
       <source>Nothing to check: there are no translated strings.</source>
       <translation>Niente da controllare: non ci sono stringhe tradotte.</translation>
     </string>
@@ -469,7 +477,7 @@ Con avvisi: {}</translation>
       <source>No problems found.</source>
       <translation>Nessun problema trovato.</translation>
     </string>
-      <string>
+    <string>
       <source>The language chosen as original is missing in:</source>
       <translation>La lingua scelta come originale manca in:</translation>
     </string>
@@ -481,7 +489,7 @@ Con avvisi: {}</translation>
       <source>You can change the original language in Options.</source>
       <translation>Puoi cambiare la lingua originale in Opzioni.</translation>
     </string>
-      <string>
+    <string>
       <source>The file was saved, but the check found problems:</source>
       <translation>Il file è stato salvato, ma il controllo ha trovato dei problemi:</translation>
     </string>
@@ -489,7 +497,7 @@ Con avvisi: {}</translation>
       <source>See the README, section "The game does not load the translation".</source>
       <translation>Vedi il README, sezione "Il gioco non carica la traduzione".</translation>
     </string>
-      <string>
+    <string>
       <source>Translation completed: {} rows translated.
 
 Rows to review (marked in the table):
@@ -499,15 +507,15 @@ Rows to review (marked in the table):
 Righe da rivedere (segnate nella tabella):
 {}</translation>
     </string>
-      <string>
+    <string>
       <source>Do you want to scan your mods folder now to see which files have text to translate or update?
 
-You can do it later from File > Scan mods folder...</source>
+You can do it later from File &gt; Scan mods folder...</source>
       <translation>Vuoi scansionare ora la cartella dei mod per vedere quali file hanno testi da tradurre o aggiornare?
 
-Puoi farlo anche più tardi da File > Scansiona cartella mod...</translation>
+Puoi farlo anche più tardi da File &gt; Scansiona cartella mod...</translation>
     </string>
-      <string>
+    <string>
       <source>The file "{}" is in use by another program (probably The Sims 4 is open), so it cannot be overwritten now.
 
 Close the game and press Retry, or Cancel to stop.</source>
@@ -565,7 +573,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>There was a temporary problem with the DeepL Service.</source>
       <translation>Si è verificato un problema temporaneo con il servizio DeepL.</translation>
     </string>
-      <string>
+    <string>
       <source>A maximum of 500 characters is allowed.</source>
       <translation>Sono ammessi al massimo 500 caratteri.</translation>
     </string>
@@ -1023,11 +1031,11 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>No key saved</source>
       <translation>Nessuna chiave salvata</translation>
     </string>
-      <string>
+    <string>
       <source>by {}</source>
       <translation>di {}</translation>
     </string>
-      <string>
+    <string>
       <source>Ignore the translation already inside the file</source>
       <translation>Ignora la traduzione già presente nel file</translation>
     </string>
@@ -1035,7 +1043,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>Applies the next time you open a file: the strings start from the original text, as if the mod had no translation in the destination language.</source>
       <translation>Vale dalla prossima apertura di un file: le stringhe ripartono dal testo originale, come se il mod non avesse la traduzione nella lingua di destinazione.</translation>
     </string>
-      <string>
+    <string>
       <source>Update the pack list from the game</source>
       <translation>Aggiorna l'elenco dei pacchetti dal gioco</translation>
     </string>
@@ -1059,7 +1067,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>Not added (name not found): {}</source>
       <translation>Non aggiunti (nome non trovato): {}</translation>
     </string>
-      <string>
+    <string>
       <source>Validate automatic translations right away</source>
       <translation>Convalida subito le traduzioni automatiche</translation>
     </string>
@@ -1067,7 +1075,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>On: the rows translated by the engines are marked as validated, as in the original program. Off: they stay marked as translated, to be checked. Rows with problems always stay to be reviewed.</source>
       <translation>Attiva: le righe tradotte dai motori risultano convalidate, come nel programma originale. Disattiva: restano "tradotte", da controllare. Le righe con problemi restano sempre da rivedere.</translation>
     </string>
-      <string>
+    <string>
       <source>Missing {}</source>
       <translation>Manca {}</translation>
     </string>
@@ -1078,6 +1086,54 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
     <string>
       <source>No game packs were found: check the game path.</source>
       <translation>Nessun pacchetto del gioco trovato: controlla il percorso del gioco.</translation>
+    </string>
+    <string>
+      <source>Open my rules</source>
+      <translation>Apri le mie regole</translation>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation>Crea le mie regole</translation>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation>Le tue regole si leggono correttamente.</translation>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation>Non hai regole tue: valgono quelle predefinite per la tua lingua.</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Regole di traduzione</translation>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation>Ogni lingua del gioco ha già regole predefinite (tono, maiuscole, parole composte). Le tue si aggiungono e vincono.</translation>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation>Controlla le regole</translation>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation>Aggiungi un'immagine...</translation>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation>Non riesco a leggere questa immagine: scegline un'altra.</translation>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation>Immagini</translation>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation>Stanza di Lingo</translation>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation>Regole aggiunte da me...</translation>
     </string>
   </context>
   <context name="ReplaceDialog">
@@ -1117,7 +1173,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>OK</source>
       <translation>OK</translation>
     </string>
-      <string>
+    <string>
       <source>Replaced in {} strings.</source>
       <translation>Sostituito in {} righe.</translation>
     </string>
@@ -1249,6 +1305,10 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation>Righe in cui l'originale è cambiato rispetto al tuo dizionario, o la traduzione importata è diversa dalla tua</translation>
     </string>
+    <string>
+      <source>To validate</source>
+      <translation>Da convalidare</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -1333,7 +1393,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>Stop translate</source>
       <translation>Smetti di Tradurre</translation>
     </string>
-      <string>
+    <string>
       <source>Translate from scratch (do not use the dictionaries)</source>
       <translation>Traduci da zero (non usare i dizionari)</translation>
     </string>
@@ -1344,6 +1404,30 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
     <string>
       <source>Translating from scratch: the dictionaries are not used.</source>
       <translation>Traduzione da zero: i dizionari non vengono usati.</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Mi fermo...</translation>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation>{} di {} righe - {}</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation>Aspetto la prima risposta ({}). Il modello si sta caricando in memoria: la prima volta può volerci qualche minuto.</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation>Aspetto la prima risposta ({})...</translation>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation>Traduzione interrotta: le righe già fatte restano.</translation>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation>Finito: {} tradotte, {} da rivedere, {} non tradotte.</translation>
     </string>
   </context>
   <context name="TextEditor">
@@ -1448,6 +1532,10 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
     <string>
       <source>Cannot save the glossary: {}</source>
       <translation>Impossibile salvare il glossario: {}</translation>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
+      <translation>Correggi il file a mano prima di salvare da qui, così non perdi le tue voci: {}</translation>
     </string>
   </context>
   <context name="ConsistencyDialog">
@@ -1803,7 +1891,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>{} files could not be read.</source>
       <translation>{} file non si sono potuti leggere.</translation>
     </string>
-      <string>
+    <string>
       <source>Only files with at least this many lines to do:</source>
       <translation>Solo file con almeno questo numero di righe da fare:</translation>
     </string>
@@ -1811,7 +1899,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>{} have no text.</source>
       <translation>{} non hanno testi.</translation>
     </string>
-      <string>
+    <string>
       <source>Also show translated files (green)</source>
       <translation>Mostra anche i file tradotti (in verde)</translation>
     </string>
@@ -1823,7 +1911,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>Files whose name contains the destination language (for example _ITA_IT) are always treated as translation files.</source>
       <translation>I file con la lingua di destinazione nel nome (per esempio _ITA_IT) sono sempre trattati come file di traduzione.</translation>
     </string>
-      <string>
+    <string>
       <source>Marked as translated</source>
       <translation>Segnato come tradotto</translation>
     </string>
@@ -1839,7 +1927,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>The selected files are left out of the scans until they change.</source>
       <translation>I file selezionati restano fuori dalle scansioni finché non cambiano.</translation>
     </string>
-      <string>
+    <string>
       <source>Go to the file</source>
       <translation>Vai al file</translation>
     </string>
@@ -1867,7 +1955,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
 
 {}</translation>
     </string>
-      <string>
+    <string>
       <source>Search in the list:</source>
       <translation>Cerca nell'elenco:</translation>
     </string>
@@ -1875,7 +1963,7 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
       <source>Type one or more words: the list narrows as you type</source>
       <translation>Scrivi una o più parole: l'elenco si restringe mentre scrivi</translation>
     </string>
-      <string>
+    <string>
       <source>List from the last scan ({}): checking for changes...</source>
       <translation>Elenco dell'ultima scansione ({}): controllo le modifiche...</translation>
     </string>
@@ -1962,6 +2050,10 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
     <string>
       <source>Replaced</source>
       <translation>Sostituita</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>Da convalidare</translation>
     </string>
   </context>
   <context name="FocusView">
@@ -2158,6 +2250,10 @@ Non contiene chiavi API, testi dei mod né percorsi personali.</translation>
     <string>
       <source>Here we go!</source>
       <translation>Si parte!</translation>
+    </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation>Fammi girare per la finestra</translation>
     </string>
   </context>
   <context name="TranslationEditor">
@@ -2738,6 +2834,716 @@ Impostazioni, dizionari e glossario non vengono toccati.</translation>
     <string>
       <source>The news file was not found: {}</source>
       <translation>Non trovo il file delle novità: {}</translation>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation>Testi più recenti: tradotti con l'IA</translation>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation>Non ancora controllati da madrelingua: le correzioni sono benvenute</translation>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation>rifiutata dal servizio</translation>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation>id mancante nella risposta</translation>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation>valore non valido nella risposta</translation>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation>traduzione vuota</translation>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation>non tradotta</translation>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation>Traduzione non riuscita: {}.</translation>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation>Traduzione interrotta.</translation>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation>motivo sconosciuto</translation>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation>risposta non leggibile (JSON non valido)</translation>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation>segnaposto alterati: {}</translation>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation>il modello aveva modificato un segnaposto: ripristinato, controlla la frase</translation>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation>Altro</translation>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation>{} (locale)</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation>OpenAI-compatibile</translation>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation>Claude non ha risposto.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Manca la chiave API di Claude: inseriscila in Opzioni &gt; Motori IA.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation>Chiave API di Claude non valida.</translation>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation>La chiave API di Claude non ha i permessi per questa richiesta ({}).</translation>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation>Modello "{}" non trovato: controlla il nome in Opzioni &gt; Motori IA.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation>Credito insufficiente su Anthropic ({}).</translation>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation>Claude ha rifiutato la richiesta ({}).</translation>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation>Connessione a Claude non riuscita (rete o proxy). Controlla la connessione.</translation>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation>Errore {} da Claude ({}).</translation>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>Claude ha limitato le richieste (errore 429): troppe in poco tempo. Aspetta qualche minuto e riprova, oppure scegli un altro motore.</translation>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation>Claude non è disponibile in questo momento (errore {}).</translation>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation>Gestore credenziali di Windows non utilizzabile: {}</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation>{} stringhe rifiutate dalla IA: {} tradotte con {} (da rivedere).</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation>{} stringhe rifiutate dal servizio e senza motore di riserva: non tradotte.</translation>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation>nessun motore di riserva utilizzabile (si sceglie in Opzioni &gt; Motori IA)</translation>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation>anche il motore di riserva {} ha fallito: {}</translation>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation>rifiutata dalla IA, tradotta con {}</translation>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>{} ha bloccato temporaneamente le richieste (errore 429) dopo {} tentativi. Aspetta qualche minuto e riprova, oppure scegli un altro motore.</translation>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation>{}: traduzione non riuscita dopo {} tentativi ({}).</translation>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation>errore {}</translation>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation>connessione non riuscita ({})</translation>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation>Memoria di traduzione: {} trovate, {} da tradurre con il motore.</translation>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation>Dizionari non ancora caricati: la memoria di traduzione non è stata usata.</translation>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation>{} hanno più traduzioni: controllale.</translation>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation>{} scartate perché i segnaposto non coincidono con l'originale.</translation>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation>MyMemory: hai finito le traduzioni gratuite di oggi. Riprova domani oppure scegli un altro motore.</translation>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation>MyMemory ha rifiutato la richiesta: {}</translation>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation>Hai scelto il proxy manuale ma non hai scritto l'indirizzo (esempio: http://127.0.0.1:8080). Controlla le Opzioni.</translation>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation>Indirizzo del proxy non valido: {}</translation>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation>Il modello "{}" non è su questo computer. Apri Opzioni &gt; Motori IA, scegli un modello con scritto "installato" (oppure premi "Scarica il modello") e poi "Usa questo modello".</translation>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation>Ollama ha risposto con errore {}.</translation>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation>Il modello "{}" non sta nella memoria di questo computer: scegline uno più piccolo in Opzioni &gt; Motori IA.</translation>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation>Ollama si è fermato prima della fine della risposta. Riprova.</translation>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation>Ollama ha impiegato troppo tempo a rispondere. Un modello più piccolo può aiutare (Opzioni &gt; Motori IA).</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation>Ollama non risponde. Può essere chiuso o in aggiornamento: apri Opzioni &gt; Motori IA, premi "Controlla di nuovo" e, se serve, "Avvia Ollama".</translation>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation>Risposta del servizio IA non riconosciuta: controlla che l'indirizzo sia quello di un servizio compatibile OpenAI.</translation>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation>leggero, per schede video piccole o senza scheda</translation>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation>leggero, buono con le lingue</translation>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation>pensato per molte lingue, ottimo italiano</translation>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation>equilibrato</translation>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation>qualità alta</translation>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation>qualità alta, poche censure</translation>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation>molto buono</translation>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation>il migliore, serve una scheda grande</translation>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation>codice {}</translation>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation>Lo scaricamento si è fermato prima della fine.</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation>Ollama non risponde: {}</translation>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation>Il file scaricato non corrisponde all'impronta pubblicata da Ollama: non lo installo.</translation>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation>Il file scaricato non ha una firma digitale valida di Ollama: non lo installo.</translation>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation>Scaricamento interrotto.</translation>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation>Modello scaricato.</translation>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation>Manca l'indirizzo del servizio IA: impostalo in Opzioni &gt; Motori IA.</translation>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation>Manca il nome del modello: impostalo in Opzioni &gt; Motori IA.</translation>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Manca la chiave API del servizio IA: inseriscila in Opzioni &gt; Motori IA.</translation>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation>Chiave API non valida o senza permessi{}.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation>Credito insufficiente presso il servizio IA{}.</translation>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation>Indirizzo o modello non trovato: controlla le Opzioni{}.</translation>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation>Errore {} dal servizio IA{}.</translation>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation>resto di segnaposto temporaneo {}</translation>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation>numero di a capo diverso (originale {}, traduzione {})</translation>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation>manca {}</translation>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation>{} in più o modificato</translation>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation>numero di codici {} diverso (originale {}, traduzione {})</translation>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation>Impossibile leggere {}: {}</translation>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation>{} ha un errore alla riga {}: {}</translation>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation>File delle regole non trovato ({}): uso le regole predefinite.</translation>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation>{} è scritto per {}, ma stai traducendo in {}: non viene usato. Cambia la riga "lingua_destinazione".</translation>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation>non contiene un elenco di regole</translation>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation>Finché non è corretto uso le regole predefinite.</translation>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation>{}: la sezione "{}" non è un elenco (ogni riga deve iniziare con "- "), quindi viene ignorata.</translation>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation>{}: il criterio "{}" non è valido ({}), quindi viene ignorato.</translation>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation>Revisione interrotta.</translation>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation>proposta scartata: forma con la barra al posto dei tag di genere</translation>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation>proposta scartata, segnaposto alterati: {}</translation>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation>maiuscole diverse dall'originale</translation>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation>uguale all'originale: forse non tradotta</translation>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation>glossario: "{}" dovrebbe essere "{}"</translation>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation>tag di genere non in coppia per il Sim {0} (serve {{M{0}.x}}{{F{0}.y}})</translation>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation>sintassi non valida</translation>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation>verifica non riuscita ({})</translation>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation>nome non trovato nei dati dell'installer</translation>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation>contiene solo la lingua di destinazione</translation>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation>originale non presente: usata la lingua {}</translation>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation>{} righe tradotte in altri file di traduzione</translation>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation>traduzione anche in:</translation>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation>Il nome è vuoto.</translation>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation>Il nome contiene caratteri non ammessi: {}</translation>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation>Il nome è uguale a quello di prima.</translation>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation>Esiste già un file con questo nome.</translation>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation>il file non esiste dopo il salvataggio</translation>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation>il file è vuoto o troppo piccolo per essere un pacchetto</translation>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation>il pacchetto non contiene nessuna tabella di testo (STBL)</translation>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation>il file non è un pacchetto Sims 4 valido (manca l'intestazione DBPF)</translation>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation>il pacchetto non si riesce a rileggere ({})</translation>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation>nessuna tabella di testo è nella lingua di destinazione {} (codice {}): il gioco non la userebbe</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation>la tabella di testo 0x{} compare {} volte con gruppi diversi: il gioco potrebbe usare quella sbagliata</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation>manca la tabella di testo 0x{} che il programma aveva scritto</translation>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation>la tabella 0x{} ha {} stringhe invece di {}</translation>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation>Attenzione, controlla la traduzione: {}</translation>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation>Errore imprevisto: {}</translation>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation>Da rivedere "{}": {}</translation>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation>Non tradotta "{}": {}</translation>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation>tradotta a pezzi per salvare i codici: ricontrolla la frase</translation>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation>Aggiungi al Glossario</translation>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation>Aggiungi alle Regole</translation>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation>Regole aggiunte da me</translation>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation>Maiuscole</translation>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation>Vuoi spiegare una regola con parole tue? (facoltativo)</translation>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation>Esempio: nelle descrizioni usa frasi brevi. Per una parola sola usa invece "Aggiungi al Glossario": viene sempre rispettato.</translation>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation>Non sono riuscito a salvare: {}</translation>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation>Togli le righe selezionate</translation>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation>Riga {}: servono sia il testo originale sia la traduzione.</translation>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation>Riga {}: {}</translation>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation>Regola con parole tue</translation>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation>Non c'è niente da aggiungere.</translation>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation>Questi termini saranno sempre tradotti così, anche dentro frasi più lunghe. Fai doppio clic su una casella per lasciare solo la parola che conta.</translation>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation>Questi testi saranno sempre tradotti esattamente così, e i testi simili li seguiranno come esempio. Fai doppio clic su una casella per correggerla.</translation>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation>Valgono per tutti i motori di traduzione e vincono su tutte le altre regole. Fai doppio clic su una casella per correggerla.</translation>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation>esattamente come scritto</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Aggiungi</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Annulla</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Originale</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Salva</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Traduzione</translation>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation>Aula</translation>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation>Giardino</translation>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>Natale</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation>Biblioteca</translation>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation>Semplice</translation>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation>Studio di notte</translation>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation>Scegli il tuo assistente</translation>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation>Scegli il tuo assistente...</translation>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation>Lingo c'è sempre. Gli altri assistenti occupano spazio solo se li vuoi.</translation>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation>L'assistente di base</translation>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation>Usa</translation>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation>In uso</translation>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation>Scarica</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Ferma</translation>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation>Elimina</translation>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation>Aggiungi da un file...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Chiudi</translation>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation>Assistenti</translation>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation>Eliminare {}? Potrai aggiungerlo di nuovo più avanti.</translation>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation>Questo file non è un assistente per Lingo, oppure è rovinato.</translation>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation>Questo assistente non è ancora disponibile online.</translation>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation>Lo scaricamento non è riuscito. Controlla la connessione e riprova.</translation>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation>Benvenuto in Lingo</translation>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation>In che lingua vuoi il programma?</translation>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation>In che lingua vuoi tradurre?</translation>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation>Puoi cambiare queste lingue dopo, nelle Opzioni.</translation>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation>Continua</translation>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation>Indietro</translation>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation>Lingua del programma</translation>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation>Traduci da</translation>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation>Traduci in</translation>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation>La lingua originale dei mod, quasi sempre inglese</translation>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation>Scegli una lingua</translation>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation>Le due lingue devono essere diverse</translation>
+    </string>
+    <string>
+      <source>Start</source>
+      <translation>Inizia</translation>
     </string>
   </context>
 </ts>

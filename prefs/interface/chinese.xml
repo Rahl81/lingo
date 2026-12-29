@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="zh_TW" name="中文 (Chinese)" version="1.1.2" authors="Tina.">
+<ts language="zh_TW" name="中文 (Chinese)" version="2.0.5" authors="Tina.">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -43,7 +43,7 @@
     </string>
     <string>
       <source>Comment...</source>
-      <translation />
+      <translation>备注...</translation>
     </string>
   </context>
   <context name="ExportDialog">
@@ -73,7 +73,7 @@
     </string>
     <string>
       <source>Each package as a separate file</source>
-      <translation />
+      <translation>每个 package 单独保存为一个文件</translation>
     </string>
     <string>
       <source>Exported records</source>
@@ -87,11 +87,15 @@
       <source>Selection only</source>
       <translation>选中词条</translation>
     </string>
+    <string>
+      <source>Only untranslated strings</source>
+      <translation>仅未翻译词条</translation>
+    </string>
+    <string>
+      <source>There are no strings to export with this choice.</source>
+      <translation>此选项下没有可导出的词条。</translation>
+    </string>
   </context>
-  <context name="GenerateDialog">
-    </context>
-  <context name="InsertDialog">
-    </context>
   <context name="MainTableView">
     <string>
       <source>Original</source>
@@ -115,7 +119,11 @@
     </string>
     <string>
       <source>Comment</source>
-      <translation />
+      <translation>备注</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
     </string>
   </context>
   <context name="MainWindow">
@@ -213,15 +221,15 @@
     </string>
     <string>
       <source>To JSON (Sims 4 Studio format)...</source>
-      <translation />
+      <translation>导出为 JSON（Sims 4 Studio 格式）...</translation>
     </string>
     <string>
       <source>To Binary (Sims 4 Studio format)...</source>
-      <translation />
+      <translation>导出为二进制（Sims 4 Studio 格式）...</translation>
     </string>
     <string>
       <source>Use original group</source>
-      <translation>使用原始组别</translation>
+      <translation>使用原始组</translation>
     </string>
     <string>
       <source>Use high-bit</source>
@@ -289,31 +297,107 @@
     </string>
     <string>
       <source>Standart</source>
-      <translation />
+      <translation>标准</translation>
     </string>
     <string>
       <source>From the source file</source>
-      <translation />
+      <translation>来自源文件</translation>
     </string>
     <string>
       <source>XML format</source>
-      <translation />
+      <translation>XML 格式</translation>
     </string>
     <string>
       <source>XML format (Deaderpool's STBL editor)</source>
-      <translation />
+      <translation>XML 格式（Deaderpool 的 STBL 编辑器）</translation>
     </string>
     <string>
       <source>Batch translate...</source>
-      <translation />
+      <translation>批量翻译...</translation>
     </string>
     <string>
       <source>Translate</source>
-      <translation />
+      <translation>翻译</translation>
     </string>
     <string>
       <source>Color visualization</source>
-      <translation />
+      <translation>颜色显示</translation>
+    </string>
+    <string>
+      <source>Menu</source>
+      <translation>菜单</translation>
+    </string>
+    <string>
+      <source>Menu bar</source>
+      <translation>菜单栏</translation>
+    </string>
+    <string>
+      <source>Expand sidebar</source>
+      <translation>展开侧边栏</translation>
+    </string>
+    <string>
+      <source>Collapse sidebar</source>
+      <translation>收起侧边栏</translation>
+    </string>
+    <string>
+      <source>Focus view</source>
+      <translation>专注视图</translation>
+    </string>
+    <string>
+      <source>No file open</source>
+      <translation>未打开文件</translation>
+    </string>
+    <string>
+      <source>{} files open</source>
+      <translation>已打开 {} 个文件</translation>
+    </string>
+    <string>
+      <source>{} of {} strings ({}%)</source>
+      <translation>{} / {} 个词条（{}%）</translation>
+    </string>
+    <string>
+      <source>Check translations</source>
+      <translation>检查翻译</translation>
+    </string>
+    <string>
+      <source>Glossary...</source>
+      <translation>术语表...</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies...</source>
+      <translation>词典不一致之处...</translation>
+    </string>
+    <string>
+      <source>AI review...</source>
+      <translation>AI 审校...</translation>
+    </string>
+    <string>
+      <source>User guide...</source>
+      <translation>使用指南...</translation>
+    </string>
+    <string>
+      <source>About...</source>
+      <translation>关于...</translation>
+    </string>
+    <string>
+      <source>Scan mods folder...</source>
+      <translation>扫描模组文件夹...</translation>
+    </string>
+    <string>
+      <source>Export the log...</source>
+      <translation>导出日志...</translation>
+    </string>
+    <string>
+      <source>Open the log folder</source>
+      <translation>打开日志文件夹</translation>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation>添加到词汇表...</translation>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
+      <translation>添加到规则...</translation>
     </string>
   </context>
   <context name="Messages">
@@ -335,44 +419,142 @@
     </string>
     <string>
       <source>Not found text records in following files:</source>
-      <translation />
+      <translation>以下文件中未找到文本记录：</translation>
     </string>
     <string>
       <source>Translation completed with {} successes.
 
 Errors:
 {}</source>
-      <translation />
+      <translation/>
     </string>
     <string>
       <source>... and {} other errors</source>
-      <translation />
+      <translation/>
     </string>
     <string>
       <source>Show only the flagged rows</source>
       <translation>只显示已标记的行</translation>
     </string>
+    <string>
+      <source>Nothing to check: there are no translated strings.</source>
+      <translation>没有可检查的内容：没有已翻译的词条。</translation>
+    </string>
+    <string>
+      <source>Check completed.
+
+Checked: {}
+Corrected automatically: {}
+With errors: {}
+With warnings: {}</source>
+      <translation>检查完成。
+
+已检查：{}
+自动修正：{}
+有错误：{}
+有警告：{}</translation>
+    </string>
+    <string>
+      <source>The cells to review are coloured; hover over one to see the problem.</source>
+      <translation>需要查看的单元格已着色；将鼠标悬停在上面可查看问题。</translation>
+    </string>
+    <string>
+      <source>No problems found.</source>
+      <translation>未发现问题。</translation>
+    </string>
+    <string>
+      <source>The language chosen as original is missing in:</source>
+      <translation>以下文件缺少所选的原文语言：</translation>
+    </string>
+    <string>
+      <source>{file}: there is no {wanted}, the text of {used} was used instead.</source>
+      <translation>{file}：没有 {wanted}，已改用 {used} 的文本。</translation>
+    </string>
+    <string>
+      <source>You can change the original language in Options.</source>
+      <translation>您可以在“设置”中更改原文语言。</translation>
+    </string>
+    <string>
+      <source>The file was saved, but the check found problems:</source>
+      <translation>文件已保存，但检查发现了问题：</translation>
+    </string>
+    <string>
+      <source>See the README, section "The game does not load the translation".</source>
+      <translation>请参阅 README 中的“The game does not load the translation”一节。</translation>
+    </string>
+    <string>
+      <source>Do you want to scan your mods folder now to see which files have text to translate or update?
+
+You can do it later from File &gt; Scan mods folder...</source>
+      <translation>是否现在扫描模组文件夹，查看哪些文件有需要翻译或更新的文本？
+
+您也可以稍后通过“文件 &gt; 扫描模组文件夹...”进行。</translation>
+    </string>
+    <string>
+      <source>The file "{}" is in use by another program (probably The Sims 4 is open), so it cannot be overwritten now.
+
+Close the game and press Retry, or Cancel to stop.</source>
+      <translation>文件“{}”正被其他程序使用（可能是《模拟人生4》正在运行），现在无法覆盖。
+
+请关闭游戏后点击“重试”，或点击“取消”停止。</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running and the file "{}" already exists. The game may not see the new version until it is restarted, and it could lock the file.
+
+Save anyway?</source>
+      <translation>《模拟人生4》正在运行，且文件“{}”已存在。游戏可能要重新启动后才能看到新版本，并且可能会锁定该文件。
+
+仍要保存吗？</translation>
+    </string>
+    <string>
+      <source>The file "{}" could not be saved. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>无法保存文件“{}”。如果《模拟人生4》正在运行，请关闭后重试。
+
+{}</translation>
+    </string>
+    <string>
+      <source>Log saved ({} lines).
+
+It contains no API keys, no mod texts and no personal paths.</source>
+      <translation>日志已保存（{} 行）。
+
+其中不含 API 密钥、模组文本或个人路径。</translation>
+    </string>
+    <string>
+      <source>These files are damaged or not readable and were skipped:</source>
+      <translation>以下文件已损坏或无法读取，已跳过：</translation>
+    </string>
+    <string>
+      <source>Network paths in the list were ignored for safety:</source>
+      <translation>出于安全考虑，已忽略列表中的网络路径：</translation>
+    </string>
   </context>
   <context name="Errors">
     <string>
       <source>Language code not found!</source>
-      <translation />
+      <translation>未找到语言代码！</translation>
     </string>
     <string>
       <source>Translation failed with error code: {}</source>
-      <translation />
+      <translation>翻译失败，错误代码：{}</translation>
     </string>
     <string>
       <source>Invalid API key.</source>
-      <translation />
+      <translation>API 密钥无效。</translation>
     </string>
     <string>
       <source>Your quota has exceeded!</source>
-      <translation />
+      <translation>您的配额已用完！</translation>
     </string>
     <string>
       <source>There was a temporary problem with the DeepL Service.</source>
-      <translation />
+      <translation>DeepL 服务出现临时问题。</translation>
+    </string>
+    <string>
+      <source>A maximum of 500 characters is allowed.</source>
+      <translation>最多允许 500 个字符。</translation>
     </string>
   </context>
   <context name="OptionsDialog">
@@ -434,7 +616,7 @@ Errors:
     </string>
     <string>
       <source>...</source>
-      <translation />
+      <translation>...</translation>
     </string>
     <string>
       <source>Create backup package before finalization</source>
@@ -450,43 +632,483 @@ Errors:
     </string>
     <string>
       <source>Do not use automatic translation from other dictionaries</source>
-      <translation />
+      <translation>不使用其他词典的自动翻译</translation>
     </string>
     <string>
       <source>General</source>
-      <translation />
+      <translation>常规</translation>
     </string>
     <string>
       <source>Dictionaries</source>
-      <translation />
+      <translation>词典</translation>
     </string>
     <string>
       <source>DeepL API key</source>
-      <translation />
+      <translation>DeepL API 密钥</translation>
     </string>
     <string>
       <source>Language</source>
-      <translation />
+      <translation>语言</translation>
     </string>
     <string>
       <source>Theme</source>
-      <translation />
+      <translation>主题</translation>
     </string>
     <string>
       <source>Light</source>
-      <translation />
+      <translation>浅色</translation>
     </string>
     <string>
       <source>Dark</source>
-      <translation />
+      <translation>深色</translation>
     </string>
     <string>
       <source>The application needs to be restarted</source>
-      <translation />
+      <translation>需要重新启动程序</translation>
     </string>
     <string>
       <source>The translation version differs from the application version, so the interface may not be fully translated</source>
-      <translation />
+      <translation>翻译版本与程序版本不同，界面可能未完全翻译</translation>
+    </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>检查更新</translation>
+    </string>
+    <string>
+      <source>Christmas (light, red and green)</source>
+      <translation>圣诞（浅色，红绿）</translation>
+    </string>
+    <string>
+      <source>Lingo with Santa hat</source>
+      <translation>戴圣诞帽的 Lingo</translation>
+    </string>
+    <string>
+      <source>Lingo, the robot</source>
+      <translation>机器人 Lingo</translation>
+    </string>
+    <string>
+      <source>Speech bubbles</source>
+      <translation>对话气泡</translation>
+    </string>
+    <string>
+      <source>Open book</source>
+      <translation>打开的书</translation>
+    </string>
+    <string>
+      <source>Globe</source>
+      <translation>地球仪</translation>
+    </string>
+    <string>
+      <source>Icon</source>
+      <translation>图标</translation>
+    </string>
+    <string>
+      <source>Could not reach GitHub to find the latest Ollama. The official download page opens instead.</source>
+      <translation>无法连接 GitHub 查找最新的 Ollama，将改为打开官方下载页面。</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. The program restarts now, then you can download the models.</source>
+      <translation>Ollama 已安装。程序现在将重新启动，之后您就可以下载模型。</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. Close and reopen the program to go on.</source>
+      <translation>Ollama 已安装。请关闭并重新打开程序以继续。</translation>
+    </string>
+    <string>
+      <source>Ollama is installed and running.</source>
+      <translation>Ollama 已安装并正在运行。</translation>
+    </string>
+    <string>
+      <source>Ollama is not installed on this computer.</source>
+      <translation>这台电脑上未安装 Ollama。</translation>
+    </string>
+    <string>
+      <source>Install Ollama</source>
+      <translation>安装 Ollama</translation>
+    </string>
+    <string>
+      <source>Update Ollama to {}</source>
+      <translation>将 Ollama 更新到 {}</translation>
+    </string>
+    <string>
+      <source>Update the models</source>
+      <translation>更新模型</translation>
+    </string>
+    <string>
+      <source>Download and install Ollama {} (about {} GB) from the official Ollama page on GitHub? The file is checked (fingerprint and digital signature) before it runs, and Ollama installs in your Windows profile. You can stop the download.</source>
+      <translation>要从 Ollama 在 GitHub 上的官方页面下载并安装 Ollama {}（约 {} GB）吗？文件运行前会经过检查（指纹和数字签名），Ollama 会安装在您的 Windows 用户目录中。您可以停止下载。</translation>
+    </string>
+    <string>
+      <source>Looking for the latest version of Ollama...</source>
+      <translation>正在查找 Ollama 的最新版本...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama...</source>
+      <translation>正在下载 Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama... {}%</source>
+      <translation>正在下载 Ollama... {}%</translation>
+    </string>
+    <string>
+      <source>Installing Ollama (it can take a few minutes)...</source>
+      <translation>正在安装 Ollama（可能需要几分钟）...</translation>
+    </string>
+    <string>
+      <source>Waiting for Ollama to start...</source>
+      <translation>正在等待 Ollama 启动...</translation>
+    </string>
+    <string>
+      <source>Ollama is installed, but it did not start yet. Press "Start Ollama".</source>
+      <translation>Ollama 已安装，但尚未启动。请点击“启动 Ollama”。</translation>
+    </string>
+    <string>
+      <source>Ollama was not installed: {}</source>
+      <translation>Ollama 未安装：{}</translation>
+    </string>
+    <string>
+      <source>Looking for updates...</source>
+      <translation>正在查找更新...</translation>
+    </string>
+    <string>
+      <source>Ollama {} is installed; version {} is available.</source>
+      <translation>已安装 Ollama {}；可用版本 {}。</translation>
+    </string>
+    <string>
+      <source>Ollama {}: up to date.</source>
+      <translation>Ollama {}：已是最新。</translation>
+    </string>
+    <string>
+      <source>Could not check the Ollama version.</source>
+      <translation>无法检查 Ollama 的版本。</translation>
+    </string>
+    <string>
+      <source>Models up to date: {}</source>
+      <translation>已是最新的模型：{}</translation>
+    </string>
+    <string>
+      <source>Models with an update: {}</source>
+      <translation>有更新的模型：{}</translation>
+    </string>
+    <string>
+      <source>Could not check: {}</source>
+      <translation>无法检查：{}</translation>
+    </string>
+    <string>
+      <source>No models installed yet.</source>
+      <translation>尚未安装任何模型。</translation>
+    </string>
+    <string>
+      <source>Update the models "{}"? Ollama downloads only the parts that changed.</source>
+      <translation>要更新模型“{}”吗？Ollama 只会下载有变化的部分。</translation>
+    </string>
+    <string>
+      <source>Ollama (local and free)</source>
+      <translation>Ollama（本地且免费）</translation>
+    </string>
+    <string>
+      <source>Start Ollama</source>
+      <translation>启动 Ollama</translation>
+    </string>
+    <string>
+      <source>Model for your computer</source>
+      <translation>适合您电脑的模型</translation>
+    </string>
+    <string>
+      <source>Download the model</source>
+      <translation>下载模型</translation>
+    </string>
+    <string>
+      <source>Use this model</source>
+      <translation>使用此模型</translation>
+    </string>
+    <string>
+      <source>Check again</source>
+      <translation>重新检查</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </string>
+    <string>
+      <source>Looking for Ollama...</source>
+      <translation>正在查找 Ollama...</translation>
+    </string>
+    <string>
+      <source>Video card: {} ({} GB of video memory)</source>
+      <translation>显卡：{}（{} GB 显存）</translation>
+    </string>
+    <string>
+      <source>Video card: {} (memory not detected)</source>
+      <translation>显卡：{}（未检测到显存）</translation>
+    </string>
+    <string>
+      <source>No video card detected: only the lightest models will run, and slowly.</source>
+      <translation>未检测到显卡：只能运行最轻量的模型，而且速度较慢。</translation>
+    </string>
+    <string>
+      <source>Ollama is running. Models already on this computer: {}</source>
+      <translation>Ollama 正在运行。这台电脑上已有的模型：{}</translation>
+    </string>
+    <string>
+      <source>Ollama is installed but not running.</source>
+      <translation>Ollama 已安装，但未运行。</translation>
+    </string>
+    <string>
+      <source>recommended for you</source>
+      <translation>推荐给您</translation>
+    </string>
+    <string>
+      <source>too big for your video card</source>
+      <translation>对您的显卡来说太大</translation>
+    </string>
+    <string>
+      <source>installed</source>
+      <translation>已安装</translation>
+    </string>
+    <string>
+      <source>Starting Ollama...</source>
+      <translation>正在启动 Ollama...</translation>
+    </string>
+    <string>
+      <source>Download "{}" (about {} GB) from the Ollama website? It needs free disk space and some minutes. You can stop it at any time.</source>
+      <translation>要从 Ollama 网站下载“{}”（约 {} GB）吗？需要可用磁盘空间和几分钟时间。您可以随时停止。</translation>
+    </string>
+    <string>
+      <source>Starting the download...</source>
+      <translation>正在开始下载...</translation>
+    </string>
+    <string>
+      <source>Model downloaded. Press "Use this model".</source>
+      <translation>模型已下载。请点击“使用此模型”。</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>正在停止...</translation>
+    </string>
+    <string>
+      <source>Ollama will be used with the model "{}".</source>
+      <translation>将使用 Ollama 的模型“{}”。</translation>
+    </string>
+    <string>
+      <source>Follow Windows</source>
+      <translation>跟随 Windows</translation>
+    </string>
+    <string>
+      <source>Plumbob (light, green)</source>
+      <translation>Plumbob（浅色，绿色）</translation>
+    </string>
+    <string>
+      <source>Midnight (dark, blue)</source>
+      <translation>午夜（深色，蓝色）</translation>
+    </string>
+    <string>
+      <source>Warm paper (light, beige)</source>
+      <translation>暖色纸张（浅色，米色）</translation>
+    </string>
+    <string>
+      <source>High contrast (black and yellow)</source>
+      <translation>高对比度（黑色和黄色）</translation>
+    </string>
+    <string>
+      <source>Proxy for translation</source>
+      <translation>翻译用代理</translation>
+    </string>
+    <string>
+      <source>Automatic (system proxy)</source>
+      <translation>自动（系统代理）</translation>
+    </string>
+    <string>
+      <source>None (direct connection)</source>
+      <translation>无（直接连接）</translation>
+    </string>
+    <string>
+      <source>Manual</source>
+      <translation>手动</translation>
+    </string>
+    <string>
+      <source>AI engines</source>
+      <translation>AI 引擎</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible service (DeepSeek, OpenRouter, Ollama, LM Studio)</source>
+      <translation>兼容 OpenAI 的服务（DeepSeek、OpenRouter、Ollama、LM Studio）</translation>
+    </string>
+    <string>
+      <source>Service</source>
+      <translation>服务</translation>
+    </string>
+    <string>
+      <source>Address</source>
+      <translation>地址</translation>
+    </string>
+    <string>
+      <source>Model</source>
+      <translation>模型</translation>
+    </string>
+    <string>
+      <source>API key</source>
+      <translation>API 密钥</translation>
+    </string>
+    <string>
+      <source>For local services (Ollama, LM Studio) the key can stay empty.</source>
+      <translation>对于本地服务（Ollama、LM Studio），密钥可以留空。</translation>
+    </string>
+    <string>
+      <source>Claude (Anthropic)</source>
+      <translation>Claude (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Spending and fallback</source>
+      <translation>花费和备用引擎</translation>
+    </string>
+    <string>
+      <source>Spending limit per translation</source>
+      <translation>每次翻译的花费上限</translation>
+    </string>
+    <string>
+      <source>No limit</source>
+      <translation>无上限</translation>
+    </string>
+    <string>
+      <source>Fallback engine</source>
+      <translation>备用引擎</translation>
+    </string>
+    <string>
+      <source>None</source>
+      <translation>无</translation>
+    </string>
+    <string>
+      <source>Remove key</source>
+      <translation>删除密钥</translation>
+    </string>
+    <string>
+      <source>Type the key and press Enter to save it</source>
+      <translation>输入密钥并按 Enter 保存</translation>
+    </string>
+    <string>
+      <source>Key saved in the Windows Credential Manager</source>
+      <translation>密钥已保存在 Windows 凭据管理器中</translation>
+    </string>
+    <string>
+      <source>No key saved</source>
+      <translation>未保存密钥</translation>
+    </string>
+    <string>
+      <source>by {}</source>
+      <translation>作者：{}</translation>
+    </string>
+    <string>
+      <source>Ignore the translation already inside the file</source>
+      <translation>忽略文件中已有的翻译</translation>
+    </string>
+    <string>
+      <source>Applies the next time you open a file: the strings start from the original text, as if the mod had no translation in the destination language.</source>
+      <translation>下次打开文件时生效：词条从原文开始，就像该模组没有目标语言的翻译一样。</translation>
+    </string>
+    <string>
+      <source>Update the pack list from the game</source>
+      <translation>从游戏更新资料片列表</translation>
+    </string>
+    <string>
+      <source>Set the game path first.</source>
+      <translation>请先设置游戏路径。</translation>
+    </string>
+    <string>
+      <source>Cannot update the pack list: {}</source>
+      <translation>无法更新资料片列表：{}</translation>
+    </string>
+    <string>
+      <source>Packs added to the list: {}</source>
+      <translation>已添加到列表的资料片：{}</translation>
+    </string>
+    <string>
+      <source>The list is already up to date: every installed pack is in it.</source>
+      <translation>列表已是最新：包含所有已安装的资料片。</translation>
+    </string>
+    <string>
+      <source>Not added (name not found): {}</source>
+      <translation>未添加（未找到名称）：{}</translation>
+    </string>
+    <string>
+      <source>Validate automatic translations right away</source>
+      <translation>立即确认自动翻译</translation>
+    </string>
+    <string>
+      <source>On: the rows translated by the engines are marked as validated, as in the original program. Off: they stay marked as translated, to be checked. Rows with problems always stay to be reviewed.</source>
+      <translation>开启：引擎翻译的行会像原程序一样标记为已确认。关闭：它们保持“已翻译”标记，等待检查。有问题的行始终保留待查看状态。</translation>
+    </string>
+    <string>
+      <source>Missing {}</source>
+      <translation>缺少 {}</translation>
+    </string>
+    <string>
+      <source>The game only has the texts of: {found}. Missing: {missing}. To build the dictionaries both languages are needed: install the missing language in the game (see the guide) or choose languages that are installed.</source>
+      <translation>游戏只有以下语言的文本：{found}。缺少：{missing}。建立词典需要两种语言：请在游戏中安装缺少的语言（见指南），或选择已安装的语言。</translation>
+    </string>
+    <string>
+      <source>No game packs were found: check the game path.</source>
+      <translation>未找到游戏资料片：请检查游戏路径。</translation>
+    </string>
+    <string>
+      <source>Translate the interface...</source>
+      <translation>翻译界面...</translation>
+    </string>
+    <string>
+      <source>Check for updates when the program starts</source>
+      <translation>程序启动时检查更新</translation>
+    </string>
+    <string>
+      <source>Startup screen that scans the mods folder</source>
+      <translation>扫描模组文件夹的启动画面</translation>
+    </string>
+    <string>
+      <source>Open my rules</source>
+      <translation>打开我的规则</translation>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation>创建我的规则</translation>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation>您的规则读取正常。</translation>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation>您没有自己的规则：使用您所选语言的默认规则。</translation>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation>游戏的每种语言都已有默认规则（语气、大小写、复合词）。您自己的规则会添加进来并优先生效。</translation>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation>检查规则</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>翻译规则</translation>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation>添加图片...</translation>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation>无法读取这张图片：请选择另一张。</translation>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation>图片</translation>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation>Lingo 的房间</translation>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation>我添加的规则...</translation>
     </string>
   </context>
   <context name="ReplaceDialog">
@@ -526,6 +1148,14 @@ Errors:
       <source>OK</source>
       <translation>确认</translation>
     </string>
+    <string>
+      <source>Replaced in {} strings.</source>
+      <translation>已替换 {} 个词条。</translation>
+    </string>
+    <string>
+      <source>Nothing found: no translation contains the searched text.</source>
+      <translation>未找到：没有译文包含所搜索的文本。</translation>
+    </string>
   </context>
   <context name="System">
     <string>
@@ -546,7 +1176,7 @@ Errors:
     </string>
     <string>
       <source>Importing translate...</source>
-      <translation />
+      <translation>正在导入翻译...</translation>
     </string>
     <string>
       <source>All files</source>
@@ -566,11 +1196,11 @@ Errors:
     </string>
     <string>
       <source>JSON files</source>
-      <translation />
+      <translation>JSON 文件</translation>
     </string>
     <string>
       <source>Binary files</source>
-      <translation />
+      <translation>二进制文件</translation>
     </string>
     <string>
       <source>Opening file {}...</source>
@@ -586,11 +1216,11 @@ Errors:
     </string>
     <string>
       <source>Translating...</source>
-      <translation />
+      <translation>正在翻译...</translation>
     </string>
     <string>
       <source>Stopping translate, waiting for the finish of the threads...</source>
-      <translation />
+      <translation/>
     </string>
   </context>
   <context name="ToolBar">
@@ -636,7 +1266,7 @@ Errors:
     </string>
     <string>
       <source>Search...</source>
-      <translation />
+      <translation>搜索...</translation>
     </string>
     <string>
       <source>Flagged ({})</source>
@@ -649,6 +1279,10 @@ Errors:
     <string>
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation>原文与词典中的不同，或导入的译文与您的译文不同的行</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>待确认</translation>
     </string>
   </context>
   <context name="ImportDialog">
@@ -696,69 +1330,105 @@ Errors:
   <context name="TranslateDialog">
     <string>
       <source>Translate</source>
-      <translation />
+      <translation>翻译</translation>
     </string>
     <string>
       <source>Cancel</source>
-      <translation />
+      <translation>取消</translation>
     </string>
     <string>
       <source>Batch translate</source>
-      <translation />
+      <translation>批量翻译</translation>
     </string>
     <string>
       <source>Log</source>
-      <translation />
+      <translation>日志</translation>
     </string>
     <string>
       <source>Line-by-line translation</source>
-      <translation />
+      <translation>逐行翻译</translation>
     </string>
     <string>
       <source>Multiline translation</source>
-      <translation />
+      <translation>多行翻译</translation>
     </string>
     <string>
       <source>Slow but more accurate translation.</source>
-      <translation />
+      <translation>较慢但更准确的翻译。</translation>
     </string>
     <string>
       <source>A faster, but perhaps less accurate translation.</source>
-      <translation />
+      <translation>更快但可能不太准确的翻译。</translation>
     </string>
     <string>
       <source>Some lines could not be translated.</source>
-      <translation />
+      <translation>部分行无法翻译。</translation>
     </string>
     <string>
       <source>Stop translate</source>
-      <translation />
+      <translation>停止翻译</translation>
+    </string>
+    <string>
+      <source>Translate from scratch (do not use the dictionaries)</source>
+      <translation>从头翻译（不使用词典）</translation>
+    </string>
+    <string>
+      <source>The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.</source>
+      <translation>引擎会翻译所有选中的词条，忽略词典中已有的内容。词典不会被更改。</translation>
+    </string>
+    <string>
+      <source>Translating from scratch: the dictionaries are not used.</source>
+      <translation>从头翻译：不使用词典。</translation>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation>{} / {} 行 - {}</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation>正在等待第一个回答（{}）。模型正在载入内存：第一次可能需要几分钟。</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation>正在等待第一个回答（{}）...</translation>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation>翻译已停止：已完成的行会保留。</translation>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation>完成：已翻译 {}，待查看 {}，未翻译 {}。</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>正在停止...</translation>
     </string>
   </context>
   <context name="TextEditor">
     <string>
       <source>Undo</source>
-      <translation />
+      <translation>撤销</translation>
     </string>
     <string>
       <source>Redo</source>
-      <translation />
+      <translation>重做</translation>
     </string>
     <string>
       <source>Cut</source>
-      <translation />
+      <translation>剪切</translation>
     </string>
     <string>
       <source>Copy</source>
-      <translation />
+      <translation>复制</translation>
     </string>
     <string>
       <source>Paste</source>
-      <translation />
+      <translation>粘贴</translation>
     </string>
     <string>
       <source>Select All</source>
-      <translation />
+      <translation>全选</translation>
     </string>
   </context>
   <context name="Donate">
@@ -945,6 +1615,1910 @@ Errors:
     <string>
       <source>The news file was not found: {}</source>
       <translation>找不到新功能文件：{}</translation>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation>较新的文本：由 AI 翻译</translation>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation>尚未经母语者检查：欢迎指正</translation>
+    </string>
+  </context>
+  <context name="TableView">
+    <string>
+      <source>Translated</source>
+      <translation>已翻译</translation>
+    </string>
+    <string>
+      <source>To translate</source>
+      <translation>待翻译</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>部分</translation>
+    </string>
+    <string>
+      <source>Validated</source>
+      <translation>已确认</translation>
+    </string>
+    <string>
+      <source>Replaced</source>
+      <translation>已替换</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>待确认</translation>
+    </string>
+  </context>
+  <context name="FocusView">
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>Different original</source>
+      <translation>其他原文</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>翻译</translation>
+    </string>
+    <string>
+      <source>Loading...</source>
+      <translation>加载中...</translation>
+    </string>
+    <string>
+      <source>Previous</source>
+      <translation>上一条</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>跳过</translation>
+    </string>
+    <string>
+      <source>Propose</source>
+      <translation>建议</translation>
+    </string>
+    <string>
+      <source>Ask the translation engine for a proposal</source>
+      <translation>向翻译引擎请求建议</translation>
+    </string>
+    <string>
+      <source>Full editor...</source>
+      <translation>完整编辑器...</translation>
+    </string>
+    <string>
+      <source>Validate and next</source>
+      <translation>确认并转到下一条</translation>
+    </string>
+    <string>
+      <source>Select a row to translate it.</source>
+      <translation>选择一行进行翻译。</translation>
+    </string>
+    <string>
+      <source>{} rows selected.</source>
+      <translation>已选择 {} 行。</translation>
+    </string>
+    <string>
+      <source>End of the list.</source>
+      <translation>已到列表末尾。</translation>
+    </string>
+    <string>
+      <source>Comment...</source>
+      <translation>备注...</translation>
+    </string>
+  </context>
+  <context name="GlossaryDialog">
+    <string>
+      <source>Source</source>
+      <translation>来源</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>保存</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>术语表</translation>
+    </string>
+    <string>
+      <source>Terms translated always in the same way. Your own entries win over the grey ones from regole_it.yaml. Capitalization: "follows" adapts to the text, "exact" keeps it as written.</source>
+      <translation>始终以相同方式翻译的术语。您自己的条目优先于来自 regole_it.yaml 的灰色条目。大小写：“跟随”会适应文本，“精确”保持原样。</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>英语</translation>
+    </string>
+    <string>
+      <source>Italian</source>
+      <translation>意大利语</translation>
+    </string>
+    <string>
+      <source>Capitalization</source>
+      <translation>大小写</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>备注</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>添加</translation>
+    </string>
+    <string>
+      <source>Remove</source>
+      <translation>删除</translation>
+    </string>
+    <string>
+      <source>follows</source>
+      <translation>跟随</translation>
+    </string>
+    <string>
+      <source>exact</source>
+      <translation>精确</translation>
+    </string>
+    <string>
+      <source>rules</source>
+      <translation>规则</translation>
+    </string>
+    <string>
+      <source>yours</source>
+      <translation>您的</translation>
+    </string>
+    <string>
+      <source>Every entry needs both the English and the Italian term.</source>
+      <translation>每个条目都需要英语术语和意大利语术语。</translation>
+    </string>
+    <string>
+      <source>The term "{}" appears twice.</source>
+      <translation>术语“{}”出现了两次。</translation>
+    </string>
+    <string>
+      <source>Cannot save the glossary: {}</source>
+      <translation>无法保存术语表：{}</translation>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
+      <translation>请先手动更正该文件，再从这里保存，以免丢失您的条目：{}</translation>
+    </string>
+    <string>
+      <source>Search...</source>
+      <translation>搜索...</translation>
+    </string>
+  </context>
+  <context name="ConsistencyDialog">
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>翻译</translation>
+    </string>
+    <string>
+      <source>Search</source>
+      <translation>查找</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies</source>
+      <translation>词典不一致之处</translation>
+    </string>
+    <string>
+      <source>Texts that your dictionaries translate in different ways. Pick the translation to keep: the dictionaries are not modified, your choice is stored and used from now on.</source>
+      <translation>您的词典以不同方式翻译的文本。请选择要保留的译文：词典不会被修改，您的选择会被保存并从现在起使用。</translation>
+    </string>
+    <string>
+      <source>Variants</source>
+      <translation>变体</translation>
+    </string>
+    <string>
+      <source>Uses</source>
+      <translation>使用次数</translation>
+    </string>
+    <string>
+      <source>Chosen</source>
+      <translation>已选</translation>
+    </string>
+    <string>
+      <source>Names</source>
+      <translation>名称</translation>
+    </string>
+    <string>
+      <source>Use the selected translation</source>
+      <translation>使用选中的译文</translation>
+    </string>
+    <string>
+      <source>Choose the most used for all</source>
+      <translation>全部选择最常用的</translation>
+    </string>
+    <string>
+      <source>Apply to the open file</source>
+      <translation>应用到打开的文件</translation>
+    </string>
+    <string>
+      <source>Save choices</source>
+      <translation>保存选择</translation>
+    </string>
+    <string>
+      <source>Press "Search" to analyse the dictionaries.</source>
+      <translation>点击“搜索”分析词典。</translation>
+    </string>
+    <string>
+      <source>Reading the dictionaries...</source>
+      <translation>正在读取词典...</translation>
+    </string>
+    <string>
+      <source>{} texts with more than one translation.</source>
+      <translation>{} 个文本有多个译文。</translation>
+    </string>
+    <string>
+      <source>For all {} texts without a choice, keep the translation used by most dictionaries?</source>
+      <translation>对于所有 {} 个未选择的文本，保留大多数词典使用的译文？</translation>
+    </string>
+    <string>
+      <source>Rows updated in the open file: {}</source>
+      <translation>打开的文件中已更新的行：{}</translation>
+    </string>
+    <string>
+      <source>Cannot save the choices: {}</source>
+      <translation>无法保存选择：{}</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>词典</translation>
+    </string>
+  </context>
+  <context name="ReviewDialog">
+    <string>
+      <source>Selection only</source>
+      <translation>选中词条</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>AI review</source>
+      <translation>AI 审校</translation>
+    </string>
+    <string>
+      <source>An AI engine rereads the translations and proposes fixes. Nothing changes until you tick the proposals you agree with and press "Apply selected".</source>
+      <translation>AI 引擎会重新阅读译文并提出修改建议。在您勾选认可的建议并点击“应用所选”之前，不会有任何更改。</translation>
+    </string>
+    <string>
+      <source>Review:</source>
+      <translation>审校：</translation>
+    </string>
+    <string>
+      <source>Rows with problems (Check translations)</source>
+      <translation>有问题的行（检查翻译）</translation>
+    </string>
+    <string>
+      <source>Automatic and partial translations (not validated)</source>
+      <translation>自动和部分翻译（未确认）</translation>
+    </string>
+    <string>
+      <source>All translated rows, even validated</source>
+      <translation>所有已翻译的行，包括已确认的</translation>
+    </string>
+    <string>
+      <source>Engine:</source>
+      <translation>引擎：</translation>
+    </string>
+    <string>
+      <source>Start review</source>
+      <translation>开始审校</translation>
+    </string>
+    <string>
+      <source>Select all</source>
+      <translation>全选</translation>
+    </string>
+    <string>
+      <source>Deselect all</source>
+      <translation>取消全选</translation>
+    </string>
+    <string>
+      <source>Apply selected</source>
+      <translation>应用所选</translation>
+    </string>
+    <string>
+      <source>Current</source>
+      <translation>当前</translation>
+    </string>
+    <string>
+      <source>Proposed</source>
+      <translation>建议</translation>
+    </string>
+    <string>
+      <source>Reason</source>
+      <translation>原因</translation>
+    </string>
+    <string>
+      <source>Choose what to review and press "Start review".</source>
+      <translation>选择要审校的内容，然后点击“开始审校”。</translation>
+    </string>
+    <string>
+      <source>The selected engine is not ready: set it up in Options, "AI engines" tab.</source>
+      <translation>所选引擎尚未就绪：请在“设置”的“AI 引擎”选项卡中进行配置。</translation>
+    </string>
+    <string>
+      <source>There are no rows to review with this choice.</source>
+      <translation>此选项下没有可审校的行。</translation>
+    </string>
+    <string>
+      <source>Reviewing...</source>
+      <translation>正在审校...</translation>
+    </string>
+    <string>
+      <source>Reviewing... {} of {}</source>
+      <translation>正在审校... {} / {}</translation>
+    </string>
+    <string>
+      <source>Review finished: {} proposals, {} rows already fine, {} not reviewed.</source>
+      <translation>审校完成：{} 条建议，{} 行无需修改，{} 行未审校。</translation>
+    </string>
+    <string>
+      <source>{} rejected by the service.</source>
+      <translation>{} 个被服务拒绝。</translation>
+    </string>
+    <string>
+      <source>Rows updated: {}</source>
+      <translation>已更新的行：{}</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </string>
+  </context>
+  <context name="GuideDialog">
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>User guide</source>
+      <translation>使用指南</translation>
+    </string>
+    <string>
+      <source>The guide file was not found: {}</source>
+      <translation>未找到指南文件：{}</translation>
+    </string>
+  </context>
+  <context name="AboutDialog">
+    <string>
+      <source>About Qt...</source>
+      <translation>关于Qt</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>确认</translation>
+    </string>
+    <string>
+      <source>About</source>
+      <translation>关于</translation>
+    </string>
+    <string>
+      <source>Translator for The Sims 4 mods and packages.</source>
+      <translation>《模拟人生4》模组和 package 翻译工具。</translation>
+    </string>
+    <string>
+      <source>Fork of the project by voky1, released under the MIT license (see the LICENSE file).</source>
+      <translation>基于 voky1 的项目，以 MIT 许可证发布（见 LICENSE 文件）。</translation>
+    </string>
+    <string>
+      <source>The original idea comes from xTranslator. Fonts: Roboto and JetBrains Mono.</source>
+      <translation>最初的想法来自 xTranslator。字体：Roboto 和 JetBrains Mono。</translation>
+    </string>
+    <string>
+      <source>Added in this version: AI engines, translation memory, rules and glossary, quality checks, AI review.</source>
+      <translation>此版本新增：AI 引擎、翻译记忆、规则和术语表、质量检查、AI 审校。</translation>
+    </string>
+    <string>
+      <source>The Sims is a trademark of Electronic Arts. This program is not affiliated with or endorsed by EA.</source>
+      <translation>《模拟人生》是 Electronic Arts 的商标。本程序与 EA 无关，也未获得 EA 认可。</translation>
+    </string>
+    <string>
+      <source>Created by Rahl81, with the help of Claude Code (Anthropic).</source>
+      <translation>由 Rahl81 在 Claude Code (Anthropic) 的帮助下制作。</translation>
+    </string>
+  </context>
+  <context name="ScanDialog">
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>File</source>
+      <translation>文件</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>译文</translation>
+    </string>
+    <string>
+      <source>Not translated</source>
+      <translation>未翻译</translation>
+    </string>
+    <string>
+      <source>Scan the mods folder</source>
+      <translation>扫描模组文件夹</translation>
+    </string>
+    <string>
+      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>查看文件夹中的每个 .package 文件，并显示哪些文件有需要翻译、完成或更新的文本。您的文件不会有任何更改。“已翻译”是估计值：两种语言写法相同的短语算作未翻译。</translation>
+    </string>
+    <string>
+      <source>Mods folder:</source>
+      <translation>模组文件夹：</translation>
+    </string>
+    <string>
+      <source>Browse...</source>
+      <translation>浏览...</translation>
+    </string>
+    <string>
+      <source>Include subfolders</source>
+      <translation>包含子文件夹</translation>
+    </string>
+    <string>
+      <source>Also show completed files</source>
+      <translation>同时显示已完成的文件</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>扫描</translation>
+    </string>
+    <string>
+      <source>Open selected files</source>
+      <translation>打开所选文件</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>状态</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>词条</translation>
+    </string>
+    <string>
+      <source>To do</source>
+      <translation>待处理</translation>
+    </string>
+    <string>
+      <source>Done %</source>
+      <translation>完成 %</translation>
+    </string>
+    <string>
+      <source>Incomplete</source>
+      <translation>未完成</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>待更新</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>已完成</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>无文本</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>无法读取</translation>
+    </string>
+    <string>
+      <source>The folder does not exist.</source>
+      <translation>文件夹不存在。</translation>
+    </string>
+    <string>
+      <source>{} files scanned, {} to look at.</source>
+      <translation>已扫描 {} 个文件，{} 个需要查看。</translation>
+    </string>
+    <string>
+      <source>(Stopped before the end.)</source>
+      <translation>（在结束前已停止。）</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} 个文件无法读取。</translation>
+    </string>
+    <string>
+      <source>Only files with at least this many lines to do:</source>
+      <translation>仅显示待处理行数不少于此数的文件：</translation>
+    </string>
+    <string>
+      <source>{} have no text.</source>
+      <translation>{} 个没有文本。</translation>
+    </string>
+    <string>
+      <source>Also show translated files (green)</source>
+      <translation>同时显示已翻译的文件（绿色）</translation>
+    </string>
+    <string>
+      <source>Other name parts to treat as translation files (comma separated):</source>
+      <translation>其他表示翻译文件的名称部分（用逗号分隔）：</translation>
+    </string>
+    <string>
+      <source>Files whose name contains the destination language (for example _ITA_IT) are always treated as translation files.</source>
+      <translation>名称中包含目标语言（例如 _ITA_IT）的文件始终视为翻译文件。</translation>
+    </string>
+    <string>
+      <source>Marked as translated</source>
+      <translation>已标记为已翻译</translation>
+    </string>
+    <string>
+      <source>Mark as translated</source>
+      <translation>标记为已翻译</translation>
+    </string>
+    <string>
+      <source>Remove the mark</source>
+      <translation>取消标记</translation>
+    </string>
+    <string>
+      <source>The selected files are left out of the scans until they change.</source>
+      <translation>所选文件在发生变化之前不会参与扫描。</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>转到文件</translation>
+    </string>
+    <string>
+      <source>Opens the folder that contains the file.</source>
+      <translation>打开包含该文件的文件夹。</translation>
+    </string>
+    <string>
+      <source>Rename...</source>
+      <translation>重命名...</translation>
+    </string>
+    <string>
+      <source>Rename file</source>
+      <translation>重命名文件</translation>
+    </string>
+    <string>
+      <source>New name (the extension .package is added if missing):</source>
+      <translation>新名称（如果缺少扩展名 .package，会自动添加）：</translation>
+    </string>
+    <string>
+      <source>The file could not be renamed. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>无法重命名文件。如果《模拟人生4》正在运行，请关闭后重试。
+
+{}</translation>
+    </string>
+    <string>
+      <source>Search in the list:</source>
+      <translation>在列表中搜索：</translation>
+    </string>
+    <string>
+      <source>Type one or more words: the list narrows as you type</source>
+      <translation>输入一个或多个词：列表会随输入缩小</translation>
+    </string>
+    <string>
+      <source>List from the last scan ({}): checking for changes...</source>
+      <translation>上次扫描的列表（{}）：正在检查变化...</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </string>
+  </context>
+  <context name="Buttons">
+    <string>
+      <source>OK</source>
+      <translation>确认</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>保存</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>Help</source>
+      <translation>帮助</translation>
+    </string>
+    <string>
+      <source>Yes</source>
+      <translation>是</translation>
+    </string>
+    <string>
+      <source>No</source>
+      <translation>否</translation>
+    </string>
+    <string>
+      <source>Discard</source>
+      <translation>不保存</translation>
+    </string>
+    <string>
+      <source>Open</source>
+      <translation>打开</translation>
+    </string>
+    <string>
+      <source>Apply</source>
+      <translation>应用</translation>
+    </string>
+    <string>
+      <source>Retry</source>
+      <translation>重试</translation>
+    </string>
+    <string>
+      <source>Ignore</source>
+      <translation>忽略</translation>
+    </string>
+    <string>
+      <source>Abort</source>
+      <translation>中止</translation>
+    </string>
+    <string>
+      <source>Yes to All</source>
+      <translation>全部是</translation>
+    </string>
+    <string>
+      <source>No to All</source>
+      <translation>全部否</translation>
+    </string>
+  </context>
+  <context name="TranslationEditor">
+    <string>
+      <source>Save</source>
+      <translation>保存</translation>
+    </string>
+    <string>
+      <source>Save as...</source>
+      <translation>保存为...</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>翻译</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>Interface translation editor</source>
+      <translation>界面翻译编辑器</translation>
+    </string>
+    <string>
+      <source>Code</source>
+      <translation>代码</translation>
+    </string>
+    <string>
+      <source>Name</source>
+      <translation>名称</translation>
+    </string>
+    <string>
+      <source>Authors</source>
+      <translation>作者</translation>
+    </string>
+    <string>
+      <source>Load current translation</source>
+      <translation>载入当前翻译</translation>
+    </string>
+    <string>
+      <source>Open...</source>
+      <translation>打开...</translation>
+    </string>
+    <string>
+      <source>New language...</source>
+      <translation>新语言...</translation>
+    </string>
+    <string>
+      <source>Send to the project...</source>
+      <translation>发送到项目...</translation>
+    </string>
+    <string>
+      <source>Only untranslated</source>
+      <translation>仅未翻译</translation>
+    </string>
+    <string>
+      <source>{} of {} strings translated ({}%)</source>
+      <translation>已翻译 {} / {} 个词条（{}%）</translation>
+    </string>
+    <string>
+      <source>Context</source>
+      <translation>上下文</translation>
+    </string>
+    <string>
+      <source>New language</source>
+      <translation>新语言</translation>
+    </string>
+    <string>
+      <source>Code like es_ES (language and country). Name like "Español (Spanish)".</source>
+      <translation>代码如 es_ES（语言和国家）。名称如“Español (Spanish)”。</translation>
+    </string>
+    <string>
+      <source>The code must look like es_ES: two or three lowercase letters, an underscore and two capital letters.</source>
+      <translation>代码必须像 es_ES：两个或三个小写字母、一个下划线和两个大写字母。</translation>
+    </string>
+    <string>
+      <source>Fill in the language name first.</source>
+      <translation>请先填写语言名称。</translation>
+    </string>
+    <string>
+      <source>This language already exists: it has been opened for you.</source>
+      <translation>该语言已存在：已为您打开。</translation>
+    </string>
+    <string>
+      <source>This file is not a translation of the program.</source>
+      <translation>此文件不是本程序的翻译。</translation>
+    </string>
+    <string>
+      <source>Save the changes to the translation?</source>
+      <translation>保存对翻译的更改？</translation>
+    </string>
+    <string>
+      <source>Saved: {}. The new texts appear the next time you start the program.</source>
+      <translation>已保存：{}。新文本将在下次启动程序时显示。</translation>
+    </string>
+    <string>
+      <source>Nothing is translated yet.</source>
+      <translation>尚未翻译任何内容。</translation>
+    </string>
+    <string>
+      <source>Some rows (in red) lose or change the codes in curly brackets of the original, so they would break the text on screen. Send anyway?</source>
+      <translation>某些行（红色）丢失或更改了原文中花括号内的代码，会破坏屏幕上的文本。仍要发送吗？</translation>
+    </string>
+    <string>
+      <source>Send your translation to the project</source>
+      <translation>将您的翻译发送到项目</translation>
+    </string>
+    <string>
+      <source>The program sends nothing by itself. It will now save the file, copy a title to the clipboard, show the file in Explorer and open the project page on GitHub. There, drag the file into the page, paste the title as the description of the change and press the green button: GitHub proposes your translation to the project. You need a free GitHub account. Continue?</source>
+      <translation>程序不会自行发送任何内容。现在它会保存文件、将标题复制到剪贴板、在资源管理器中显示文件，并打开项目的 GitHub 页面。请在那里把文件拖入页面，将标题粘贴为更改说明，然后点击绿色按钮：GitHub 会向项目提交您的翻译。您需要一个免费的 GitHub 帐户。继续吗？</translation>
+    </string>
+    <string>
+      <source>Title copied to the clipboard. Drop "{}" on the GitHub page.</source>
+      <translation>标题已复制到剪贴板。请将“{}”拖放到 GitHub 页面。</translation>
+    </string>
+    <string>
+      <source>Search...</source>
+      <translation>搜索...</translation>
+    </string>
+  </context>
+  <context name="Update">
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Check for updates...</source>
+      <translation>检查更新...</translation>
+    </string>
+    <string>
+      <source>Updates</source>
+      <translation>更新</translation>
+    </string>
+    <string>
+      <source>You have the latest version ({}).</source>
+      <translation>您已是最新版本（{}）。</translation>
+    </string>
+    <string>
+      <source>Version {} is out, but it has no download for this program yet. Open the releases page?</source>
+      <translation>版本 {} 已发布，但尚无适用于本程序的下载。打开发布页面？</translation>
+    </string>
+    <string>
+      <source>Could not check for updates now. Check the internet connection and try again later.</source>
+      <translation>现在无法检查更新。请检查网络连接，稍后再试。</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). Download and install it now?
+
+Your settings, dictionaries and glossary are not touched.</source>
+      <translation>版本 {} 可用（您的版本是 {}）。现在下载并安装？
+
+您的设置、词典和术语表不会受影响。</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
+      <translation>版本 {} 可用（您的版本是 {}）。此副本从源代码运行，无法自行更新。打开下载页面？</translation>
+    </string>
+    <string>
+      <source>Downloading version {}...</source>
+      <translation>正在下载版本 {}...</translation>
+    </string>
+    <string>
+      <source>Preparing the new version...</source>
+      <translation>正在准备新版本...</translation>
+    </string>
+    <string>
+      <source>The update could not be downloaded or did not pass the safety checks, so nothing was changed.
+
+{}</source>
+      <translation>更新无法下载或未通过安全检查，因此未做任何更改。
+
+{}</translation>
+    </string>
+    <string>
+      <source>Version {} is ready. {} will close (asking to save, if needed), update and open again by itself. Continue?</source>
+      <translation>版本 {} 已就绪。{} 将关闭（如有需要会询问是否保存）、更新并自动重新打开。继续吗？</translation>
+    </string>
+    <string>
+      <source>The update could not be started. Nothing was changed.</source>
+      <translation>无法启动更新。未做任何更改。</translation>
+    </string>
+    <string>
+      <source>Update</source>
+      <translation>更新</translation>
+    </string>
+    <string>
+      <source>Version {} is available: click to update.</source>
+      <translation>版本 {} 可用：点击更新。</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Import</source>
+      <translation>导入</translation>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation>导出</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Import data...</source>
+      <translation>导入数据...</translation>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation>导出数据...</translation>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation>导入数据</translation>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation>导出数据</translation>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation>选择数据来源：另一个安装的文件夹（包括原程序）或用“导出数据”创建的 .zip。</translation>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation>将您的数据保存到一个 .zip 文件中。绝不包含 API 密钥。</translation>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation>文件夹...</translation>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation>Zip 文件...</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>翻译规则</translation>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation>已选择的译文</translation>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation>标记为已翻译的文件</translation>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation>设置（将替换当前设置）</translation>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation>重复时以导入的译文为准（否则保留您的）</translation>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation>在那里未找到可导入的数据。</translation>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation>会先为您的数据创建安全副本。现在导入？</translation>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation>导入失败：未做任何更改。</translation>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation>已添加：{}。已替换：{}。保留您译文的重复项：{}。</translation>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation>无法读取的文件：{}</translation>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation>请现在关闭并重新打开程序，以使用导入的数据。</translation>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation>导出失败。</translation>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation>已导出 {} 个文件。</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>词典</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>术语表</translation>
+    </string>
+  </context>
+  <context name="Assistant">
+    <string>
+      <source>Merry Christmas! Shall we translate something under the tree?</source>
+      <translation>圣诞快乐！要在圣诞树下翻译点什么吗？</translation>
+    </string>
+    <string>
+      <source>Ask Lingo...</source>
+      <translation>问问 Lingo...</translation>
+    </string>
+    <string>
+      <source>Type a question and press Enter...</source>
+      <translation>输入问题并按 Enter...</translation>
+    </string>
+    <string>
+      <source>Let me think...</source>
+      <translation>让我想想...</translation>
+    </string>
+    <string>
+      <source>I am still thinking about the last question!</source>
+      <translation>我还在想上一个问题呢！</translation>
+    </string>
+    <string>
+      <source>To answer questions I need Ollama. You can install it in Options, tab "AI engines".</source>
+      <translation>回答问题需要 Ollama。你可以在“设置”的“AI 引擎”选项卡中安装它。</translation>
+    </string>
+    <string>
+      <source>Ollama has no model yet. You can download one in Options, tab "AI engines".</source>
+      <translation>Ollama 还没有模型。你可以在“设置”的“AI 引擎”选项卡中下载一个。</translation>
+    </string>
+    <string>
+      <source>Sorry, I could not answer. Try again in a moment.</source>
+      <translation>抱歉，我没能回答。请稍后再试。</translation>
+    </string>
+    <string>
+      <source>Open: {}</source>
+      <translation>打开：{}</translation>
+    </string>
+    <string>
+      <source>Show assistant</source>
+      <translation>显示助手</translation>
+    </string>
+    <string>
+      <source>Hello! I am {}, your translation helper. Click me and I will help; you can drag me wherever you like.</source>
+      <translation>你好！我是 {}，你的翻译助手。点击我就能获得帮助；你可以把我拖到任何地方。</translation>
+    </string>
+    <string>
+      <source>Good morning! Shall we translate something?</source>
+      <translation>早上好！要翻译点什么吗？</translation>
+    </string>
+    <string>
+      <source>Good afternoon! Shall we translate something?</source>
+      <translation>下午好！要翻译点什么吗？</translation>
+    </string>
+    <string>
+      <source>Good evening! Shall we translate something?</source>
+      <translation>晚上好！要翻译点什么吗？</translation>
+    </string>
+    <string>
+      <source>Tip: press F6 for the focus view, one string at a time.</source>
+      <translation>提示：按 F6 进入专注视图，一次处理一个词条。</translation>
+    </string>
+    <string>
+      <source>Tip: "Scan mods" tells you which of your mods still need a translation.</source>
+      <translation>提示：“扫描模组文件夹”会告诉你哪些模组还需要翻译。</translation>
+    </string>
+    <string>
+      <source>Tip: the dictionaries translate for free the strings you already translated before.</source>
+      <translation>提示：你以前翻译过的词条，词典会免费帮你翻译。</translation>
+    </string>
+    <string>
+      <source>Tip: after translating, "Check translations" fixes the gender tags and spots problems.</source>
+      <translation>提示：翻译后，“检查翻译”会修正性别标签并找出问题。</translation>
+    </string>
+    <string>
+      <source>Tip: save often, so nothing gets lost!</source>
+      <translation>提示：经常保存，这样什么都不会丢！</translation>
+    </string>
+    <string>
+      <source>Tip: you can drag a .package file onto the window to open it.</source>
+      <translation>提示：可以把 .package 文件拖到窗口上打开。</translation>
+    </string>
+    <string>
+      <source>Tip: in Options, tab "AI engines", you can set up Ollama: free, on your own computer.</source>
+      <translation>提示：在“设置”的“AI 引擎”选项卡中可以配置 Ollama：免费，在你自己的电脑上运行。</translation>
+    </string>
+    <string>
+      <source>Tip: right-click a string to see more actions.</source>
+      <translation>提示：右键点击词条可以看到更多操作。</translation>
+    </string>
+    <string>
+      <source>Saved! Good work.</source>
+      <translation>已保存！干得好。</translation>
+    </string>
+    <string>
+      <source>Saved. Nothing is lost!</source>
+      <translation>已保存。什么都没丢！</translation>
+    </string>
+    <string>
+      <source>All safe on disk.</source>
+      <translation>全部安全存入磁盘。</translation>
+    </string>
+    <string>
+      <source>Nothing open yet. Press "Load file" or drag a .package here!</source>
+      <translation>还没有打开任何文件。点击“载入文件”或把 .package 拖到这里！</translation>
+    </string>
+    <string>
+      <source>Great, I opened {} strings. Where shall we start?</source>
+      <translation>太好了，我打开了 {} 个词条。从哪里开始？</translation>
+    </string>
+    <string>
+      <source>Here I am again!</source>
+      <translation>我又来啦！</translation>
+    </string>
+    <string>
+      <source>I will be in the View menu if you need me!</source>
+      <translation>需要我的话，我在“查看”菜单里！</translation>
+    </string>
+    <string>
+      <source>Give me a tip</source>
+      <translation>给我一个提示</translation>
+    </string>
+    <string>
+      <source>Stay still</source>
+      <translation>别动</translation>
+    </string>
+    <string>
+      <source>Do not talk on your own</source>
+      <translation>不要主动说话</translation>
+    </string>
+    <string>
+      <source>Hide</source>
+      <translation>隐藏</translation>
+    </string>
+    <string>
+      <source>Here we go!</source>
+      <translation>出发！</translation>
+    </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation>让我在窗口里走动</translation>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation>隐私声明</translation>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation>最后更新：2026 年 12 月 23 日。</translation>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation>简而言之</translation>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation>Lingo 的作者（Rahl81）不会通过本程序收集、接收或存储任何数据。没有帐户、广告、统计或跟踪。某些功能需要联网：见下文列表。</translation>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation>保留在您电脑上的内容</translation>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation>设置、词典、翻译记忆、术语表、规则和日志都是您电脑上的文件。API 密钥和代理密码保存在 Windows 凭据管理器中。日志可能包含文件路径，其中可能有您的 Windows 用户名：它们绝不会自动发送。</translation>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation>数据何时离开您的电脑</translation>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation>在线翻译（Google、MyMemory、DeepL 或您配置的在线 AI 服务）：要翻译的文本会发送到该服务，必要时附带您的 API 密钥。AI 服务还会收到您的翻译规则和术语表条目。请勿翻译包含个人数据的文本。</translation>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation>更新：程序启动时，每天最多一次，会向 GitHub 询问是否有新版本。您可以在“设置”中关闭此功能。只有您同意后才会下载新版本。</translation>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation>Ollama：翻译在您的电脑上运行。检查 Ollama 更新、安装 Ollama 或下载模型时会连接 GitHub 和 ollama.com，且仅在您要求时进行。</translation>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>链接（Ko-fi、GitHub、Ollama）和“发送到项目”会打开您的浏览器。您在那里上传或填写什么由您决定，在 GitHub 上这些内容是公开的。</translation>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation>与任何网站一样，这些服务会收到您的 IP 地址和技术数据，并按照各自的隐私政策处理。其中一些位于欧盟以外（例如 DeepSeek 在中国）。</translation>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation>捐赠</translation>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation>捐赠是自愿的，在程序之外的 Ko-fi 上进行。Ko-fi 和支付服务可能会向作者显示您的姓名、电子邮件地址和留言：它们仅用于处理捐赠和向您致谢。</translation>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation>您的权利</translation>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation>根据 GDPR（欧盟条例 2016/679），您可以要求访问、更正或删除您的个人数据，限制或反对其使用，也可以向监管机构投诉（意大利：Garante per la protezione dei dati personali，www.garanteprivacy.it）。</translation>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation>联系方式：在 https://github.com/Rahl81/lingo/issues 提交请求（内容公开：请勿在那里填写个人数据）。</translation>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation>隐私声明...</translation>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>version {}</source>
+      <translation>版本 {}</translation>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation>正在查找您的模组...</translation>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation>正在扫描您的模组：{} / {}</translation>
+    </string>
+    <string>
+      <source>Created by {}</source>
+      <translation>作者：{}</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>跳过</translation>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation>被服务拒绝</translation>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation>回答中缺失</translation>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation>回答中的内容无效</translation>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation>译文为空</translation>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation>未翻译</translation>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation>翻译失败：{}。</translation>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation>翻译已停止。</translation>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation>未知原因</translation>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation>回答无法读取（JSON 无效）</translation>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation>占位符被更改：{}</translation>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation>模型更改了一个占位符：已恢复，请检查该句</translation>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation>其他</translation>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation>{}（本地）</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation>兼容 OpenAI</translation>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation>Claude 没有回答。</translation>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation>缺少 Claude 的 API 密钥：请在“设置 &gt; AI 引擎”中输入。</translation>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation>Claude 的 API 密钥无效。</translation>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation>Claude 的 API 密钥没有此请求的权限（{}）。</translation>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation>未找到模型“{}”：请在“设置 &gt; AI 引擎”中检查名称。</translation>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation>Anthropic 余额不足（{}）。</translation>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation>Claude 拒绝了请求（{}）。</translation>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation>无法连接 Claude（网络或代理）。请检查连接。</translation>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation>Claude 返回错误 {}（{}）。</translation>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>Claude 限制了请求（错误 429）：短时间内请求过多。请等待几分钟后重试，或选择其他引擎。</translation>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation>Claude 目前不可用（错误 {}）。</translation>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation>无法使用 Windows 凭据管理器：{}</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation>{} 个词条被 AI 拒绝：{} 个已用 {} 翻译（待查看）。</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation>{} 个词条被服务拒绝且没有备用引擎：未翻译。</translation>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation>没有可用的备用引擎（在“设置 &gt; AI 引擎”中选择）</translation>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation>备用引擎 {} 也失败了：{}</translation>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation>被 AI 拒绝，已用 {} 翻译</translation>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>{} 在 {} 次尝试后暂时阻止了请求（错误 429）。请等待几分钟后重试，或选择其他引擎。</translation>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation>{}：尝试 {} 次后翻译失败（{}）。</translation>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation>错误 {}</translation>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation>连接失败（{}）</translation>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation>翻译记忆：找到 {} 个，{} 个需用引擎翻译。</translation>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation>词典尚未载入：未使用翻译记忆。</translation>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation>{} 个有多个译文：请检查。</translation>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation>{} 个已放弃，因为占位符与原文不符。</translation>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation>MyMemory：今天的免费翻译已用完。请明天再试或选择其他引擎。</translation>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation>MyMemory 拒绝了请求：{}</translation>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation>您选择了手动代理但未填写地址（例如：http://127.0.0.1:8080）。请检查“设置”。</translation>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation>代理地址无效：{}</translation>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation>模型“{}”不在这台电脑上。请打开“设置 &gt; AI 引擎”，选择标有“已安装”的模型（或点击“下载模型”），然后点击“使用此模型”。</translation>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation>Ollama 返回错误 {}。</translation>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation>模型“{}”超出了这台电脑的内存：请在“设置 &gt; AI 引擎”中选择较小的模型。</translation>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation>Ollama 在回答结束前停止了。请重试。</translation>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation>Ollama 回答时间过长。较小的模型可能会有帮助（设置 &gt; AI 引擎）。</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation>Ollama 没有响应。它可能已关闭或正在自行更新：请打开“设置 &gt; AI 引擎”，点击“重新检查”，必要时点击“启动 Ollama”。</translation>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation>无法理解 AI 服务的回答：请检查该地址是否属于兼容 OpenAI 的服务。</translation>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation>轻量，适合小显卡或无显卡</translation>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation>轻量，擅长多语言</translation>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation>为多种语言设计，意大利语非常好</translation>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation>均衡</translation>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation>高质量</translation>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation>高质量，很少拒绝</translation>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation>非常好</translation>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation>最好，需要大显存显卡</translation>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation>代码 {}</translation>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation>下载在完成前停止了。</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation>Ollama 没有响应：{}</translation>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation>下载的文件与 Ollama 公布的指纹不符：不会安装。</translation>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation>下载的文件没有有效的 Ollama 数字签名：不会安装。</translation>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation>下载已停止。</translation>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation>模型已下载。</translation>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation>缺少 AI 服务的地址：请在“设置 &gt; AI 引擎”中设置。</translation>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation>缺少模型名称：请在“设置 &gt; AI 引擎”中设置。</translation>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation>缺少 AI 服务的 API 密钥：请在“设置 &gt; AI 引擎”中输入。</translation>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation>API 密钥无效或没有权限{}。</translation>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation>AI 服务余额不足{}。</translation>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation>未找到地址或模型：请检查“设置”{}。</translation>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation>AI 服务返回错误 {}{}。</translation>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation>残留的临时占位符 {}</translation>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation>换行数不同（原文 {}，译文 {}）</translation>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation>缺少 {}</translation>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation>{} 被添加或更改</translation>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation>{} 代码的数量不同（原文 {}，译文 {}）</translation>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation>无法读取 {}：{}</translation>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation>{} 第 {} 行有错误：{}</translation>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation>未找到规则文件（{}）：使用默认规则。</translation>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation>{} 是为 {} 编写的，但您正在翻译成 {}：不使用该文件。请修改“lingua_destinazione”这一行。</translation>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation>其中没有规则列表</translation>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation>在更正之前使用默认规则。</translation>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation>{}：“{}”部分不是列表（每行必须以“- ”开头），因此被忽略。</translation>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation>{}：模式“{}”无效（{}），因此被忽略。</translation>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation>审校已停止。</translation>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation>建议已放弃：使用了斜杠形式而不是性别标签</translation>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation>建议已放弃，占位符被更改：{}</translation>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation>大小写与原文不同</translation>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation>与原文相同：可能未翻译</translation>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation>术语表：“{}”应为“{}”</translation>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation>模拟市民 {0} 的性别标签不成对（需要 {{M{0}.x}}{{F{0}.y}}）</translation>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation>语法无效</translation>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation>检查失败（{}）</translation>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation>在安装程序数据中未找到名称</translation>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation>只包含目标语言</translation>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation>缺少原文：已使用语言 {}</translation>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation>{} 行已在其他翻译文件中翻译</translation>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation>译文也在：</translation>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation>名称为空。</translation>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation>名称包含不允许的字符：{}</translation>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation>名称与之前相同。</translation>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation>已存在同名文件。</translation>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation>保存后文件不存在</translation>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation>文件为空或太小，不可能是 package</translation>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation>该 package 不包含文本表（STBL）</translation>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation>文件不是有效的《模拟人生4》package（缺少 DBPF 文件头）</translation>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation>无法重新读取该 package（{}）</translation>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation>没有目标语言 {}（代码 {}）的文本表：游戏不会使用它</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation>文本表 0x{} 以不同的组出现了 {} 次：游戏可能会使用错误的那个</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation>缺少程序写入的文本表 0x{}</translation>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation>表 0x{} 有 {} 个词条，而不是 {} 个</translation>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation>请检查译文：{}</translation>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation>意外错误：{}</translation>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation>待查看“{}”：{}</translation>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation>未翻译“{}”：{}</translation>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation>为保留代码而分段翻译：请检查句子</translation>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation>添加到词汇表</translation>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation>添加到规则</translation>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation>我添加的规则</translation>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation>大小写</translation>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation>想用自己的话说明一条规则吗？（可选）</translation>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation>示例：描述中使用短句。如果只是一个词，请改用“添加到词汇表”：它始终会被遵守。</translation>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation>无法保存：{}</translation>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation>移除所选行</translation>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation>第 {} 行：原文和译文都不能为空。</translation>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation>第 {} 行：{}</translation>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation>用自己的话写的规则</translation>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation>没有可添加的内容。</translation>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation>这些词语将始终这样翻译，在较长的句子中也一样。双击单元格可缩短为关键的词。</translation>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation>这些文本将始终严格这样翻译，类似的文本会以它们为例。双击单元格可进行修改。</translation>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation>适用于所有翻译引擎，并优先于所有其他规则。双击单元格可进行修改。</translation>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation>完全按照书写</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>添加</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>保存</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>翻译</translation>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation>教室</translation>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation>花园</translation>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>圣诞节</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation>图书馆</translation>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation>简洁</translation>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation>夜晚书房</translation>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation>选择你的助手</translation>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation>选择你的助手...</translation>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation>Lingo 一直都在。其他助手只有在你需要时才会占用空间。</translation>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation>基础助手</translation>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation>使用</translation>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation>使用中</translation>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation>下载</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation>删除</translation>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation>从文件添加...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation>助手</translation>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation>删除 {}？以后可以重新添加。</translation>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation>此文件不是 Lingo 的助手，或者已损坏。</translation>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation>此助手尚未在线提供。</translation>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation>下载失败。请检查网络连接后重试。</translation>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation>欢迎使用 Lingo</translation>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation>程序使用哪种语言？</translation>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation>你想翻译成哪种语言？</translation>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation>以后可以在“设置”中更改这些语言。</translation>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation>继续</translation>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation>返回</translation>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation>程序语言</translation>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation>翻译自</translation>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation>翻译成</translation>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation>模组的原始语言，几乎总是英语</translation>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation>选择语言</translation>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation>两种语言不能相同</translation>
+    </string>
+    <string>
+      <source>Start</source>
+      <translation>开始</translation>
     </string>
   </context>
 </ts>

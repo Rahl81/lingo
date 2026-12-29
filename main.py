@@ -22,6 +22,7 @@ from engines.credentials import migrate_plaintext_deepl_key
 from engines.proxy_secret import migrate_plaintext_password
 from windows.main_window import MainWindow
 from windows.splash_dialog import SplashDialog
+from windows import welcome_dialog
 
 from singletons.state import app_state
 
@@ -57,6 +58,10 @@ def main():
         QFontDatabase.addApplicationFont(os.path.abspath(path))
 
     apply_theme(app)
+    app_icons.apply(app_icons.valid(config.value('interface', 'icon')))      # anche per il benvenuto
+    if welcome_dialog.needed() and not welcome_dialog.WelcomeDialog().exec():
+        sys.exit(0)                 # chiusa senza scegliere: la domanda torna al prossimo avvio
+
     qt_translations.install(app)    # menu standard delle caselle (Annulla, Taglia, Copia...) nella lingua scelta
     button_labels.install(app)      # Sì/No/Annulla... nella lingua dell'interfaccia
 

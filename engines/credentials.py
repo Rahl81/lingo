@@ -8,6 +8,7 @@ Le chiavi non vanno mai in config.xml né nel repository, e restano locali su og
 from typing import Dict
 
 import keyring
+from singletons.messages import msg
 
 from singletons.config import config
 
@@ -27,7 +28,7 @@ class CredentialError(Exception):
 
 
 def _wrap(e: Exception) -> CredentialError:
-    return CredentialError(f'Gestore credenziali di Windows non utilizzabile: {e}')
+    return CredentialError(msg('Windows Credential Manager cannot be used: {}', e))
 
 
 def get_key(name: str) -> str:

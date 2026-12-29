@@ -14,37 +14,68 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import re
 
-from engines import http
-from engines.ai_base import AiEngine, REFUSAL_FINISH_REASONS, REFUSED, looks_like_refusal, parse_json_object
-from engines.placeholders import check_placeholders, repair_placeholders
+from engines import default_rules, http
+from engines.ai_base import AiEngine, REFUSAL_FINISH_REASONS, refused_reason, looks_like_refusal, parse_json_object
+from singletons.messages import msg
+from engines.placeholders import check_placeholders, repair_placeholders, _GENDER_RE
+from singletons.config import config
 
 MAX_PAIRS = 40          # coppie per richiesta: la revisione manda il doppio del testo di una traduzione
+SLOW_PAIRS = 4          # per i modelli sul proprio PC: con gruppi grandi saltano o scambiano le righe
 MAX_CHARS = 8000
 
-REVIEW_INTRO = (
-    'You are a proofreader reviewing existing translations of The Sims 4 mod strings. For each entry you receive '
-    'the original text and its current translation. Check the translation against the original and the rules '
-    'below, and fix ONLY real problems: wrong or missing meaning, grammar and agreement errors, missing or wrong '
-    'gender tags, glossary terms not used, wrong capitalization, altered placeholders. Do NOT rewrite for style or '
+_INTRO = (
+    'You are a proofreader reviewing existing translations of The Sims 4 mod strings into {language}. For each entry you '
+    'receive the original text and its current translation. Check the translation against the original and the rules '
+    'below, and fix ONLY real problems: wrong or missing meaning, grammar and agreement errors, {tags}'
+    'glossary terms not used, wrong capitalization, altered placeholders. Do NOT rewrite for style or '
     'taste: if the translation is acceptable, return it exactly unchanged. Never censor, soften or comment on '
-    'explicit adult content. Keep every {placeholder}, <tag>, &entity; and \\n exactly as in the original. '
-    'Never write gender with a slash (like "stanco/a"): use the gender tags described in the rules.\n')
+    'explicit adult content. Keep every {{placeholder}}, <tag>, &entity; and \\n exactly as in the original.')
+_INTRO_TAGS = 'missing or wrong gender tags, '
+_SLASH_ITALIAN = ' Never write gender with a slash (like "stanco/a"): use the gender tags described in the rules.'
+_SLASH_OTHER = ' Never write gender with a slash: use the gender tags described in the rules.'
 
-REVIEW_EXAMPLES = (
-    'REVIEW EXAMPLES\n'
-    '- source "Welcome to the Slave Market", translation "Benvenuto al Mercato dei Gatti" -> wrong meaning, fix: '
-    '{"translation": "Benvenuto al Mercato degli Schiavi", "reason": "Gatti non è la traduzione di Slave"}\n'
-    '- source "Hello {0.SimFirstName}, how are you?", translation "Ciao {0.SimFirstName}, come stai?" -> correct, '
-    'even if you would phrase it differently: {"translation": "Ciao {0.SimFirstName}, come stai?", "reason": ""}\n'
-    '- source "You are tired", translation "Sei stanco" -> missing gender tags, fix: '
-    '{"translation": "Sei stanc{M0.o}{F0.a}", "reason": "mancano i tag di genere"}\n')
-
-REVIEW_FORMAT = (
+_FORMAT = (
     'You will receive a JSON object whose keys are string ids and whose values are objects with "source" (the '
     'original) and "translation" (the current translation). Reply with ONLY a JSON object with exactly the same '
-    'keys, where each value is an object {"translation": "<corrected or unchanged translation>", "reason": '
-    '"<one short sentence in Italian explaining what you changed, or an empty string if unchanged>"}. '
-    'No markdown, no extra keys, never merge, split, skip or reorder entries.')
+    'keys, where each value is an object {{"source": "<the source of this same entry, copied exactly>", "translation": '
+    '"<corrected or unchanged translation of that source>", "reason": "<one short sentence in {language} explaining what '
+    'you changed, or an empty string if unchanged>"}}. No markdown, no extra keys, never merge, split, skip or reorder entries.')
+
+
+_INTERFACE_LANGUAGES = {
+    'it': 'Italian', 'en': 'English', 'de': 'German', 'fr': 'French', 'es': 'Spanish', 'pt': 'Brazilian Portuguese',
+    'pl': 'Polish', 'ru': 'Russian', 'uk': 'Ukrainian', 'da': 'Danish', 'id': 'Indonesian', 'zh': 'Chinese'}
+
+
+def _interface_language() -> str:
+    """La lingua in cui chi usa il programma legge i motivi (es. 'German')."""
+    return _INTERFACE_LANGUAGES.get(str(config.value('interface', 'language') or '')[:2].lower(), 'English')
+
+
+def _answer(source: str, translation: str, reason: str = '') -> str:
+    return json.dumps({'source': source, 'translation': translation, 'reason': reason}, ensure_ascii=False)
+
+
+def _examples(destination: str) -> str:
+    """Esempi nella lingua di destinazione, presi dalle regole predefinite (nessuno se non ci sono)."""
+    if destination.upper().startswith('ITA'):
+        why = _interface_language() == 'Italian'
+        rows = (('Welcome to the Slave Market', 'Benvenuto al Mercato dei Gatti', 'wrong meaning, fix',
+                 'Benvenuto al Mercato degli Schiavi', 'Gatti non è la traduzione di Slave' if why else 'Gatti means cats'),
+                ('Hello {0.SimFirstName}, how are you?', 'Ciao {0.SimFirstName}, come stai?',
+                 'correct, even if you would phrase it differently', 'Ciao {0.SimFirstName}, come stai?', ''),
+                ('You are tired', 'Sei stanco', 'missing gender tags, fix', 'Sei stanc{M0.o}{F0.a}',
+                 'mancano i tag di genere' if why else 'gender tags are missing'))
+    else:
+        rules = default_rules.for_language(destination)
+        if not rules or len(rules.examples) < 3:
+            return ''
+        (settings, settings_t), _check, (reset, reset_t) = rules.examples[:3]
+        rows = ((settings, settings_t, 'correct, even if you would phrase it differently', settings_t, ''),
+                (reset, settings_t, 'it is the translation of another text, fix', reset_t, ''))
+    return 'REVIEW EXAMPLES\n' + ''.join(
+        f'- source "{s}", translation "{t}" -> {verdict}: {_answer(s, fixed, reason)}\n' for s, t, verdict, fixed, reason in rows)
 
 
 @dataclass
@@ -73,14 +104,25 @@ class ReviewResult:
         return len(self.proposals) + self.unchanged
 
 
-def review_prompt(rules_path: Optional[str] = None) -> str:
+def review_prompt(rules_path: Optional[str] = None, destination: Optional[str] = None) -> str:
     """Regole e glossario del progetto (come per la traduzione), con il compito di revisione al posto del formato."""
-    from engines.prompt import build_system_prompt
-    base = build_system_prompt(rules_path)
+    from engines.prompt import build_system_prompt, language_name
+    destination = str(destination or config.value('translation', 'destination') or '')
+    base = build_system_prompt(rules_path, destination=destination)
     cut = base.rfind('\n\nOUTPUT FORMAT')
     if cut >= 0:
         base = base[:cut]
-    return REVIEW_INTRO + '\n' + base + '\n\n' + REVIEW_EXAMPLES + '\nOUTPUT FORMAT\n' + REVIEW_FORMAT
+    tags = uses_gender_tags(base)
+    intro = _INTRO.format(language=language_name(destination), tags=_INTRO_TAGS if tags else '')
+    if tags:
+        intro += _SLASH_ITALIAN if destination.upper().startswith('ITA') else _SLASH_OTHER
+    return '\n\n'.join(part for part in (
+        intro, base, _examples(destination).strip(), 'OUTPUT FORMAT\n' + _FORMAT.format(language=_interface_language())) if part)
+
+
+def uses_gender_tags(prompt: str) -> bool:
+    """Le regole di questa lingua parlano dei tag di genere? In tedesco o inglese, per esempio, no."""
+    return 'gender tags' in prompt.lower()
 
 
 def make_groups(pairs: List[Tuple[str, str]], max_pairs: int = MAX_PAIRS, max_chars: int = MAX_CHARS):
@@ -101,6 +143,20 @@ def make_groups(pairs: List[Tuple[str, str]], max_pairs: int = MAX_PAIRS, max_ch
 _SLASH_GENDER = re.compile(r'\w/[aeo]\b', re.IGNORECASE)
 
 
+def _key(text: str) -> str:
+    return ' '.join(str(text or '').split()).lower()
+
+
+def _misplaced(value, ids: Dict[str, Tuple[str, str]], id_: str, proposed: str) -> bool:
+    """La risposta non è di questa riga? Il modello deve ricopiare l'originale: se non coincide (o manca) non ci si fida."""
+    source, current = ids[id_]
+    if len(ids) == 1:                               # una riga sola: non può averla scambiata, basta che non parli d'altro
+        return isinstance(value, dict) and bool(value.get('source')) and _key(value['source']) != _key(source)
+    if not isinstance(value, dict) or _key(value.get('source')) != _key(source):
+        return True
+    return any(_key(proposed) == _key(t) and _key(s) != _key(source) for k, (s, t) in ids.items() if k != id_)
+
+
 def _read(value) -> Tuple[Optional[str], str]:
     """(traduzione, motivo) da un valore della risposta; il modello a volte risponde con la sola stringa."""
     if isinstance(value, str):
@@ -113,12 +169,14 @@ def _read(value) -> Tuple[Optional[str], str]:
 
 
 def review_pairs(engine: AiEngine, pairs: List[Tuple[str, str]], system_prompt: Optional[str] = None,
-                 max_pairs: int = MAX_PAIRS, max_chars: int = MAX_CHARS,
+                 max_pairs: Optional[int] = None, max_chars: int = MAX_CHARS,
                  on_progress: Optional[Callable[[int, int], None]] = None,
                  should_stop: Optional[Callable[[], Optional[str]]] = None) -> ReviewResult:
     from engines.rules import fix_text      # import qui: rules importa moduli che importano questo
 
     system = system_prompt or review_prompt()
+    max_pairs = max_pairs or (SLOW_PAIRS if engine.slow else MAX_PAIRS)
+    tags = uses_gender_tags(system)
     result = ReviewResult()
     unique = [p for p in dict.fromkeys(pairs) if p[0].strip() and p[1].strip()]
     total = len(unique)
@@ -135,7 +193,7 @@ def review_pairs(engine: AiEngine, pairs: List[Tuple[str, str]], system_prompt: 
     queue = deque(make_groups(unique, max_pairs, max_chars))
     while queue:
         group = queue.popleft()
-        why_stop = http.cancel_event.is_set() and 'Revisione interrotta.' or (should_stop() if should_stop else None)
+        why_stop = http.cancel_event.is_set() and msg('Review stopped.') or (should_stop() if should_stop else None)
         if why_stop:
             result.stopped = why_stop
             give_up([group] + list(queue), why_stop)
@@ -163,35 +221,43 @@ def review_pairs(engine: AiEngine, pairs: List[Tuple[str, str]], system_prompt: 
                 queue.appendleft(group[mid:])
                 queue.appendleft(group[:mid])
             else:
-                result.failed[group[0]] = REFUSED if refusal else 'risposta non leggibile (JSON non valido)'
+                result.failed[group[0]] = refused_reason() if refusal else msg('unreadable answer (invalid JSON)')
                 result.refused += refusal
                 progress()
             continue
 
+        alone = []
         for id_, (source, current) in ids.items():
             proposed, reason = _read(parsed.get(id_))
-            if proposed is None or not proposed.strip():
-                result.failed[(source, current)] = 'id mancante o risposta vuota'
-                continue
-            if proposed.strip() == current.strip():
+            if proposed is not None and proposed.strip() == current.strip():
                 result.unchanged += 1
+                continue
+            missing = proposed is None or not proposed.strip()
+            if missing or _misplaced(parsed.get(id_), ids, id_, proposed):
+                if len(ids) > 1:
+                    alone.append([(source, current)])       # si richiede da sola: così non può finire su un'altra riga
+                else:
+                    result.failed[(source, current)] = msg('missing from the answer')
                 continue
             proposed = fix_text(source, proposed)
             proposed = repair_placeholders(source, proposed)
             if looks_like_refusal(source, proposed):
-                result.failed[(source, current)] = REFUSED
+                result.failed[(source, current)] = refused_reason()
                 result.refused += 1
                 continue
-            if _SLASH_GENDER.search(proposed) and not _SLASH_GENDER.search(current):
-                result.failed[(source, current)] = 'proposta scartata: forma con la barra al posto dei tag di genere'
+            if tags and _SLASH_GENDER.search(proposed) and not _SLASH_GENDER.search(current):
+                result.failed[(source, current)] = msg('proposal discarded: slash form instead of the gender tags')
                 continue
             problems = check_placeholders(source, proposed)
+            if not tags and not _GENDER_RE.search(source + current):       # tag inventati in una lingua che non li usa
+                problems += [msg('{} added or changed', tag) for tag in dict.fromkeys(_GENDER_RE.findall(proposed))]
             if problems:
-                result.failed[(source, current)] = 'proposta scartata, segnaposto alterati: ' + '; '.join(problems)
+                result.failed[(source, current)] = msg('proposal discarded, placeholders altered: {}', '; '.join(problems))
                 continue
             if proposed.strip() == current.strip():
                 result.unchanged += 1
                 continue
             result.proposals.append(Proposal(source, current, proposed, reason))
+        queue.extendleft(reversed(alone))
         progress()
     return result

@@ -11,6 +11,7 @@ Segnaposto {..}, tag <..>, entità &..; e \\n non si toccano mai.
 import re
 from typing import List, Tuple
 
+from engines import default_rules
 from singletons.config import config
 
 _PROTECTED = re.compile(r'(\{[^{}]*\}|<[^>]*>|&[a-zA-Z]+;|&#\d+;|\\n)')
@@ -85,6 +86,34 @@ def _upper_outside(text: str) -> str:
     return ''.join(part if protected else part.upper() for protected, part in _split(text))
 
 
+def unshout(source: str, translation: str, destination: str = None) -> str:
+    """Toglie il TUTTO MAIUSCOLO che l'originale non ha: 'Dental Care' -> 'IGIENE DENTALE' diventa 'igiene dentale'
+    (l'iniziale la rimette match_case). Restano le sigle che ci sono anche nell'originale."""
+    if not source or not translation or not config.value('translation', 'keep_case'):
+        return translation
+    source_words = _words_outside(source)
+    if not source_words or ''.join(source_words).isupper():
+        return translation
+    acronyms = {w for w in source_words if len(w) >= 2 and w.isupper()}
+    whole = is_all_caps(translation)
+    loud = {w for w in _words_outside(translation) if len(w) >= (2 if whole else 4) and w.isupper()} - acronyms
+    if not loud or (acronyms and not whole):
+        return translation
+    if not whole:
+        from engines import glossary                  # le voci 'esatte' del glossario restano come sono scritte
+        loud -= {w for e in glossary.load_user() if e.maiuscole == glossary.ESATTE for w in _WORD.findall(e.it)}
+    nouns = default_rules.title_style(destination or config.value('translation', 'destination')) == default_rules.NOUNS
+
+    def lower(m):
+        word = m.group(0)
+        if word not in loud and not (whole and len(word) == 1 and word.isupper()):
+            return word
+        return word[0] + word[1:].lower() if nouns and len(word) > 3 else word.lower()
+
+    text = ''.join(part if protected else _WORD.sub(lower, part) for protected, part in _split(translation))
+    return re.sub(r'([.!?]\s+)([^\W\d_])', lambda m: m.group(1) + m.group(2).upper(), text) if whole else text
+
+
 def _capitalize_start(source: str, text: str) -> str:
     """Se l'originale inizia con una lettera maiuscola, anche la traduzione (solo se inizia con una lettera)."""
     if source[:1].isalpha() and source[:1].isupper() and text[:1].isalpha() and text[:1].islower():
@@ -95,27 +124,36 @@ def _capitalize_start(source: str, text: str) -> str:
 _LINE_BREAK = re.compile(r'(\r\n|\n|\\n)')
 
 
-def match_case(source: str, translation: str, italian: bool = None) -> str:
+def match_case(source: str, translation: str, italian: bool = None, destination: str = None) -> str:
+    """Adatta le maiuscole. I Titoli Con Tutte le Iniziali Maiuscole si ricopiano solo nelle lingue che li usano:
+    in tedesco, francese, spagnolo... 'Sex with Sim' resta 'Sex mit Sim' (vedi default_rules.title_style)."""
     if not source or not translation or not config.value('translation', 'keep_case'):
         return translation
     if italian is None:
-        italian = str(config.value('translation', 'destination') or '').upper().startswith('ITA')
+        destination = destination or str(config.value('translation', 'destination') or '')
+        italian = destination.upper().startswith('ITA')
+        style = default_rules.title_style(destination)
+    else:
+        style = default_rules.TITLE
+    if style == default_rules.NO_CAPITALS:
+        return translation
 
     # Testo su più righe ("Game Version: {1.String}" / "Mod Version: ..."): ogni riga ha le sue maiuscole.
     # Si fa solo se originale e traduzione hanno lo stesso numero di righe, così si abbinano una a una.
     src_lines, tra_lines = _LINE_BREAK.split(source), _LINE_BREAK.split(translation)
     if len(src_lines) > 1 and len(src_lines) == len(tra_lines):
         # i pezzi dispari sono gli a capo (restano com'erano), quelli pari sono le righe
-        return ''.join(t if i % 2 else _match_case_line(src_lines[i], t, italian) for i, t in enumerate(tra_lines))
-    return _match_case_line(source, translation, italian)
+        return ''.join(t if i % 2 else _match_case_line(src_lines[i], t, italian, style) for i, t in enumerate(tra_lines))
+    return _match_case_line(source, translation, italian, style)
 
 
-def _match_case_line(source: str, translation: str, italian: bool) -> str:
+def _match_case_line(source: str, translation: str, italian: bool, style: str = default_rules.TITLE) -> str:
     if not source.strip() or not translation.strip():
         return translation
 
     if is_all_caps(source):
         return _upper_outside(translation)
-    if is_title_case(source):
+    translation = unshout(source, translation)
+    if style == default_rules.TITLE and is_title_case(source):
         return _title(translation, italian)
     return _capitalize_start(source, translation)

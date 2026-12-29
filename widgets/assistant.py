@@ -7,9 +7,10 @@ import random
 
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QRectF, QTimer, Qt, Signal
 from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QLinearGradient, QPainter, QPainterPath, QPen,
-                           QPolygonF)
+                           QPolygonF, QRadialGradient)
 from PySide6.QtWidgets import QApplication, QLineEdit, QMenu, QWidget
 
+from widgets.robot_player import Player
 import resource_rc  # noqa: F401  (le immagini di Lingo stanno nelle risorse compilate)
 
 ASSISTANT_NAME = 'Lingo'
@@ -51,6 +52,7 @@ class Pose:
         self.look = 0.0           # da che parte cammina: -1 sinistra, 1 destra
         self.walking = False
         self.hat = False          # cappello di Babbo Natale (tema Natale)
+        self.grounded = False     # sul pavimento di una stanza: ombra più grande e sfumata
 
 
 def view_name(pose: Pose) -> str:
@@ -109,16 +111,50 @@ def draw_hat(p: QPainter) -> None:
     p.restore()
 
 
+def draw_shadow(p: QPainter, pose: Pose, height: float) -> None:
+    """L'ombra a terra; si stringe quando il robot sale."""
+    squeeze = max(0.6, 1.0 - 0.02 * height)
+    p.setPen(Qt.PenStyle.NoPen)
+    if pose.grounded:
+        p.save()
+        p.translate(CENTER_X, GROUND - 4)
+        p.scale(1.0, 0.15)                                   # un cerchio sfumato, schiacciato sul pavimento
+        shadow = QRadialGradient(QPointF(0, 0), 60 * squeeze)
+        for stop, alpha in ((0, 170), (0.55, 120), (1, 0)):
+            shadow.setColorAt(stop, QColor(0, 0, 0, alpha))
+        p.setBrush(shadow)
+        p.drawEllipse(QPointF(0, 0), 60 * squeeze, 60 * squeeze)
+        p.restore()
+    else:
+        p.setBrush(QColor(0, 0, 0, 38))
+        p.drawEllipse(QRectF(CENTER_X - 40 * squeeze, GROUND - 5, 80 * squeeze, 9))
+
+
+def draw_player(p: QPainter, player: Player, pose: Pose) -> None:
+    """Disegna un assistente fatto di immagini nello stesso riquadro logico, con i piedi nello stesso punto."""
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+    width, height = player.robot.frame
+    unit = LOGICAL_H / height
+    left, top = CENTER_X - player.robot.feet[0] * unit, GROUND - player.robot.feet[1] * unit
+    draw_shadow(p, pose, player.lift() * unit)
+    scale = abs(p.worldTransform().m11()) or 1.0
+    player.draw(p, QRectF(left, top, width * unit, LOGICAL_H), max(1, round(LOGICAL_H * scale * p.device().devicePixelRatioF())))
+    head = player.head()
+    if pose.hat and head:
+        p.save()
+        p.translate(left + head[0] * unit, top + head[1] * unit)
+        p.scale(0.56, 0.56)
+        p.translate(-50, -5)
+        draw_hat(p)
+        p.restore()
+
+
 def draw_robot(p: QPainter, pose: Pose) -> None:
     """Disegna il robot in un riquadro logico di 166 x 200 unita'."""
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
     p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-
-    # ombra a terra (si stringe quando il robot sale)
-    squeeze = max(0.6, 1.0 - 0.02 * (pose.bob + pose.lift))
-    p.setPen(Qt.PenStyle.NoPen)
-    p.setBrush(QColor(0, 0, 0, 38))
-    p.drawEllipse(QRectF(CENTER_X - 40 * squeeze, GROUND - 5, 80 * squeeze, 9))
+    draw_shadow(p, pose, pose.bob + pose.lift)
 
     p.save()
     p.translate(CENTER_X, GROUND - pose.lift)
@@ -374,18 +410,26 @@ class QAssistant(QWidget):
 
         self.pose = Pose()
         self.pose.hat = False
+        self.player = None              # le movenze di un altro assistente (None = il Lingo di base)
+        self.thinking = False           # sta aspettando la risposta a una domanda
+        self.home = None                # la stanza, se deve starci sempre (None = libero di girare)
+        self.den = None                 # la stanza dove, da libero, va e viene quando vuole
+        self.visiting = False           # e' libero e adesso si riposa nella stanza
+        self.__roam_y = None            # a che altezza girava prima di andare nella stanza
         self.still = False              # "resta fermo": non cammina da solo
         self.quiet = False              # "non parlare da solo"
         self.__t = 0
         self.__wave_left = 0
         self.__happy_left = 0
         self.__target_x = None
-        self.__walk_x = 0.0                # posizione con i decimali mentre cammina
+        self.__target_y = 0
+        self.__walk_x = self.__walk_y = 0.0       # posizione con i decimali mentre cammina
         self.__wander_left = 500
         self.__chat_left = 1800
         self.__press = None
         self.__dragging = False
         self.__menu_open = False
+        self.__going_home = False
 
         self.__timer = QTimer(self)
         self.__timer.setInterval(TICK_MS)
@@ -393,6 +437,25 @@ class QAssistant(QWidget):
         self.__timer.start()
 
         parent.installEventFilter(self)
+
+    def set_robot(self, robot) -> None:
+        """Cambia assistente (None = il Lingo di base)."""
+        self.player = Player(robot) if robot is not None else None
+        self.update()
+
+    def __react(self, wave: bool, happy: bool, point: bool = False) -> None:
+        if self.player is not None and (wave or happy or point):
+            self.player.play(*[m for m, on in (('wave', wave), ('point', point), ('happy', happy and not point)) if on])
+
+    def __doing(self) -> str:
+        """La movenza adatta a quello che succede adesso."""
+        if self.pose.walking:
+            return 'walk_left' if self.pose.look < 0 else 'walk_right'
+        if self.thinking:
+            return 'think'
+        if self.ask_box.isVisible():
+            return 'type'
+        return 'talk' if self.bubble.isVisible() else 'idle'
 
     # --- posizione ----------------------------------------------------------------------------------------------
 
@@ -412,8 +475,85 @@ class QAssistant(QWidget):
 
     def eventFilter(self, obj, event):
         if obj is self.parentWidget() and event.type() == QEvent.Type.Resize:
+            if self.__room() is None and event.oldSize().height() > 0:      # tiene i piedi alla stessa distanza dal fondo
+                self.move(self.x(), self.y() + event.size().height() - event.oldSize().height())
             self.clamp()
+        elif obj is self.den and event.type() in (QEvent.Type.Resize, QEvent.Type.Move, QEvent.Type.Show):
+            self.stand_at_home()
         return super().eventFilter(obj, event)
+
+    def settle(self, room, free: bool = False) -> None:
+        """Va a stare in una stanza. Fermo, oppure libero ('free'): esce, gira per la finestra e ci torna quando vuole."""
+        if self.den is not None:
+            self.den.removeEventFilter(self)
+        self.den = room
+        self.home = None if free else room
+        self.visiting = False
+        self.__target_x = None
+        if room is not None:
+            room.installEventFilter(self)
+        if free:
+            self.visiting = self.inside_den()               # se e' gia' li' ci resta un momento, poi esce
+            self.__wander_left = random.randint(90, 200)
+        self.stand_at_home()
+        self.__ground()
+
+    def __room(self):
+        """La stanza in cui si trova adesso (None = e' in giro)."""
+        return self.home or (self.den if self.visiting else None)
+
+    def __ground(self) -> None:
+        """Sul pavimento della stanza l'ombra e' piu' grande."""
+        self.pose.grounded = self.__room() is not None and not self.__dragging
+        self.update()
+
+    def inside_den(self) -> bool:
+        if self.den is None or self.den.isHidden():
+            return False
+        return QRect(self.den.mapTo(self.parentWidget(), QPoint(0, 0)), self.den.size()).contains(self.geometry().center())
+
+    def __den_spot(self) -> QPoint:
+        """Il suo posto nella stanza, con i piedi sul pavimento."""
+        corner = self.den.mapTo(self.parentWidget(), QPoint(0, 0))
+        return QPoint(corner.x() + (self.den.width() - 10 - self.WIDTH) // 2, corner.y() + self.den.height() - self.HEIGHT - 26)
+
+    def stand_at_home(self) -> None:
+        if self.den is None or self.__dragging:
+            return
+        if self.__room() is None:
+            if self.__going_home:                           # la finestra cambia misura mentre sta rientrando
+                self.go_home()
+            return
+        self.move(self.__den_spot())
+        self.follow_bubble()
+
+    def visit(self) -> None:
+        """E' libero e l'utente l'ha messo nella stanza: ci resta un po'."""
+        self.visiting = True
+        self.__wander_left = random.randint(900, 2000)
+        self.stand_at_home()
+        self.__ground()
+
+    def go_home(self) -> None:
+        """Da libero, torna da solo nella stanza."""
+        if self.den is None or self.den.isHidden():
+            return
+        if not self.__going_home:
+            self.__roam_y = self.y()
+        spot = self.__den_spot()
+        self.walk_to(spot.x(), spot.y())
+        self.__going_home = True
+
+    def wander(self) -> None:
+        """Un giretto: esce dalla stanza, oppure cammina per la finestra o torna a casa."""
+        self.__wander_left = random.randint(600, 1300)
+        away = self.limits().width()
+        if self.den is not None and not self.den.isHidden():
+            if not self.visiting and random.random() < 0.4:
+                self.go_home()
+                return
+            away = max(0, self.den.mapTo(self.parentWidget(), QPoint(0, 0)).x() - self.WIDTH)      # fuori dalla stanza
+        self.walk_to(random.randint(0, away), self.__roam_y if self.visiting else None)
 
     def follow_bubble(self) -> None:
         if self.bubble.isVisible():
@@ -432,6 +572,7 @@ class QAssistant(QWidget):
             self.__wave_left = 70
         if happy:
             self.__happy_left = 60
+        self.__react(wave, happy, bool(action_label))
         self.__chat_left = random.randint(1800, 3600)
 
     def shut_up(self) -> None:
@@ -447,9 +588,13 @@ class QAssistant(QWidget):
         self.ask_box.open_at(self.geometry())
         self.ask_opened.emit()
 
-    def walk_to(self, x: int) -> None:
+    def walk_to(self, x: int, y: int = None) -> None:
         self.__target_x = max(0, min(x, self.limits().width()))
-        self.__walk_x = float(self.x())
+        self.__target_y = max(0, min(self.y() if y is None else y, self.limits().height()))
+        self.__walk_x, self.__walk_y = float(self.x()), float(self.y())
+        self.__going_home = False
+        self.visiting = False
+        self.__ground()
 
     @property
     def walking(self) -> bool:
@@ -473,13 +618,21 @@ class QAssistant(QWidget):
         walking = self.__target_x is not None
         if walking:
             dx = self.__target_x - self.__walk_x
-            if abs(dx) <= WALK_SPEED:
-                self.move(self.__target_x, self.y())
+            speed = self.player.robot.walk_speed * TICK_MS / 1000 if self.player is not None else WALK_SPEED
+            dy = self.__target_y - self.__walk_y
+            distance = math.hypot(dx, dy)
+            if distance <= speed:
+                self.move(self.__target_x, self.__target_y)
                 self.__target_x = None
+                if self.__going_home:
+                    self.__going_home = False
+                    self.visit()
             else:
-                self.__walk_x += WALK_SPEED if dx > 0 else -WALK_SPEED
-                self.move(round(self.__walk_x), self.y())
-                pose.look = 1.0 if dx > 0 else -1.0
+                self.__walk_x += speed * dx / distance
+                self.__walk_y += speed * dy / distance
+                self.move(round(self.__walk_x), round(self.__walk_y))
+                if abs(dx) > 1:
+                    pose.look = 1.0 if dx > 0 else -1.0
             self.follow_bubble()
         pose.walking = self.__target_x is not None
         if pose.walking:
@@ -499,14 +652,15 @@ class QAssistant(QWidget):
             self.__happy_left -= 1
         pose.lift = 9.0 * abs(math.sin(self.__t * 0.3)) if self.__happy_left > 0 else 0.0
 
+        if self.player is not None:
+            self.player.advance(TICK_MS / 1000, self.__doing())
+
         # ogni tanto va a fare un giretto, o dice una frase
         busy = self.__dragging or self.__menu_open or self.bubble.isVisible() or self.ask_box.isVisible()
-        if not busy and not self.still and not walking:
+        if not busy and not self.still and self.home is None and not walking:
             self.__wander_left -= 1
             if self.__wander_left <= 0:
-                self.__wander_left = random.randint(600, 1300)
-                box = self.limits()
-                self.walk_to(random.randint(0, box.width()))
+                self.wander()
         if not busy and not self.quiet:
             self.__chat_left -= 1
             if self.__chat_left <= 0:
@@ -518,6 +672,11 @@ class QAssistant(QWidget):
     def paintEvent(self, event):
         p = QPainter(self)
         p.scale(self.width() / LOGICAL_W, self.height() / LOGICAL_H)
+        if self.player is not None:
+            draw_player(p, self.player, self.pose)
+            if not self.player.broken:
+                return
+            self.player = None                                 # immagini rovinate o cancellate: torna il Lingo di base
         draw_robot(p, self.pose)
 
     # --- mouse ---------------------------------------------------------------------------------------------------
@@ -528,6 +687,7 @@ class QAssistant(QWidget):
             self.__origin = self.pos()
             self.__dragging = False
             self.__target_x = None
+            self.__going_home = False
             event.accept()
 
     def mouseMoveEvent(self, event):
@@ -536,6 +696,8 @@ class QAssistant(QWidget):
         delta = event.globalPosition().toPoint() - self.__press
         if not self.__dragging and delta.manhattanLength() > 5:
             self.__dragging = True
+            self.visiting = False
+            self.__ground()
             self.setCursor(Qt.CursorShape.ClosedHandCursor)
         if self.__dragging:
             self.move(self.__origin + delta)
@@ -556,6 +718,7 @@ class QAssistant(QWidget):
     def mouseDoubleClickEvent(self, event):
         self.__wave_left = 60
         self.__happy_left = 60
+        self.__react(True, True)
 
     @staticmethod
     def run_menu(menu: QMenu, pos: QPoint):

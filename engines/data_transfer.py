@@ -28,7 +28,7 @@ DICTIONARIES, RULES, GLOSSARY, CHOICES, MARKS, SETTINGS = 'dictionaries', 'rules
 DATA_CATEGORIES = (DICTIONARIES, RULES, GLOSSARY, CHOICES, MARKS)
 CATEGORIES = DATA_CATEGORIES + (SETTINGS,)
 
-RULE_FILES = ('regole_it.yaml', 'regole.yaml')
+RULE_FILES = ('regole_it.yaml', 'regole.yaml', 'regole_aggiunte.yaml')
 GLOSSARY_FILE = 'glossario_utente.yaml'
 CHOICES_FILE = 'scelte_traduzioni.yaml'
 MARKS_FILE = 'prefs/scan_marks.json'

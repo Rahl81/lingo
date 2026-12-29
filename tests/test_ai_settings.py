@@ -100,5 +100,5 @@ def test_finestra_opzioni_con_scheda_ia(qapp):
     from windows.options_dialog import OptionsDialog
     d = OptionsDialog(None)
     nomi = [d.tabs.tabText(i) for i in range(d.tabs.count())]
-    assert 'AI engines' in nomi
+    assert 'Motori IA' in nomi
     assert d.txt_deepl_key.key_name == 'deepl'

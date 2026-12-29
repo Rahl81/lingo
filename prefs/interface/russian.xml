@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="ru_RU" name="Русский (Russian)" version="1.4" authors="">
+<ts language="ru_RU" name="Русский (Russian)" version="2.0.5" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -7,7 +7,7 @@
     </string>
     <string>
       <source>OK (Ctrl+Enter)</source>
-      <translation />
+      <translation>OK (Ctrl+Enter)</translation>
     </string>
     <string>
       <source>Original text</source>
@@ -87,6 +87,14 @@
       <source>Selection only</source>
       <translation>Только выбранные строки</translation>
     </string>
+    <string>
+      <source>Only untranslated strings</source>
+      <translation>Только непереведённые строки</translation>
+    </string>
+    <string>
+      <source>There are no strings to export with this choice.</source>
+      <translation>При таком выборе нет строк для экспорта.</translation>
+    </string>
   </context>
   <context name="MainTableView">
     <string>
@@ -99,7 +107,7 @@
     </string>
     <string>
       <source>LD</source>
-      <translation> </translation>
+      <translation/>
     </string>
     <string>
       <source>Instance</source>
@@ -112,6 +120,10 @@
     <string>
       <source>Comment</source>
       <translation>Комментарий</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
     </string>
   </context>
   <context name="MainWindow">
@@ -311,6 +323,82 @@
       <source>Color visualization</source>
       <translation>Цветовая визуализация</translation>
     </string>
+    <string>
+      <source>Menu</source>
+      <translation>Меню</translation>
+    </string>
+    <string>
+      <source>Menu bar</source>
+      <translation>Строка меню</translation>
+    </string>
+    <string>
+      <source>Expand sidebar</source>
+      <translation>Развернуть боковую панель</translation>
+    </string>
+    <string>
+      <source>Collapse sidebar</source>
+      <translation>Свернуть боковую панель</translation>
+    </string>
+    <string>
+      <source>Focus view</source>
+      <translation>Режим фокуса</translation>
+    </string>
+    <string>
+      <source>No file open</source>
+      <translation>Нет открытого файла</translation>
+    </string>
+    <string>
+      <source>{} files open</source>
+      <translation>Открыто файлов: {}</translation>
+    </string>
+    <string>
+      <source>{} of {} strings ({}%)</source>
+      <translation>{} из {} строк ({}%)</translation>
+    </string>
+    <string>
+      <source>Check translations</source>
+      <translation>Проверить переводы</translation>
+    </string>
+    <string>
+      <source>Glossary...</source>
+      <translation>Глоссарий...</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies...</source>
+      <translation>Расхождения в словарях...</translation>
+    </string>
+    <string>
+      <source>AI review...</source>
+      <translation>Проверка с ИИ...</translation>
+    </string>
+    <string>
+      <source>User guide...</source>
+      <translation>Руководство пользователя...</translation>
+    </string>
+    <string>
+      <source>About...</source>
+      <translation>О программе...</translation>
+    </string>
+    <string>
+      <source>Scan mods folder...</source>
+      <translation>Сканировать папку модов...</translation>
+    </string>
+    <string>
+      <source>Export the log...</source>
+      <translation>Экспортировать журнал...</translation>
+    </string>
+    <string>
+      <source>Open the log folder</source>
+      <translation>Открыть папку журнала</translation>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation>Добавить в глоссарий...</translation>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
+      <translation>Добавить в правила...</translation>
+    </string>
   </context>
   <context name="Messages">
     <string>
@@ -338,15 +426,109 @@
 
 Errors:
 {}</source>
-      <translation />
+      <translation/>
     </string>
     <string>
       <source>... and {} other errors</source>
-      <translation />
+      <translation/>
     </string>
     <string>
       <source>Show only the flagged rows</source>
       <translation>Показать только отмеченные строки</translation>
+    </string>
+    <string>
+      <source>Nothing to check: there are no translated strings.</source>
+      <translation>Проверять нечего: нет переведённых строк.</translation>
+    </string>
+    <string>
+      <source>Check completed.
+
+Checked: {}
+Corrected automatically: {}
+With errors: {}
+With warnings: {}</source>
+      <translation>Проверка завершена.
+
+Проверено: {}
+Исправлено автоматически: {}
+С ошибками: {}
+С предупреждениями: {}</translation>
+    </string>
+    <string>
+      <source>The cells to review are coloured; hover over one to see the problem.</source>
+      <translation>Ячейки для проверки выделены цветом; наведите мышь, чтобы увидеть проблему.</translation>
+    </string>
+    <string>
+      <source>No problems found.</source>
+      <translation>Проблем не найдено.</translation>
+    </string>
+    <string>
+      <source>The language chosen as original is missing in:</source>
+      <translation>Язык, выбранный как оригинал, отсутствует в:</translation>
+    </string>
+    <string>
+      <source>{file}: there is no {wanted}, the text of {used} was used instead.</source>
+      <translation>{file}: нет языка {wanted}, вместо него использован текст на языке {used}.</translation>
+    </string>
+    <string>
+      <source>You can change the original language in Options.</source>
+      <translation>Язык оригинала можно изменить в Параметрах.</translation>
+    </string>
+    <string>
+      <source>The file was saved, but the check found problems:</source>
+      <translation>Файл сохранён, но проверка нашла проблемы:</translation>
+    </string>
+    <string>
+      <source>See the README, section "The game does not load the translation".</source>
+      <translation>Смотрите README, раздел "The game does not load the translation".</translation>
+    </string>
+    <string>
+      <source>Do you want to scan your mods folder now to see which files have text to translate or update?
+
+You can do it later from File &gt; Scan mods folder...</source>
+      <translation>Хотите сейчас просканировать папку модов и увидеть, в каких файлах есть текст для перевода или обновления?
+
+Это можно сделать позже: Файл &gt; Сканировать папку модов...</translation>
+    </string>
+    <string>
+      <source>The file "{}" is in use by another program (probably The Sims 4 is open), so it cannot be overwritten now.
+
+Close the game and press Retry, or Cancel to stop.</source>
+      <translation>Файл "{}" используется другой программой (вероятно, открыта The Sims 4), поэтому сейчас его нельзя перезаписать.
+
+Закройте игру и нажмите «Повторить» или «Отмена», чтобы прекратить.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running and the file "{}" already exists. The game may not see the new version until it is restarted, and it could lock the file.
+
+Save anyway?</source>
+      <translation>The Sims 4 запущена, а файл "{}" уже существует. Игра может не увидеть новую версию до перезапуска и может заблокировать файл.
+
+Всё равно сохранить?</translation>
+    </string>
+    <string>
+      <source>The file "{}" could not be saved. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Не удалось сохранить файл "{}". Если The Sims 4 открыта, закройте её и повторите попытку.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Log saved ({} lines).
+
+It contains no API keys, no mod texts and no personal paths.</source>
+      <translation>Журнал сохранён (строк: {}).
+
+В нём нет ключей API, текстов модов и личных путей.</translation>
+    </string>
+    <string>
+      <source>These files are damaged or not readable and were skipped:</source>
+      <translation>Эти файлы повреждены или не читаются и были пропущены:</translation>
+    </string>
+    <string>
+      <source>Network paths in the list were ignored for safety:</source>
+      <translation>Сетевые пути из списка пропущены в целях безопасности:</translation>
     </string>
   </context>
   <context name="Errors">
@@ -369,6 +551,10 @@ Errors:
     <string>
       <source>There was a temporary problem with the DeepL Service.</source>
       <translation>Возникла временная проблема с сервисом DeepL.</translation>
+    </string>
+    <string>
+      <source>A maximum of 500 characters is allowed.</source>
+      <translation>Допускается не более 500 символов.</translation>
     </string>
   </context>
   <context name="OptionsDialog">
@@ -430,7 +616,7 @@ Errors:
     </string>
     <string>
       <source>...</source>
-      <translation />
+      <translation>...</translation>
     </string>
     <string>
       <source>Create backup package before finalization</source>
@@ -484,6 +670,446 @@ Errors:
       <source>The translation version differs from the application version, so the interface may not be fully translated</source>
       <translation>Версия перевода отличается от версии приложения, поэтому интерфейс может быть переведен не полностью</translation>
     </string>
+    <string>
+      <source>Check for updates</source>
+      <translation>Проверить обновления</translation>
+    </string>
+    <string>
+      <source>Christmas (light, red and green)</source>
+      <translation>Рождество (светлая, красный и зелёный)</translation>
+    </string>
+    <string>
+      <source>Lingo with Santa hat</source>
+      <translation>Lingo в шапке Санты</translation>
+    </string>
+    <string>
+      <source>Lingo, the robot</source>
+      <translation>Робот Lingo</translation>
+    </string>
+    <string>
+      <source>Speech bubbles</source>
+      <translation>Речевые пузыри</translation>
+    </string>
+    <string>
+      <source>Open book</source>
+      <translation>Открытая книга</translation>
+    </string>
+    <string>
+      <source>Globe</source>
+      <translation>Глобус</translation>
+    </string>
+    <string>
+      <source>Icon</source>
+      <translation>Значок</translation>
+    </string>
+    <string>
+      <source>Could not reach GitHub to find the latest Ollama. The official download page opens instead.</source>
+      <translation>Не удалось связаться с GitHub, чтобы найти последнюю версию Ollama. Вместо этого откроется официальная страница загрузки.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. The program restarts now, then you can download the models.</source>
+      <translation>Ollama установлена. Сейчас программа перезапустится, после чего можно будет скачать модели.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed. Close and reopen the program to go on.</source>
+      <translation>Ollama установлена. Закройте и снова откройте программу, чтобы продолжить.</translation>
+    </string>
+    <string>
+      <source>Ollama is installed and running.</source>
+      <translation>Ollama установлена и работает.</translation>
+    </string>
+    <string>
+      <source>Ollama is not installed on this computer.</source>
+      <translation>Ollama не установлена на этом компьютере.</translation>
+    </string>
+    <string>
+      <source>Install Ollama</source>
+      <translation>Установить Ollama</translation>
+    </string>
+    <string>
+      <source>Update Ollama to {}</source>
+      <translation>Обновить Ollama до {}</translation>
+    </string>
+    <string>
+      <source>Update the models</source>
+      <translation>Обновить модели</translation>
+    </string>
+    <string>
+      <source>Download and install Ollama {} (about {} GB) from the official Ollama page on GitHub? The file is checked (fingerprint and digital signature) before it runs, and Ollama installs in your Windows profile. You can stop the download.</source>
+      <translation>Скачать и установить Ollama {} (около {} ГБ) с официальной страницы Ollama на GitHub? Файл проверяется (контрольная сумма и цифровая подпись) перед запуском, а Ollama устанавливается в ваш профиль Windows. Загрузку можно остановить.</translation>
+    </string>
+    <string>
+      <source>Looking for the latest version of Ollama...</source>
+      <translation>Поиск последней версии Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama...</source>
+      <translation>Загрузка Ollama...</translation>
+    </string>
+    <string>
+      <source>Downloading Ollama... {}%</source>
+      <translation>Загрузка Ollama... {}%</translation>
+    </string>
+    <string>
+      <source>Installing Ollama (it can take a few minutes)...</source>
+      <translation>Установка Ollama (может занять несколько минут)...</translation>
+    </string>
+    <string>
+      <source>Waiting for Ollama to start...</source>
+      <translation>Ожидание запуска Ollama...</translation>
+    </string>
+    <string>
+      <source>Ollama is installed, but it did not start yet. Press "Start Ollama".</source>
+      <translation>Ollama установлена, но ещё не запустилась. Нажмите "Запустить Ollama".</translation>
+    </string>
+    <string>
+      <source>Ollama was not installed: {}</source>
+      <translation>Ollama не установлена: {}</translation>
+    </string>
+    <string>
+      <source>Looking for updates...</source>
+      <translation>Поиск обновлений...</translation>
+    </string>
+    <string>
+      <source>Ollama {} is installed; version {} is available.</source>
+      <translation>Установлена Ollama {}; доступна версия {}.</translation>
+    </string>
+    <string>
+      <source>Ollama {}: up to date.</source>
+      <translation>Ollama {}: последняя версия.</translation>
+    </string>
+    <string>
+      <source>Could not check the Ollama version.</source>
+      <translation>Не удалось проверить версию Ollama.</translation>
+    </string>
+    <string>
+      <source>Models up to date: {}</source>
+      <translation>Актуальные модели: {}</translation>
+    </string>
+    <string>
+      <source>Models with an update: {}</source>
+      <translation>Модели с обновлением: {}</translation>
+    </string>
+    <string>
+      <source>Could not check: {}</source>
+      <translation>Не удалось проверить: {}</translation>
+    </string>
+    <string>
+      <source>No models installed yet.</source>
+      <translation>Пока не установлено ни одной модели.</translation>
+    </string>
+    <string>
+      <source>Update the models "{}"? Ollama downloads only the parts that changed.</source>
+      <translation>Обновить модели "{}"? Ollama скачает только изменившиеся части.</translation>
+    </string>
+    <string>
+      <source>Ollama (local and free)</source>
+      <translation>Ollama (локально и бесплатно)</translation>
+    </string>
+    <string>
+      <source>Start Ollama</source>
+      <translation>Запустить Ollama</translation>
+    </string>
+    <string>
+      <source>Model for your computer</source>
+      <translation>Модель для вашего компьютера</translation>
+    </string>
+    <string>
+      <source>Download the model</source>
+      <translation>Скачать модель</translation>
+    </string>
+    <string>
+      <source>Use this model</source>
+      <translation>Использовать эту модель</translation>
+    </string>
+    <string>
+      <source>Check again</source>
+      <translation>Проверить снова</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+    <string>
+      <source>Looking for Ollama...</source>
+      <translation>Поиск Ollama...</translation>
+    </string>
+    <string>
+      <source>Video card: {} ({} GB of video memory)</source>
+      <translation>Видеокарта: {} ({} ГБ видеопамяти)</translation>
+    </string>
+    <string>
+      <source>Video card: {} (memory not detected)</source>
+      <translation>Видеокарта: {} (память не определена)</translation>
+    </string>
+    <string>
+      <source>No video card detected: only the lightest models will run, and slowly.</source>
+      <translation>Видеокарта не обнаружена: будут работать только самые лёгкие модели, и медленно.</translation>
+    </string>
+    <string>
+      <source>Ollama is running. Models already on this computer: {}</source>
+      <translation>Ollama работает. Модели на этом компьютере: {}</translation>
+    </string>
+    <string>
+      <source>Ollama is installed but not running.</source>
+      <translation>Ollama установлена, но не запущена.</translation>
+    </string>
+    <string>
+      <source>recommended for you</source>
+      <translation>рекомендуется вам</translation>
+    </string>
+    <string>
+      <source>too big for your video card</source>
+      <translation>слишком большая для вашей видеокарты</translation>
+    </string>
+    <string>
+      <source>installed</source>
+      <translation>установлена</translation>
+    </string>
+    <string>
+      <source>Starting Ollama...</source>
+      <translation>Запуск Ollama...</translation>
+    </string>
+    <string>
+      <source>Download "{}" (about {} GB) from the Ollama website? It needs free disk space and some minutes. You can stop it at any time.</source>
+      <translation>Скачать "{}" (около {} ГБ) с сайта Ollama? Понадобится свободное место на диске и несколько минут. Можно остановить в любой момент.</translation>
+    </string>
+    <string>
+      <source>Starting the download...</source>
+      <translation>Начало загрузки...</translation>
+    </string>
+    <string>
+      <source>Model downloaded. Press "Use this model".</source>
+      <translation>Модель скачана. Нажмите "Использовать эту модель".</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Остановка...</translation>
+    </string>
+    <string>
+      <source>Ollama will be used with the model "{}".</source>
+      <translation>Ollama будет использоваться с моделью "{}".</translation>
+    </string>
+    <string>
+      <source>Follow Windows</source>
+      <translation>Как в Windows</translation>
+    </string>
+    <string>
+      <source>Plumbob (light, green)</source>
+      <translation>Пламбоб (светлая, зелёный)</translation>
+    </string>
+    <string>
+      <source>Midnight (dark, blue)</source>
+      <translation>Полночь (тёмная, синий)</translation>
+    </string>
+    <string>
+      <source>Warm paper (light, beige)</source>
+      <translation>Тёплая бумага (светлая, бежевый)</translation>
+    </string>
+    <string>
+      <source>High contrast (black and yellow)</source>
+      <translation>Высокий контраст (чёрный и жёлтый)</translation>
+    </string>
+    <string>
+      <source>Proxy for translation</source>
+      <translation>Прокси для перевода</translation>
+    </string>
+    <string>
+      <source>Automatic (system proxy)</source>
+      <translation>Автоматически (системный прокси)</translation>
+    </string>
+    <string>
+      <source>None (direct connection)</source>
+      <translation>Нет (прямое соединение)</translation>
+    </string>
+    <string>
+      <source>Manual</source>
+      <translation>Вручную</translation>
+    </string>
+    <string>
+      <source>AI engines</source>
+      <translation>Движки ИИ</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible service (DeepSeek, OpenRouter, Ollama, LM Studio)</source>
+      <translation>Сервис, совместимый с OpenAI (DeepSeek, OpenRouter, Ollama, LM Studio)</translation>
+    </string>
+    <string>
+      <source>Service</source>
+      <translation>Сервис</translation>
+    </string>
+    <string>
+      <source>Address</source>
+      <translation>Адрес</translation>
+    </string>
+    <string>
+      <source>Model</source>
+      <translation>Модель</translation>
+    </string>
+    <string>
+      <source>API key</source>
+      <translation>Ключ API</translation>
+    </string>
+    <string>
+      <source>For local services (Ollama, LM Studio) the key can stay empty.</source>
+      <translation>Для локальных сервисов (Ollama, LM Studio) ключ можно не указывать.</translation>
+    </string>
+    <string>
+      <source>Claude (Anthropic)</source>
+      <translation>Claude (Anthropic)</translation>
+    </string>
+    <string>
+      <source>Spending and fallback</source>
+      <translation>Расходы и резервный движок</translation>
+    </string>
+    <string>
+      <source>Spending limit per translation</source>
+      <translation>Лимит расходов на один перевод</translation>
+    </string>
+    <string>
+      <source>No limit</source>
+      <translation>Без лимита</translation>
+    </string>
+    <string>
+      <source>Fallback engine</source>
+      <translation>Резервный движок</translation>
+    </string>
+    <string>
+      <source>None</source>
+      <translation>Нет</translation>
+    </string>
+    <string>
+      <source>Remove key</source>
+      <translation>Удалить ключ</translation>
+    </string>
+    <string>
+      <source>Type the key and press Enter to save it</source>
+      <translation>Введите ключ и нажмите Enter, чтобы сохранить его</translation>
+    </string>
+    <string>
+      <source>Key saved in the Windows Credential Manager</source>
+      <translation>Ключ сохранён в диспетчере учётных данных Windows</translation>
+    </string>
+    <string>
+      <source>No key saved</source>
+      <translation>Ключ не сохранён</translation>
+    </string>
+    <string>
+      <source>by {}</source>
+      <translation>автор: {}</translation>
+    </string>
+    <string>
+      <source>Ignore the translation already inside the file</source>
+      <translation>Игнорировать перевод, уже имеющийся в файле</translation>
+    </string>
+    <string>
+      <source>Applies the next time you open a file: the strings start from the original text, as if the mod had no translation in the destination language.</source>
+      <translation>Действует при следующем открытии файла: строки начинаются с оригинального текста, как если бы у мода не было перевода на целевой язык.</translation>
+    </string>
+    <string>
+      <source>Update the pack list from the game</source>
+      <translation>Обновить список дополнений из игры</translation>
+    </string>
+    <string>
+      <source>Set the game path first.</source>
+      <translation>Сначала укажите путь к игре.</translation>
+    </string>
+    <string>
+      <source>Cannot update the pack list: {}</source>
+      <translation>Не удалось обновить список дополнений: {}</translation>
+    </string>
+    <string>
+      <source>Packs added to the list: {}</source>
+      <translation>Дополнений добавлено в список: {}</translation>
+    </string>
+    <string>
+      <source>The list is already up to date: every installed pack is in it.</source>
+      <translation>Список уже актуален: в нём есть все установленные дополнения.</translation>
+    </string>
+    <string>
+      <source>Not added (name not found): {}</source>
+      <translation>Не добавлены (название не найдено): {}</translation>
+    </string>
+    <string>
+      <source>Validate automatic translations right away</source>
+      <translation>Сразу подтверждать автоматические переводы</translation>
+    </string>
+    <string>
+      <source>On: the rows translated by the engines are marked as validated, as in the original program. Off: they stay marked as translated, to be checked. Rows with problems always stay to be reviewed.</source>
+      <translation>Включено: строки, переведённые движками, отмечаются как подтверждённые, как в исходной программе. Выключено: они остаются отмеченными как переведённые, для проверки. Строки с проблемами всегда остаются на проверку.</translation>
+    </string>
+    <string>
+      <source>Missing {}</source>
+      <translation>Отсутствует {}</translation>
+    </string>
+    <string>
+      <source>The game only has the texts of: {found}. Missing: {missing}. To build the dictionaries both languages are needed: install the missing language in the game (see the guide) or choose languages that are installed.</source>
+      <translation>В игре есть только тексты на языках: {found}. Отсутствует: {missing}. Для создания словарей нужны оба языка: установите недостающий язык в игре (см. руководство) или выберите установленные языки.</translation>
+    </string>
+    <string>
+      <source>No game packs were found: check the game path.</source>
+      <translation>Дополнения игры не найдены: проверьте путь к игре.</translation>
+    </string>
+    <string>
+      <source>Translate the interface...</source>
+      <translation>Перевести интерфейс...</translation>
+    </string>
+    <string>
+      <source>Check for updates when the program starts</source>
+      <translation>Проверять обновления при запуске программы</translation>
+    </string>
+    <string>
+      <source>Startup screen that scans the mods folder</source>
+      <translation>Стартовый экран со сканированием папки модов</translation>
+    </string>
+    <string>
+      <source>Open my rules</source>
+      <translation>Открыть мои правила</translation>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation>Создать мои правила</translation>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation>Ваши правила читаются правильно.</translation>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation>У вас нет своих правил: используются правила по умолчанию для вашего языка.</translation>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation>Для каждого языка игры уже есть правила по умолчанию (тон, заглавные буквы, сложные слова). Ваши правила добавляются к ним и важнее их.</translation>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation>Проверить правила</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Правила перевода</translation>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation>Добавить изображение...</translation>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation>Не удаётся прочитать это изображение: выберите другое.</translation>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation>Изображения</translation>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation>Комната Lingo</translation>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation>Добавленные мной правила...</translation>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -520,7 +1146,15 @@ Errors:
     </string>
     <string>
       <source>OK</source>
-      <translation />
+      <translation>OK</translation>
+    </string>
+    <string>
+      <source>Replaced in {} strings.</source>
+      <translation>Заменено в строках: {}.</translation>
+    </string>
+    <string>
+      <source>Nothing found: no translation contains the searched text.</source>
+      <translation>Ничего не найдено: ни один перевод не содержит искомого текста.</translation>
     </string>
   </context>
   <context name="System">
@@ -646,6 +1280,10 @@ Errors:
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation>Строки, где оригинал изменился по сравнению с вашим словарём или импортированный перевод отличается от вашего</translation>
     </string>
+    <string>
+      <source>To validate</source>
+      <translation>На подтверждение</translation>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -729,6 +1367,42 @@ Errors:
     <string>
       <source>Stop translate</source>
       <translation>Остановить</translation>
+    </string>
+    <string>
+      <source>Translate from scratch (do not use the dictionaries)</source>
+      <translation>Перевести с нуля (без словарей)</translation>
+    </string>
+    <string>
+      <source>The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.</source>
+      <translation>Движок переводит все выбранные строки, не учитывая то, что уже знают словари. Словари не изменяются.</translation>
+    </string>
+    <string>
+      <source>Translating from scratch: the dictionaries are not used.</source>
+      <translation>Перевод с нуля: словари не используются.</translation>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation>{} из {} строк - {}</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation>Ожидание первого ответа ({}). Модель загружается в память: в первый раз это может занять несколько минут.</translation>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation>Ожидание первого ответа ({})...</translation>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation>Перевод остановлен: готовые строки сохранены.</translation>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation>Готово. Переведено: {}, на проверку: {}, не переведено: {}.</translation>
+    </string>
+    <string>
+      <source>Stopping...</source>
+      <translation>Остановка...</translation>
     </string>
   </context>
   <context name="TextEditor">
@@ -941,6 +1615,1910 @@ Errors:
     <string>
       <source>The news file was not found: {}</source>
       <translation>Файл с новостями не найден: {}</translation>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation>Новые тексты: переведены с помощью ИИ</translation>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation>Носители языка их ещё не проверили: будем рады исправлениям</translation>
+    </string>
+  </context>
+  <context name="TableView">
+    <string>
+      <source>Translated</source>
+      <translation>Переведено</translation>
+    </string>
+    <string>
+      <source>To translate</source>
+      <translation>Перевести</translation>
+    </string>
+    <string>
+      <source>Partial</source>
+      <translation>Частично</translation>
+    </string>
+    <string>
+      <source>Validated</source>
+      <translation>Подтверждено</translation>
+    </string>
+    <string>
+      <source>Replaced</source>
+      <translation>Заменено</translation>
+    </string>
+    <string>
+      <source>To validate</source>
+      <translation>На подтверждение</translation>
+    </string>
+  </context>
+  <context name="FocusView">
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>Different original</source>
+      <translation>Отличающийся оригинальный текст</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Перевод</translation>
+    </string>
+    <string>
+      <source>Comment...</source>
+      <translation>Комментарий...</translation>
+    </string>
+    <string>
+      <source>Loading...</source>
+      <translation>Загрузка...</translation>
+    </string>
+    <string>
+      <source>Previous</source>
+      <translation>Назад</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Пропустить</translation>
+    </string>
+    <string>
+      <source>Propose</source>
+      <translation>Предложить</translation>
+    </string>
+    <string>
+      <source>Ask the translation engine for a proposal</source>
+      <translation>Запросить вариант у движка перевода</translation>
+    </string>
+    <string>
+      <source>Full editor...</source>
+      <translation>Полный редактор...</translation>
+    </string>
+    <string>
+      <source>Validate and next</source>
+      <translation>Подтвердить и далее</translation>
+    </string>
+    <string>
+      <source>Select a row to translate it.</source>
+      <translation>Выберите строку, чтобы перевести её.</translation>
+    </string>
+    <string>
+      <source>{} rows selected.</source>
+      <translation>Выбрано строк: {}.</translation>
+    </string>
+    <string>
+      <source>End of the list.</source>
+      <translation>Конец списка.</translation>
+    </string>
+  </context>
+  <context name="GlossaryDialog">
+    <string>
+      <source>Search...</source>
+      <translation>Поиск...</translation>
+    </string>
+    <string>
+      <source>Source</source>
+      <translation>Источник</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Сохранить</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Глоссарий</translation>
+    </string>
+    <string>
+      <source>Terms translated always in the same way. Your own entries win over the grey ones from regole_it.yaml. Capitalization: "follows" adapts to the text, "exact" keeps it as written.</source>
+      <translation>Термины, которые всегда переводятся одинаково. Ваши записи важнее серых из regole_it.yaml. Регистр: "по тексту" подстраивается под текст, "точно" оставляет как написано.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Английский</translation>
+    </string>
+    <string>
+      <source>Italian</source>
+      <translation>Итальянский</translation>
+    </string>
+    <string>
+      <source>Capitalization</source>
+      <translation>Регистр</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Заметка</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Добавить</translation>
+    </string>
+    <string>
+      <source>Remove</source>
+      <translation>Удалить</translation>
+    </string>
+    <string>
+      <source>follows</source>
+      <translation>по тексту</translation>
+    </string>
+    <string>
+      <source>exact</source>
+      <translation>точно</translation>
+    </string>
+    <string>
+      <source>rules</source>
+      <translation>правила</translation>
+    </string>
+    <string>
+      <source>yours</source>
+      <translation>ваши</translation>
+    </string>
+    <string>
+      <source>Every entry needs both the English and the Italian term.</source>
+      <translation>В каждой записи нужны и английский, и итальянский термин.</translation>
+    </string>
+    <string>
+      <source>The term "{}" appears twice.</source>
+      <translation>Термин "{}" встречается дважды.</translation>
+    </string>
+    <string>
+      <source>Cannot save the glossary: {}</source>
+      <translation>Не удалось сохранить глоссарий: {}</translation>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
+      <translation>Исправьте файл вручную, прежде чем сохранять отсюда, чтобы не потерять ваши записи: {}</translation>
+    </string>
+  </context>
+  <context name="ConsistencyDialog">
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Перевод</translation>
+    </string>
+    <string>
+      <source>Dictionaries</source>
+      <translation>Словари</translation>
+    </string>
+    <string>
+      <source>Search</source>
+      <translation>Что:</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Dictionary inconsistencies</source>
+      <translation>Расхождения в словарях</translation>
+    </string>
+    <string>
+      <source>Texts that your dictionaries translate in different ways. Pick the translation to keep: the dictionaries are not modified, your choice is stored and used from now on.</source>
+      <translation>Тексты, которые ваши словари переводят по-разному. Выберите перевод, который нужно оставить: словари не изменяются, ваш выбор сохраняется и используется в дальнейшем.</translation>
+    </string>
+    <string>
+      <source>Variants</source>
+      <translation>Варианты</translation>
+    </string>
+    <string>
+      <source>Uses</source>
+      <translation>Использования</translation>
+    </string>
+    <string>
+      <source>Chosen</source>
+      <translation>Выбрано</translation>
+    </string>
+    <string>
+      <source>Names</source>
+      <translation>Имена</translation>
+    </string>
+    <string>
+      <source>Use the selected translation</source>
+      <translation>Использовать выбранный перевод</translation>
+    </string>
+    <string>
+      <source>Choose the most used for all</source>
+      <translation>Выбрать самый частый для всех</translation>
+    </string>
+    <string>
+      <source>Apply to the open file</source>
+      <translation>Применить к открытому файлу</translation>
+    </string>
+    <string>
+      <source>Save choices</source>
+      <translation>Сохранить выбор</translation>
+    </string>
+    <string>
+      <source>Press "Search" to analyse the dictionaries.</source>
+      <translation>Нажмите "Поиск", чтобы проанализировать словари.</translation>
+    </string>
+    <string>
+      <source>Reading the dictionaries...</source>
+      <translation>Чтение словарей...</translation>
+    </string>
+    <string>
+      <source>{} texts with more than one translation.</source>
+      <translation>Текстов с несколькими переводами: {}.</translation>
+    </string>
+    <string>
+      <source>For all {} texts without a choice, keep the translation used by most dictionaries?</source>
+      <translation>Для всех текстов без выбора ({}) оставить перевод, который используется в большинстве словарей?</translation>
+    </string>
+    <string>
+      <source>Rows updated in the open file: {}</source>
+      <translation>Обновлено строк в открытом файле: {}</translation>
+    </string>
+    <string>
+      <source>Cannot save the choices: {}</source>
+      <translation>Не удалось сохранить выбор: {}</translation>
+    </string>
+  </context>
+  <context name="ReviewDialog">
+    <string>
+      <source>Selection only</source>
+      <translation>Только выбранные строки</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>AI review</source>
+      <translation>Проверка с ИИ</translation>
+    </string>
+    <string>
+      <source>An AI engine rereads the translations and proposes fixes. Nothing changes until you tick the proposals you agree with and press "Apply selected".</source>
+      <translation>Движок ИИ перечитывает переводы и предлагает исправления. Ничего не изменится, пока вы не отметите подходящие варианты и не нажмёте "Применить выбранные".</translation>
+    </string>
+    <string>
+      <source>Review:</source>
+      <translation>Проверить:</translation>
+    </string>
+    <string>
+      <source>Rows with problems (Check translations)</source>
+      <translation>Строки с проблемами (Проверить переводы)</translation>
+    </string>
+    <string>
+      <source>Automatic and partial translations (not validated)</source>
+      <translation>Автоматические и частичные переводы (не подтверждённые)</translation>
+    </string>
+    <string>
+      <source>All translated rows, even validated</source>
+      <translation>Все переведённые строки, даже подтверждённые</translation>
+    </string>
+    <string>
+      <source>Engine:</source>
+      <translation>Движок:</translation>
+    </string>
+    <string>
+      <source>Start review</source>
+      <translation>Начать проверку</translation>
+    </string>
+    <string>
+      <source>Select all</source>
+      <translation>Выбрать все</translation>
+    </string>
+    <string>
+      <source>Deselect all</source>
+      <translation>Снять выбор</translation>
+    </string>
+    <string>
+      <source>Apply selected</source>
+      <translation>Применить выбранные</translation>
+    </string>
+    <string>
+      <source>Current</source>
+      <translation>Сейчас</translation>
+    </string>
+    <string>
+      <source>Proposed</source>
+      <translation>Предложено</translation>
+    </string>
+    <string>
+      <source>Reason</source>
+      <translation>Причина</translation>
+    </string>
+    <string>
+      <source>Choose what to review and press "Start review".</source>
+      <translation>Выберите, что проверить, и нажмите "Начать проверку".</translation>
+    </string>
+    <string>
+      <source>The selected engine is not ready: set it up in Options, "AI engines" tab.</source>
+      <translation>Выбранный движок не готов: настройте его в Параметрах, вкладка "Движки ИИ".</translation>
+    </string>
+    <string>
+      <source>There are no rows to review with this choice.</source>
+      <translation>При таком выборе нет строк для проверки.</translation>
+    </string>
+    <string>
+      <source>Reviewing...</source>
+      <translation>Проверка...</translation>
+    </string>
+    <string>
+      <source>Reviewing... {} of {}</source>
+      <translation>Проверка... {} из {}</translation>
+    </string>
+    <string>
+      <source>Review finished: {} proposals, {} rows already fine, {} not reviewed.</source>
+      <translation>Проверка завершена. Предложений: {}, строк уже в порядке: {}, не проверено: {}.</translation>
+    </string>
+    <string>
+      <source>{} rejected by the service.</source>
+      <translation>Отклонено сервисом: {}.</translation>
+    </string>
+    <string>
+      <source>Rows updated: {}</source>
+      <translation>Обновлено строк: {}</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+  </context>
+  <context name="GuideDialog">
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>User guide</source>
+      <translation>Руководство пользователя</translation>
+    </string>
+    <string>
+      <source>The guide file was not found: {}</source>
+      <translation>Файл руководства не найден: {}</translation>
+    </string>
+  </context>
+  <context name="AboutDialog">
+    <string>
+      <source>About Qt...</source>
+      <translation>Версия Qt...</translation>
+    </string>
+    <string>
+      <source>About</source>
+      <translation>О программе</translation>
+    </string>
+    <string>
+      <source>Translator for The Sims 4 mods and packages.</source>
+      <translation>Переводчик модов и файлов package для The Sims 4.</translation>
+    </string>
+    <string>
+      <source>Fork of the project by voky1, released under the MIT license (see the LICENSE file).</source>
+      <translation>Ответвление проекта voky1, выпущенное по лицензии MIT (см. файл LICENSE).</translation>
+    </string>
+    <string>
+      <source>The original idea comes from xTranslator. Fonts: Roboto and JetBrains Mono.</source>
+      <translation>Исходная идея принадлежит xTranslator. Шрифты: Roboto и JetBrains Mono.</translation>
+    </string>
+    <string>
+      <source>Added in this version: AI engines, translation memory, rules and glossary, quality checks, AI review.</source>
+      <translation>Добавлено в этой версии: движки ИИ, память переводов, правила и глоссарий, проверка качества, проверка с ИИ.</translation>
+    </string>
+    <string>
+      <source>The Sims is a trademark of Electronic Arts. This program is not affiliated with or endorsed by EA.</source>
+      <translation>The Sims — товарный знак Electronic Arts. Эта программа не связана с EA и не одобрена ею.</translation>
+    </string>
+    <string>
+      <source>Created by Rahl81, with the help of Claude Code (Anthropic).</source>
+      <translation>Автор: Rahl81, с помощью Claude Code (Anthropic).</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>OK</translation>
+    </string>
+  </context>
+  <context name="ScanDialog">
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>File</source>
+      <translation>Файл</translation>
+    </string>
+    <string>
+      <source>Translated</source>
+      <translation>Перевод</translation>
+    </string>
+    <string>
+      <source>Not translated</source>
+      <translation>Не переведён</translation>
+    </string>
+    <string>
+      <source>Scan the mods folder</source>
+      <translation>Сканирование папки модов</translation>
+    </string>
+    <string>
+      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Просматривает каждый файл .package в папке и показывает, где есть текст, который нужно перевести, закончить или обновить. В ваших файлах ничего не меняется. "Уже переведено" — это оценка: фраза, которая одинаково пишется на обоих языках, считается непереведённой.</translation>
+    </string>
+    <string>
+      <source>Mods folder:</source>
+      <translation>Папка модов:</translation>
+    </string>
+    <string>
+      <source>Browse...</source>
+      <translation>Обзор...</translation>
+    </string>
+    <string>
+      <source>Include subfolders</source>
+      <translation>Включая вложенные папки</translation>
+    </string>
+    <string>
+      <source>Also show completed files</source>
+      <translation>Показывать и готовые файлы</translation>
+    </string>
+    <string>
+      <source>Scan</source>
+      <translation>Сканировать</translation>
+    </string>
+    <string>
+      <source>Open selected files</source>
+      <translation>Открыть выбранные файлы</translation>
+    </string>
+    <string>
+      <source>Status</source>
+      <translation>Состояние</translation>
+    </string>
+    <string>
+      <source>Strings</source>
+      <translation>Строки</translation>
+    </string>
+    <string>
+      <source>To do</source>
+      <translation>Осталось</translation>
+    </string>
+    <string>
+      <source>Done %</source>
+      <translation>Готово %</translation>
+    </string>
+    <string>
+      <source>Incomplete</source>
+      <translation>Не закончен</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Нужно обновить</translation>
+    </string>
+    <string>
+      <source>Complete</source>
+      <translation>Готов</translation>
+    </string>
+    <string>
+      <source>No text</source>
+      <translation>Нет текста</translation>
+    </string>
+    <string>
+      <source>Unreadable</source>
+      <translation>Не читается</translation>
+    </string>
+    <string>
+      <source>The folder does not exist.</source>
+      <translation>Папка не существует.</translation>
+    </string>
+    <string>
+      <source>{} files scanned, {} to look at.</source>
+      <translation>Просканировано файлов: {}, требуют внимания: {}.</translation>
+    </string>
+    <string>
+      <source>(Stopped before the end.)</source>
+      <translation>(Остановлено до завершения.)</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>Не удалось прочитать файлов: {}.</translation>
+    </string>
+    <string>
+      <source>Only files with at least this many lines to do:</source>
+      <translation>Только файлы, где осталось не менее стольких строк:</translation>
+    </string>
+    <string>
+      <source>{} have no text.</source>
+      <translation>Без текста: {}.</translation>
+    </string>
+    <string>
+      <source>Also show translated files (green)</source>
+      <translation>Показывать и переведённые файлы (зелёные)</translation>
+    </string>
+    <string>
+      <source>Other name parts to treat as translation files (comma separated):</source>
+      <translation>Другие части имени, обозначающие файлы перевода (через запятую):</translation>
+    </string>
+    <string>
+      <source>Files whose name contains the destination language (for example _ITA_IT) are always treated as translation files.</source>
+      <translation>Файлы, в имени которых есть целевой язык (например, _ITA_IT), всегда считаются файлами перевода.</translation>
+    </string>
+    <string>
+      <source>Marked as translated</source>
+      <translation>Отмечен как переведённый</translation>
+    </string>
+    <string>
+      <source>Mark as translated</source>
+      <translation>Отметить как переведённый</translation>
+    </string>
+    <string>
+      <source>Remove the mark</source>
+      <translation>Снять отметку</translation>
+    </string>
+    <string>
+      <source>The selected files are left out of the scans until they change.</source>
+      <translation>Выбранные файлы не сканируются, пока не изменятся.</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Перейти к файлу</translation>
+    </string>
+    <string>
+      <source>Opens the folder that contains the file.</source>
+      <translation>Открывает папку, в которой находится файл.</translation>
+    </string>
+    <string>
+      <source>Rename...</source>
+      <translation>Переименовать...</translation>
+    </string>
+    <string>
+      <source>Rename file</source>
+      <translation>Переименовать файл</translation>
+    </string>
+    <string>
+      <source>New name (the extension .package is added if missing):</source>
+      <translation>Новое имя (расширение .package добавится, если его нет):</translation>
+    </string>
+    <string>
+      <source>The file could not be renamed. If The Sims 4 is open, close it and try again.
+
+{}</source>
+      <translation>Не удалось переименовать файл. Если The Sims 4 открыта, закройте её и повторите попытку.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Search in the list:</source>
+      <translation>Поиск в списке:</translation>
+    </string>
+    <string>
+      <source>Type one or more words: the list narrows as you type</source>
+      <translation>Введите одно или несколько слов: список сужается по мере ввода</translation>
+    </string>
+    <string>
+      <source>List from the last scan ({}): checking for changes...</source>
+      <translation>Список последнего сканирования ({}): проверка изменений...</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+  </context>
+  <context name="Buttons">
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Сохранить</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>Help</source>
+      <translation>Помощь</translation>
+    </string>
+    <string>
+      <source>Yes</source>
+      <translation>Да</translation>
+    </string>
+    <string>
+      <source>No</source>
+      <translation>Нет</translation>
+    </string>
+    <string>
+      <source>Discard</source>
+      <translation>Не сохранять</translation>
+    </string>
+    <string>
+      <source>Open</source>
+      <translation>Открыть</translation>
+    </string>
+    <string>
+      <source>Apply</source>
+      <translation>Применить</translation>
+    </string>
+    <string>
+      <source>Retry</source>
+      <translation>Повторить</translation>
+    </string>
+    <string>
+      <source>Ignore</source>
+      <translation>Пропустить</translation>
+    </string>
+    <string>
+      <source>Abort</source>
+      <translation>Прервать</translation>
+    </string>
+    <string>
+      <source>Yes to All</source>
+      <translation>Да для всех</translation>
+    </string>
+    <string>
+      <source>No to All</source>
+      <translation>Нет для всех</translation>
+    </string>
+    <string>
+      <source>OK</source>
+      <translation>OK</translation>
+    </string>
+  </context>
+  <context name="TranslationEditor">
+    <string>
+      <source>Save</source>
+      <translation>Сохранить</translation>
+    </string>
+    <string>
+      <source>Save as...</source>
+      <translation>Сохранить как...</translation>
+    </string>
+    <string>
+      <source>Search...</source>
+      <translation>Поиск...</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Перевод</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>Interface translation editor</source>
+      <translation>Редактор перевода интерфейса</translation>
+    </string>
+    <string>
+      <source>Code</source>
+      <translation>Код</translation>
+    </string>
+    <string>
+      <source>Name</source>
+      <translation>Название</translation>
+    </string>
+    <string>
+      <source>Authors</source>
+      <translation>Авторы</translation>
+    </string>
+    <string>
+      <source>Load current translation</source>
+      <translation>Загрузить текущий перевод</translation>
+    </string>
+    <string>
+      <source>Open...</source>
+      <translation>Открыть...</translation>
+    </string>
+    <string>
+      <source>New language...</source>
+      <translation>Новый язык...</translation>
+    </string>
+    <string>
+      <source>Send to the project...</source>
+      <translation>Отправить в проект...</translation>
+    </string>
+    <string>
+      <source>Only untranslated</source>
+      <translation>Только непереведённые</translation>
+    </string>
+    <string>
+      <source>{} of {} strings translated ({}%)</source>
+      <translation>Переведено {} из {} строк ({}%)</translation>
+    </string>
+    <string>
+      <source>Context</source>
+      <translation>Контекст</translation>
+    </string>
+    <string>
+      <source>New language</source>
+      <translation>Новый язык</translation>
+    </string>
+    <string>
+      <source>Code like es_ES (language and country). Name like "Español (Spanish)".</source>
+      <translation>Код вида es_ES (язык и страна). Название вида "Español (Spanish)".</translation>
+    </string>
+    <string>
+      <source>The code must look like es_ES: two or three lowercase letters, an underscore and two capital letters.</source>
+      <translation>Код должен выглядеть как es_ES: две или три строчные буквы, подчёркивание и две заглавные буквы.</translation>
+    </string>
+    <string>
+      <source>Fill in the language name first.</source>
+      <translation>Сначала укажите название языка.</translation>
+    </string>
+    <string>
+      <source>This language already exists: it has been opened for you.</source>
+      <translation>Этот язык уже существует: он открыт для вас.</translation>
+    </string>
+    <string>
+      <source>This file is not a translation of the program.</source>
+      <translation>Этот файл не является переводом программы.</translation>
+    </string>
+    <string>
+      <source>Save the changes to the translation?</source>
+      <translation>Сохранить изменения перевода?</translation>
+    </string>
+    <string>
+      <source>Saved: {}. The new texts appear the next time you start the program.</source>
+      <translation>Сохранено: {}. Новые тексты появятся при следующем запуске программы.</translation>
+    </string>
+    <string>
+      <source>Nothing is translated yet.</source>
+      <translation>Пока ничего не переведено.</translation>
+    </string>
+    <string>
+      <source>Some rows (in red) lose or change the codes in curly brackets of the original, so they would break the text on screen. Send anyway?</source>
+      <translation>В некоторых строках (красных) потеряны или изменены коды в фигурных скобках из оригинала, и текст на экране испортится. Всё равно отправить?</translation>
+    </string>
+    <string>
+      <source>Send your translation to the project</source>
+      <translation>Отправить ваш перевод в проект</translation>
+    </string>
+    <string>
+      <source>The program sends nothing by itself. It will now save the file, copy a title to the clipboard, show the file in Explorer and open the project page on GitHub. There, drag the file into the page, paste the title as the description of the change and press the green button: GitHub proposes your translation to the project. You need a free GitHub account. Continue?</source>
+      <translation>Программа ничего не отправляет сама. Сейчас она сохранит файл, скопирует заголовок в буфер обмена, покажет файл в Проводнике и откроет страницу проекта на GitHub. Перетащите туда файл, вставьте заголовок как описание изменения и нажмите зелёную кнопку: GitHub предложит ваш перевод проекту. Нужна бесплатная учётная запись GitHub. Продолжить?</translation>
+    </string>
+    <string>
+      <source>Title copied to the clipboard. Drop "{}" on the GitHub page.</source>
+      <translation>Заголовок скопирован в буфер обмена. Перетащите "{}" на страницу GitHub.</translation>
+    </string>
+  </context>
+  <context name="Update">
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Check for updates...</source>
+      <translation>Проверить обновления...</translation>
+    </string>
+    <string>
+      <source>Updates</source>
+      <translation>Обновления</translation>
+    </string>
+    <string>
+      <source>You have the latest version ({}).</source>
+      <translation>У вас последняя версия ({}).</translation>
+    </string>
+    <string>
+      <source>Version {} is out, but it has no download for this program yet. Open the releases page?</source>
+      <translation>Вышла версия {}, но для этой программы пока нет загрузки. Открыть страницу выпусков?</translation>
+    </string>
+    <string>
+      <source>Could not check for updates now. Check the internet connection and try again later.</source>
+      <translation>Сейчас не удалось проверить обновления. Проверьте подключение к интернету и попробуйте позже.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). Download and install it now?
+
+Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Доступна версия {} (у вас {}). Скачать и установить её сейчас?
+
+Ваши настройки, словари и глоссарий не изменятся.</translation>
+    </string>
+    <string>
+      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
+      <translation>Доступна версия {} (у вас {}). Эта копия запущена из исходного кода и не может обновиться сама. Открыть страницу загрузки?</translation>
+    </string>
+    <string>
+      <source>Downloading version {}...</source>
+      <translation>Загрузка версии {}...</translation>
+    </string>
+    <string>
+      <source>Preparing the new version...</source>
+      <translation>Подготовка новой версии...</translation>
+    </string>
+    <string>
+      <source>The update could not be downloaded or did not pass the safety checks, so nothing was changed.
+
+{}</source>
+      <translation>Обновление не удалось скачать или оно не прошло проверку безопасности, поэтому ничего не изменено.
+
+{}</translation>
+    </string>
+    <string>
+      <source>Version {} is ready. {} will close (asking to save, if needed), update and open again by itself. Continue?</source>
+      <translation>Версия {} готова. {} закроется (при необходимости предложив сохранить), обновится и снова откроется. Продолжить?</translation>
+    </string>
+    <string>
+      <source>The update could not be started. Nothing was changed.</source>
+      <translation>Не удалось запустить обновление. Ничего не изменено.</translation>
+    </string>
+    <string>
+      <source>Update</source>
+      <translation>Обновить</translation>
+    </string>
+    <string>
+      <source>Version {} is available: click to update.</source>
+      <translation>Доступна версия {}: нажмите, чтобы обновить.</translation>
+    </string>
+  </context>
+  <context name="DataTransfer">
+    <string>
+      <source>Dictionaries</source>
+      <translation>Словари</translation>
+    </string>
+    <string>
+      <source>Import</source>
+      <translation>Импортировать</translation>
+    </string>
+    <string>
+      <source>Export</source>
+      <translation>Экспортировать</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Import data...</source>
+      <translation>Импортировать данные...</translation>
+    </string>
+    <string>
+      <source>Export data...</source>
+      <translation>Экспортировать данные...</translation>
+    </string>
+    <string>
+      <source>Import data</source>
+      <translation>Импорт данных</translation>
+    </string>
+    <string>
+      <source>Export data</source>
+      <translation>Экспорт данных</translation>
+    </string>
+    <string>
+      <source>Choose where to take the data from: the folder of another installation (also of the original program) or a .zip made with Export data.</source>
+      <translation>Выберите, откуда взять данные: папка другой установки (в том числе исходной программы) или файл .zip, созданный через "Экспорт данных".</translation>
+    </string>
+    <string>
+      <source>Save your data in one .zip file. API keys are never included.</source>
+      <translation>Сохраните ваши данные в одном файле .zip. Ключи API никогда не включаются.</translation>
+    </string>
+    <string>
+      <source>Folder...</source>
+      <translation>Папка...</translation>
+    </string>
+    <string>
+      <source>Zip file...</source>
+      <translation>Файл zip...</translation>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation>Правила перевода</translation>
+    </string>
+    <string>
+      <source>Chosen translations</source>
+      <translation>Выбранные переводы</translation>
+    </string>
+    <string>
+      <source>Files marked as translated</source>
+      <translation>Файлы, отмеченные как переведённые</translation>
+    </string>
+    <string>
+      <source>Settings (they replace the current ones)</source>
+      <translation>Настройки (заменят текущие)</translation>
+    </string>
+    <string>
+      <source>On duplicates the imported translation wins (otherwise yours is kept)</source>
+      <translation>При совпадениях важнее импортированный перевод (иначе остаётся ваш)</translation>
+    </string>
+    <string>
+      <source>No data to import was found there.</source>
+      <translation>Данные для импорта там не найдены.</translation>
+    </string>
+    <string>
+      <source>A safety copy of your data is made first. Import now?</source>
+      <translation>Сначала создаётся резервная копия ваших данных. Импортировать сейчас?</translation>
+    </string>
+    <string>
+      <source>Import failed: nothing was changed.</source>
+      <translation>Импорт не удался: ничего не изменено.</translation>
+    </string>
+    <string>
+      <source>Added: {}. Replaced: {}. Duplicates kept as yours: {}.</source>
+      <translation>Добавлено: {}. Заменено: {}. Совпадений, где оставлен ваш перевод: {}.</translation>
+    </string>
+    <string>
+      <source>Files that could not be read: {}</source>
+      <translation>Файлы, которые не удалось прочитать: {}</translation>
+    </string>
+    <string>
+      <source>Close and reopen the program now to use the imported data.</source>
+      <translation>Закройте и снова откройте программу, чтобы использовать импортированные данные.</translation>
+    </string>
+    <string>
+      <source>Export failed.</source>
+      <translation>Экспорт не удался.</translation>
+    </string>
+    <string>
+      <source>Exported {} files.</source>
+      <translation>Экспортировано файлов: {}.</translation>
+    </string>
+    <string>
+      <source>Glossary</source>
+      <translation>Глоссарий</translation>
+    </string>
+  </context>
+  <context name="Assistant">
+    <string>
+      <source>Merry Christmas! Shall we translate something under the tree?</source>
+      <translation>С Рождеством! Переведём что-нибудь под ёлкой?</translation>
+    </string>
+    <string>
+      <source>Ask Lingo...</source>
+      <translation>Спросить Lingo...</translation>
+    </string>
+    <string>
+      <source>Type a question and press Enter...</source>
+      <translation>Введите вопрос и нажмите Enter...</translation>
+    </string>
+    <string>
+      <source>Let me think...</source>
+      <translation>Дайте подумать...</translation>
+    </string>
+    <string>
+      <source>I am still thinking about the last question!</source>
+      <translation>Я ещё думаю над последним вопросом!</translation>
+    </string>
+    <string>
+      <source>To answer questions I need Ollama. You can install it in Options, tab "AI engines".</source>
+      <translation>Чтобы отвечать на вопросы, мне нужна Ollama. Её можно установить в Параметрах, вкладка "Движки ИИ".</translation>
+    </string>
+    <string>
+      <source>Ollama has no model yet. You can download one in Options, tab "AI engines".</source>
+      <translation>У Ollama пока нет моделей. Скачать модель можно в Параметрах, вкладка "Движки ИИ".</translation>
+    </string>
+    <string>
+      <source>Sorry, I could not answer. Try again in a moment.</source>
+      <translation>Извините, ответить не получилось. Попробуйте ещё раз чуть позже.</translation>
+    </string>
+    <string>
+      <source>Open: {}</source>
+      <translation>Открыть: {}</translation>
+    </string>
+    <string>
+      <source>Show assistant</source>
+      <translation>Показать помощника</translation>
+    </string>
+    <string>
+      <source>Hello! I am {}, your translation helper. Click me and I will help; you can drag me wherever you like.</source>
+      <translation>Привет! Я {}, ваш помощник в переводе. Нажмите на меня, и я помогу; меня можно перетащить куда угодно.</translation>
+    </string>
+    <string>
+      <source>Good morning! Shall we translate something?</source>
+      <translation>Доброе утро! Переведём что-нибудь?</translation>
+    </string>
+    <string>
+      <source>Good afternoon! Shall we translate something?</source>
+      <translation>Добрый день! Переведём что-нибудь?</translation>
+    </string>
+    <string>
+      <source>Good evening! Shall we translate something?</source>
+      <translation>Добрый вечер! Переведём что-нибудь?</translation>
+    </string>
+    <string>
+      <source>Tip: press F6 for the focus view, one string at a time.</source>
+      <translation>Совет: нажмите F6 для режима фокуса — по одной строке за раз.</translation>
+    </string>
+    <string>
+      <source>Tip: "Scan mods" tells you which of your mods still need a translation.</source>
+      <translation>Совет: "Сканировать папку модов" покажет, каким из ваших модов ещё нужен перевод.</translation>
+    </string>
+    <string>
+      <source>Tip: the dictionaries translate for free the strings you already translated before.</source>
+      <translation>Совет: словари бесплатно переводят строки, которые вы уже переводили раньше.</translation>
+    </string>
+    <string>
+      <source>Tip: after translating, "Check translations" fixes the gender tags and spots problems.</source>
+      <translation>Совет: после перевода "Проверить переводы" исправляет теги рода и находит проблемы.</translation>
+    </string>
+    <string>
+      <source>Tip: save often, so nothing gets lost!</source>
+      <translation>Совет: сохраняйте почаще, чтобы ничего не потерять!</translation>
+    </string>
+    <string>
+      <source>Tip: you can drag a .package file onto the window to open it.</source>
+      <translation>Совет: чтобы открыть файл .package, его можно перетащить в окно.</translation>
+    </string>
+    <string>
+      <source>Tip: in Options, tab "AI engines", you can set up Ollama: free, on your own computer.</source>
+      <translation>Совет: в Параметрах, вкладка "Движки ИИ", можно настроить Ollama: бесплатно, на вашем компьютере.</translation>
+    </string>
+    <string>
+      <source>Tip: right-click a string to see more actions.</source>
+      <translation>Совет: щёлкните строку правой кнопкой мыши, чтобы увидеть другие действия.</translation>
+    </string>
+    <string>
+      <source>Saved! Good work.</source>
+      <translation>Сохранено! Отличная работа.</translation>
+    </string>
+    <string>
+      <source>Saved. Nothing is lost!</source>
+      <translation>Сохранено. Ничего не потеряется!</translation>
+    </string>
+    <string>
+      <source>All safe on disk.</source>
+      <translation>Всё надёжно записано на диск.</translation>
+    </string>
+    <string>
+      <source>Nothing open yet. Press "Load file" or drag a .package here!</source>
+      <translation>Пока ничего не открыто. Нажмите "Загрузить файл" или перетащите сюда .package!</translation>
+    </string>
+    <string>
+      <source>Great, I opened {} strings. Where shall we start?</source>
+      <translation>Отлично, открыто строк: {}. С чего начнём?</translation>
+    </string>
+    <string>
+      <source>Here I am again!</source>
+      <translation>А вот и я снова!</translation>
+    </string>
+    <string>
+      <source>I will be in the View menu if you need me!</source>
+      <translation>Я буду в меню «Вид», если понадоблюсь!</translation>
+    </string>
+    <string>
+      <source>Give me a tip</source>
+      <translation>Дай совет</translation>
+    </string>
+    <string>
+      <source>Stay still</source>
+      <translation>Стой на месте</translation>
+    </string>
+    <string>
+      <source>Do not talk on your own</source>
+      <translation>Не говорить без запроса</translation>
+    </string>
+    <string>
+      <source>Hide</source>
+      <translation>Скрыть</translation>
+    </string>
+    <string>
+      <source>Here we go!</source>
+      <translation>Поехали!</translation>
+    </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation>Разрешить мне гулять по окну</translation>
+    </string>
+  </context>
+  <context name="Privacy">
+    <string>
+      <source>Privacy notice</source>
+      <translation>Уведомление о конфиденциальности</translation>
+    </string>
+    <string>
+      <source>Last updated: 23 December 2026.</source>
+      <translation>Последнее обновление: 23 декабря 2026 г.</translation>
+    </string>
+    <string>
+      <source>In short</source>
+      <translation>Коротко</translation>
+    </string>
+    <string>
+      <source>The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.</source>
+      <translation>Автор Lingo (Rahl81) не собирает, не получает и не хранит никаких данных через программу. Нет учётных записей, рекламы, статистики и отслеживания. Некоторым функциям нужен интернет: они перечислены ниже.</translation>
+    </string>
+    <string>
+      <source>What stays on your computer</source>
+      <translation>Что остаётся на вашем компьютере</translation>
+    </string>
+    <string>
+      <source>Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.</source>
+      <translation>Настройки, словари, память переводов, глоссарий, правила и журналы — это файлы на вашем компьютере. Ключи API и пароль прокси хранятся в диспетчере учётных данных Windows. Журналы могут содержать пути к файлам, где может быть имя пользователя Windows: они никогда не отправляются автоматически.</translation>
+    </string>
+    <string>
+      <source>When data leaves your computer</source>
+      <translation>Когда данные покидают ваш компьютер</translation>
+    </string>
+    <string>
+      <source>Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.</source>
+      <translation>Онлайн-перевод (Google, MyMemory, DeepL или настроенный вами онлайн-сервис ИИ): тексты для перевода отправляются этому сервису, при необходимости с вашим ключом API. Сервисы ИИ получают также ваши правила перевода и термины глоссария. Не переводите тексты с личными данными.</translation>
+    </string>
+    <string>
+      <source>Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.</source>
+      <translation>Обновления: при запуске, не чаще раза в день, программа спрашивает у GitHub, есть ли новая версия. Это можно отключить в Параметрах. Новая версия скачивается только с вашего согласия.</translation>
+    </string>
+    <string>
+      <source>Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.</source>
+      <translation>Ollama: перевод выполняется на вашем компьютере. Проверка обновлений Ollama, её установка и загрузка моделей обращаются к GitHub и ollama.com, только когда вы об этом просите.</translation>
+    </string>
+    <string>
+      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Ссылки (Ko-fi, GitHub, Ollama) и "Отправить в проект" открывают ваш браузер. Что вы там загрузите или напишете, решаете вы, и на GitHub это общедоступно.</translation>
+    </string>
+    <string>
+      <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
+      <translation>Эти сервисы, как любой сайт, получают ваш IP-адрес и технические данные и обрабатывают их по своим правилам конфиденциальности. Некоторые находятся за пределами Европейского союза (например, DeepSeek — в Китае).</translation>
+    </string>
+    <string>
+      <source>Donations</source>
+      <translation>Пожертвования</translation>
+    </string>
+    <string>
+      <source>Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.</source>
+      <translation>Пожертвования добровольны и проходят на Ko-fi, вне программы. Ko-fi и платёжный сервис могут показать автору ваше имя, адрес эл. почты и сообщение: они используются только для обработки пожертвования и чтобы поблагодарить вас.</translation>
+    </string>
+    <string>
+      <source>Your rights</source>
+      <translation>Ваши права</translation>
+    </string>
+    <string>
+      <source>Under the GDPR (Regulation (EU) 2016/679) you may ask to access, correct or delete your personal data, restrict or object to its use, and you may complain to a supervisory authority (in Italy: Garante per la protezione dei dati personali, www.garanteprivacy.it).</source>
+      <translation>Согласно GDPR (Регламент (ЕС) 2016/679) вы можете запросить доступ к своим персональным данным, их исправление или удаление, ограничить их использование или возразить против него, а также подать жалобу в надзорный орган (в Италии: Garante per la protezione dei dati personali, www.garanteprivacy.it).</translation>
+    </string>
+    <string>
+      <source>Contact: open a request on https://github.com/Rahl81/lingo/issues (it is public: do not write personal data there).</source>
+      <translation>Связь: создайте обращение на https://github.com/Rahl81/lingo/issues (оно общедоступно: не пишите там личных данных).</translation>
+    </string>
+    <string>
+      <source>Privacy notice...</source>
+      <translation>Уведомление о конфиденциальности...</translation>
+    </string>
+  </context>
+  <context name="Splash">
+    <string>
+      <source>version {}</source>
+      <translation>версия {}</translation>
+    </string>
+    <string>
+      <source>Looking for your mods...</source>
+      <translation>Поиск ваших модов...</translation>
+    </string>
+    <string>
+      <source>Scanning your mods: {} of {}</source>
+      <translation>Сканирование ваших модов: {} из {}</translation>
+    </string>
+    <string>
+      <source>Created by {}</source>
+      <translation>Автор: {}</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Пропустить</translation>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation>отклонено сервисом</translation>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation>отсутствует в ответе</translation>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation>недопустимо в ответе</translation>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation>пустой перевод</translation>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation>не переведено</translation>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation>Перевод не удался: {}.</translation>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation>Перевод остановлен.</translation>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation>неизвестная причина</translation>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation>нечитаемый ответ (неверный JSON)</translation>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation>изменены метки: {}</translation>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation>модель изменила метку: она восстановлена, проверьте фразу</translation>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation>Другой</translation>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation>{} (локально)</translation>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation>Совместимый с OpenAI</translation>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation>Claude не ответил.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Нет ключа API Claude: введите его в разделе Параметры &gt; Движки ИИ.</translation>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation>Неверный ключ API Claude.</translation>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation>У ключа API Claude нет прав на этот запрос ({}).</translation>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation>Модель "{}" не найдена: проверьте название в разделе Параметры &gt; Движки ИИ.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation>Недостаточно средств в Anthropic ({}).</translation>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation>Claude отклонил запрос ({}).</translation>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation>Не удалось подключиться к Claude (сеть или прокси). Проверьте соединение.</translation>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation>Ошибка {} от Claude ({}).</translation>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>Claude ограничил запросы (ошибка 429): слишком много за короткое время. Подождите несколько минут и повторите попытку или выберите другой движок.</translation>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation>Claude сейчас недоступен (ошибка {}).</translation>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation>Не удаётся использовать диспетчер учётных данных Windows: {}</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation>Строк отклонено ИИ: {}; переведено: {}, движок: {} (на проверку).</translation>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation>Строк отклонено сервисом, резервного движка нет: {}; не переведены.</translation>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation>нет доступного резервного движка (он выбирается в разделе Параметры &gt; Движки ИИ)</translation>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation>резервный движок {} тоже не справился: {}</translation>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation>отклонено ИИ, перевод выполнил {}</translation>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation>{} временно блокирует запросы (ошибка 429); попыток: {}. Подождите несколько минут и повторите попытку или выберите другой движок.</translation>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation>{}: перевод не удался, попыток: {} ({}).</translation>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation>ошибка {}</translation>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation>сбой соединения ({})</translation>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation>Память переводов: найдено {}, осталось перевести движком: {}.</translation>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation>Словари ещё не загружены: память переводов не использовалась.</translation>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation>С несколькими переводами: {}. Проверьте их.</translation>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation>Отброшено, потому что метки не совпадают с оригиналом: {}.</translation>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation>MyMemory: бесплатные переводы на сегодня закончились. Попробуйте завтра или выберите другой движок.</translation>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation>MyMemory отклонил запрос: {}</translation>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation>Выбран ручной прокси, но адрес не указан (пример: http://127.0.0.1:8080). Проверьте Параметры.</translation>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation>Неверный адрес прокси: {}</translation>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation>Модели "{}" нет на этом компьютере. Откройте Параметры &gt; Движки ИИ, выберите модель с пометкой "установлена" (или нажмите "Скачать модель"), а затем "Использовать эту модель".</translation>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation>Ollama ответила ошибкой {}.</translation>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation>Модель "{}" не помещается в память этого компьютера: выберите модель поменьше в разделе Параметры &gt; Движки ИИ.</translation>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation>Ollama остановилась до конца ответа. Повторите попытку.</translation>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation>Ollama отвечала слишком долго. Может помочь модель поменьше (Параметры &gt; Движки ИИ).</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation>Ollama не отвечает. Возможно, она закрыта или обновляется: откройте Параметры &gt; Движки ИИ, нажмите "Проверить снова" и при необходимости "Запустить Ollama".</translation>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation>Ответ сервиса ИИ не распознан: проверьте, что адрес принадлежит сервису, совместимому с OpenAI.</translation>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation>лёгкая, для слабых видеокарт или без них</translation>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation>лёгкая, хороша в языках</translation>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation>создана для многих языков, очень хороший итальянский</translation>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation>сбалансированная</translation>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation>высокое качество</translation>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation>высокое качество, мало отказов</translation>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation>очень хорошая</translation>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation>лучшая, нужна мощная видеокарта</translation>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation>код {}</translation>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation>Загрузка прервалась до завершения.</translation>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation>Ollama не отвечает: {}</translation>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation>Скачанный файл не совпадает с контрольной суммой, опубликованной Ollama: он не будет установлен.</translation>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation>У скачанного файла нет действительной цифровой подписи Ollama: он не будет установлен.</translation>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation>Загрузка остановлена.</translation>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation>Модель скачана.</translation>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation>Не указан адрес сервиса ИИ: задайте его в разделе Параметры &gt; Движки ИИ.</translation>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation>Не указано название модели: задайте его в разделе Параметры &gt; Движки ИИ.</translation>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation>Нет ключа API сервиса ИИ: введите его в разделе Параметры &gt; Движки ИИ.</translation>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation>Ключ API неверный или не имеет прав{}.</translation>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation>Недостаточно средств в сервисе ИИ{}.</translation>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation>Адрес или модель не найдены: проверьте Параметры{}.</translation>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation>Ошибка {} сервиса ИИ{}.</translation>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation>осталась временная метка {}</translation>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation>другое число переносов строки (оригинал {}, перевод {})</translation>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation>отсутствует {}</translation>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation>{}: добавлено или изменено</translation>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation>другое число кодов {} (оригинал {}, перевод {})</translation>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation>Не удаётся прочитать {}: {}</translation>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation>В файле {} ошибка в строке {}: {}</translation>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation>Файл правил не найден ({}): используются правила по умолчанию.</translation>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation>{} написан для {}, а вы переводите на {}: он не используется. Измените строку "lingua_destinazione".</translation>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation>в нём нет списка правил</translation>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation>Пока он не исправлен, используются правила по умолчанию.</translation>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation>{}: раздел "{}" не является списком (каждая строка должна начинаться с "- "), поэтому он пропущен.</translation>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation>{}: шаблон "{}" неверен ({}), поэтому он пропущен.</translation>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation>Проверка остановлена.</translation>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation>вариант отброшен: форма с косой чертой вместо тегов рода</translation>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation>вариант отброшен, изменены метки: {}</translation>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation>регистр букв отличается от оригинала</translation>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation>совпадает с оригиналом: возможно, не переведено</translation>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation>глоссарий: вместо "{}" должно быть "{}"</translation>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation>непарные теги рода для сима {0} (нужно {{M{0}.x}}{{F{0}.y}})</translation>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation>неверный синтаксис</translation>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation>проверка не удалась ({})</translation>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation>название не найдено в данных установщика</translation>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation>содержит только целевой язык</translation>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation>оригинал отсутствует: использован язык {}</translation>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation>строк переведено в других файлах перевода: {}</translation>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation>перевод также в:</translation>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation>Имя пустое.</translation>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation>Имя содержит недопустимые символы: {}</translation>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation>Имя совпадает с прежним.</translation>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation>Файл с таким именем уже существует.</translation>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation>после сохранения файл не существует</translation>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation>файл пуст или слишком мал для package</translation>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation>в package нет таблицы текста (STBL)</translation>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation>файл не является допустимым package для Sims 4 (нет заголовка DBPF)</translation>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation>не удаётся снова прочитать package ({})</translation>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation>ни одна таблица текста не на целевом языке {} (код {}): игра её не использует</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation>таблица текста 0x{} встречается несколько раз ({}) с разными группами: игра может использовать не ту</translation>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation>отсутствует таблица текста 0x{}, записанная программой</translation>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation>в таблице 0x{} строк: {}, а должно быть {}</translation>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation>Проверьте перевод: {}</translation>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation>Непредвиденная ошибка: {}</translation>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation>На проверку "{}": {}</translation>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation>Не переведено "{}": {}</translation>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation>переведено по частям, чтобы сохранить коды: проверьте фразу</translation>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation>Добавить в глоссарий</translation>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation>Добавить в правила</translation>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation>Добавленные мной правила</translation>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation>Заглавные буквы</translation>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation>Хотите объяснить правило своими словами? (необязательно)</translation>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation>Пример: в описаниях используй короткие предложения. Для одного слова лучше «Добавить в глоссарий»: он соблюдается всегда.</translation>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation>Не удалось сохранить: {}</translation>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation>Убрать выбранные строки</translation>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation>Строка {}: нужны и оригинал, и перевод.</translation>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation>Строка {}: {}</translation>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation>Правило своими словами</translation>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation>Добавлять нечего.</translation>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation>Эти термины всегда будут переводиться так, в том числе внутри длинных фраз. Дважды щёлкните ячейку, чтобы оставить только нужное слово.</translation>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation>Эти тексты всегда будут переводиться именно так, а похожие тексты будут следовать их примеру. Дважды щёлкните ячейку, чтобы исправить её.</translation>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation>Действуют для всех систем перевода и важнее всех остальных правил. Дважды щёлкните ячейку, чтобы исправить её.</translation>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation>точно как написано</translation>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation>Добавить</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation>Сохранить</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Перевод</translation>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation>Класс</translation>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation>Сад</translation>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>Рождество</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation>Библиотека</translation>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation>Простая</translation>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation>Ночной кабинет</translation>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation>Выберите помощника</translation>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation>Выберите помощника...</translation>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation>Lingo всегда здесь. Другие помощники занимают место, только если они вам нужны.</translation>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation>Основной помощник</translation>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation>Использовать</translation>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation>Используется</translation>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation>Скачать</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Остановить</translation>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation>Удалить</translation>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation>Добавить из файла...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation>Помощники</translation>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation>Удалить {}? Позже его можно будет добавить снова.</translation>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation>Этот файл не является помощником для Lingo или повреждён.</translation>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation>Этот помощник пока недоступен в сети.</translation>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation>Не удалось скачать. Проверьте подключение и попробуйте ещё раз.</translation>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation>Добро пожаловать в Lingo</translation>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation>На каком языке должна быть программа?</translation>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation>На какой язык вы хотите переводить?</translation>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation>Позже эти языки можно изменить в Параметрах.</translation>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation>Продолжить</translation>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation>Назад</translation>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation>Язык программы</translation>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation>Переводить с</translation>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation>Переводить на</translation>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation>Язык оригинала модов, почти всегда английский</translation>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation>Выберите язык</translation>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation>Языки должны быть разными</translation>
+    </string>
+    <string>
+      <source>Start</source>
+      <translation>Начать</translation>
     </string>
   </context>
 </ts>

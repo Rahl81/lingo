@@ -6,7 +6,8 @@ from typing import Callable, Optional
 
 import engines
 from engines import ai_config, http
-from engines.ai_base import BatchResult, REFUSED
+from engines.ai_base import BatchResult, refused_reason
+from singletons.messages import msg
 
 
 def translate_refused(result: BatchResult, primary_name: str = '',
@@ -23,10 +24,10 @@ def translate_refused(result: BatchResult, primary_name: str = '',
     name = ai_config.fallback_engine()
     engine = engines.get_engine(name) if name else None
     if not engine or not engine.available or engine.name.lower() == (primary_name or '').lower():
-        why = f'{REFUSED}; nessun motore di riserva utilizzabile (si sceglie nelle Opzioni, scheda Motori IA)'
+        why = refused_reason() + '; ' + msg('no usable fallback engine (it is chosen in Options > AI engines)')
         for text in refused:
             result.failed[text] = why
-        return f'{len(refused)} stringhe rifiutate dal servizio e senza motore di riserva: non tradotte.'
+        return msg('{} strings refused by the service and no fallback engine: not translated.', len(refused))
 
     done = 0
     for text in refused:
@@ -36,12 +37,12 @@ def translate_refused(result: BatchResult, primary_name: str = '',
         if response.status_code == http.CODICE_ANNULLATO:
             break
         if response.status_code != 200:
-            result.failed[text] = f'{REFUSED}; anche il motore di riserva {engine.name} ha fallito: {response.text}'
+            result.failed[text] = refused_reason() + '; ' + msg('the fallback engine {} failed too: {}', engine.label, response.text)
             if response.status_code in (401, 403, 429):
                 break   # chiave o blocco: inutile insistere con le altre
             continue
         result.translations[text] = response.text
-        result.warnings[text] = [f'rifiutata dalla IA, tradotta con {engine.name}'] + list(response.warnings)
+        result.warnings[text] = [msg('refused by the AI, translated with {}', engine.label)] + list(response.warnings)
         del result.failed[text]
         done += 1
-    return f'{len(refused)} stringhe rifiutate dalla IA: {done} tradotte con {engine.name} (da rivedere).'
+    return msg('{} strings refused by the AI: {} translated with {} (to review).', len(refused), done, engine.label)

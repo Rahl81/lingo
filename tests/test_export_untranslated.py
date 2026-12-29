@@ -162,3 +162,28 @@ def test_giro_completo_esporta_non_tradotte_traduci_e_reimporta(ambiente, monkey
     assert [(r.source, r.translate, r.flag) for r in righe] == [
         ('Open', 'Apri', FLAG_VALIDATED), ('Close', 'Chiudi', FLAG_TRANSLATED), ('Save', 'Salva', FLAG_VALIDATED),
         ('Exit', 'Esci?', FLAG_PROGRESS), ('Undo', 'Annulla', FLAG_VALIDATED)]
+
+
+# --- 2.0.2 -------------------------------------------------------------------------------------------------------------
+
+def test_binario_in_un_file_solo_contiene_tutte_le_tabelle(ambiente):
+    """Prima usciva soltanto la prima tabella e le righe delle altre andavano perse senza avviso."""
+    from packer.stbl import Stbl
+    dlg, righe, tab, uscita, msg = ambiente
+    altra = ResourceID(group=0x80000000, type=0x220557DA, instance=0x00AABBCCDDEEFF22)
+    righe[4] = MainRecord(5, 5, altra.instance, altra.group, 'Undo', 'Undo', FLAG_UNVALIDATED, altra, altra, 'pkg', None, None,
+                          (5,) * 4, '')
+    dlg.rb_all.setChecked(True)
+    esporta(dlg, EXPORT_BINARY_S4S)
+    assert Stbl(altra, open(uscita, 'rb').read()).strings == {
+        1: 'Open', 2: 'Chiudi', 3: 'Salva', 4: 'Esci?', 5: 'Undo'}
+
+
+def test_accanto_a_ogni_scelta_quante_righe_escono(ambiente):
+    dlg, righe, tab, uscita, msg = ambiente
+    tab.selezione = righe[:3]
+    dlg.show_counts()
+    assert [b.text().rsplit('(', 1)[1] for b in (dlg.rb_all, dlg.rb_translated, dlg.rb_untranslated, dlg.rb_selection)] \
+        == ['5)', '3)', '2)', '3)']
+    dlg.show_counts()                                                    # riaprendo il conto non si ripete
+    assert dlg.rb_all.text().count('(5)') == 1

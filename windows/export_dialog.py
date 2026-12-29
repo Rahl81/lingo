@@ -18,6 +18,7 @@ from singletons.interface import interface
 from singletons.signals import progress_signals
 from singletons.state import app_state
 from utils.functions import opendir, save_xml, save_stbl, text_to_stbl, text_to_edit, prettify, save_json, save_binary
+from utils.app_log import log
 from utils.constants import *
 
 
@@ -125,6 +126,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
             if not package:
                 self.cb_separate_packages.setVisible(True)
 
+        self.show_counts()
         self.setMinimumHeight(0)
         self.adjustSize()
         self.setMinimumSize(self.size())
@@ -138,6 +140,16 @@ class ExportDialog(QDialog, Ui_ExportDialog):
         if self.rb_untranslated.isChecked():
             return item.flag == FLAG_UNVALIDATED
         return item.flag != FLAG_UNVALIDATED
+
+    def show_counts(self):
+        """Accanto a ogni scelta quante righe uscirebbero: si vede prima se il file sarà completo o no."""
+        self.retranslate()
+        items = app_state.packages_storage.items()
+        untranslated = sum(1 for i in items if i.flag == FLAG_UNVALIDATED)
+        for button, count in ((self.rb_all, len(items)), (self.rb_translated, len(items) - untranslated),
+                              (self.rb_untranslated, untranslated),
+                              (self.rb_selection, len(app_state.tableview.selected_items()))):
+            button.setText(f'{button.text()} ({count})')
 
     def __nothing_to_export(self):
         QMessageBox.information(self, self.windowTitle(),
@@ -251,6 +263,8 @@ class ExportDialog(QDialog, Ui_ExportDialog):
             return
 
         if filename or directory:
+            choice = next(n for n in ('all', 'translated', 'untranslated', 'selection') if getattr(self, 'rb_' + n).isChecked())
+            log.info('Esportazione: formato %s, scelta %s, %d righe', self.__export, choice, len(items))
             progress_signals.initiate.emit(interface.text('System', 'Exporting translate...'), len(items) / 100)
 
             if self.__export == EXPORT_XML:
@@ -499,11 +513,13 @@ class ExportDialog(QDialog, Ui_ExportDialog):
 
             stbl[rid].add(item.id, item.translate)
 
-        if filename:
-            for rid, inst in stbl.items():
-                with open(filename, 'wb') as fp:
-                    fp.write(inst.binary)
-                break
+        if filename and stbl:
+            # un file solo per tutte le tabelle, come negli altri formati: prima usciva soltanto la prima tabella
+            merged = Stbl(next(iter(stbl)))
+            for item in items:
+                merged.add(item.id, item.translate)
+            with open(filename, 'wb') as fp:
+                fp.write(merged.binary)
         elif directory:
             separate_packages = self.cb_separate_packages.isVisible() and self.cb_separate_packages.isChecked()
 

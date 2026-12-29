@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ElementTree
 from dataclasses import dataclass, field
 from typing import List, Optional, Tuple
 
+from singletons.messages import msg
+
 PACK_CODE = re.compile(r'^(EP|GP|SP|FP)\d+$', re.IGNORECASE)
 INI_SECTION = re.compile(r'^\[([A-Za-z]+\d+)\]\s*$', re.MULTILINE)
 
@@ -82,7 +84,7 @@ def update_dlc_ini(gamepath: str, ini_path: str) -> DlcUpdate:
     for code in todo:
         titles = read_titles(gamepath, code)
         if not any(loc == 'en_US' for loc, _ in titles):
-            result.skipped.append((code, 'nome non trovato nei dati dell\'installer'))
+            result.skipped.append((code, msg('name not found in the installer data')))
             continue
         lines = [f'[{code.upper()}]'] + [f'Name_{loc} = {text}' for loc, text in titles]
         blocks.append(newline.join(lines) + newline)

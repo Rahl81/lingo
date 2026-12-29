@@ -5,8 +5,10 @@
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Set
 
+from engines import obey
 from engines.ai_base import AiEngine, BatchResult
-from engines.placeholders import check_placeholders
+from engines.placeholders import check_placeholders, remove_invented_codes
+from singletons.messages import msg
 from singletons.state import app_state
 
 
@@ -19,13 +21,11 @@ class MemoryLookup:
     warning: Optional[str] = None
 
     def summary(self) -> str:
-        text = f'Memoria di traduzione: {len(self.hits)} trovate'
+        text = msg('Translation memory: {} found, {} to translate with the engine.', len(self.hits), len(self.to_translate))
         if self.ambiguous:
-            text += f' ({len(self.ambiguous)} con più traduzioni, da controllare)'
-        text += f', {len(self.to_translate)} da tradurre con il motore'
+            text += ' ' + msg('{} have more than one translation: check them.', len(self.ambiguous))
         if self.rejected:
-            text += f'; {len(self.rejected)} scartate perché i segnaposto non coincidono con l\'originale'
-        text += '.'
+            text += ' ' + msg('{} discarded because the placeholders do not match the original.', len(self.rejected))
         if self.warning:
             text += ' ' + self.warning
         return text
@@ -51,11 +51,15 @@ def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
 
     if not ready():
         result.to_translate = unique
-        result.warning = 'Dizionari non ancora caricati: la memoria di traduzione non è stata usata.'
+        result.warning = msg('The dictionaries are not loaded yet: the translation memory was not used.')
         return result
 
     for text in unique:
-        known = [t for t in (search(text) or []) if isinstance(t, str) and t.strip()] if text.strip() else []
+        decided = obey.without_engine(text)          # deciso dall'utente, o niente da tradurre: vince anche sui dizionari
+        if decided is not None:
+            result.hits[text] = decided
+            continue
+        known = [remove_invented_codes(text, t) for t in (search(text) or []) if isinstance(t, str) and t.strip()] if text.strip() else []
         if not known:
             result.to_translate.append(text)
             continue
@@ -63,6 +67,12 @@ def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
         usable = [t for t in known if not check_placeholders(text, t)]
         if not usable:
             result.rejected[text] = check_placeholders(text, known[0])
+            result.to_translate.append(text)
+            continue
+
+        # un dizionario vecchio non deve scavalcare il glossario: se non lo rispetta, il testo si traduce di nuovo
+        usable = [t for t in (obey.keep_symbols(text, t) for t in usable) if not obey.problems(text, t)]
+        if not usable:
             result.to_translate.append(text)
             continue
 

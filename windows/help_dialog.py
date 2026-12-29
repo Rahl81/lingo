@@ -207,7 +207,10 @@ class HelpDialog(QDialog):
                 row('voky1', 'origin', 'voky1', t('Author of The Sims 4 Translator, the program Lingo was born from'),
                     lambda: self.open_url(ORIGINAL_URL), True),
                 row('xtranslator', 'idea', 'xTranslator', t('The original idea, born for Skyrim')))),
-            (t('Who translated the interface'), (self.__translators(),)),
+            (t('Who translated the interface'), (
+                self.__translators(),
+                row('ai_texts', 'idea', t('Newer texts: translated with AI'),
+                    t('Native speakers have not checked them yet: corrections are welcome')))),
             (t('Good to know'), (
                 row('privacy', 'privacy', t('Your privacy'), t('The author collects no data. Read the notice'),
                     window.action_privacy.trigger),))),

@@ -113,7 +113,7 @@ def chip_labels():
         FLAG_UNVALIDATED: interface.text('TableView', 'To translate'),
         FLAG_PROGRESS: interface.text('TableView', 'Partial'),
         FLAG_VALIDATED: interface.text('TableView', 'Validated'),
-        FLAG_TRANSLATED: interface.text('TableView', 'Translated'),
+        FLAG_TRANSLATED: interface.text('TableView', 'To validate'),
         FLAG_REPLACED: interface.text('TableView', 'Replaced'),
     }
 

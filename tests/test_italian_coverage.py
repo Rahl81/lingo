@@ -16,6 +16,11 @@ def _is_text_call(node) -> bool:
             and isinstance(node.func.value, ast.Name) and node.func.value.id == 'interface' and len(node.args) >= 2)
 
 
+def _own_context(rel: str):
+    """Contesto delle frasi scritte come self.t('frase'): vale per i file che definiscono t() come metodo."""
+    return {os.path.join('windows', 'ollama_panel.py'): 'OptionsDialog'}.get(rel)
+
+
 def phrases_in_code() -> dict:
     """(contesto, frase) -> file. Vale per interface.text('Ctx', 'frase') e per t('frase') con t = lambda s: interface.text('Ctx', s)."""
     used = {}
@@ -27,6 +32,15 @@ def phrases_in_code() -> dict:
         for node in ast.walk(tree):
             if _is_text_call(node) and all(isinstance(a, ast.Constant) for a in node.args[:2]):
                 used[(node.args[0].value, node.args[1].value)] = rel
+            if isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant):
+                if isinstance(node.func, ast.Name) and node.func.id == 'msg':
+                    used[('Engines', node.args[0].value)] = rel          # messaggi dei motori: msg('frase')
+                elif isinstance(node.func, ast.Name) and node.func.id == '_t' and rel == os.path.join('windows', 'teach_dialog.py'):
+                    used[('TeachDialog', node.args[0].value)] = rel
+                elif isinstance(node.func, ast.Attribute) and node.func.attr == 'assistant_text':
+                    used[('Assistant', node.args[0].value)] = rel
+                elif isinstance(node.func, ast.Attribute) and node.func.attr == 't' and _own_context(rel):
+                    used[(_own_context(rel), node.args[0].value)] = rel
             if isinstance(node, ast.FunctionDef):
                 context = None
                 for n in ast.walk(node):

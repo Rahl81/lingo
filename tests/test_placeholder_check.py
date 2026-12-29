@@ -83,8 +83,10 @@ class MotoreFedele(TranslationEngine):
 def test_translate_segnala_segnaposto_perso(monkeypatch):
     monkeypatch.setitem(engines.ENGINES, 'smemorato', MotoreCheDimenticaIlSegnaposto())
     r = engines.translate('smemorato', 'Hello {0.SimFirstName}')
-    assert r.status_code == 200
-    assert r.warnings == ('manca {0.SimFirstName}',)
+    assert r.status_code == 200 and r.warnings == ()
+    assert r.text == 'Ciao {0.SimFirstName}'                 # rimesso al suo posto
+    lunga = 'Hello {0.SimFirstName}' + ' and {1.SimName}' * 13   # troppi pezzi: si dice che cosa manca
+    assert 'manca {0.SimFirstName}' in engines.translate('smemorato', lunga).warnings
 
 
 def test_translate_motore_fedele_senza_avvisi(monkeypatch):

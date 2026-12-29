@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="2.0.0" authors="">
+<ts language="en_US" name="English" version="2.0.5" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -409,6 +409,14 @@
     </string>
     <string>
       <source>Open the log folder</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add to the glossary...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add to the rules...</source>
       <translation/>
     </string>
   </context>
@@ -1074,6 +1082,54 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Startup screen that scans the mods folder</source>
       <translation/>
     </string>
+    <string>
+      <source>Open my rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Create my rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Your rules are read correctly.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>You have no rules of your own: the default ones for your language are used.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Every language of the game already has default rules (tone, capital letters, compound words). Your own rules are added to them and win.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Check the rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add an image...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>I cannot read this image: choose another one.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Images</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Lingo's room</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Rules I added...</source>
+      <translation/>
+    </string>
   </context>
   <context name="ReplaceDialog">
     <string>
@@ -1248,6 +1304,10 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Rows whose original has changed since your dictionary, or whose imported translation differs from yours</source>
       <translation/>
     </string>
+    <string>
+      <source>To validate</source>
+      <translation/>
+    </string>
   </context>
   <context name="ImportDialog">
     <string>
@@ -1344,6 +1404,30 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Translating from scratch: the dictionaries are not used.</source>
       <translation/>
     </string>
+    <string>
+      <source>Stopping...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} of {} rows - {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({}). The model is loading into memory: the first time it can take a few minutes.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Waiting for the first answer ({})...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation stopped: the rows already done are kept.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Finished: {} translated, {} to review, {} not translated.</source>
+      <translation/>
+    </string>
   </context>
   <context name="TextEditor">
     <string>
@@ -1390,6 +1474,10 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
     <string>
       <source>Replaced</source>
+      <translation/>
+    </string>
+    <string>
+      <source>To validate</source>
       <translation/>
     </string>
   </context>
@@ -1588,6 +1676,10 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Here we go!</source>
       <translation/>
     </string>
+    <string>
+      <source>Let me walk around the window</source>
+      <translation/>
+    </string>
   </context>
   <context name="GlossaryDialog">
     <string>
@@ -1664,6 +1756,10 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
     <string>
       <source>Cannot save the glossary: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
       <translation/>
     </string>
   </context>
@@ -2730,6 +2826,716 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
     <string>
       <source>The news file was not found: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Newer texts: translated with AI</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Native speakers have not checked them yet: corrections are welcome</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="Engines">
+    <string>
+      <source>refused by the service</source>
+      <translation/>
+    </string>
+    <string>
+      <source>missing from the answer</source>
+      <translation/>
+    </string>
+    <string>
+      <source>not valid in the answer</source>
+      <translation/>
+    </string>
+    <string>
+      <source>empty translation</source>
+      <translation/>
+    </string>
+    <string>
+      <source>not translated</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation failed: {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation stopped.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>unknown reason</source>
+      <translation/>
+    </string>
+    <string>
+      <source>unreadable answer (invalid JSON)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>placeholders altered: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the model had changed a placeholder: restored, check the sentence</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Other</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} (local)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>OpenAI-compatible</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Claude did not answer.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The Claude API key is missing: enter it in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The Claude API key is not valid.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The Claude API key has no permission for this request ({}).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Model "{}" not found: check the name in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Not enough credit with Anthropic ({}).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Claude refused the request ({}).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Could not connect to Claude (network or proxy). Check the connection.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Error {} from Claude ({}).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Claude has limited the requests (error 429): too many in a short time. Wait a few minutes and try again, or choose another engine.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Claude is not available at the moment (error {}).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Windows Credential Manager cannot be used: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} strings refused by the AI: {} translated with {} (to review).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} strings refused by the service and no fallback engine: not translated.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>no usable fallback engine (it is chosen in Options &gt; AI engines)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the fallback engine {} failed too: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>refused by the AI, translated with {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} has temporarily blocked the requests (error 429) after {} attempts. Wait a few minutes and try again, or choose another engine.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{}: translation failed after {} attempts ({}).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>error {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>connection failed ({})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation memory: {} found, {} to translate with the engine.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The dictionaries are not loaded yet: the translation memory was not used.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} have more than one translation: check them.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} discarded because the placeholders do not match the original.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>MyMemory: the free translations of today are finished. Try again tomorrow or choose another engine.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>MyMemory refused the request: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>You chose the manual proxy but the address is missing (example: http://127.0.0.1:8080). Check the Options.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The proxy address is not valid: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The model "{}" is not on this computer. Open Options &gt; AI engines, choose a model marked "installed" (or press "Download the model") and then "Use this model".</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ollama answered with error {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The model "{}" does not fit in the memory of this computer: choose a smaller one in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ollama stopped before the end of the answer. Try again.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ollama took too long to answer. A smaller model can help (Options &gt; AI engines).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ollama does not answer. It may be closed, or updating itself: open Options &gt; AI engines, press "Check again" and, if needed, "Start Ollama".</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The answer of the AI service was not understood: check that the address belongs to an OpenAI-compatible service.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>light, for small video cards or none</source>
+      <translation/>
+    </string>
+    <string>
+      <source>light, good with languages</source>
+      <translation/>
+    </string>
+    <string>
+      <source>made for many languages, very good Italian</source>
+      <translation/>
+    </string>
+    <string>
+      <source>balanced</source>
+      <translation/>
+    </string>
+    <string>
+      <source>high quality</source>
+      <translation/>
+    </string>
+    <string>
+      <source>high quality, few refusals</source>
+      <translation/>
+    </string>
+    <string>
+      <source>very good</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the best, needs a large video card</source>
+      <translation/>
+    </string>
+    <string>
+      <source>code {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The download stopped before the end.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ollama does not answer: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The downloaded file does not match the fingerprint published by Ollama: it will not be installed.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The downloaded file has no valid Ollama digital signature: it will not be installed.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Download stopped.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Model downloaded.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The address of the AI service is missing: set it in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The name of the model is missing: set it in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The API key of the AI service is missing: enter it in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The API key is not valid or has no permissions{}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Not enough credit with the AI service{}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Address or model not found: check the Options{}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Error {} from the AI service{}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>leftover temporary placeholder {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>different number of line breaks (original {}, translation {})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>missing {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} added or changed</source>
+      <translation/>
+    </string>
+    <string>
+      <source>different number of {} codes (original {}, translation {})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} cannot be read: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} has an error at line {}: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Rules file not found ({}): the default rules are used.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} is written for {}, but you are translating into {}: it is not used. Change the line "lingua_destinazione".</source>
+      <translation/>
+    </string>
+    <string>
+      <source>it does not contain a list of rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Until it is corrected, the default rules are used.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{}: the section "{}" is not a list (every line must start with "- "), so it is ignored.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{}: the pattern "{}" is not valid ({}), so it is ignored.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Review stopped.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>proposal discarded: slash form instead of the gender tags</source>
+      <translation/>
+    </string>
+    <string>
+      <source>proposal discarded, placeholders altered: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>capital letters different from the original</source>
+      <translation/>
+    </string>
+    <string>
+      <source>same as the original: perhaps not translated</source>
+      <translation/>
+    </string>
+    <string>
+      <source>glossary: "{}" should be "{}"</source>
+      <translation/>
+    </string>
+    <string>
+      <source>gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>invalid syntax</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the check failed ({})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>name not found in the installer data</source>
+      <translation/>
+    </string>
+    <string>
+      <source>it contains only the target language</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the original is missing: the language {} was used</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} rows translated in other translation files</source>
+      <translation/>
+    </string>
+    <string>
+      <source>translation also in:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The name is empty.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The name contains characters that are not allowed: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The name is the same as before.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>A file with this name already exists.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the file does not exist after saving</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the file is empty or too small to be a package</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the package contains no text table (STBL)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the file is not a valid Sims 4 package (the DBPF header is missing)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the package cannot be read again ({})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>no text table is in the target language {} (code {}): the game would not use it</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the text table 0x{} appears {} times with different groups: the game might use the wrong one</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the text table 0x{} written by the program is missing</source>
+      <translation/>
+    </string>
+    <string>
+      <source>the table 0x{} has {} strings instead of {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Check the translation: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Unexpected error: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>To review "{}": {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Not translated "{}": {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>translated in pieces to keep the codes: check the sentence</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="TeachDialog">
+    <string>
+      <source>Add to the glossary</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add to the rules</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Rules I added</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Capital letters</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do you want to explain a rule in your own words? (optional)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Example: in descriptions use short sentences. For a single word use "Add to the glossary" instead: it is always respected.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>I could not save: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Remove the selected rows</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Row {}: both the original and the translation are needed.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Row {}: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Rule in your own words</source>
+      <translation/>
+    </string>
+    <string>
+      <source>There is nothing to add.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These terms will always be translated like this, also inside longer sentences. Double-click a cell to shorten it to the word that matters.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These texts will always be translated exactly like this, and similar texts will follow them as an example. Double-click a cell to correct it.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>They are used by every translation engine and win over all the other rules. Double-click a cell to correct it.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>exactly as written</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Save</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="Room">
+    <string>
+      <source>Classroom</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Garden</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Christmas</source>
+      <translation>Christmas</translation>
+    </string>
+    <string>
+      <source>Library</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Simple</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Study at night</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="RobotDialog">
+    <string>
+      <source>Choose your assistant</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Choose your assistant...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Lingo is always here. The other assistants take up space only if you want them.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The basic assistant</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Use</source>
+      <translation/>
+    </string>
+    <string>
+      <source>In use</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Download</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Delete</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add from a file...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Assistants</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Delete {}? You can add it again later.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>This file is not an assistant for Lingo, or it is damaged.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>This assistant is not available online yet.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The download did not work. Check the connection and try again.</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="WelcomeDialog">
+    <string>
+      <source>Welcome to Lingo</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Which language should the program use?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Which language do you want to translate into?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>You can change these languages later in Options.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Continue</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Back</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Language of the program</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translate from</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translate into</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The original language of the mods, almost always English</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Choose a language</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The two languages must be different</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Start</source>
       <translation/>
     </string>
   </context>

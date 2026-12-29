@@ -15,6 +15,7 @@ Impostazioni, dizionari, memoria di traduzione, glossario, regole e registri son
 - Traduzione online (Google, MyMemory, DeepL o un servizio IA online che hai configurato): i testi da tradurre vengono inviati a quel servizio, insieme alla tua chiave API quando serve. I servizi IA ricevono anche le tue regole di traduzione e le voci del glossario. Non tradurre testi che contengono dati personali.
 
 - Aggiornamenti: all'avvio, al massimo una volta al giorno, il programma chiede a GitHub se c'è una versione nuova. Puoi disattivarlo nelle Opzioni. La versione nuova si scarica solo se accetti.
+- Assistenti in più: si scaricano da GitHub solo quando premi "Scarica".
 
 - Ollama: la traduzione avviene sul tuo computer. Controllare gli aggiornamenti di Ollama, installarlo o scaricare modelli contatta GitHub e ollama.com, solo quando lo chiedi tu.
 
@@ -51,6 +52,7 @@ Settings, dictionaries, translation memory, glossary, rules and logs are files o
 - Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.
 
 - Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.
+- Extra assistants: they are downloaded from GitHub only when you press "Download".
 
 - Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.
 

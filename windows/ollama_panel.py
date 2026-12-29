@@ -346,9 +346,12 @@ class OllamaPanel(QGroupBox):
         names = self.__models or []
         installed = ollama_tools.is_installed(tag, names)
         busy = self.busy
-        self.lbl_note.setText(model.note.capitalize() if model else '')
+        note = ollama_tools.model_note(model) if model else ''
+        self.lbl_note.setText(note[:1].upper() + note[1:])
         self.btn_pull.setEnabled(bool(tag) and self.__models is not None and not installed and not busy)
-        self.btn_use.setEnabled(bool(tag) and not busy and (installed or self.__models is None))
+        # solo un modello che c'e' davvero: finche' la ricerca non e' finita (o Ollama e' spento) non si sa, e sceglierne
+        # uno non scaricato farebbe fallire ogni traduzione
+        self.btn_use.setEnabled(bool(tag) and not busy and installed)
         for b in (self.btn_refresh, self.btn_updates, self.btn_update_models, self.btn_install, self.btn_start):
             b.setEnabled(not busy)
 

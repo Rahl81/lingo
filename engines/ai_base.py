@@ -17,6 +17,7 @@ from typing import Callable, Dict, List, Optional, Set, Tuple
 from engines import http
 from engines.base import TranslationEngine, Response
 from engines.casing import match_case
+from singletons.messages import msg
 from engines.placeholders import check_placeholders, repair_placeholders, repair_entities
 
 # Risposta di una singola chiamata al servizio IA
@@ -32,10 +33,12 @@ FORMAT_RULES = (
 )
 
 # Ultima risorsa, se il prompt completo non si può costruire
-DEFAULT_SYSTEM_PROMPT = 'You are a professional game translator. Translate from English to Italian.\n' + FORMAT_RULES
+DEFAULT_SYSTEM_PROMPT = 'You are a professional game translator.\n' + FORMAT_RULES
 
 MAX_ITEMS = 80        # stringhe per gruppo (il piano prevede 50-120)
 MAX_CHARS = 10000     # caratteri per gruppo
+SLOW_ITEMS = 10       # come sopra, per i modelli che girano sul proprio PC
+SLOW_CHARS = 1500
 MAX_ROUNDS = 3        # primo invio + 2 nuovi tentativi, solo sulle stringhe fallite
 
 
@@ -76,8 +79,14 @@ def parse_json_object(text: str) -> Optional[dict]:
     return None
 
 
+_ENTRY = re.compile(r'"\d+"\s*:\s*"')      # inizio di una voce nella risposta: "12": "
+
 REFUSAL_FINISH_REASONS = ('refusal', 'content_filter')
-REFUSED = 'rifiutata dal servizio'
+
+
+def refused_reason() -> str:
+    return msg('refused by the service')
+
 
 # Frasi con cui un modello "si tira indietro" invece di tradurre
 _REFUSAL_START = re.compile(
@@ -108,13 +117,13 @@ def make_groups(texts: List[str], max_items: int = MAX_ITEMS, max_chars: int = M
 def _check_value(value) -> Tuple[Optional[str], Optional[str]]:
     """(motivo del problema, valore pulito). Un solo dei due è None."""
     if value is None:
-        return 'id mancante nella risposta', None
+        return msg('missing from the answer'), None
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         value = str(value)
     if not isinstance(value, str):
-        return 'valore non valido nella risposta', None
+        return msg('not valid in the answer'), None
     if not value.strip():
-        return 'traduzione vuota', None
+        return msg('empty translation'), None
     return None, value
 
 
@@ -132,37 +141,63 @@ class AiEngine(TranslationEngine):
         from engines.prompt import build_system_prompt  # import qui: prompt.py importa questo modulo
         return build_system_prompt()
 
+    # Modello sul proprio PC: gruppi piccoli, così i risultati arrivano poco alla volta e lo Stop perde poco lavoro
+    slow = False
+
+    @property
+    def group_items(self) -> int:
+        return SLOW_ITEMS if self.slow else MAX_ITEMS
+
+    @property
+    def group_chars(self) -> int:
+        return SLOW_CHARS if self.slow else MAX_CHARS
+
+    def complete_group(self, system_prompt: str, user_message: str,
+                       on_text: Optional[Callable[[str], None]] = None) -> Completion:
+        """Come complete(), ma chi può leggere la risposta mentre arriva la passa man mano a `on_text`."""
+        return self.complete(system_prompt, user_message)
+
     @abstractmethod
     def complete(self, system_prompt: str, user_message: str) -> Completion:
         """Una chiamata al servizio. Restituisce Completion(200, testo, ...) oppure un codice d'errore e messaggio."""
 
     def translate_texts(self, texts: List[str], system_prompt: Optional[str] = None,
-                        max_items: int = MAX_ITEMS, max_chars: int = MAX_CHARS, max_rounds: int = MAX_ROUNDS,
+                        max_items: Optional[int] = None, max_chars: Optional[int] = None, max_rounds: int = MAX_ROUNDS,
                         on_progress: Optional[Callable[[int, int], None]] = None,
                         should_stop: Optional[Callable[[], Optional[str]]] = None) -> BatchResult:
+        from engines import obey             # qui: obey passa da prompt.py, che importa questo modulo
         system = system_prompt or self.system_prompt()
+        max_items, max_chars = max_items or self.group_items, max_chars or self.group_chars
         result = BatchResult()
 
         unique = list(dict.fromkeys(texts))
         pending = []
         for text in unique:
-            if text.strip():
+            decided = obey.without_engine(text) if text.strip() else text   # vuoti, solo codici, o già decisi dall'utente
+            if decided is None:
                 pending.append(text)
             else:
-                result.translations[text] = text  # testi vuoti: niente da tradurre
+                result.translations[text] = decided
         total = len(unique)
 
         reasons: Dict[str, str] = {}
         candidates: Dict[str, Tuple[str, List[str]]] = {}  # traduzioni con segnaposto alterati, tenute di riserva
         group_items = max_items
+        ignored: Set[str] = set()             # testi in cui il modello non ha usato il glossario
 
         def progress():
             if on_progress:
                 on_progress(len(result.translations), total)
 
+        def arriving(text: str):
+            # risposta a metà: le voci complete sono quelle seguite da un'altra (l'ultima è ancora in arrivo)
+            if on_progress:
+                ready = max(0, len(_ENTRY.findall(text)) - 1)
+                on_progress(min(total, len(result.translations) + ready), total)
+
         def stop_reason() -> Optional[str]:
             if http.cancel_event.is_set():
-                return 'Traduzione interrotta.'
+                return msg('Translation stopped.')
             return should_stop() if should_stop else None
 
         def give_up(remaining: List[str], why: str):
@@ -189,7 +224,9 @@ class AiEngine(TranslationEngine):
                     return self._finish(result, candidates)
 
                 ids = {str(i + 1): text for i, text in enumerate(group)}
-                completion = self.complete(system, json.dumps(ids, ensure_ascii=False))
+                completion = self.complete_group(system, json.dumps(
+                    {i: obey.with_terms(t) if t in ignored else t for i, t in ids.items()}, ensure_ascii=False)
+                    + obey.reminder(), arriving)
                 result.calls += 1
                 result.input_tokens += completion.input_tokens or 0
                 result.output_tokens += completion.output_tokens or 0
@@ -214,7 +251,7 @@ class AiEngine(TranslationEngine):
                         queue.appendleft(group[:mid])
                     else:
                         result.refused.add(group[0])
-                        result.failed[group[0]] = REFUSED
+                        result.failed[group[0]] = refused_reason()
                         progress()
                     continue
 
@@ -222,7 +259,7 @@ class AiEngine(TranslationEngine):
                 if parsed is None:
                     # Risposta illeggibile (spesso troncata perché troppo lunga): si rifà con gruppi più piccoli
                     for text in group:
-                        reasons[text] = 'risposta non leggibile (JSON non valido)'
+                        reasons[text] = msg('unreadable answer (invalid JSON)')
                     retry.extend(group)
                     shrink = shrink or len(group) > 1
                     continue
@@ -238,7 +275,7 @@ class AiEngine(TranslationEngine):
                     value = match_case(text, fix_text(text, value))   # prima i tag di genere, poi le maiuscole
                     if looks_like_refusal(text, value):
                         result.refused.add(text)   # 'Non posso tradurre questo...': non è una traduzione
-                        result.failed[text] = REFUSED
+                        result.failed[text] = refused_reason()
                         continue
 
                     value = repair_entities(text, value)      # &amp; & simili: si rimettono in silenzio
@@ -246,15 +283,29 @@ class AiEngine(TranslationEngine):
                     note = []
                     if repaired != value:
                         value = repaired
-                        note = ['il modello aveva modificato un segnaposto: ripristinato, controlla la frase']
+                        note = [msg('the model had changed a placeholder: restored, check the sentence')]
 
                     issues = check_placeholders(text, value)
                     if issues and not last_round:
-                        reasons[text] = 'segnaposto alterati: ' + '; '.join(issues)
+                        reasons[text] = msg('placeholders altered: {}', '; '.join(issues))
                         candidates[text] = (value, issues)
                         retry.append(text)
                         continue
+                    disobeyed = obey.problems(text, value)
+                    if disobeyed and not last_round:      # si rifà con i termini del glossario già scritti nel testo
+                        reasons[text] = '; '.join(disobeyed)
+                        candidates[text] = (value, issues + disobeyed)
+                        ignored.add(text)
+                        retry.append(text)
+                        continue
+                    if issues:
+                        whole = self._in_pieces(text, system)
+                        if whole and not check_placeholders(text, whole):
+                            value, issues = whole, []
+                            disobeyed = obey.problems(text, value)
+                            note = [msg('translated in pieces to keep the codes: check the sentence')] if obey.many_pieces(text) else []
 
+                    issues = issues + disobeyed
                     result.translations[text] = value
                     candidates.pop(text, None)
                     if issues or note:
@@ -265,8 +316,20 @@ class AiEngine(TranslationEngine):
             if shrink:
                 group_items = max(1, group_items // 2)
 
-        give_up(pending, 'non tradotta')
+        give_up(pending, msg('not translated'))
         return self._finish(result, candidates)
+
+    def _in_pieces(self, text: str, system: str) -> Optional[str]:
+        """Ultima risorsa se il modello continua a rovinare i codici: gli si mandano solo le parole fra un codice e l'altro."""
+        from engines import obey
+
+        def translate(words: List[str]) -> Optional[List[str]]:
+            completion = self.complete(system, json.dumps({str(i + 1): w for i, w in enumerate(words)}, ensure_ascii=False))
+            answer = parse_json_object(completion.text) if completion.status_code == 200 else None
+            values = [_check_value((answer or {}).get(str(i + 1)))[1] for i in range(len(words))]
+            return None if None in values else [match_case(w, v) for w, v in zip(words, values)]
+
+        return obey.translate_pieces(text, translate)
 
     @staticmethod
     def _finish(result: BatchResult, candidates: Dict[str, Tuple[str, List[str]]]) -> BatchResult:
@@ -287,4 +350,4 @@ class AiEngine(TranslationEngine):
             return Response(result.status_code, result.error)
         if result.stopped:
             return Response(http.CODICE_ANNULLATO, result.stopped)
-        return Response(422, f'Traduzione non riuscita: {result.failed.get(text, "motivo sconosciuto")}.')
+        return Response(422, msg('Translation failed: {}.', result.failed.get(text) or msg('unknown reason')))

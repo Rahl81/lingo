@@ -11,6 +11,8 @@ from engines.deepl import DeepLEngine
 from engines.openai_compat import OpenAICompatEngine
 from engines.claude import ClaudeEngine
 from engines.casing import match_case
+from engines import obey
+from singletons.messages import msg
 from engines.placeholders import extract_placeholders, insert_placeholders, check_placeholders, repair_placeholders, repair_entities
 
 # Ordine = ordine mostrato nell'interfaccia
@@ -23,36 +25,88 @@ def available_engines() -> List[str]:
     return [e.name for e in ENGINES.values() if e.available]
 
 
+def engine_label(name: str) -> str:
+    """Nome da mostrare per un motore (es. 'Ollama' per 'OpenAI-compatibile' quando il servizio scelto è Ollama)."""
+    engine = get_engine(name)
+    return engine.label if engine else name
+
+
 def get_engine(name: str) -> Optional[TranslationEngine]:
     return ENGINES.get((name or '').lower())
 
 
-def translate(engine_name: str, text: str) -> Response:
-    """Sostituisce i segnaposto, chiama il motore e rimette i segnaposto. Motore sconosciuto = Google."""
+def _obey_retry(text: str, response: Response, again) -> Response:
+    """Se il motore ha perso un codice, un simbolo, un numero o un termine del glossario si riprova in altri modi.
+
+    `again(testo)` richiama il motore. Resta la prima risposta (con gli avvisi) se nemmeno a pezzi si riesce.
+    """
+    def faults(value):
+        return check_placeholders(text, value) + obey.problems(text, value)
+
+    if not faults(response.text) and not obey.lost_numbers(text, response.text):
+        return response
+
+    if not check_placeholders(text, response.text) and obey.missing_terms(text, response.text):
+        second = again(obey.with_terms(text))           # con i termini del glossario già scritti nella frase
+        if second.status_code != 200:
+            return Response(200, response.text, tuple(faults(response.text)))
+        value = _polish(text, second.text)
+        if not faults(value):
+            return Response(200, value)
+
+    def pieces(words):
+        values = []
+        for word in words:
+            answer = again(word)
+            if answer.status_code != 200:
+                return None
+            values.append(match_case(word, answer.text))
+        return values
+
+    whole = obey.translate_pieces(text, pieces)
+    if whole is not None:
+        whole = _polish(text, whole)
+        if len(faults(whole)) < len(faults(response.text)) or not faults(whole):
+            note = [msg('translated in pieces to keep the codes: check the sentence')] if obey.many_pieces(text) else []
+            return Response(200, whole, tuple(faults(whole) + note))
+    return Response(200, response.text, tuple(faults(response.text)))
+
+
+def _polish(text: str, value: str) -> str:
+    """Correzioni certe: tag di genere, simboli, maiuscole, poi i segnaposto."""
+    from engines.rules import fix_text
+    return repair_placeholders(text, repair_entities(text, match_case(text, fix_text(text, value))))
+
+
+def translate(engine_name: str, text: str, enforce: bool = True) -> Response:
+    """Sostituisce i segnaposto, chiama il motore e rimette i segnaposto. Motore sconosciuto = Google.
+
+    `enforce` = False: solo per più righe unite in una richiesta (chi chiama controlla poi riga per riga).
+    """
     engine = get_engine(engine_name) or ENGINES['google']
+    decided = obey.without_engine(text) if enforce else None
+    if decided is not None:
+        return Response(200, decided)
 
     if not engine.protects_placeholders:
-        # Motori IA: vedono il testo com'è; si controlla soltanto che i segnaposto tornino identici
+        # Motori IA: vedono il testo com'è; a farli obbedire ci pensa già translate_texts()
         response = engine.translate(text)
         if response.status_code != 200:
             return response
-        from engines.rules import fix_text
-        # Come nel percorso a gruppi: prima i tag di genere e le maiuscole, poi il ripristino dei segnaposto
-        value = repair_entities(text, match_case(text, fix_text(text, response.text)))    # &amp; & simili: in silenzio
-        repaired = repair_placeholders(text, value)
-        notes = ['il modello aveva modificato un segnaposto: ripristinato, controlla la frase'] if repaired != value else []
-        return Response(200, repaired, tuple(response.warnings) or tuple(check_placeholders(text, repaired)) + tuple(notes))
+        value = _polish(text, response.text)
+        return Response(200, value, tuple(response.warnings) or tuple(check_placeholders(text, value) + obey.problems(text, value)))
 
-    modified_text, placeholders = extract_placeholders(text)
-    modified_text = modified_text.replace('\\n', "\n")
+    def ask(value: str) -> Response:
+        modified_text, placeholders = extract_placeholders(value)
+        answer = engine.translate(modified_text.replace('\\n', "\n"))
+        if answer.status_code != 200:
+            return answer
+        return Response(200, insert_placeholders(answer.text.replace("\n", '\\n'), placeholders))
 
-    response = engine.translate(modified_text)
+    response = ask(text)
     if response.status_code != 200:
         return response
-
-    translated_text = response.text.replace("\n", '\\n')
-    from engines.rules import fix_text
-    translated_text = match_case(text, fix_text(text, insert_placeholders(translated_text, placeholders)))
-    translated_text = repair_placeholders(text, translated_text)    # &amp; decodificato da Google & simili
-
-    return Response(response.status_code, translated_text, tuple(check_placeholders(text, translated_text)))
+    response = Response(200, _polish(text, response.text))
+    if enforce:
+        return _obey_retry(text, response, ask)
+    return Response(200, response.text, tuple(check_placeholders(text, response.text)))

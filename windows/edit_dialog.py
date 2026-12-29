@@ -6,10 +6,12 @@ from PySide6.QtGui import QIcon
 
 from .ui.edit_dialog import Ui_EditDialog
 
+import engines
 from themes import palettes
 
 from singletons.config import config
 from singletons.interface import interface
+from singletons.messages import msg
 from singletons.rule_issues import rule_issues
 from singletons.signals import color_signals, storage_signals
 from singletons.state import app_state
@@ -56,7 +58,7 @@ class EditDialog(QDialog, Ui_EditDialog):
         self.btn_ok.clicked.connect(self.ok_click)
         self.btn_cancel.clicked.connect(self.cancel_click)
 
-        self.cb_api.currentTextChanged.connect(self.change_api)
+        self.cb_api.currentIndexChanged.connect(self.change_api)
 
         self.btn_translate.clicked.connect(self.translate_click)
 
@@ -98,7 +100,8 @@ class EditDialog(QDialog, Ui_EditDialog):
         app_state.dictionaries_storage.proxy.process_filter()
 
     def change_api(self):
-        config.set_value('api', 'engine', self.cb_api.currentText())
+        if self.cb_api.currentData():
+            config.set_value('api', 'engine', self.cb_api.currentData())
 
     @Slot(QObject)
     def selection_change(self, sender):
@@ -129,8 +132,9 @@ class EditDialog(QDialog, Ui_EditDialog):
 
         engine = config.value('api', 'engine')
         self.cb_api.clear()
-        self.cb_api.addItems(translator.engines)
-        engine_index = self.cb_api.findText(engine)
+        for name in translator.engines:
+            self.cb_api.addItem(engines.engine_label(name), name)
+        engine_index = self.cb_api.findData(engine)
         self.cb_api.setCurrentIndex(engine_index if engine_index >= 0 else 0)
 
         if item.source_old:
@@ -160,14 +164,14 @@ class EditDialog(QDialog, Ui_EditDialog):
         self.lbl_status.setStyleSheet('')
         self.lbl_status.setText(interface.text('EditWindow', 'Loading...'))
         QApplication.processEvents()
-        response = translator.translate(self.cb_api.currentText(), self.item.source)
+        response = translator.translate(self.cb_api.currentData() or '', self.item.source)
         if response.status_code == 200:
             self.txt_translate.setPlainText(text_to_edit(response.text))
             self.lbl_status.setText('')
             if response.warnings:
                 color = palettes.current().TEXT_ERROR
                 self.lbl_status.setStyleSheet(f'color: {color};')
-                self.lbl_status.setText('Attenzione, controlla la traduzione: ' + '; '.join(response.warnings))
+                self.lbl_status.setText(msg('Check the translation: {}', '; '.join(response.warnings)))
         else:
             color = palettes.current().TEXT_ERROR
             self.lbl_status.setStyleSheet(f'color: {color};')

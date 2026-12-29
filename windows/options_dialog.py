@@ -3,12 +3,14 @@
 from PySide6.QtCore import Qt, QCoreApplication, QObject, QTimer, QAbstractTableModel, \
     Signal, Slot, QThreadPool, QRunnable
 import os
-from PySide6.QtWidgets import QHeaderView, QStyledItemDelegate, QDialog, QMessageBox
+from PySide6.QtWidgets import QFileDialog, QHeaderView, QStyledItemDelegate, QDialog, QMessageBox
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from utils import app_icons
 
 from windows.ui.options_dialog import Ui_OptionsDialog
 from windows.ai_settings_tab import AiSettingsTab
+from windows.assistant_glue import room_labels
+from widgets import room
 
 from packer.dbpf import DbpfPackage
 from packer.stbl import Stbl
@@ -236,6 +238,10 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.btn_translation.clicked.connect(self.edit_translation)
         self.cb_theme.currentIndexChanged.connect(self.theme_change)
         self.cb_icon.currentIndexChanged.connect(self.icon_change)
+        self.cb_room.activated.connect(lambda _i: self.room_change(self.cb_room.currentData()))
+        self.btn_room.clicked.connect(self.room_add)
+        self.btn_robot.clicked.connect(self.robot_choose)
+        self.btn_robot.setVisible(hasattr(self.parent(), 'robot_dialog'))
         self.cb_update.setChecked(bool(config.value('update', 'check')))
         self.cb_update.toggled.connect(lambda on: config.set_value('update', 'check', bool(on)))
         self.cb_splash.setChecked(bool(config.value('scan', 'on_start')))
@@ -315,6 +321,10 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.lbl_language.setText(interface.text('OptionsDialog', 'Language'))
         self.lbl_theme.setText(interface.text('OptionsDialog', 'Theme'))
         self.lbl_icon.setText(interface.text('OptionsDialog', 'Icon'))
+        self.lbl_room.setText(interface.text('OptionsDialog', 'Lingo\'s room'))
+        self.btn_room.setText(interface.text('OptionsDialog', 'Add an image...'))
+        self.btn_robot.setText(interface.text('RobotDialog', 'Choose your assistant...'))
+        self.fill_rooms()
         self.btn_translation.setText(interface.text('OptionsDialog', 'Translate the interface...'))
 
         version = interface.version
@@ -391,6 +401,35 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         config.set_value('translation', 'source', self.cb_source.currentText())
         config.set_value('translation', 'destination', self.cb_dest.currentText())
         self.start_culling_timer()
+
+    def fill_rooms(self):
+        self.cb_room.clear()
+        for name, label in room_labels().items():
+            self.cb_room.addItem(label, name)
+        self.cb_room.setCurrentIndex(max(0, self.cb_room.findData(config.value('assistant', 'room'))))
+
+    def room_change(self, name):
+        """Si vede subito, senza riavviare."""
+        config.set_value('assistant', 'room', name)
+        if hasattr(self.parent(), 'room_choose'):
+            self.parent().room_choose(name)
+
+    def robot_choose(self):
+        self.parent().robot_dialog(self)
+
+    def room_add(self):
+        path, _filter = QFileDialog.getOpenFileName(
+            self, interface.text('OptionsDialog', 'Add an image...'), '',
+            interface.text('OptionsDialog', 'Images') + ' (*' + ' *'.join(room.EXTENSIONS) + ')')
+        if not path:
+            return
+        try:
+            name = room.add_image(path)
+        except (OSError, ValueError):
+            QMessageBox.warning(self, self.windowTitle(), interface.text('OptionsDialog', 'I cannot read this image: choose another one.'))
+            return
+        self.room_change(name)
+        self.fill_rooms()
 
     def theme_change(self):
         config.set_value('interface', 'theme', self.cb_theme.currentData())

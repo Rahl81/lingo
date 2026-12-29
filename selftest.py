@@ -93,6 +93,15 @@ def run(path: str) -> int:
     check('Versione e lingua', language)
     check('Icone vettoriali (QtSvg)', icons)
 
+    def extra_robots():
+        import resource_rc  # noqa: F401
+        from PySide6.QtGui import QImage
+        image = QImage(':/images/robots/lingo-3d.webp')              # serve il lettore WebP di Qt
+        if image.isNull() or not image.hasAlphaChannel():
+            raise RuntimeError('le immagini WebP non si leggono')
+        return f'WebP trasparente {image.width()}x{image.height()}'
+    check('Immagini degli assistenti', extra_robots)
+
     def qt_translation():
         from PySide6.QtCore import QCoreApplication
         from utils import qt_translations

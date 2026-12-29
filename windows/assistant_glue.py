@@ -1,19 +1,21 @@
 # -*- coding: utf-8 -*-
 """Il collegamento tra Lingo (widgets/assistant.py) e la finestra principale: frasi, menu delle azioni, mostra/nascondi."""
 
+import os
 import random
 import time
 from datetime import datetime
 
 from PySide6.QtCore import QLocale, QThread, QTimer, Signal
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QMenu
 
-from engines import assistant_chat, ollama_tools
+from engines import assistant_chat, ollama_tools, robots
 from singletons.config import config
 from singletons.interface import interface
 from singletons.state import app_state
 from themes import palettes
 from widgets.assistant import ASSISTANT_NAME, QAssistant
+from widgets import room
 from utils.constants import KOFI_URL
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
@@ -32,6 +34,15 @@ TIPS = (
     'Tip: right-click a string to see more actions.',
 )
 SAVED = ('Saved! Good work.', 'Saved. Nothing is lost!', 'All safe on disk.')
+
+
+def room_labels() -> dict:
+    """Stanze che si possono scegliere: nome interno (o file dell'utente) -> testo."""
+    t = lambda s: interface.text('Room', s)
+    labels = {room.LIBRARY: t('Library'), room.CLASSROOM: t('Classroom'), room.NIGHT: t('Study at night'),
+              room.GARDEN: t('Garden'), room.PLAIN: t('Simple'), room.CHRISTMAS: t('Christmas')}
+    labels.update({name: os.path.splitext(name)[0] for name in room.own_images()})
+    return labels
 
 
 _threads = []          # lavori in corso: restano vivi finche' non finiscono
@@ -115,6 +126,9 @@ class AssistantMixin:
         self.assistant.question_asked.connect(self.assistant_question)
         self.assistant.action_clicked.connect(self.assistant_action_clicked)
         self.assistant.ask_opened.connect(self.assistant_warm_up)
+        self.room.set_room(str(config.value('assistant', 'room') or ''))
+        self.room.menu_wanted.connect(self.room_menu)
+        self.assistant.set_robot(robots.load(str(config.value('assistant', 'model') or '')))
         self.__chat_history = []
         QApplication.instance().aboutToQuit.connect(stop_threads)
         self.__chat_busy = False
@@ -164,6 +178,7 @@ class AssistantMixin:
             self.assistant.clamp()
         else:
             self.assistant.put_default()
+        self.room_apply()
         if not self.action_assistant.isChecked():
             return
         self.assistant.setVisible(True)
@@ -187,7 +202,59 @@ class AssistantMixin:
             text = self.assistant_text(key)
         self.assistant.say(text, wave=True, happy=True)
 
+    # --- la stanza ------------------------------------------------------------------------------------------------
+
+    @staticmethod
+    def in_room() -> bool:
+        return config.value('assistant', 'place') != 'free'
+
+    def room_apply(self) -> None:
+        """La stanza c'e' sempre, anche quando Lingo gira per la finestra; sparisce solo se si nasconde l'assistente."""
+        self.room.setVisible(self.action_assistant.isChecked())
+        self.centralWidget().layout().activate()
+        self.assistant.settle(self.room, free=not self.in_room())
+        self.assistant.raise_()
+
+    def room_choose(self, name: str) -> None:
+        config.set_value('assistant', 'room', name)
+        self.room.set_room(name)
+
+    def room_menu(self, position) -> None:
+        menu = QMenu(self)
+        for name, label in room_labels().items():
+            action = menu.addAction(label)
+            action.setCheckable(True)
+            action.setChecked(name == self.room.name)
+            action.setData(name)
+        chosen = QAssistant.run_menu(menu, position)
+        if chosen is not None:
+            self.room_choose(chosen.data())
+
+    def robot_choose(self, robot_id: str) -> None:
+        """Cambia assistente: si vede subito. Nome vuoto, pacchetto mancante o rovinato = il Lingo di base."""
+        robot = robots.load(robot_id)
+        config.set_value('assistant', 'model', robot.id if robot else '')
+        self.assistant.set_robot(robot)
+        if self.assistant.isVisible():
+            self.assistant.say(self.assistant_text('Here I am again!'), 3000, wave=True)
+
+    def robot_dialog(self, parent=None) -> None:
+        from windows.robot_dialog import RobotDialog
+        RobotDialog(self.robot_choose, parent or self).exec()
+
+    def assistant_free(self, free: bool) -> None:
+        config.set_value('assistant', 'place', 'free' if free else 'room')
+        self.room_apply()
+
     def assistant_moved(self) -> None:
+        if self.in_room():
+            center = self.assistant.geometry().center()
+            if self.room.geometry().contains(center):
+                self.assistant.stand_at_home()               # rimesso giu' nella stanza: torna al suo posto
+                return
+            self.assistant_free(True)                        # l'ha portato fuori l'utente: ora e' libero
+        elif self.assistant.inside_den():
+            self.assistant.visit()                           # libero, rimesso nella stanza: ci resta un po', poi riesce
         config.set_value('assistant', 'x', int(self.assistant.x()))
         config.set_value('assistant', 'y', int(self.assistant.y()))
 
@@ -197,6 +264,7 @@ class AssistantMixin:
         shown = self.action_assistant.isChecked()
         config.set_value('assistant', 'shown', shown)
         if shown:
+            self.room_apply()
             self.assistant.setVisible(True)
             self.assistant.raise_()
             self.assistant.say(self.assistant_text('Here I am again!'), wave=True, happy=True)
@@ -207,6 +275,7 @@ class AssistantMixin:
     def assistant_hide_if_unchecked(self) -> None:
         if not self.action_assistant.isChecked():
             self.assistant.setVisible(False)
+            self.room_apply()
 
     # --- menu al clic ---------------------------------------------------------------------------------------------
 
@@ -219,7 +288,10 @@ class AssistantMixin:
         entries.append(None)
         entries.append(('tip', self.assistant_text('Give me a tip'), None))
         entries.append(None)
-        entries.append(('still', self.assistant_text('Stay still'), self.assistant.still))
+        entries.append(('robot', interface.text('RobotDialog', 'Choose your assistant...'), None))
+        entries.append(('free', self.assistant_text('Let me walk around the window'), not self.in_room()))
+        if not self.in_room():
+            entries.append(('still', self.assistant_text('Stay still'), self.assistant.still))
         entries.append(('quiet', self.assistant_text('Do not talk on your own'), self.assistant.quiet))
         entries.append(('hide', self.assistant_text('Hide'), None))
         return entries
@@ -229,6 +301,10 @@ class AssistantMixin:
             self.assistant.open_ask(self.assistant_text('Type a question and press Enter...'))
         elif key == 'tip':
             self.assistant_tip(force=True)
+        elif key == 'robot':
+            self.robot_dialog()
+        elif key == 'free':
+            self.assistant_free(self.in_room())
         elif key == 'still':
             self.assistant.still = not self.assistant.still
             config.set_value('assistant', 'still', self.assistant.still)
@@ -324,7 +400,7 @@ class AssistantMixin:
         if self.__chat_busy:
             self.assistant.say(self.assistant_text('I am still thinking about the last question!'), 3000)
             return
-        self.__chat_busy = True
+        self.__chat_busy = self.assistant.thinking = True
         self.assistant.say(self.assistant_text('Let me think...'), 180000)
         worker = ChatWorker(question, list(self.__chat_history), self.assistant_configured_model(),
                             self.assistant_language_name(), bool(app_state.packages_storage.current_package),
@@ -337,7 +413,7 @@ class AssistantMixin:
         self.assistant_answer(self.__chat_question, text, action, error)
 
     def assistant_answer(self, question: str, text: str, action, error: str) -> None:
-        self.__chat_busy = False
+        self.__chat_busy = self.assistant.thinking = False
         self.assistant.shut_up()
         if error:
             if error == assistant_chat.NO_OLLAMA:

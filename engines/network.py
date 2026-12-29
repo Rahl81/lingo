@@ -7,6 +7,7 @@ from typing import Optional
 import requests
 
 from singletons.config import config
+from singletons.messages import msg
 
 PROXY_AUTO = 'auto'      # usa il proxy di sistema (comportamento standard di requests)
 PROXY_NONE = 'none'      # connessione diretta, ignora ogni proxy
@@ -32,12 +33,12 @@ def normalize_proxy_url(url: Optional[str]) -> str:
     """Pulisce l'indirizzo del proxy; aggiunge http:// se manca lo schema."""
     url = (url or '').strip()
     if not url:
-        raise ProxyConfigError('Hai scelto il proxy manuale ma non hai scritto l\'indirizzo '
-                               '(esempio: http://127.0.0.1:8080). Controlla le Opzioni.')
+        raise ProxyConfigError(msg('You chose the manual proxy but the address is missing '
+                                   '(example: http://127.0.0.1:8080). Check the Options.'))
     if '://' not in url:
         url = 'http://' + url
     if url.split('://', 1)[1].strip('/') == '':
-        raise ProxyConfigError(f'Indirizzo del proxy non valido: {_masked(url)}')
+        raise ProxyConfigError(msg('The proxy address is not valid: {}', _masked(url)))
     return url
 
 

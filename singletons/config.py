@@ -35,7 +35,7 @@ def is_dark_theme():
     return value.value == 0
 
 
-# lingua di Windows -> lingua del gioco (se non c'e', resta quella predefinita)
+# lingua di Windows -> lingua del gioco (inglese e lingue che il gioco non ha: la chiede la finestra di benvenuto)
 GAME_LANGUAGES = {'cs': 'CZE_CZ', 'da': 'DAN_DK', 'nl': 'DUT_NL', 'fi': 'FIN_FI', 'fr': 'FRE_FR', 'de': 'GER_DE',
                   'it': 'ITA_IT', 'ja': 'JPN_JP', 'ko': 'KOR_KR', 'nb': 'NOR_NO', 'nn': 'NOR_NO', 'no': 'NOR_NO',
                   'pl': 'POL_PL', 'pt': 'POR_PT', 'ru': 'RUS_RU', 'es': 'SPA_ES', 'sv': 'SWE_SE', 'th': 'THA_TH',
@@ -49,8 +49,8 @@ def system_locale() -> str:
         return ''
 
 
-def destination_for(code: str, default: str = 'ITA_IT') -> str:
-    """Lingua del gioco per la lingua di Windows ('pt_BR' -> 'POR_BR')."""
+def destination_for(code: str, default: str = '') -> str:
+    """Lingua del gioco per la lingua di Windows ('pt_BR' -> 'POR_BR'); vuota se non si capisce: la sceglie l'utente."""
     code = (code or '').replace('-', '_')
     if code.lower() == 'pt_br':
         return 'POR_BR'
@@ -88,6 +88,7 @@ class ConfigManager:
         'translation': {
             'source': 'ENG_US',
             'destination': 'ITA_IT',
+            'asked': False,      # le lingue sono gia' state chieste (windows/welcome_dialog.py)
             'keep_case': True,   # la traduzione automatica rispetta le maiuscole dell'originale
             'auto_validate': True,   # True: la traduzione automatica convalida subito le righe (come nel programma originale)
             'skip_dictionaries': False,   # True: la traduzione automatica non guarda i dizionari (si traduce da zero)
@@ -145,6 +146,9 @@ class ConfigManager:
         },
         'assistant': {
             'shown': True,           # il robottino Lingo e' visibile
+            'place': 'room',         # 'room' = nella sua stanza a destra, 'free' = in giro per la finestra
+            'room': 'library',       # lo sfondo della stanza (widgets/room.py) o il nome di un'immagine in 'stanze'
+            'model': '',             # l'assistente scelto (engines/robots.py); vuoto = il Lingo di base
             'still': False,          # resta fermo invece di girare
             'donations': True,       # ogni tanto Lingo ricorda che si puo' offrire un caffe'
             'quiet': False,          # non parla da solo
@@ -166,7 +170,8 @@ class ConfigManager:
         try:
             self.__update_defaults_from_file()
         except (ElementTree.ParseError, FileNotFoundError) as e:
-            # primo avvio: la lingua di destinazione si prende da Windows
+            # primo avvio: il programma parte in inglese, la lingua di destinazione si propone da quella di Windows
+            self.__config['interface']['language'] = 'en_US'
             self.__config['translation']['destination'] = destination_for(system_locale())
             self.save()
 
