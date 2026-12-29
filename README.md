@@ -55,6 +55,20 @@ all the credit for the original work goes to voky1._
 
 A program for translating The Sims 4 mods, for Windows.
 
+## What it looks like
+
+![Lingo start screen while it scans the mods](screenshots/start-screen.png)
+
+*At start-up Lingo looks for your mods and loads them.*
+
+![Lingo with a mod open: original text on the left, translation on the right](screenshots/main-window.png)
+
+*A mod open in Lingo: original text, translation and status of every line.*
+
+![Scan of the Mods folder](screenshots/mods-scan.png)
+
+*The scan of the Mods folder shows what is still to translate.*
+
 ## Download
 
 Get `Lingo-x.y.z-windows.zip` from the [Releases](https://github.com/Rahl81/lingo/releases) page, extract it and run
