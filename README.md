@@ -1,5 +1,9 @@
 # Lingo - Sims 4 Translator
 
+> ⭐ **Do you use Lingo and like it? Leave a star, it is free and it helps me a lot: [here is how](#-leave-a-star).**
+>
+> *In italiano: se usi Lingo e ti piace, lasciami una stella. È gratis e mi aiuta molto.*
+
 ## ⚠️ If Microsoft Defender blocks Lingo 2.0.5
 
 **What happens:** Defender may report `Lingo.exe` as `Trojan:Script/Wacatac.B!ml` or `Trojan:Win32/Wacatac.C!ml` and put it in quarantine, even while you are using it. Lingo then closes or no longer starts. It happened on my own PC too.
@@ -54,6 +58,18 @@ _Fork of [The Sims 4 Translator by voky1](https://github.com/voky1/sims4-transla
 all the credit for the original work goes to voky1._
 
 A program for translating The Sims 4 mods, for Windows.
+
+## ⭐ Leave a star
+
+If you use Lingo and like it, please leave a star. It costs nothing, it takes a minute and it helps me a lot: other players can see that the program is used and appreciated, and it gets noticed more easily.
+
+![How to leave a star in 3 steps](screenshots/come-mettere-la-stella-en.png)
+
+**In italiano**
+
+Se usi Lingo e ti piace, lasciami una stella. Non costa nulla, richiede un minuto e mi aiuta molto: gli altri giocatori vedono che il programma è usato e apprezzato, e si fa notare più facilmente.
+
+![Come mettere una stella in 3 passi](screenshots/come-mettere-la-stella-it.png)
 
 ## What it looks like
 
@@ -134,7 +150,10 @@ No data is collected by the author; some functions use online services. See [PRI
 
 ## Support the project
 
-Lingo is free. If it is useful to you, you can offer a coffee on [Ko-fi](https://ko-fi.com/rahl81): entirely optional.
+Lingo is free. You can help in two ways, both optional:
+
+- ⭐ **Leave a star** ([here is how](#-leave-a-star)): it is free.
+- ☕ **Offer a coffee** on [Ko-fi](https://ko-fi.com/rahl81).
 
 ## In italiano
 
