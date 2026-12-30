@@ -165,7 +165,7 @@ class AiEngine(TranslationEngine):
                         max_items: Optional[int] = None, max_chars: Optional[int] = None, max_rounds: int = MAX_ROUNDS,
                         on_progress: Optional[Callable[[int, int], None]] = None,
                         should_stop: Optional[Callable[[], Optional[str]]] = None) -> BatchResult:
-        from engines import obey             # qui: obey passa da prompt.py, che importa questo modulo
+        from engines import obey, spending   # qui: obey passa da prompt.py, che importa questo modulo
         system = system_prompt or self.system_prompt()
         max_items, max_chars = max_items or self.group_items, max_chars or self.group_chars
         result = BatchResult()
@@ -198,7 +198,7 @@ class AiEngine(TranslationEngine):
         def stop_reason() -> Optional[str]:
             if http.cancel_event.is_set():
                 return msg('Translation stopped.')
-            return should_stop() if should_stop else None
+            return (should_stop() if should_stop else None) or spending.stop_reason(self)
 
         def give_up(remaining: List[str], why: str):
             for t in remaining:
@@ -230,6 +230,7 @@ class AiEngine(TranslationEngine):
                 result.calls += 1
                 result.input_tokens += completion.input_tokens or 0
                 result.output_tokens += completion.output_tokens or 0
+                spending.charge(self, completion)
 
                 if completion.status_code == http.CODICE_ANNULLATO:
                     result.stopped = completion.text
@@ -271,6 +272,7 @@ class AiEngine(TranslationEngine):
                         retry.append(text)
                         continue
 
+                    from engines import genders
                     from engines.rules import fix_text  # qui: rules importa moduli che importano questo
                     value = match_case(text, fix_text(text, value))   # prima i tag di genere, poi le maiuscole
                     if looks_like_refusal(text, value):
@@ -298,6 +300,12 @@ class AiEngine(TranslationEngine):
                         ignored.add(text)
                         retry.append(text)
                         continue
+                    alone = genders.problems(value, source=text)
+                    if alone and not last_round:          # 'gelos{M0.o}' senza il femminile, e non si sa quale sia
+                        reasons[text] = '; '.join(alone)
+                        candidates[text] = (value, issues + disobeyed + alone)
+                        retry.append(text)
+                        continue
                     if issues:
                         whole = self._in_pieces(text, system)
                         if whole and not check_placeholders(text, whole):
@@ -305,7 +313,7 @@ class AiEngine(TranslationEngine):
                             disobeyed = obey.problems(text, value)
                             note = [msg('translated in pieces to keep the codes: check the sentence')] if obey.many_pieces(text) else []
 
-                    issues = issues + disobeyed
+                    issues = issues + disobeyed + genders.problems(value, source=text)
                     result.translations[text] = value
                     candidates.pop(text, None)
                     if issues or note:
@@ -321,10 +329,13 @@ class AiEngine(TranslationEngine):
 
     def _in_pieces(self, text: str, system: str) -> Optional[str]:
         """Ultima risorsa se il modello continua a rovinare i codici: gli si mandano solo le parole fra un codice e l'altro."""
-        from engines import obey
+        from engines import obey, spending
 
         def translate(words: List[str]) -> Optional[List[str]]:
+            if spending.stop_reason(self):
+                return None
             completion = self.complete(system, json.dumps({str(i + 1): w for i, w in enumerate(words)}, ensure_ascii=False))
+            spending.charge(self, completion)
             answer = parse_json_object(completion.text) if completion.status_code == 200 else None
             values = [_check_value((answer or {}).get(str(i + 1)))[1] for i in range(len(words))]
             return None if None in values else [match_case(w, v) for w, v in zip(words, values)]

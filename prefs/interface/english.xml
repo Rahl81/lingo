@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="2.0.5" authors="">
+<ts language="en_US" name="English" version="2.0.6" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -422,6 +422,22 @@
   </context>
   <context name="Messages">
     <string>
+      <source>Lingo closed before your work was saved. {} rows can be recovered:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} rows recovered. Remember to save them.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} rows could not be recovered, because the file is missing or has changed.</source>
+      <translation/>
+    </string>
+    <string>
       <source>Save dictionary for modified packages?</source>
       <translation/>
     </string>
@@ -546,6 +562,10 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Show only the flagged rows</source>
       <translation/>
     </string>
+    <string>
+      <source>A translation is in progress: wait for it to finish or stop it, then try again.</source>
+      <translation/>
+    </string>
   </context>
   <context name="Errors">
     <string>
@@ -575,8 +595,20 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="OptionsDialog">
     <string>
-      <source>Lingo may remind you now and then that you can donate</source>
-      <translation>Lingo may remind you now and then that you can donate</translation>
+      <source>Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Texts sent:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translations received:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Lingo may remind you now and then that you can donate or leave a star</source>
+      <translation>Lingo may remind you now and then that you can donate or leave a star</translation>
     </string>
     <string>
       <source>Christmas (light, red and green)</source>
@@ -1353,6 +1385,46 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="TranslateDialog">
     <string>
+      <source>The texts refused by {} go to the fallback engine {}, which is a paid service: Lingo cannot estimate its cost or stop it at the spending limit.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Cost of the translation</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} charges by the character: about {} characters will be sent. The spending limit does not apply to this service.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Lingo does not know the price of this model, so it cannot estimate the cost or stop at the spending limit. You can enter the price in Options &gt; AI engines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Estimated cost: about {} $.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>This is more than your spending limit ({} $): only part of the rows will be translated.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The translation stops in any case before going over your limit of {} $.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>You have not set a spending limit (Options &gt; AI engines).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do you want to start?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation/>
+    </string>
+    <string>
       <source>Translate</source>
       <translation/>
     </string>
@@ -1540,6 +1612,22 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="Assistant">
+    <string>
+      <source>Size</source>
+      <translation>Size</translation>
+    </string>
+    <string>
+      <source>Small</source>
+      <translation>Small</translation>
+    </string>
+    <string>
+      <source>Large</source>
+      <translation>Large</translation>
+    </string>
+    <string>
+      <source>Very large</source>
+      <translation>Very large</translation>
+    </string>
     <string>
       <source>Merry Christmas! Shall we translate something under the tree?</source>
       <translation/>
@@ -2190,6 +2278,34 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>List from the last scan ({}): checking for changes...</source>
       <translation/>
     </string>
+    <string>
+      <source>Update my translations...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Finds the mods you translated that have changed and translates only the new lines.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Check the Mods folder...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Looks for double or old translation files. It changes nothing.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ignore this mod</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ignored</source>
+      <translation/>
+    </string>
+    <string>
+      <source>It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select it and press "{}".</source>
+      <translation/>
+    </string>
   </context>
   <context name="Buttons">
     <string>
@@ -2443,6 +2559,14 @@ Your settings, dictionaries and glossary are not touched.</source>
   </context>
   <context name="Donate">
     <string>
+      <source>If you like me, give me a star on GitHub: it's free and it helps a lot!</source>
+      <translation>If you like me, give me a star on GitHub: it's free and it helps a lot!</translation>
+    </string>
+    <string>
+      <source>Show me how</source>
+      <translation>Show me how</translation>
+    </string>
+    <string>
       <source>Support</source>
       <translation>Support</translation>
     </string>
@@ -2575,11 +2699,15 @@ Your settings, dictionaries and glossary are not touched.</source>
   </context>
   <context name="Privacy">
     <string>
+      <source>While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.</source>
+      <translation/>
+    </string>
+    <string>
       <source>Privacy notice</source>
       <translation/>
     </string>
     <string>
-      <source>Last updated: 23 December 2026.</source>
+      <source>Last updated: 29 December 2026.</source>
       <translation/>
     </string>
     <string>
@@ -2700,6 +2828,14 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>Leave a star on GitHub</source>
+      <translation/>
+    </string>
+    <string>
+      <source>It's free: it helps me make Lingo known</source>
+      <translation/>
+    </string>
     <string>
       <source>Version {}</source>
       <translation/>
@@ -2838,6 +2974,10 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>Spending limit reached: the next request would go over {} $. Spent so far: about {} $.</source>
+      <translation/>
+    </string>
     <string>
       <source>refused by the service</source>
       <translation/>
@@ -3306,6 +3446,18 @@ Your settings, dictionaries and glossary are not touched.</source>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation/>
     </string>
+    <string>
+      <source>You chose to ignore this mod.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>it contains only internal codes: there is nothing to translate</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} internal codes of the mod left as they are.</source>
+      <translation/>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3536,6 +3688,358 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
     <string>
       <source>Start</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="TranslationUpdate">
+    <string>
+      <source>Update my translations</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These are the mods you already translated that have changed. Lingo keeps the lines that are still good, takes the ones it knows from your dictionaries and translates only the new ones. Nothing is written until you press Save, and the mods themselves are never changed: only the translation files are.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translate with:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation/>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Save...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Comparing your translations with the mods...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Your translations are up to date: there is nothing to do.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translating...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do you want to save?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Mod</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Already translated</source>
+      <translation/>
+    </string>
+    <string>
+      <source>From the dictionaries</source>
+      <translation/>
+    </string>
+    <string>
+      <source>New</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Changed by the author</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Still to translate</source>
+      <translation/>
+    </string>
+    <string>
+      <source>To check</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation (double click to correct)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>to check</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The Sims 4 is running: it will see the changes only after a restart.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Done: {} mods updated.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translate the new lines ({})</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} mods selected: {} lines ready to be saved, {} still to translate.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} lines of {} mods are about to be saved.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These files could not be saved and are as they were before:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>To check:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>You have translated lines that are not saved in the files yet. Lingo keeps the automatic translations for the next time, but not the corrections you typed.
+
+Close anyway?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The translation stopped before the end. The lines already translated are kept.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} lines are not translated yet: they stay in the original language.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} lines are marked "to check".</source>
+      <translation/>
+    </string>
+    <string>
+      <source>It was: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation files that change (a copy of each is kept next to it): {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>New translation files: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>it is in use by another program (probably The Sims 4 is open)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The dictionary "{}" could not be updated: {}</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="ModsCheck">
+    <string>
+      <source>Check of the Mods folder</source>
+      <translation/>
+    </string>
+    <string>
+      <source>If a part of the game is still in the original language, the cause is often a double or old translation file. Here are the ones Lingo found. This check changes nothing: if you want, tick the files you do not need and move them to a copy folder outside Mods. Nothing is ever deleted.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Move the ticked files...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Put back the last move...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Save the report...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation/>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Checking...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>No double or old translation found.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The Sims 4 is running: close it first, then try again.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation file</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Explanation</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Date</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Double</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Partly double</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Mod not found</source>
+      <translation/>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation/>
+    </string>
+    <string>
+      <source>You can move it.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>This file also contains the mod itself, so it cannot be moved from here.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} files put back in their place.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Files that are empty or cannot be read:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Mods folder report</source>
+      <translation/>
+    </string>
+    <string>
+      <source>All its lines are also in a newer file: {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Double: {}. Mod not found: {}. Partly double: {}. To update: {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do you want to move them?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These could not be moved:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These stay in the copy folder, because there is another file in their place or they cannot be written:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} lines are also in: {}. {} have a different text. The game uses only one of the two files: look at them before moving anything.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} files are empty or cannot be read (they are listed in the report).</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} files moved to:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do you want to put the files of this folder back where they were?</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} lines have a different text: the game uses only one of the two files, and it could be the old one.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>No mod in this folder contains these {} lines: the mod was probably removed or replaced by a version made differently. If you no longer use it, you can move the file.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Compared with the mod: {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Do not move it: open the mod, or use "Update my translations".</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} lines are missing</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} are still in the original language</source>
+      <translation/>
+    </string>
+    <string>
+      <source>{} are no longer used by the mod</source>
+      <translation/>
+    </string>
+    <string>
+      <source>They go to this folder, and you can put them back whenever you want:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These {} files are moved out of Mods:</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Open and translate</source>
+      <translation/>
+    </string>
+    <string>
+      <source>All {} files</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ignored mods ({})...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Choose a mod to see it in the list again.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Careful: {} of these are still in use. Without them those texts go back to the original language.</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="CheckAll">
+    <string>
+      <source>Select or deselect all</source>
       <translation/>
     </string>
   </context>

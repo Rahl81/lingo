@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="de_DE" name="Deutsch (German)" version="2.0.5" authors="Ulrike">
+<ts language="de_DE" name="Deutsch (German)" version="2.0.6" authors="Ulrike">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -402,6 +402,26 @@
   </context>
   <context name="Messages">
     <string>
+      <source>A translation is in progress: wait for it to finish or stop it, then try again.</source>
+      <translation>Eine Übersetzung läuft gerade: Warte, bis sie fertig ist, oder stoppe sie und versuche es dann erneut.</translation>
+    </string>
+    <string>
+      <source>Lingo closed before your work was saved. {} rows can be recovered:</source>
+      <translation>Lingo wurde beendet, bevor deine Arbeit gespeichert war. {} Zeilen können wiederhergestellt werden:</translation>
+    </string>
+    <string>
+      <source>Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.</source>
+      <translation>Möchtest du sie wiederherstellen? Bei Nein bleibt die Kopie {} Tage im Ordner "recupero".</translation>
+    </string>
+    <string>
+      <source>{} rows recovered. Remember to save them.</source>
+      <translation>{} Zeilen wiederhergestellt. Denk daran, sie zu speichern.</translation>
+    </string>
+    <string>
+      <source>{} rows could not be recovered, because the file is missing or has changed.</source>
+      <translation>{} Zeilen konnten nicht wiederhergestellt werden, weil die Datei fehlt oder geändert wurde.</translation>
+    </string>
+    <string>
       <source>Save dictionary for modified packages?</source>
       <translation>Wörterbuch für geänderte Packages speichern?</translation>
     </string>
@@ -559,8 +579,20 @@ Es enthält keine API-Schlüssel, keine Mod-Texte und keine persönlichen Pfade.
   </context>
   <context name="OptionsDialog">
     <string>
-      <source>Lingo may remind you now and then that you can donate</source>
-      <translation>Lingo darf ab und zu daran erinnern, dass man spenden kann</translation>
+      <source>Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)</source>
+      <translation>Preis des OpenAI-kompatiblen Dienstes in Dollar pro Million Token (nur wenn Lingo ihn nicht kennt)</translation>
+    </string>
+    <string>
+      <source>Texts sent:</source>
+      <translation>Gesendete Texte:</translation>
+    </string>
+    <string>
+      <source>Translations received:</source>
+      <translation>Erhaltene Übersetzungen:</translation>
+    </string>
+    <string>
+      <source>Lingo may remind you now and then that you can donate or leave a star</source>
+      <translation>Lingo darf ab und zu daran erinnern, dass man spenden oder einen Stern geben kann</translation>
     </string>
     <string>
       <source>NOT FOUND</source>
@@ -1329,6 +1361,46 @@ Es enthält keine API-Schlüssel, keine Mod-Texte und keine persönlichen Pfade.
   </context>
   <context name="TranslateDialog">
     <string>
+      <source>The texts refused by {} go to the fallback engine {}, which is a paid service: Lingo cannot estimate its cost or stop it at the spending limit.</source>
+      <translation>Von {} abgelehnte Texte gehen an die Ersatz-Engine {}, einen kostenpflichtigen Dienst: Lingo kann deren Kosten weder schätzen noch sie am Ausgabenlimit anhalten.</translation>
+    </string>
+    <string>
+      <source>Cost of the translation</source>
+      <translation>Kosten der Übersetzung</translation>
+    </string>
+    <string>
+      <source>{} charges by the character: about {} characters will be sent. The spending limit does not apply to this service.</source>
+      <translation>{} rechnet nach Zeichen ab: Es werden etwa {} Zeichen gesendet. Das Ausgabenlimit gilt für diesen Dienst nicht.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Lingo does not know the price of this model, so it cannot estimate the cost or stop at the spending limit. You can enter the price in Options &gt; AI engines.</source>
+      <translation>{} Zeilen werden an {} gesendet. Lingo kennt den Preis dieses Modells nicht und kann daher weder die Kosten schätzen noch am Ausgabenlimit anhalten. Du kannst den Preis unter Optionen &gt; KI-Engines eingeben.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Estimated cost: about {} $.</source>
+      <translation>{} Zeilen werden an {} gesendet. Geschätzte Kosten: etwa {} $.</translation>
+    </string>
+    <string>
+      <source>This is more than your spending limit ({} $): only part of the rows will be translated.</source>
+      <translation>Das liegt über deinem Ausgabenlimit ({} $): Nur ein Teil der Zeilen wird übersetzt.</translation>
+    </string>
+    <string>
+      <source>The translation stops in any case before going over your limit of {} $.</source>
+      <translation>Die Übersetzung stoppt auf jeden Fall, bevor dein Limit von {} $ überschritten wird.</translation>
+    </string>
+    <string>
+      <source>You have not set a spending limit (Options &gt; AI engines).</source>
+      <translation>Du hast kein Ausgabenlimit festgelegt (Optionen &gt; KI-Engines).</translation>
+    </string>
+    <string>
+      <source>Do you want to start?</source>
+      <translation>Möchtest du starten?</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Ausgegeben: etwa {} $.</translation>
+    </string>
+    <string>
       <source>Translate</source>
       <translation>Übersetzen</translation>
     </string>
@@ -1433,6 +1505,14 @@ Es enthält keine API-Schlüssel, keine Mod-Texte und keine persönlichen Pfade.
   </context>
   <context name="Donate">
     <string>
+      <source>If you like me, give me a star on GitHub: it's free and it helps a lot!</source>
+      <translation>Wenn du mich magst, gib mir einen Stern auf GitHub: Das ist kostenlos und hilft mir sehr!</translation>
+    </string>
+    <string>
+      <source>Show me how</source>
+      <translation>So geht es</translation>
+    </string>
+    <string>
       <source>Support</source>
       <translation>Unterstützen</translation>
     </string>
@@ -1488,6 +1568,14 @@ Es enthält keine API-Schlüssel, keine Mod-Texte und keine persönlichen Pfade.
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>Leave a star on GitHub</source>
+      <translation>Gib einen Stern auf GitHub</translation>
+    </string>
+    <string>
+      <source>It's free: it helps me make Lingo known</source>
+      <translation>Kostenlos: Es hilft mir, Lingo bekannt zu machen</translation>
+    </string>
     <string>
       <source>Version {}</source>
       <translation>Version {}</translation>
@@ -2041,6 +2129,34 @@ Es enthält keine API-Schlüssel, keine Mod-Texte und keine persönlichen Pfade.
   </context>
   <context name="ScanDialog">
     <string>
+      <source>Ignore this mod</source>
+      <translation>Diesen Mod ignorieren</translation>
+    </string>
+    <string>
+      <source>Ignored</source>
+      <translation>Ignoriert</translation>
+    </string>
+    <string>
+      <source>It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select it and press "{}".</source>
+      <translation>Er erscheint nicht mehr in den Listen, auch nicht, wenn er sich ändert. Zum Zurückholen: „{}“ ankreuzen, ihn auswählen und „{}“ drücken.</translation>
+    </string>
+    <string>
+      <source>Update my translations...</source>
+      <translation>Meine Übersetzungen aktualisieren...</translation>
+    </string>
+    <string>
+      <source>Finds the mods you translated that have changed and translates only the new lines.</source>
+      <translation>Findet die von dir übersetzten Mods, die sich geändert haben, und übersetzt nur die neuen Zeilen.</translation>
+    </string>
+    <string>
+      <source>Check the Mods folder...</source>
+      <translation>Mods-Ordner prüfen...</translation>
+    </string>
+    <string>
+      <source>Looks for double or old translation files. It changes nothing.</source>
+      <translation>Sucht nach doppelten oder alten Übersetzungsdateien. Es wird nichts geändert.</translation>
+    </string>
+    <string>
       <source>Close</source>
       <translation>Schließen</translation>
     </string>
@@ -2583,6 +2699,22 @@ Deine Einstellungen, Wörterbücher und dein Glossar bleiben unverändert.</tran
   </context>
   <context name="Assistant">
     <string>
+      <source>Size</source>
+      <translation>Größe</translation>
+    </string>
+    <string>
+      <source>Small</source>
+      <translation>Klein</translation>
+    </string>
+    <string>
+      <source>Large</source>
+      <translation>Groß</translation>
+    </string>
+    <string>
+      <source>Very large</source>
+      <translation>Sehr groß</translation>
+    </string>
+    <string>
       <source>Merry Christmas! Shall we translate something under the tree?</source>
       <translation>Frohe Weihnachten! Wollen wir unter dem Baum etwas übersetzen?</translation>
     </string>
@@ -2725,12 +2857,16 @@ Deine Einstellungen, Wörterbücher und dein Glossar bleiben unverändert.</tran
   </context>
   <context name="Privacy">
     <string>
+      <source>While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.</source>
+      <translation>Während du arbeitest, wird eine Wiederherstellungskopie der geänderten Zeilen im Ordner "recupero" auf deinem Computer aufbewahrt. Sie wird gelöscht, wenn du das Programm normal schließt; wenn du die Wiederherstellung ablehnst, nach 14 Tagen.</translation>
+    </string>
+    <string>
       <source>Privacy notice</source>
       <translation>Datenschutzhinweis</translation>
     </string>
     <string>
-      <source>Last updated: 23 December 2026.</source>
-      <translation>Letzte Aktualisierung: 23. Dezember 2026.</translation>
+      <source>Last updated: 29 December 2026.</source>
+      <translation>Letzte Aktualisierung: 29. Dezember 2026.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2820,6 +2956,22 @@ Deine Einstellungen, Wörterbücher und dein Glossar bleiben unverändert.</tran
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>You chose to ignore this mod.</source>
+      <translation>Du hast entschieden, diesen Mod zu ignorieren.</translation>
+    </string>
+    <string>
+      <source>it contains only internal codes: there is nothing to translate</source>
+      <translation>enthält nur interne Codes: nichts zu übersetzen</translation>
+    </string>
+    <string>
+      <source>{} internal codes of the mod left as they are.</source>
+      <translation>{} interne Codes des Mods unverändert gelassen.</translation>
+    </string>
+    <string>
+      <source>Spending limit reached: the next request would go over {} $. Spent so far: about {} $.</source>
+      <translation>Ausgabenlimit erreicht: Die nächste Anfrage würde {} $ überschreiten. Bisher ausgegeben: etwa {} $.</translation>
+    </string>
     <string>
       <source>refused by the service</source>
       <translation>vom Dienst abgelehnt</translation>
@@ -3519,6 +3671,360 @@ Deine Einstellungen, Wörterbücher und dein Glossar bleiben unverändert.</tran
     <string>
       <source>Start</source>
       <translation>Los geht's</translation>
+    </string>
+  </context>
+  <context name="TranslationUpdate">
+    <string>
+      <source>Update my translations</source>
+      <translation>Meine Übersetzungen aktualisieren</translation>
+    </string>
+    <string>
+      <source>These are the mods you already translated that have changed. Lingo keeps the lines that are still good, takes the ones it knows from your dictionaries and translates only the new ones. Nothing is written until you press Save, and the mods themselves are never changed: only the translation files are.</source>
+      <translation>Das sind die Mods, die du bereits übersetzt hast und die sich geändert haben. Lingo behält die noch passenden Zeilen, nimmt bekannte aus deinen Wörterbüchern und übersetzt nur die neuen. Es wird nichts geschrieben, bevor du auf Speichern drückst, und die Mods selbst werden nie verändert: nur die Übersetzungsdateien.</translation>
+    </string>
+    <string>
+      <source>Translate with:</source>
+      <translation>Übersetzen mit:</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Stopp</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Schließen</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Was es ist</translation>
+    </string>
+    <string>
+      <source>Save...</source>
+      <translation>Speichern...</translation>
+    </string>
+    <string>
+      <source>Comparing your translations with the mods...</source>
+      <translation>Deine Übersetzungen werden mit den Mods verglichen...</translation>
+    </string>
+    <string>
+      <source>Your translations are up to date: there is nothing to do.</source>
+      <translation>Deine Übersetzungen sind aktuell: Es gibt nichts zu tun.</translation>
+    </string>
+    <string>
+      <source>Translating...</source>
+      <translation>Übersetzung läuft...</translation>
+    </string>
+    <string>
+      <source>Do you want to save?</source>
+      <translation>Möchtest du speichern?</translation>
+    </string>
+    <string>
+      <source>Mod</source>
+      <translation>Mod</translation>
+    </string>
+    <string>
+      <source>Already translated</source>
+      <translation>Bereits übersetzt</translation>
+    </string>
+    <string>
+      <source>From the dictionaries</source>
+      <translation>Aus den Wörterbüchern</translation>
+    </string>
+    <string>
+      <source>New</source>
+      <translation>Neu</translation>
+    </string>
+    <string>
+      <source>Changed by the author</source>
+      <translation>Vom Autor geändert</translation>
+    </string>
+    <string>
+      <source>Still to translate</source>
+      <translation>Noch zu übersetzen</translation>
+    </string>
+    <string>
+      <source>To check</source>
+      <translation>Zu prüfen</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+    <string>
+      <source>Translation (double click to correct)</source>
+      <translation>Übersetzung (Doppelklick zum Korrigieren)</translation>
+    </string>
+    <string>
+      <source>to check</source>
+      <translation>zu prüfen</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: it will see the changes only after a restart.</source>
+      <translation>Die Sims 4 läuft: Das Spiel sieht die Änderungen erst nach einem Neustart.</translation>
+    </string>
+    <string>
+      <source>Done: {} mods updated.</source>
+      <translation>Fertig: {} Mods aktualisiert.</translation>
+    </string>
+    <string>
+      <source>Translate the new lines ({})</source>
+      <translation>Neue Zeilen übersetzen ({})</translation>
+    </string>
+    <string>
+      <source>{} mods selected: {} lines ready to be saved, {} still to translate.</source>
+      <translation>{} Mods ausgewählt: {} Zeilen bereit zum Speichern, {} noch zu übersetzen.</translation>
+    </string>
+    <string>
+      <source>{} lines of {} mods are about to be saved.</source>
+      <translation>{} Zeilen aus {} Mods werden jetzt gespeichert.</translation>
+    </string>
+    <string>
+      <source>These files could not be saved and are as they were before:</source>
+      <translation>Diese Dateien konnten nicht gespeichert werden und sind unverändert:</translation>
+    </string>
+    <string>
+      <source>To check:</source>
+      <translation>Zu prüfen:</translation>
+    </string>
+    <string>
+      <source>You have translated lines that are not saved in the files yet. Lingo keeps the automatic translations for the next time, but not the corrections you typed.
+
+Close anyway?</source>
+      <translation>Es gibt übersetzte Zeilen, die noch nicht in den Dateien gespeichert sind. Lingo hebt die automatischen Übersetzungen für das nächste Mal auf, aber nicht deine eigenen Korrekturen.
+
+Trotzdem schließen?</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} Dateien konnten nicht gelesen werden.</translation>
+    </string>
+    <string>
+      <source>The translation stopped before the end. The lines already translated are kept.</source>
+      <translation>Die Übersetzung wurde vorzeitig beendet. Die bereits übersetzten Zeilen bleiben erhalten.</translation>
+    </string>
+    <string>
+      <source>{} lines are not translated yet: they stay in the original language.</source>
+      <translation>{} Zeilen sind noch nicht übersetzt: Sie bleiben in der Originalsprache.</translation>
+    </string>
+    <string>
+      <source>{} lines are marked "to check".</source>
+      <translation>{} Zeilen sind mit „zu prüfen“ markiert.</translation>
+    </string>
+    <string>
+      <source>It was: {}</source>
+      <translation>Vorher: {}</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Ausgegeben: etwa {} $.</translation>
+    </string>
+    <string>
+      <source>Translation files that change (a copy of each is kept next to it): {}</source>
+      <translation>Übersetzungsdateien, die sich ändern (daneben bleibt jeweils eine Kopie): {}</translation>
+    </string>
+    <string>
+      <source>New translation files: {}</source>
+      <translation>Neue Übersetzungsdateien: {}</translation>
+    </string>
+    <string>
+      <source>it is in use by another program (probably The Sims 4 is open)</source>
+      <translation>wird von einem anderen Programm verwendet (wahrscheinlich läuft Die Sims 4)</translation>
+    </string>
+    <string>
+      <source>The dictionary "{}" could not be updated: {}</source>
+      <translation>Das Wörterbuch „{}“ konnte nicht aktualisiert werden: {}</translation>
+    </string>
+  </context>
+  <context name="ModsCheck">
+    <string>
+      <source>Careful: {} of these are still in use. Without them those texts go back to the original language.</source>
+      <translation>Achtung: {} davon werden noch gebraucht. Ohne sie erscheinen diese Texte wieder in der Originalsprache.</translation>
+    </string>
+    <string>
+      <source>Ignored mods ({})...</source>
+      <translation>Ignorierte Mods ({})...</translation>
+    </string>
+    <string>
+      <source>Choose a mod to see it in the list again.</source>
+      <translation>Wähle einen Mod, um ihn wieder in der Liste zu sehen.</translation>
+    </string>
+    <string>
+      <source>Open and translate</source>
+      <translation>Öffnen und übersetzen</translation>
+    </string>
+    <string>
+      <source>All {} files</source>
+      <translation>Alle {} Dateien</translation>
+    </string>
+    <string>
+      <source>Check of the Mods folder</source>
+      <translation>Prüfung des Mods-Ordners</translation>
+    </string>
+    <string>
+      <source>If a part of the game is still in the original language, the cause is often a double or old translation file. Here are the ones Lingo found. This check changes nothing: if you want, tick the files you do not need and move them to a copy folder outside Mods. Nothing is ever deleted.</source>
+      <translation>Wenn ein Teil des Spiels noch in der Originalsprache ist, liegt das oft an einer doppelten oder alten Übersetzungsdatei. Hier sind die, die Lingo gefunden hat. Diese Prüfung ändert nichts: Wenn du möchtest, hake die nicht benötigten Dateien an und verschiebe sie in einen Kopie-Ordner außerhalb von Mods. Es wird nie etwas gelöscht.</translation>
+    </string>
+    <string>
+      <source>Move the ticked files...</source>
+      <translation>Angehakte Dateien verschieben...</translation>
+    </string>
+    <string>
+      <source>Put back the last move...</source>
+      <translation>Letzte Verschiebung rückgängig machen...</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Zur Datei gehen</translation>
+    </string>
+    <string>
+      <source>Save the report...</source>
+      <translation>Bericht speichern...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Schließen</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Was es ist</translation>
+    </string>
+    <string>
+      <source>Checking...</source>
+      <translation>Prüfung läuft...</translation>
+    </string>
+    <string>
+      <source>No double or old translation found.</source>
+      <translation>Keine doppelten oder alten Übersetzungen gefunden.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: close it first, then try again.</source>
+      <translation>Die Sims 4 läuft: Schließe das Spiel zuerst und versuche es dann erneut.</translation>
+    </string>
+    <string>
+      <source>Translation file</source>
+      <translation>Übersetzungsdatei</translation>
+    </string>
+    <string>
+      <source>Explanation</source>
+      <translation>Erklärung</translation>
+    </string>
+    <string>
+      <source>Date</source>
+      <translation>Datum</translation>
+    </string>
+    <string>
+      <source>Double</source>
+      <translation>Doppelt</translation>
+    </string>
+    <string>
+      <source>Partly double</source>
+      <translation>Teilweise doppelt</translation>
+    </string>
+    <string>
+      <source>Mod not found</source>
+      <translation>Mod nicht gefunden</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Zu aktualisieren</translation>
+    </string>
+    <string>
+      <source>You can move it.</source>
+      <translation>Du kannst sie verschieben.</translation>
+    </string>
+    <string>
+      <source>This file also contains the mod itself, so it cannot be moved from here.</source>
+      <translation>Diese Datei enthält auch den Mod selbst und kann deshalb hier nicht verschoben werden.</translation>
+    </string>
+    <string>
+      <source>{} files put back in their place.</source>
+      <translation>{} Dateien zurückgelegt.</translation>
+    </string>
+    <string>
+      <source>Files that are empty or cannot be read:</source>
+      <translation>Dateien, die leer oder nicht lesbar sind:</translation>
+    </string>
+    <string>
+      <source>Mods folder report</source>
+      <translation>Bericht zum Mods-Ordner</translation>
+    </string>
+    <string>
+      <source>All its lines are also in a newer file: {}.</source>
+      <translation>Alle Zeilen stehen auch in einer neueren Datei: {}.</translation>
+    </string>
+    <string>
+      <source>Double: {}. Mod not found: {}. Partly double: {}. To update: {}.</source>
+      <translation>Doppelt: {}. Mod nicht gefunden: {}. Teilweise doppelt: {}. Zu aktualisieren: {}.</translation>
+    </string>
+    <string>
+      <source>Do you want to move them?</source>
+      <translation>Möchtest du sie verschieben?</translation>
+    </string>
+    <string>
+      <source>These could not be moved:</source>
+      <translation>Diese konnten nicht verschoben werden:</translation>
+    </string>
+    <string>
+      <source>These stay in the copy folder, because there is another file in their place or they cannot be written:</source>
+      <translation>Diese bleiben im Kopie-Ordner, weil an ihrer Stelle eine andere Datei liegt oder sie nicht geschrieben werden können:</translation>
+    </string>
+    <string>
+      <source>{} lines are also in: {}. {} have a different text. The game uses only one of the two files: look at them before moving anything.</source>
+      <translation>{} Zeilen stehen auch in: {}. {} haben einen anderen Text. Das Spiel verwendet nur eine der beiden Dateien: Sieh sie dir an, bevor du etwas verschiebst.</translation>
+    </string>
+    <string>
+      <source>{} files are empty or cannot be read (they are listed in the report).</source>
+      <translation>{} Dateien sind leer oder nicht lesbar (sie stehen im Bericht).</translation>
+    </string>
+    <string>
+      <source>{} files moved to:</source>
+      <translation>{} Dateien verschoben nach:</translation>
+    </string>
+    <string>
+      <source>Do you want to put the files of this folder back where they were?</source>
+      <translation>Möchtest du die Dateien dieses Ordners dorthin zurücklegen, wo sie waren?</translation>
+    </string>
+    <string>
+      <source>{} lines have a different text: the game uses only one of the two files, and it could be the old one.</source>
+      <translation>{} Zeilen haben einen anderen Text: Das Spiel verwendet nur eine der beiden Dateien, und es könnte die alte sein.</translation>
+    </string>
+    <string>
+      <source>No mod in this folder contains these {} lines: the mod was probably removed or replaced by a version made differently. If you no longer use it, you can move the file.</source>
+      <translation>Kein Mod in diesem Ordner enthält diese {} Zeilen: Der Mod wurde wahrscheinlich entfernt oder durch eine anders aufgebaute Version ersetzt. Wenn du ihn nicht mehr benutzt, kannst du die Datei verschieben.</translation>
+    </string>
+    <string>
+      <source>Compared with the mod: {}.</source>
+      <translation>Im Vergleich zum Mod: {}.</translation>
+    </string>
+    <string>
+      <source>Do not move it: open the mod, or use "Update my translations".</source>
+      <translation>Nicht verschieben: Öffne den Mod oder nutze „Meine Übersetzungen aktualisieren“.</translation>
+    </string>
+    <string>
+      <source>{} lines are missing</source>
+      <translation>{} Zeilen fehlen</translation>
+    </string>
+    <string>
+      <source>{} are still in the original language</source>
+      <translation>{} sind noch in der Originalsprache</translation>
+    </string>
+    <string>
+      <source>{} are no longer used by the mod</source>
+      <translation>{} werden vom Mod nicht mehr verwendet</translation>
+    </string>
+    <string>
+      <source>They go to this folder, and you can put them back whenever you want:</source>
+      <translation>Sie kommen in diesen Ordner, und du kannst sie jederzeit zurücklegen:</translation>
+    </string>
+    <string>
+      <source>These {} files are moved out of Mods:</source>
+      <translation>Diese {} Dateien werden aus Mods herausgenommen:</translation>
+    </string>
+  </context>
+  <context name="CheckAll">
+    <string>
+      <source>Select or deselect all</source>
+      <translation>Alle aus- oder abwählen</translation>
     </string>
   </context>
 </ts>

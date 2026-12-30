@@ -339,6 +339,7 @@ def test_lingo_libero_esce_e_rientra_nella_stanza(qapp, tmp_path, monkeypatch, m
         lingo.quiet = True
         if modello == '3d':
             lingo.set_robot(robots.install(pacchetto(tmp_path / 'a.zip')))
+            QTest.qWait(30)                                 # la stanza si allarga e la finestra si risistema
         posto = lingo.pos()
         w.assistant_free(True)
         lingo.bubble.stop()

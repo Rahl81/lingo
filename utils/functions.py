@@ -3,8 +3,6 @@
 import os
 import re
 import hashlib
-import tempfile
-import shutil
 from PySide6.QtWidgets import QFileDialog
 from xml.etree import ElementTree
 from xml.dom import minidom
@@ -110,13 +108,6 @@ def save_json(filename: str = '') -> str:
 
 def save_binary(filename: str = '') -> str:
     return savefile(interface.text('System', 'Binary files') + ' (*.binary)', 'binary', filename)
-
-
-def create_temporary_copy(path: str) -> str:
-    temp_dir = tempfile.gettempdir()
-    temp_path = os.path.join(temp_dir, os.path.basename(path))
-    shutil.copy2(path, temp_path)
-    return temp_path
 
 
 def text_to_table(text):

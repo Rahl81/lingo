@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional
 
-from engines import default_rules, obey
+from engines import default_rules, genders, obey
 from engines.casing import match_case, unshout, _split, _WORD
 from engines.placeholders import check_placeholders, remove_invented_codes, remove_invented_wrapping
 from engines.prompt import defaults_active, rules_for
@@ -105,7 +105,7 @@ def fix_text(source: str, translation: str, rules_path: Optional[str] = None, de
     translation = remove_invented_wrapping(source, remove_invented_codes(source, translation))
     italian = _is_italian(destination)
     rules = rules_for(_destination(destination), rules_path)
-    text = fix_gender_forms(source, translation) if italian else translation
+    text = genders.pair(source, fix_gender_forms(source, translation), destination) if italian else translation
     if defaults_active(rules_path):
         text = default_rules.fix(source, text, _destination(destination))
     for pattern, repl in _regex_corrections(rules):
@@ -155,10 +155,7 @@ def check_text(source: str, translation: str, rules_path: Optional[str] = None,
     issues += [Issue('segnaposto', p) for p in obey.lost_symbols(source, translation, destination)]
 
     # Tag di genere: {M0.o} vuole {F0.a} (stesso numero di Sim) e viceversa
-    genders = re.findall(r'\{([MF])(\d+)\.[^{}]*\}', translation)
-    for n in sorted({n for _, n in genders}):
-        if sum(1 for g, i in genders if g == 'M' and i == n) != sum(1 for g, i in genders if g == 'F' and i == n):
-            issues.append(Issue('sintassi_genere', msg('gender tags not in pairs for Sim {0} (it needs {{M{0}.x}}{{F{0}.y}})', n)))
+    issues += [Issue('sintassi_genere', p) for p in genders.problems(translation, _destination(destination))]
 
     if match_case(source, translation, destination=_destination(destination)) != translation:
         issues.append(Issue('maiuscole', msg('capital letters different from the original'), WARNING))

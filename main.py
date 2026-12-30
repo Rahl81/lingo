@@ -71,7 +71,7 @@ def main():
         festive.install(app, window)        # ghirlanda, neve e lucine (tema Natale)
     def open_window():
         window.show()
-        QTimer.singleShot(800, window.offer_first_scan)     # proposta unica al primo avvio
+        QTimer.singleShot(800, window.after_start)     # lavoro da recuperare, poi la proposta unica al primo avvio
 
     def quit_from_splash():
         window.scan_dialog.close()      # ferma la scansione

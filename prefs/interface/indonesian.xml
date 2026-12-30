@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.5" authors="wahyudiZulhaidar">
+<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.6" authors="wahyudiZulhaidar">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -402,6 +402,26 @@
   </context>
   <context name="Messages">
     <string>
+      <source>A translation is in progress: wait for it to finish or stop it, then try again.</source>
+      <translation>Penerjemahan sedang berjalan: tunggu sampai selesai atau hentikan, lalu coba lagi.</translation>
+    </string>
+    <string>
+      <source>Lingo closed before your work was saved. {} rows can be recovered:</source>
+      <translation>Lingo tertutup sebelum pekerjaan Anda disimpan. {} baris dapat dipulihkan:</translation>
+    </string>
+    <string>
+      <source>Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.</source>
+      <translation>Pulihkan sekarang? Jika Anda memilih Tidak, salinannya tetap ada di folder "recupero" selama {} hari.</translation>
+    </string>
+    <string>
+      <source>{} rows recovered. Remember to save them.</source>
+      <translation>{} baris dipulihkan. Jangan lupa menyimpannya.</translation>
+    </string>
+    <string>
+      <source>{} rows could not be recovered, because the file is missing or has changed.</source>
+      <translation>{} baris tidak dapat dipulihkan karena filenya hilang atau telah berubah.</translation>
+    </string>
+    <string>
       <source>Save dictionary for modified packages?</source>
       <translation>Simpan kamus untuk paket yang dimodifikasi?</translation>
     </string>
@@ -562,8 +582,20 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
   </context>
   <context name="OptionsDialog">
     <string>
-      <source>Lingo may remind you now and then that you can donate</source>
-      <translation>Lingo boleh sesekali mengingatkan bahwa kamu bisa berdonasi</translation>
+      <source>Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)</source>
+      <translation>Harga layanan yang kompatibel dengan OpenAI, dalam dolar per juta token (hanya jika Lingo tidak mengetahuinya)</translation>
+    </string>
+    <string>
+      <source>Texts sent:</source>
+      <translation>Teks terkirim:</translation>
+    </string>
+    <string>
+      <source>Translations received:</source>
+      <translation>Terjemahan diterima:</translation>
+    </string>
+    <string>
+      <source>Lingo may remind you now and then that you can donate or leave a star</source>
+      <translation>Lingo boleh sesekali mengingatkan bahwa kamu bisa berdonasi atau memberi bintang</translation>
     </string>
     <string>
       <source>NOT FOUND</source>
@@ -1332,6 +1364,46 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
   </context>
   <context name="TranslateDialog">
     <string>
+      <source>The texts refused by {} go to the fallback engine {}, which is a paid service: Lingo cannot estimate its cost or stop it at the spending limit.</source>
+      <translation>Teks yang ditolak oleh {} diteruskan ke mesin cadangan {}, yang merupakan layanan berbayar: Lingo tidak dapat memperkirakan biayanya atau menghentikannya di batas biaya.</translation>
+    </string>
+    <string>
+      <source>Cost of the translation</source>
+      <translation>Biaya terjemahan</translation>
+    </string>
+    <string>
+      <source>{} charges by the character: about {} characters will be sent. The spending limit does not apply to this service.</source>
+      <translation>{} menagih per karakter: sekitar {} karakter akan dikirim. Batas biaya tidak berlaku untuk layanan ini.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Lingo does not know the price of this model, so it cannot estimate the cost or stop at the spending limit. You can enter the price in Options &gt; AI engines.</source>
+      <translation>{} baris akan dikirim ke {}. Lingo tidak mengetahui harga model ini, jadi tidak dapat memperkirakan biaya atau berhenti di batas biaya. Anda dapat memasukkan harganya di Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Estimated cost: about {} $.</source>
+      <translation>{} baris akan dikirim ke {}. Perkiraan biaya: sekitar {} $.</translation>
+    </string>
+    <string>
+      <source>This is more than your spending limit ({} $): only part of the rows will be translated.</source>
+      <translation>Ini melebihi batas biaya Anda ({} $): hanya sebagian baris yang akan diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>The translation stops in any case before going over your limit of {} $.</source>
+      <translation>Terjemahan tetap akan berhenti sebelum melewati batas Anda sebesar {} $.</translation>
+    </string>
+    <string>
+      <source>You have not set a spending limit (Options &gt; AI engines).</source>
+      <translation>Anda belum menetapkan batas biaya (Opsi &gt; Mesin AI).</translation>
+    </string>
+    <string>
+      <source>Do you want to start?</source>
+      <translation>Mulai sekarang?</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Terpakai: sekitar {} $.</translation>
+    </string>
+    <string>
       <source>Translate</source>
       <translation>Terjemahkan</translation>
     </string>
@@ -1436,6 +1508,14 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
   </context>
   <context name="Donate">
     <string>
+      <source>If you like me, give me a star on GitHub: it's free and it helps a lot!</source>
+      <translation>Kalau kamu suka aku, beri aku bintang di GitHub: gratis dan sangat membantu!</translation>
+    </string>
+    <string>
+      <source>Show me how</source>
+      <translation>Tunjukkan caranya</translation>
+    </string>
+    <string>
       <source>Support</source>
       <translation>Dukung</translation>
     </string>
@@ -1491,6 +1571,14 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>Leave a star on GitHub</source>
+      <translation>Beri bintang di GitHub</translation>
+    </string>
+    <string>
+      <source>It's free: it helps me make Lingo known</source>
+      <translation>Gratis: membantu saya memperkenalkan Lingo</translation>
+    </string>
     <string>
       <source>Version {}</source>
       <translation>Versi {}</translation>
@@ -2044,6 +2132,34 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
   </context>
   <context name="ScanDialog">
     <string>
+      <source>Ignore this mod</source>
+      <translation>Abaikan mod ini</translation>
+    </string>
+    <string>
+      <source>Ignored</source>
+      <translation>Diabaikan</translation>
+    </string>
+    <string>
+      <source>It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select it and press "{}".</source>
+      <translation>Tidak lagi muncul di daftar, bahkan saat berubah. Untuk mengembalikannya: centang "{}", pilih, lalu tekan "{}".</translation>
+    </string>
+    <string>
+      <source>Update my translations...</source>
+      <translation>Perbarui terjemahan saya...</translation>
+    </string>
+    <string>
+      <source>Finds the mods you translated that have changed and translates only the new lines.</source>
+      <translation>Menemukan mod yang sudah kamu terjemahkan dan telah berubah, lalu menerjemahkan hanya baris baru.</translation>
+    </string>
+    <string>
+      <source>Check the Mods folder...</source>
+      <translation>Periksa folder Mods...</translation>
+    </string>
+    <string>
+      <source>Looks for double or old translation files. It changes nothing.</source>
+      <translation>Mencari file terjemahan ganda atau lama. Tidak mengubah apa pun.</translation>
+    </string>
+    <string>
       <source>Close</source>
       <translation>Tutup</translation>
     </string>
@@ -2586,6 +2702,22 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
   </context>
   <context name="Assistant">
     <string>
+      <source>Size</source>
+      <translation>Ukuran</translation>
+    </string>
+    <string>
+      <source>Small</source>
+      <translation>Kecil</translation>
+    </string>
+    <string>
+      <source>Large</source>
+      <translation>Besar</translation>
+    </string>
+    <string>
+      <source>Very large</source>
+      <translation>Sangat besar</translation>
+    </string>
+    <string>
       <source>Merry Christmas! Shall we translate something under the tree?</source>
       <translation>Selamat Natal! Mau menerjemahkan sesuatu di bawah pohon?</translation>
     </string>
@@ -2728,12 +2860,16 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
   </context>
   <context name="Privacy">
     <string>
+      <source>While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.</source>
+      <translation>Saat Anda bekerja, salinan pemulihan dari baris yang Anda ubah disimpan di folder "recupero" di komputer Anda. Salinan dihapus saat Anda menutup program secara normal; jika Anda menolak memulihkannya, setelah 14 hari.</translation>
+    </string>
+    <string>
       <source>Privacy notice</source>
       <translation>Pemberitahuan privasi</translation>
     </string>
     <string>
-      <source>Last updated: 23 December 2026.</source>
-      <translation>Terakhir diperbarui: 23 Desember 2026.</translation>
+      <source>Last updated: 29 December 2026.</source>
+      <translation>Terakhir diperbarui: 29 Desember 2026.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2823,6 +2959,22 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>You chose to ignore this mod.</source>
+      <translation>Anda memilih untuk mengabaikan mod ini.</translation>
+    </string>
+    <string>
+      <source>it contains only internal codes: there is nothing to translate</source>
+      <translation>hanya berisi kode internal: tidak ada yang perlu diterjemahkan</translation>
+    </string>
+    <string>
+      <source>{} internal codes of the mod left as they are.</source>
+      <translation>{} kode internal mod dibiarkan apa adanya.</translation>
+    </string>
+    <string>
+      <source>Spending limit reached: the next request would go over {} $. Spent so far: about {} $.</source>
+      <translation>Batas biaya tercapai: permintaan berikutnya akan melewati {} $. Terpakai sejauh ini: sekitar {} $.</translation>
+    </string>
     <string>
       <source>refused by the service</source>
       <translation>ditolak oleh layanan</translation>
@@ -3522,6 +3674,360 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
     <string>
       <source>Start</source>
       <translation>Mulai</translation>
+    </string>
+  </context>
+  <context name="TranslationUpdate">
+    <string>
+      <source>Update my translations</source>
+      <translation>Perbarui terjemahan saya</translation>
+    </string>
+    <string>
+      <source>These are the mods you already translated that have changed. Lingo keeps the lines that are still good, takes the ones it knows from your dictionaries and translates only the new ones. Nothing is written until you press Save, and the mods themselves are never changed: only the translation files are.</source>
+      <translation>Ini adalah mod yang sudah kamu terjemahkan dan telah berubah. Lingo menyimpan baris yang masih sesuai, mengambil yang dikenalnya dari kamusmu, dan menerjemahkan hanya yang baru. Tidak ada yang ditulis sebelum kamu menekan Simpan, dan mod itu sendiri tidak pernah diubah: hanya file terjemahannya.</translation>
+    </string>
+    <string>
+      <source>Translate with:</source>
+      <translation>Terjemahkan dengan:</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Berhenti</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Apa ini</translation>
+    </string>
+    <string>
+      <source>Save...</source>
+      <translation>Simpan...</translation>
+    </string>
+    <string>
+      <source>Comparing your translations with the mods...</source>
+      <translation>Membandingkan terjemahanmu dengan mod...</translation>
+    </string>
+    <string>
+      <source>Your translations are up to date: there is nothing to do.</source>
+      <translation>Terjemahanmu sudah terbaru: tidak ada yang perlu dilakukan.</translation>
+    </string>
+    <string>
+      <source>Translating...</source>
+      <translation>Menerjemahkan...</translation>
+    </string>
+    <string>
+      <source>Do you want to save?</source>
+      <translation>Mau disimpan?</translation>
+    </string>
+    <string>
+      <source>Mod</source>
+      <translation>Mod</translation>
+    </string>
+    <string>
+      <source>Already translated</source>
+      <translation>Sudah diterjemahkan</translation>
+    </string>
+    <string>
+      <source>From the dictionaries</source>
+      <translation>Dari kamus</translation>
+    </string>
+    <string>
+      <source>New</source>
+      <translation>Baru</translation>
+    </string>
+    <string>
+      <source>Changed by the author</source>
+      <translation>Diubah oleh pembuat</translation>
+    </string>
+    <string>
+      <source>Still to translate</source>
+      <translation>Belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>To check</source>
+      <translation>Perlu diperiksa</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>Translation (double click to correct)</source>
+      <translation>Terjemahan (klik dua kali untuk memperbaiki)</translation>
+    </string>
+    <string>
+      <source>to check</source>
+      <translation>perlu diperiksa</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: it will see the changes only after a restart.</source>
+      <translation>The Sims 4 sedang berjalan: perubahan baru terlihat setelah dimulai ulang.</translation>
+    </string>
+    <string>
+      <source>Done: {} mods updated.</source>
+      <translation>Selesai: {} mod diperbarui.</translation>
+    </string>
+    <string>
+      <source>Translate the new lines ({})</source>
+      <translation>Terjemahkan baris baru ({})</translation>
+    </string>
+    <string>
+      <source>{} mods selected: {} lines ready to be saved, {} still to translate.</source>
+      <translation>{} mod dipilih: {} baris siap disimpan, {} belum diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>{} lines of {} mods are about to be saved.</source>
+      <translation>{} baris dari {} mod akan disimpan.</translation>
+    </string>
+    <string>
+      <source>These files could not be saved and are as they were before:</source>
+      <translation>File ini tidak dapat disimpan dan tetap seperti semula:</translation>
+    </string>
+    <string>
+      <source>To check:</source>
+      <translation>Perlu diperiksa:</translation>
+    </string>
+    <string>
+      <source>You have translated lines that are not saved in the files yet. Lingo keeps the automatic translations for the next time, but not the corrections you typed.
+
+Close anyway?</source>
+      <translation>Ada baris terjemahan yang belum disimpan ke file. Lingo menyimpan terjemahan otomatis untuk lain kali, tetapi tidak koreksi yang kamu ketik.
+
+Tetap tutup?</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} file tidak dapat dibaca.</translation>
+    </string>
+    <string>
+      <source>The translation stopped before the end. The lines already translated are kept.</source>
+      <translation>Penerjemahan berhenti sebelum selesai. Baris yang sudah diterjemahkan tetap disimpan.</translation>
+    </string>
+    <string>
+      <source>{} lines are not translated yet: they stay in the original language.</source>
+      <translation>{} baris belum diterjemahkan: tetap dalam bahasa asli.</translation>
+    </string>
+    <string>
+      <source>{} lines are marked "to check".</source>
+      <translation>{} baris ditandai "perlu diperiksa".</translation>
+    </string>
+    <string>
+      <source>It was: {}</source>
+      <translation>Sebelumnya: {}</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Terpakai: sekitar {} $.</translation>
+    </string>
+    <string>
+      <source>Translation files that change (a copy of each is kept next to it): {}</source>
+      <translation>File terjemahan yang berubah (salinannya disimpan di sebelahnya): {}</translation>
+    </string>
+    <string>
+      <source>New translation files: {}</source>
+      <translation>File terjemahan baru: {}</translation>
+    </string>
+    <string>
+      <source>it is in use by another program (probably The Sims 4 is open)</source>
+      <translation>sedang dipakai program lain (mungkin The Sims 4 terbuka)</translation>
+    </string>
+    <string>
+      <source>The dictionary "{}" could not be updated: {}</source>
+      <translation>Kamus "{}" tidak dapat diperbarui: {}</translation>
+    </string>
+  </context>
+  <context name="ModsCheck">
+    <string>
+      <source>Careful: {} of these are still in use. Without them those texts go back to the original language.</source>
+      <translation>Perhatian: {} di antaranya masih dipakai. Tanpanya, teks itu kembali ke bahasa asli.</translation>
+    </string>
+    <string>
+      <source>Ignored mods ({})...</source>
+      <translation>Mod yang diabaikan ({})...</translation>
+    </string>
+    <string>
+      <source>Choose a mod to see it in the list again.</source>
+      <translation>Pilih mod untuk melihatnya lagi di daftar.</translation>
+    </string>
+    <string>
+      <source>Open and translate</source>
+      <translation>Buka dan terjemahkan</translation>
+    </string>
+    <string>
+      <source>All {} files</source>
+      <translation>Semua {} file</translation>
+    </string>
+    <string>
+      <source>Check of the Mods folder</source>
+      <translation>Pemeriksaan folder Mods</translation>
+    </string>
+    <string>
+      <source>If a part of the game is still in the original language, the cause is often a double or old translation file. Here are the ones Lingo found. This check changes nothing: if you want, tick the files you do not need and move them to a copy folder outside Mods. Nothing is ever deleted.</source>
+      <translation>Jika ada bagian game yang masih dalam bahasa asli, penyebabnya sering kali file terjemahan ganda atau lama. Berikut yang ditemukan Lingo. Pemeriksaan ini tidak mengubah apa pun: jika mau, centang file yang tidak kamu perlukan dan pindahkan ke folder salinan di luar Mods. Tidak ada yang pernah dihapus.</translation>
+    </string>
+    <string>
+      <source>Move the ticked files...</source>
+      <translation>Pindahkan file yang dicentang...</translation>
+    </string>
+    <string>
+      <source>Put back the last move...</source>
+      <translation>Kembalikan pemindahan terakhir...</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Buka lokasi file</translation>
+    </string>
+    <string>
+      <source>Save the report...</source>
+      <translation>Simpan laporan...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Tutup</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Apa ini</translation>
+    </string>
+    <string>
+      <source>Checking...</source>
+      <translation>Memeriksa...</translation>
+    </string>
+    <string>
+      <source>No double or old translation found.</source>
+      <translation>Tidak ditemukan terjemahan ganda atau lama.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: close it first, then try again.</source>
+      <translation>The Sims 4 sedang berjalan: tutup dulu, lalu coba lagi.</translation>
+    </string>
+    <string>
+      <source>Translation file</source>
+      <translation>File terjemahan</translation>
+    </string>
+    <string>
+      <source>Explanation</source>
+      <translation>Penjelasan</translation>
+    </string>
+    <string>
+      <source>Date</source>
+      <translation>Tanggal</translation>
+    </string>
+    <string>
+      <source>Double</source>
+      <translation>Ganda</translation>
+    </string>
+    <string>
+      <source>Partly double</source>
+      <translation>Ganda sebagian</translation>
+    </string>
+    <string>
+      <source>Mod not found</source>
+      <translation>Mod tidak ditemukan</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Perlu diperbarui</translation>
+    </string>
+    <string>
+      <source>You can move it.</source>
+      <translation>Kamu bisa memindahkannya.</translation>
+    </string>
+    <string>
+      <source>This file also contains the mod itself, so it cannot be moved from here.</source>
+      <translation>File ini juga berisi mod itu sendiri, jadi tidak bisa dipindahkan dari sini.</translation>
+    </string>
+    <string>
+      <source>{} files put back in their place.</source>
+      <translation>{} file dikembalikan ke tempatnya.</translation>
+    </string>
+    <string>
+      <source>Files that are empty or cannot be read:</source>
+      <translation>File yang kosong atau tidak dapat dibaca:</translation>
+    </string>
+    <string>
+      <source>Mods folder report</source>
+      <translation>Laporan folder Mods</translation>
+    </string>
+    <string>
+      <source>All its lines are also in a newer file: {}.</source>
+      <translation>Semua barisnya juga ada di file yang lebih baru: {}.</translation>
+    </string>
+    <string>
+      <source>Double: {}. Mod not found: {}. Partly double: {}. To update: {}.</source>
+      <translation>Ganda: {}. Mod tidak ditemukan: {}. Ganda sebagian: {}. Perlu diperbarui: {}.</translation>
+    </string>
+    <string>
+      <source>Do you want to move them?</source>
+      <translation>Mau dipindahkan?</translation>
+    </string>
+    <string>
+      <source>These could not be moved:</source>
+      <translation>File ini tidak dapat dipindahkan:</translation>
+    </string>
+    <string>
+      <source>These stay in the copy folder, because there is another file in their place or they cannot be written:</source>
+      <translation>File ini tetap di folder salinan, karena ada file lain di tempatnya atau tidak dapat ditulis:</translation>
+    </string>
+    <string>
+      <source>{} lines are also in: {}. {} have a different text. The game uses only one of the two files: look at them before moving anything.</source>
+      <translation>{} baris juga ada di: {}. {} memiliki teks berbeda. Game hanya memakai salah satu file: periksa dulu sebelum memindahkan apa pun.</translation>
+    </string>
+    <string>
+      <source>{} files are empty or cannot be read (they are listed in the report).</source>
+      <translation>{} file kosong atau tidak dapat dibaca (tercantum di laporan).</translation>
+    </string>
+    <string>
+      <source>{} files moved to:</source>
+      <translation>{} file dipindahkan ke:</translation>
+    </string>
+    <string>
+      <source>Do you want to put the files of this folder back where they were?</source>
+      <translation>Mau mengembalikan file di folder ini ke tempat semula?</translation>
+    </string>
+    <string>
+      <source>{} lines have a different text: the game uses only one of the two files, and it could be the old one.</source>
+      <translation>{} baris memiliki teks berbeda: game hanya memakai salah satu file, dan bisa jadi yang lama.</translation>
+    </string>
+    <string>
+      <source>No mod in this folder contains these {} lines: the mod was probably removed or replaced by a version made differently. If you no longer use it, you can move the file.</source>
+      <translation>Tidak ada mod di folder ini yang berisi {} baris ini: mod mungkin sudah dihapus atau diganti versi yang dibuat berbeda. Jika tidak dipakai lagi, file ini bisa dipindahkan.</translation>
+    </string>
+    <string>
+      <source>Compared with the mod: {}.</source>
+      <translation>Dibandingkan dengan mod: {}.</translation>
+    </string>
+    <string>
+      <source>Do not move it: open the mod, or use "Update my translations".</source>
+      <translation>Jangan dipindahkan: buka mod-nya, atau gunakan "Perbarui terjemahan saya".</translation>
+    </string>
+    <string>
+      <source>{} lines are missing</source>
+      <translation>{} baris hilang</translation>
+    </string>
+    <string>
+      <source>{} are still in the original language</source>
+      <translation>{} masih dalam bahasa asli</translation>
+    </string>
+    <string>
+      <source>{} are no longer used by the mod</source>
+      <translation>{} tidak lagi dipakai oleh mod</translation>
+    </string>
+    <string>
+      <source>They go to this folder, and you can put them back whenever you want:</source>
+      <translation>File akan masuk ke folder ini, dan bisa kamu kembalikan kapan saja:</translation>
+    </string>
+    <string>
+      <source>These {} files are moved out of Mods:</source>
+      <translation>{} file ini dipindahkan keluar dari Mods:</translation>
+    </string>
+  </context>
+  <context name="CheckAll">
+    <string>
+      <source>Select or deselect all</source>
+      <translation>Pilih atau batalkan semua</translation>
     </string>
   </context>
 </ts>

@@ -1,5 +1,37 @@
 # Changelog
 
+## Version 2.0.6 - 2026-12-30
+
+- Scan window > "Update my translations": for mods that changed, keeps valid rows, takes known ones from the mod's own dictionaries
+  (also from the previous version's), sends only new or changed text to the engine (estimate, spending limit, Stop), shows a summary and
+  writes only after confirmation. Only translation files are written (backup, atomic replace), never the mods; paid rows are kept in `recupero/`
+- Scan window > "Check the Mods folder": reports translation files that are doubled, partly doubled, without their mod or behind it.
+  Read-only; ticked files can be moved to a dated folder next to Mods and put back. The window is not modal: "Open and translate" opens the mod (with the rows of its translation file), "Update my
+  translations" works on the chosen rows, and the report refreshes after each save. Rows deliberately left as in the original are not counted
+- Internal codes (snake_case names, file names, camelCase identifiers, bare URLs) are left out of the scan counts, the check and the update,
+  and the translation memory leaves them as they are. They are never sent in batch, right-click or "from scratch" translation (issue 3); only the edit
+  window can still ask the engine for one. An existing translation of a code is kept, except when translating from scratch
+- "Ignore this mod" in the scan, update and check windows: kept in `scan_marks.json`, survives changes of the file, can be undone
+- Lists with tick boxes have a select/deselect all box in the header (partial state when only some are ticked); moving files still in use warns first
+- Unpaired gender tags are now caught while translating (they were only found by the check afterwards): Italian endings that leave no doubt are
+  completed (`gelos{M0.o}` -> `gelos{M0.o}{F0.a}`), others are asked again and then reported. Valid single or nested forms
+  (`un{F0.a}`, `{M0.i}{F0.{M1.i}{F1.e}}`) are no longer reported. The edit window shows the problems of the row
+- Tick boxes in tables now follow the theme (they were almost invisible in light ones)
+- Settings file is written atomically; the fallback engine asks first when it is paid and its price is unknown
+- New optional assistant `lingo-androide-f` in the catalog (pinned SHA-256); packages may declare the Christmas hat size (`hat`)
+- Picture-based assistants scale with the room (body = 40, 60 or 75% of its height, menu "Size", default 60%); the room widens so that gestures fit,
+  and the figure shrinks when they would not. Packages may declare `reach` in `model.json`. The basic Lingo is unchanged
+- Dictionaries and packages are written to a temporary file and then swapped in: a failed save no longer truncates the target.
+  The previous dictionary is kept as `.dct.bak`; `.package.backup` is always the first copy, later ones go to `.package.previous.backup`
+  (finalizing twice with backups on used to fail with FileExistsError)
+- Recovery journal in `recupero/`: every changed row is appended at once, offered on the next start after a crash, deleted on a normal exit
+- `Spending limit per translation` is now enforced (it was only stored): cost estimate before starting, real token usage while running,
+  stop before the request that would exceed it. Also for AI review and the fallback engine. Prices can be entered for unknown models
+- DeepSeek: default model is now `deepseek-flash` with thinking disabled; a saved `deepseek-chat` (retired by DeepSeek) is read as `deepseek-flash`
+- Help window: "Leave a star on GitHub" above the coffee; one of the four occasional invitations of the assistant is about the star
+  (same timing, same option to turn them off)
+- File > Exit, opening a file and dropping a file ask to save modified packages first
+
 ## Version 2.0.5 - 2026-12-29
 
 - First start: a welcome window asks for the program language (English preselected), then for the source and target languages

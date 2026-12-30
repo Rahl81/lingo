@@ -15,6 +15,7 @@ from PySide6.QtWidgets import QApplication, QMessageBox, QProgressDialog
 from engines import updater
 from singletons.config import config
 from singletons.interface import interface
+from storages.recovery import recovery
 from utils.app_log import log
 from utils.constants import APP_NAME, APP_VERSION
 
@@ -213,5 +214,6 @@ class UpdateMixin:
             return
         log.info('Aggiornamento alla %s: il programma si chiude e si riapre', release.version)
         config.save()
+        recovery.finish()
         self.scan_dialog.close()
         QApplication.instance().quit()

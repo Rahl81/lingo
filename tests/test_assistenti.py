@@ -234,3 +234,145 @@ def test_cartella_protetta_e_mai_pubblicata():
     assert export_public.is_private('assistenti/lingo-3d/model.json') and 'assistenti' in updater.USER_DIRS
     assert not make_release.included(os.path.join('assistenti', 'lingo-3d', 'model.json'))
     assert "'assistenti'" in open('build.ps1', encoding='utf-8-sig').read()
+
+
+# --- grandezza nella stanza (2.0.6) -----------------------------------------------------------------------------------
+
+def modello(reach=(171, 182), testa=20, piedi=710) -> robots.Robot:
+    """Un modello con le misure di quello vero, senza immagini."""
+    moves = {n: robots.Move(n, 1, 12, True, ((298, testa),)) for n in robots.REQUIRED}
+    return robots.Robot('misure', 'Misure', '', '', (598, 720), (299, piedi), 83, moves, reach)
+
+
+@pytest.fixture
+def casa(app, monkeypatch):
+    from widgets.room import QRoom
+    monkeypatch.setattr(Player, 'draw', lambda *a: None)               # qui contano le misure, non le immagini
+    finestra = QWidget()
+    stanza = QRoom(finestra)
+    lingo = QAssistant(finestra)
+
+    def misura(larga, alta):
+        """Come fa la finestra: la stanza sta a destra, alta quanto lei."""
+        finestra.resize(larga, alta)
+        for _ in range(2):
+            stanza.setGeometry(larga - stanza.width(), 0, stanza.width(), alta)
+            QApplication.processEvents()
+        return stanza, lingo
+    stanza.show()
+    finestra.show()
+    misura(1300, 800)
+    lingo.settle(stanza)
+    yield misura
+    lingo._QAssistant__timer.stop()
+    finestra.close()
+    finestra.deleteLater()
+
+
+def altezza(lingo, robot) -> float:
+    return (robot.feet[1] - robot.top) * lingo._QAssistant__scale
+
+
+@pytest.mark.parametrize('nome, quota', [('normal', 0.40), ('large', 0.60), ('huge', 0.75)])
+@pytest.mark.parametrize('larga, alta', [(1125, 700), (1900, 800), (1900, 1000)])
+def test_alto_quanto_scelto_rispetto_alla_stanza(casa, nome, quota, larga, alta):
+    stanza, lingo = casa(larga, alta)
+    robot = modello()
+    lingo.set_robot(robot)
+    lingo.set_size(nome)
+    stanza, lingo = casa(larga, alta)
+    disegno = alta - 18
+    if (nome, larga) == ('huge', 1125):                    # finestra stretta: un po' meno, per non tagliare i gesti
+        assert 0.70 < altezza(lingo, robot) / disegno < 0.75
+    else:
+        assert abs(altezza(lingo, robot) - quota * disegno) < 2
+    piedi = lingo.y() + lingo._QAssistant__feet
+    assert abs((8 + disegno - piedi) - 0.03 * disegno) < 2                       # i piedi a 30 su 1000 dal fondo
+    assert stanza.x() <= lingo.x() and lingo.geometry().right() < stanza.x() + stanza.width() - 9
+
+
+@pytest.mark.parametrize('larga, alta', [(800, 500), (1000, 1000), (1150, 900), (1900, 1000), (2500, 1400)])
+@pytest.mark.parametrize('reach', [(284, 280), (171, 182), (299, 299)])
+@pytest.mark.parametrize('nome', ['normal', 'large', 'huge'])
+def test_i_gesti_non_escono_mai_dalla_stanza(casa, larga, alta, reach, nome):
+    lingo = casa(larga, alta)[1]
+    lingo.set_size(nome)
+    lingo.set_robot(modello(reach))
+    stanza, lingo = casa(larga, alta)
+    assert stanza.width() <= stanza.WIDTH + 200 and (larga > 1000 or stanza.width() == stanza.WIDTH)
+    assert stanza.x() - 1 <= lingo.x() and lingo.geometry().right() <= stanza.x() + stanza.width() - 9
+    assert lingo.y() >= 0 and lingo.width() >= 2 * max(reach) * lingo._QAssistant__scale - 1
+
+
+def test_il_lingo_di_base_resta_uguale_e_la_stanza_torna_stretta(casa):
+    lingo = casa(1900, 1000)[1]
+    prima = lingo.geometry()
+    lingo.set_robot(modello((284, 280)))
+    stanza, _lingo = casa(1900, 1000)
+    assert stanza.width() > stanza.WIDTH
+    lingo.set_robot(None)
+    casa(1900, 1000)
+    assert stanza.width() == stanza.WIDTH and lingo.geometry() == prima and (lingo.width(), lingo.height()) == (166, 200)
+
+
+@pytest.mark.parametrize('larga, alta', [(800, 420), (1900, 1000)])
+def test_il_fumetto_resta_nella_finestra(casa, larga, alta):
+    lingo = casa(larga, alta)[1]
+    lingo.set_robot(modello())
+    casa(larga, alta)
+    lingo.say('Una frase abbastanza lunga da andare a capo più di una volta nel fumetto di Lingo. ' * 2)
+    assert lingo.parentWidget().rect().contains(lingo.bubble.geometry())
+    if alta == 1000:
+        assert abs(lingo.bubble.geometry().bottom() - lingo.figure().top()) < 14      # vicino alla testa
+
+
+def test_libero_esce_intero_e_rientra(casa):
+    lingo = casa(1900, 1000)[1]
+    lingo.set_robot(modello())
+    stanza, lingo = casa(1900, 1000)
+    lingo.settle(stanza, free=True)
+    lingo.walk_to(200, 300)
+    for _ in range(3000):
+        lingo.tick()
+        if not lingo.walking:
+            break
+    assert (lingo.x(), lingo.y()) == (200, 300) and not lingo.inside_den()
+    lingo.go_home()
+    for _ in range(3000):
+        lingo.tick()
+        if lingo.visiting:
+            break
+    assert lingo.visiting and stanza.geometry().contains(lingo.geometry())
+
+
+def test_misure_dei_gesti_nel_pacchetto(app, tmp_path):
+    robot = robots.install(pacchetto(tmp_path / 'a.zip'))
+    assert robot.reach == (robot.feet[0], robot.frame[0] - robot.feet[0])          # non dichiarate: tutta l'immagine
+
+
+def test_grandezza_nel_menu(app, monkeypatch):
+    from test_assistente import distruggi, prepara_stato
+    from windows import assistant_glue
+    from windows.main_window import MainWindow
+    monkeypatch.setattr(assistant_glue, '_keep', lambda thread: None)
+    config.set_value('update', 'check', False)
+    prepara_stato()
+    w = MainWindow()
+    try:
+        w.show()
+        assert 'size' not in [v[0] for v in w.assistant_menu() if v]                  # il Lingo di base ha una misura sola
+        monkeypatch.setattr(Player, 'draw', lambda *a: None)
+        w.assistant.set_robot(modello())
+        voci = dict((v[0], v[2]) for v in w.assistant_menu() if v)['size']
+        assert [v[0] for v in voci if v[2]] == ['size_large']                         # quella di partenza
+        prima = w.assistant._QAssistant__scale
+
+        def scegli(menu, _pos):
+            sotto = next(x.menu() for x in menu.actions() if x.menu())
+            return next(x for x in sotto.actions() if x.data() == 'size_normal')
+        monkeypatch.setattr(QAssistant, 'run_menu', staticmethod(scegli))
+        w.assistant.show_menu()
+        assert config.value('assistant', 'size') == 'normal' and w.assistant._QAssistant__scale < prima
+    finally:
+        config.set_value('assistant', 'size', 'large')
+        distruggi(w)

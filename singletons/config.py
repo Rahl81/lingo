@@ -10,6 +10,7 @@ from xml.dom import minidom
 from typing import Union
 
 from utils.constants import *
+from utils.safe_write import replacing
 
 
 def is_dark_theme():
@@ -118,7 +119,9 @@ class ConfigManager:
         'ai_openai': {
             'preset': 'deepseek',
             'base_url': 'https://api.deepseek.com',
-            'model': 'deepseek-chat'
+            'model': 'deepseek-flash',
+            'price_in': '0',       # dollari per milione di token, se il programma non conosce il modello (0 = non detto)
+            'price_out': '0'
         },
         'ai_claude': {
             'model': 'claude-sonnet-5-5'
@@ -149,6 +152,7 @@ class ConfigManager:
             'place': 'room',         # 'room' = nella sua stanza a destra, 'free' = in giro per la finestra
             'room': 'library',       # lo sfondo della stanza (widgets/room.py) o il nome di un'immagine in 'stanze'
             'model': '',             # l'assistente scelto (engines/robots.py); vuoto = il Lingo di base
+            'size': 'large',         # grandezza degli assistenti di immagini: normal, large, huge (widgets/assistant.py)
             'still': False,          # resta fermo invece di girare
             'donations': True,       # ogni tanto Lingo ricorda che si puo' offrire un caffe'
             'quiet': False,          # non parla da solo
@@ -187,8 +191,9 @@ class ConfigManager:
         reparsed = minidom.parseString(rough)
         prettyxml = reparsed.toprettyxml(indent='  ', encoding='utf-8')
 
-        with open(self.__config_file, 'wb') as fp:
-            fp.write(prettyxml)
+        with replacing(self.__config_file) as tmp:          # se si interrompe, restano le impostazioni di prima
+            with open(tmp, 'wb') as fp:
+                fp.write(prettyxml)
 
     def value(self, section: str, option: str) -> Union[str, int, bool, None]:
         return self.__config.get(section, {}).get(option)

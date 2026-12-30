@@ -19,6 +19,7 @@ from singletons.interface import interface
 from utils import mod_scan as ms
 from utils.app_log import log
 from utils import winpaths
+from windows.mods_check_dialog import ModsCheckDialog
 
 CACHE_FILE = './prefs/scan_cache.json'
 MARKS_FILE = './prefs/scan_marks.json'
@@ -102,6 +103,8 @@ class ScanWorker(QThread):
 class ScanDialog(QDialog):
 
     open_requested = Signal(list)      # elenco dei percorsi da aprire
+    update_requested = Signal(list, list, list)   # risultati della scansione, modelli dei nomi, solo questi mod (vuoto = tutti)
+    open_in_front = Signal(list, str)  # dal controllo della cartella: mod da aprire, file con la loro traduzione
     scan_progress = Signal(int, int, str)
     scan_finished = Signal(bool)       # annullata
 
@@ -116,6 +119,11 @@ class ScanDialog(QDialog):
         self.__worker: Optional[ScanWorker] = None
         QApplication.instance().aboutToQuit.connect(self.finish_scan)
         self.__results: List[ms.ScanResult] = []
+        self.__complete = False            # l'elenco copre tutta la cartella (scansione non fermata, con le sottocartelle)
+        self.__whole = False
+        self.__scanned = ''                # la cartella dell'elenco: il campo si puo' cambiare dopo
+        self.check_window: Optional[ModsCheckDialog] = None
+        self.__check_after = True
         self.marks = ms.ScanMarks(MARKS_FILE)
 
         layout = QVBoxLayout(self)
@@ -195,13 +203,24 @@ class ScanDialog(QDialog):
         header.setStretchLastSection(False)
         layout.addWidget(self.table, 1)
 
+        row = QHBoxLayout()
         self.lbl_summary = QLabel(self)
-        layout.addWidget(self.lbl_summary)
+        self.btn_update = QPushButton(self)
+        self.btn_update.setAutoDefault(False)
+        self.btn_check = QPushButton(self)
+        self.btn_check.setAutoDefault(False)
+        row.addWidget(self.lbl_summary, 1)
+        row.addWidget(self.btn_update)
+        row.addWidget(self.btn_check)
+        layout.addLayout(row)
 
         row = QHBoxLayout()
         self.btn_mark = QPushButton(self)
         self.btn_mark.setAutoDefault(False)
         self.btn_mark.setEnabled(False)
+        self.btn_ignore = QPushButton(self)
+        self.btn_ignore.setAutoDefault(False)
+        self.btn_ignore.setEnabled(False)
         self.btn_unmark = QPushButton(self)
         self.btn_unmark.setAutoDefault(False)
         self.btn_unmark.setEnabled(False)
@@ -217,6 +236,7 @@ class ScanDialog(QDialog):
         self.btn_close = QPushButton(self)
         self.btn_close.setAutoDefault(False)
         row.addWidget(self.btn_mark)
+        row.addWidget(self.btn_ignore)
         row.addWidget(self.btn_unmark)
         row.addWidget(self.btn_reveal)
         row.addWidget(self.btn_rename)
@@ -229,6 +249,8 @@ class ScanDialog(QDialog):
         self.btn_scan.clicked.connect(self.start_scan)
         self.btn_stop.clicked.connect(self.stop_scan)
         self.btn_open.clicked.connect(self.open_selected)
+        self.btn_update.clicked.connect(self.request_update)
+        self.btn_check.clicked.connect(self.check_folder)
         self.btn_close.clicked.connect(self.close)
         self.search_timer = QTimer(self)
         self.search_timer.setSingleShot(True)
@@ -239,6 +261,7 @@ class ScanDialog(QDialog):
         self.cb_show_translations.toggled.connect(lambda _: self.refresh_view())
         self.spin_min.valueChanged.connect(lambda _: self.refresh_view())
         self.btn_mark.clicked.connect(self.mark_selected)
+        self.btn_ignore.clicked.connect(self.ignore_selected)
         self.btn_unmark.clicked.connect(self.unmark_selected)
         self.btn_reveal.clicked.connect(self.reveal_selected)
         self.btn_rename.clicked.connect(self.rename_selected)
@@ -247,6 +270,7 @@ class ScanDialog(QDialog):
         self.table.customContextMenuRequested.connect(self.show_menu)
 
         self.retranslate()
+        self.update_buttons()
 
     def retranslate(self) -> None:
         self.setWindowTitle(interface.text('ScanDialog', 'Scan the mods folder'))
@@ -271,9 +295,18 @@ class ScanDialog(QDialog):
         self.btn_mark.setText(interface.text('ScanDialog', 'Mark as translated'))
         self.btn_mark.setToolTip(interface.text('ScanDialog', 'The selected files are left out of the scans until they change.'))
         self.btn_unmark.setText(interface.text('ScanDialog', 'Remove the mark'))
+        self.btn_ignore.setText(interface.text('ScanDialog', 'Ignore this mod'))
+        self.btn_ignore.setToolTip(interface.text(
+            'ScanDialog', 'It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select '
+            'it and press "{}".').format(self.cb_show_translations.text(), self.btn_unmark.text()))
         self.btn_reveal.setText(interface.text('ScanDialog', 'Go to the file'))
         self.btn_reveal.setToolTip(interface.text('ScanDialog', 'Opens the folder that contains the file.'))
         self.btn_rename.setText(interface.text('ScanDialog', 'Rename...'))
+        self.btn_update.setText(interface.text('ScanDialog', 'Update my translations...'))
+        needs = f"\n({interface.text('ScanDialog', 'Include subfolders')})"          # servono tutte: se no sono spenti
+        self.btn_update.setToolTip(interface.text('ScanDialog', 'Finds the mods you translated that have changed and translates only the new lines.') + needs)
+        self.btn_check.setText(interface.text('ScanDialog', 'Check the Mods folder...'))
+        self.btn_check.setToolTip(interface.text('ScanDialog', 'Looks for double or old translation files. It changes nothing.') + needs)
         self.fix_button_widths()
         self.btn_close.setText(interface.text('ScanDialog', 'Close'))
         self.table.setHorizontalHeaderLabels([
@@ -346,9 +379,46 @@ class ScanDialog(QDialog):
         statuses = [r.status for r in (self.result_for(p) for p in paths) if r]
         self.btn_open.setEnabled(bool(paths))
         self.btn_mark.setEnabled(any(s not in (ms.MARKED, ms.TRANSLATION_FILE) for s in statuses))
+        self.btn_ignore.setEnabled(self.btn_mark.isEnabled())
         self.btn_unmark.setEnabled(ms.MARKED in statuses)
         self.btn_reveal.setEnabled(len(paths) >= 1)
         self.btn_rename.setEnabled(len(paths) == 1)
+        ready = bool(self.__results) and self.__complete and self.__worker is None
+        self.btn_update.setEnabled(ready)
+        self.btn_check.setEnabled(ready)
+
+    def request_update(self) -> None:
+        self.update_requested.emit(list(self.__results), ms.split_patterns(self.txt_patterns.text()), [])
+
+    def check_folder(self) -> None:
+        patterns = ms.split_patterns(self.txt_patterns.text())
+        if self.check_window is None:
+            self.check_window = window = ModsCheckDialog([], self.__scanned, patterns)   # senza genitore: non blocca e non copre
+            window.open_requested.connect(self.open_in_front)
+            window.update_requested.connect(lambda mods: self.update_requested.emit(
+                list(window.results), list(window.patterns), mods))
+            window.ignore_requested.connect(self.set_ignored)
+            window.files_moved.connect(self.__files_moved)
+        window = self.check_window
+        window.retranslate()
+        window.show()
+        window.raise_()
+        window.activateWindow()
+        window.set_results(list(self.__results), self.__scanned, patterns)
+
+    def __files_moved(self) -> None:
+        self.__check_after = False             # la finestra del controllo si aggiorna gia' da sola
+        self.start_scan()
+
+    def __refresh_check(self) -> None:
+        after, self.__check_after = self.__check_after, True
+        if self.check_window is not None and self.check_window.isVisible() and self.__complete:
+            self.check_window.set_results(list(self.__results), self.__scanned,
+                                          ms.split_patterns(self.txt_patterns.text()), after)
+
+    def close_check(self) -> None:
+        if self.check_window is not None:
+            self.check_window.close()
 
     def open_selected(self) -> None:
         paths = self.selected_paths()
@@ -366,10 +436,33 @@ class ScanDialog(QDialog):
                                                                              result.translated)
         self.refresh_view()
 
+    def ignore_selected(self) -> None:
+        self.set_ignored([p for p in self.selected_paths() if self.result_for(p)
+                          and self.result_for(p).status not in (ms.MARKED, ms.TRANSLATION_FILE)], True)
+
+    def set_ignored(self, paths: list, on: bool) -> None:
+        """Mod che l'utente non vuole piu' vedere, o che rivuole in elenco. Si puo' sempre tornare indietro."""
+        if not on:
+            self.unmark(paths)
+        for path in paths if on else ():
+            result = self.result_for(path)
+            if result:
+                self.marks.mark(path, ignored=True)
+                log.info('Mod ignorato: %s', os.path.basename(path))
+                self.__results[self.__results.index(result)] = ms.ScanResult(path, ms.MARKED, result.total, result.translated,
+                                                                             note=ms.IGNORED)
+        self.refresh_view()
+        self.__refresh_check()
+
     def unmark_selected(self) -> None:
+        self.unmark(self.selected_paths())
+        self.refresh_view()
+        self.__refresh_check()
+
+    def unmark(self, paths: list) -> None:
         source, dest = config.value('translation', 'source'), config.value('translation', 'destination')
         patterns = ms.split_patterns(self.txt_patterns.text())
-        for path in self.selected_paths():
+        for path in paths:
             result = self.result_for(path)
             if result and result.status == ms.MARKED:
                 self.marks.unmark(path)
@@ -377,7 +470,6 @@ class ScanDialog(QDialog):
                 fresh = ms.ScanResult(path, ms.TRANSLATION_FILE) if ms.is_translation_file(path, dest, patterns) \
                     else ms.scan_package(path, source, dest, ms.find_companions(path, dest, patterns), self.translation_index())
                 self.__results[self.__results.index(result)] = fresh
-        self.refresh_view()
 
     def translation_index(self):
         """Righe già tradotte nei file _ITA_IT dell'elenco (per ricalcolare lo stato di un singolo file)."""
@@ -387,7 +479,7 @@ class ScanDialog(QDialog):
     def fix_button_widths(self) -> None:
         """I pulsanti non si stringono mai sotto la larghezza del loro testo (prima si tagliava all'apertura)."""
         for button in (self.btn_scan, self.btn_stop, self.btn_browse, self.btn_mark, self.btn_unmark,
-                       self.btn_reveal, self.btn_rename, self.btn_open, self.btn_close):
+                       self.btn_reveal, self.btn_rename, self.btn_open, self.btn_close, self.btn_update, self.btn_check):
             button.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
             button.setMinimumWidth(button.fontMetrics().horizontalAdvance(button.text()) + 36)
             button.adjustSize()
@@ -428,16 +520,16 @@ class ScanDialog(QDialog):
 
     def after_rename(self, old: str, new: str) -> None:
         """Aggiorna elenco e segnalazioni dopo una rinomina (il nuovo nome può cambiare lo stato del file)."""
-        was_marked = self.marks.is_marked(old)
+        was_marked, ignored = self.marks.is_marked(old), self.marks.is_ignored(old)
         if was_marked:
             self.marks.unmark(old)
-            self.marks.mark(new)
+            self.marks.mark(new, ignored)
         result = self.result_for(old)
         if result:
             source, dest = config.value('translation', 'source'), config.value('translation', 'destination')
             patterns = ms.split_patterns(self.txt_patterns.text())
             if was_marked:
-                fresh = ms.ScanResult(new, ms.MARKED, result.total, result.translated)
+                fresh = ms.ScanResult(new, ms.MARKED, result.total, result.translated, note=result.note if ignored else '')
             elif ms.is_translation_file(new, dest, patterns):
                 fresh = ms.ScanResult(new, ms.TRANSLATION_FILE)
             else:
@@ -447,7 +539,7 @@ class ScanDialog(QDialog):
 
     def build_menu(self) -> QMenu:
         menu = QMenu(self)
-        for button in (self.btn_open, self.btn_mark, self.btn_unmark, self.btn_reveal, self.btn_rename):
+        for button in (self.btn_open, self.btn_mark, self.btn_ignore, self.btn_unmark, self.btn_reveal, self.btn_rename):
             action = menu.addAction(button.text())
             action.setEnabled(button.isEnabled())
             action.triggered.connect(button.click)
@@ -460,7 +552,8 @@ class ScanDialog(QDialog):
     def refresh_after_save(self) -> None:
         """Dopo un salvataggio dalla finestra principale: se questa finestra è aperta con un elenco, lo riaggiorna
         (i file non cambiati vengono dalla memoria, quindi ci mette pochi secondi)."""
-        if self.isVisible() and self.__results and not (self.__worker and self.__worker.isRunning()):
+        checking = self.check_window is not None and self.check_window.isVisible()
+        if (self.isVisible() or checking) and self.__results and not (self.__worker and self.__worker.isRunning()):
             log.info('Elenco della scansione aggiornato dopo un salvataggio')
             self.start_scan()
 
@@ -485,12 +578,15 @@ class ScanDialog(QDialog):
 
         log.info('Scansione avviata: sottocartelle %s, %d modelli extra', 'sì' if self.cb_subfolders.isChecked() else 'no',
                  len(ms.split_patterns(self.txt_patterns.text())))
+        self.__scanned = folder
+        self.__whole = self.cb_subfolders.isChecked()
         self.__worker = ScanWorker(folder, config.value('translation', 'source'),
                                    config.value('translation', 'destination'), self.cb_subfolders.isChecked(),
                                    ms.split_patterns(self.txt_patterns.text()), self.marks, self)
         self.__worker.progress.connect(self.on_progress)
         self.__worker.done.connect(self.on_done)
         self.__worker.start()
+        self.update_buttons()
 
     def finish_scan(self) -> None:
         """All'uscita: la scansione si ferma e si aspetta che finisca davvero (Qt va in errore se la si butta via prima)."""
@@ -516,6 +612,8 @@ class ScanDialog(QDialog):
         log.info('Scansione %s: %d file (%s)', 'fermata' if cancelled else 'finita', len(results),
                  ', '.join(f'{k}={v}' for k, v in sorted(counts.items())))
         self.__results = results
+        # senza le sottocartelle una traduzione puo' sembrare rimasta sola, o mancare: non si puo' giudicare
+        self.__complete = not cancelled and self.__whole
         self.progress.setVisible(False)
         self.btn_scan.setEnabled(True)
         self.btn_stop.setEnabled(False)
@@ -527,7 +625,9 @@ class ScanDialog(QDialog):
         if worker:
             worker.wait(2000)
             worker.deleteLater()
+        self.update_buttons()
         self.scan_finished.emit(cancelled)
+        self.__refresh_check()
 
     def refresh_view(self) -> None:
         self.fill_table()
@@ -585,7 +685,8 @@ class ScanDialog(QDialog):
             file_item = QTableWidgetItem(name)
             file_item.setData(Qt.ItemDataRole.UserRole, r.path)
             file_item.setToolTip(ms.note_text(r.note) or r.path)
-            status_item = _NumItem(STATUS_ORDER.get(r.status, 9), status_text(r.status))
+            status_item = _NumItem(STATUS_ORDER.get(r.status, 9), interface.text('ScanDialog', 'Ignored') if r.note == ms.IGNORED
+                                   else status_text(r.status))
             status_item.setTextAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
             if r.note:
                 status_item.setToolTip(ms.note_text(r.note))

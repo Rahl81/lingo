@@ -3,6 +3,7 @@
 """Impostazioni dei motori IA (tutto tranne le chiavi, che stanno in credentials.py)."""
 
 from collections import namedtuple
+from urllib.parse import urlparse
 from typing import List
 
 from singletons.config import config
@@ -11,7 +12,7 @@ Preset = namedtuple('Preset', 'id name base_url model')
 
 # L'indirizzo è quello a cui si aggiunge /chat/completions. I modelli sono suggerimenti modificabili.
 PRESETS: List[Preset] = [
-    Preset('deepseek', 'DeepSeek', 'https://api.deepseek.com', 'deepseek-chat'),
+    Preset('deepseek', 'DeepSeek', 'https://api.deepseek.com', 'deepseek-flash'),
     Preset('openrouter', 'OpenRouter', 'https://openrouter.ai/api/v1', ''),
     Preset('ollama', 'Ollama', 'http://localhost:11434/v1', ''),
     Preset('lmstudio', 'LM Studio', 'http://localhost:1234/v1', ''),
@@ -29,11 +30,20 @@ def preset_by_id(preset_id: str) -> Preset:
 
 
 def openai_settings() -> dict:
+    base_url = (config.value('ai_openai', 'base_url') or '').strip().rstrip('/')
+    model = (config.value('ai_openai', 'model') or '').strip()
+    if model == 'deepseek-chat' and is_deepseek(base_url):
+        model = 'deepseek-flash'            # nome ritirato da DeepSeek il 24/07/2026: chi l'aveva salvato usa quello nuovo
     return {
         'preset': config.value('ai_openai', 'preset') or 'deepseek',
-        'base_url': (config.value('ai_openai', 'base_url') or '').strip().rstrip('/'),
-        'model': (config.value('ai_openai', 'model') or '').strip(),
+        'base_url': base_url,
+        'model': model,
     }
+
+
+def is_deepseek(base_url: str) -> bool:
+    """Il servizio di DeepSeek stesso (non un altro che ne offre i modelli)."""
+    return (urlparse(base_url if '://' in base_url else 'https://' + base_url).hostname or '').lower() == 'api.deepseek.com'
 
 
 def preset_label(preset: Preset) -> str:
@@ -65,6 +75,18 @@ def budget_usd() -> float:
 
 def set_budget_usd(value: float) -> None:
     config.set_value('ai', 'budget', f'{max(0.0, value):.2f}')
+
+
+def own_price():
+    """Prezzo del servizio scritto dall'utente (dollari per milione di token), o None. Vale per il servizio compatibile OpenAI."""
+    from engines.spending import Price
+    values = []
+    for name in ('price_in', 'price_out'):
+        try:
+            values.append(max(0.0, float(str(config.value('ai_openai', name)).replace(',', '.'))))
+        except (TypeError, ValueError):
+            values.append(0.0)
+    return Price(*values) if any(values) else None
 
 
 def fallback_engine() -> str:

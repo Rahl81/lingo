@@ -5,11 +5,12 @@
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Set
 
-from engines import obey
+from engines import genders, obey
 from engines.ai_base import AiEngine, BatchResult
 from engines.placeholders import check_placeholders, remove_invented_codes
 from singletons.messages import msg
 from singletons.state import app_state
+from utils.mod_scan import is_code
 
 
 @dataclass
@@ -19,6 +20,7 @@ class MemoryLookup:
     rejected: Dict[str, List[str]] = field(default_factory=dict)   # testo -> problemi dei segnaposto: non usata
     to_translate: List[str] = field(default_factory=list)
     warning: Optional[str] = None
+    codes: int = 0                                                 # codici interni del mod, lasciati come sono
 
     def summary(self) -> str:
         text = msg('Translation memory: {} found, {} to translate with the engine.', len(self.hits), len(self.to_translate))
@@ -26,6 +28,8 @@ class MemoryLookup:
             text += ' ' + msg('{} have more than one translation: check them.', len(self.ambiguous))
         if self.rejected:
             text += ' ' + msg('{} discarded because the placeholders do not match the original.', len(self.rejected))
+        if self.codes:
+            text += ' ' + msg('{} internal codes of the mod left as they are.', self.codes)
         if self.warning:
             text += ' ' + self.warning
         return text
@@ -41,6 +45,11 @@ def _default_ready() -> bool:
     return bool(storage and storage.loaded)
 
 
+def _leave(result: MemoryLookup, text: str) -> None:
+    result.hits[text] = text
+    result.codes += 1
+
+
 def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
            ready: Optional[Callable[[], bool]] = None) -> MemoryLookup:
     """Cerca ogni testo (identico) nei dizionari. `search(testo)` restituisce le traduzioni note."""
@@ -50,7 +59,11 @@ def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
     unique = list(dict.fromkeys(texts))
 
     if not ready():
-        result.to_translate = unique
+        for text in unique:
+            if is_code(text):
+                _leave(result, text)
+            else:
+                result.to_translate.append(text)
         result.warning = msg('The dictionaries are not loaded yet: the translation memory was not used.')
         return result
 
@@ -59,7 +72,10 @@ def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
         if decided is not None:
             result.hits[text] = decided
             continue
-        known = [remove_invented_codes(text, t) for t in (search(text) or []) if isinstance(t, str) and t.strip()] if text.strip() else []
+        known = [genders.pair(text, remove_invented_codes(text, t)) for t in (search(text) or []) if isinstance(t, str) and t.strip()] if text.strip() else []
+        if not known and is_code(text):             # una traduzione gia' scelta dall'utente vale piu' di questa regola
+            _leave(result, text)
+            continue
         if not known:
             result.to_translate.append(text)
             continue
@@ -82,6 +98,21 @@ def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
     return result
 
 
+def from_scratch(texts: List[str]) -> MemoryLookup:
+    """Traduzione da zero: i dizionari non si guardano, ma i codici interni del mod restano comunque come sono."""
+    result = MemoryLookup()
+    for text in dict.fromkeys(texts):
+        if not is_code(text):
+            result.to_translate.append(text)
+            continue
+        decided = obey.without_engine(text)          # una regola dell'utente vale anche per un codice
+        if decided is None or decided == text:
+            _leave(result, text)
+        else:
+            result.hits[text] = decided
+    return result
+
+
 def translate_batch(engine: AiEngine, texts: List[str], use_memory: bool = True,
                     search: Optional[Callable[[str], list]] = None, ready: Optional[Callable[[], bool]] = None,
                     on_progress: Optional[Callable[[int, int], None]] = None, **kwargs) -> BatchResult:
@@ -96,7 +127,7 @@ def translate_batch(engine: AiEngine, texts: List[str], use_memory: bool = True,
     if use_memory:
         found = lookup(unique, search, ready)
     else:
-        found = MemoryLookup(to_translate=unique)
+        found = from_scratch(unique)
 
     base = len(found.hits)
     if on_progress and base:
@@ -118,11 +149,12 @@ def translate_batch(engine: AiEngine, texts: List[str], use_memory: bool = True,
     return result
 
 
-def apply_to_items(items: list, found: MemoryLookup, on_change: Optional[Callable] = None) -> list:
+def apply_to_items(items: list, found: MemoryLookup, on_change: Optional[Callable] = None, keep_codes: bool = True) -> list:
     """Scrive nelle righe le traduzioni trovate in memoria. Restituisce le righe ancora da tradurre.
 
     Righe con una sola traduzione nota -> 'tradotta'; con più traduzioni diverse -> 'da rivedere'.
     `on_change(riga)` viene chiamata prima di modificare (serve per l'annulla/ripeti).
+    `keep_codes`: un codice interno che nella riga ha già una sua traduzione non torna all'originale.
     """
     from utils.constants import FLAG_PROGRESS, FLAG_TRANSLATED
 
@@ -131,6 +163,8 @@ def apply_to_items(items: list, found: MemoryLookup, on_change: Optional[Callabl
         translation = found.hits.get(item.source)
         if translation is None:
             remaining.append(item)
+            continue
+        if keep_codes and translation == item.source and (item.translate or item.source) != item.source and is_code(item.source):
             continue
         if on_change:
             on_change(item)

@@ -15,11 +15,12 @@ from singletons.interface import interface
 # 'h' = titolo, 'p' = paragrafo, 'l' = voce di elenco
 TEXT = (
     ('h', 'Privacy notice'),
-    ('p', 'Last updated: 23 December 2026.'),
+    ('p', 'Last updated: 29 December 2026.'),
     ('h', 'In short'),
     ('p', 'The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.'),
     ('h', 'What stays on your computer'),
     ('p', 'Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.'),
+    ('p', 'While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.'),
     ('h', 'When data leaves your computer'),
     ('l', 'Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.'),
     ('l', 'Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.'),

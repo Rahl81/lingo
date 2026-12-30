@@ -96,9 +96,20 @@ class AiSettingsTab(QWidget):
         self.sp_budget.setDecimals(2)
         self.sp_budget.setSingleStep(1.0)
         self.sp_budget.setSuffix(' $')
+        self.lbl_price = QLabel(self.gb_budget)
+        self.lbl_price.setWordWrap(True)
+        self.sp_price_in, self.sp_price_out = QDoubleSpinBox(self.gb_budget), QDoubleSpinBox(self.gb_budget)
+        prices = QHBoxLayout()
+        for spin in (self.sp_price_in, self.sp_price_out):
+            spin.setRange(0.0, 1000.0)
+            spin.setDecimals(3)
+            prices.addWidget(spin)
         self.lbl_fallback = QLabel(self.gb_budget)
         self.cb_fallback = QComboBox(self.gb_budget)
-        for w in (self.lbl_budget, self.sp_budget, self.lbl_fallback, self.cb_fallback):
+        for w in (self.lbl_budget, self.sp_budget, self.lbl_price):
+            row.addWidget(w)
+        row.addLayout(prices)
+        for w in (self.lbl_fallback, self.cb_fallback):
             row.addWidget(w)
         layout.addWidget(self.gb_budget)
 
@@ -118,9 +129,12 @@ class AiSettingsTab(QWidget):
             self.cb_preset.addItem(ai_config.preset_label(p), p.id)
         self.cb_preset.setCurrentIndex(max(0, self.cb_preset.findData(ai_config.openai_settings()['preset'])))
         self.txt_url.setText(config.value('ai_openai', 'base_url') or '')
-        self.txt_model.setText(config.value('ai_openai', 'model') or '')
+        self.txt_model.setText(ai_config.openai_settings()['model'])
         self.txt_model_claude.setText(config.value('ai_claude', 'model') or '')
         self.sp_budget.setValue(ai_config.budget_usd())
+        own = ai_config.own_price()
+        self.sp_price_in.setValue(own.input if own else 0)
+        self.sp_price_out.setValue(own.output if own else 0)
         self.fill_fallback()
 
         self.ollama.set_current_tag(self.txt_model.text() if ai_config.openai_settings()['preset'] == 'ollama' else '')
@@ -130,6 +144,8 @@ class AiSettingsTab(QWidget):
         self.txt_model.textChanged.connect(lambda t: config.set_value('ai_openai', 'model', t.strip()))
         self.txt_model_claude.textChanged.connect(lambda t: config.set_value('ai_claude', 'model', t.strip()))
         self.sp_budget.valueChanged.connect(ai_config.set_budget_usd)
+        self.sp_price_in.valueChanged.connect(lambda v: config.set_value('ai_openai', 'price_in', f'{v:.3f}'))
+        self.sp_price_out.valueChanged.connect(lambda v: config.set_value('ai_openai', 'price_out', f'{v:.3f}'))
         self.cb_fallback.currentIndexChanged.connect(
             lambda: config.set_value('ai', 'fallback', self.cb_fallback.currentData() or ''))
 
@@ -152,6 +168,8 @@ class AiSettingsTab(QWidget):
     def preset_changed(self):
         preset = ai_config.preset_by_id(self.cb_preset.currentData())
         config.set_value('ai_openai', 'preset', preset.id)
+        self.sp_price_in.setValue(0)               # il prezzo scritto era dell'altro servizio
+        self.sp_price_out.setValue(0)
         if preset.id == 'ollama':
             self.ollama.ensure_ollama()            # se Ollama non c'e', propone di installarlo (chiede il permesso)
         if preset.id != 'other':
@@ -212,6 +230,10 @@ class AiSettingsTab(QWidget):
         self.gb_budget.setTitle(t('Spending and fallback'))
         self.lbl_budget.setText(t('Spending limit per translation'))
         self.sp_budget.setSpecialValueText(t('No limit'))
+        self.lbl_price.setText(t('Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)'))
+        for spin, name in ((self.sp_price_in, t('Texts sent:')), (self.sp_price_out, t('Translations received:'))):
+            spin.setPrefix(name + ' ')
+            spin.setSuffix(' $')
         self.lbl_fallback.setText(t('Fallback engine'))
         self.cb_fallback.setItemText(0, t('None'))
         self.key_openai.retranslate()

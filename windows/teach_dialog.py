@@ -9,6 +9,7 @@ from engines import glossary, user_rules
 from engines.placeholders import check_placeholders
 from singletons.config import config
 from singletons.interface import interface
+from widgets.check_all import CheckAll
 from themes import palettes
 
 GLOSSARY, RULES = 'glossary', 'rules'
@@ -106,6 +107,7 @@ class TeachDialog(_TableDialog):
                 exact.setCheckState(Qt.CheckState.Unchecked)
                 self.table.setItem(self.table.rowCount() - 1, EXACT, exact)
 
+        self.check_all = CheckAll(self.table, EXACT) if mode == GLOSSARY else None
         self.edt_instruction = None
         if mode == RULES:
             label = QLabel(_t('Do you want to explain a rule in your own words? (optional)'), self)

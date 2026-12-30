@@ -71,6 +71,18 @@ def impostazioni_di_fabbrica(request):
 
 
 @pytest.fixture(autouse=True)
+def recupero_di_prova(tmp_path_factory):
+    """La copia di recupero dei test non finisce mai nella cartella del programma."""
+    from storages import recovery
+    vera = recovery.FOLDER
+    recovery.FOLDER = str(tmp_path_factory.getbasetemp() / 'recupero')
+    recovery.recovery.restart()
+    yield
+    recovery.recovery.restart()
+    recovery.FOLDER = vera
+
+
+@pytest.fixture(autouse=True)
 def archivio_chiavi_finto():
     from engines import credentials
     vecchio = keyring.get_keyring()

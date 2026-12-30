@@ -41,6 +41,25 @@ Each file is shown as **Not translated**, **Incomplete** or **To update**. Trans
 example `1_Name_POR_BR.package`) are recognised by their content. Double-click a file to open it. **Mark as
 translated** hides a file you consider finished until the file changes. "Already translated" is an estimate.
 
+**Update my translations...** is for mods that got a new version: Lingo keeps the lines that are still good, takes the
+ones it knows from your dictionaries and translates only the rest. Nothing is written until you confirm the summary, and
+the mods themselves are never changed: only the translation files, each with a copy next to it.
+
+**Check the Mods folder...** looks for the most common reason why the game shows English text: translations that are
+doubled, left without their mod, or behind it. It is only a report. You can tick files and move them to a backup folder
+next to Mods, and put them back later. Nothing is deleted. For a translation to update, **Open and translate** (or a
+double-click) opens the mod with the translation you already have, and **Update my translations...** works on the ticked
+or selected rows and writes in the translation file you already have, which is best for merged files. The window stays
+open while you work and refreshes after each save.
+
+**Ignore this mod** (in all three windows) hides a mod for good, even when it changes. To bring it back use **Remove the
+mark** in the scan window, or **Ignored mods** in the check window. In lists with tick boxes, the box at the top of the
+column selects or deselects everything.
+
+**Internal codes** of a mod, such as `posturalpost_moduletwo_sub` or `File_Name.package`, are not sentences: they are not
+counted and not translated. If you already translated one, your translation stays. They stay as they are even when
+you translate from scratch. To translate one anyway, open the row and type the text yourself.
+
 ## 4. Exporting only what is missing
 
 **File > Export translation**: choose STBL, XML, XML (Deaderpool), JSON or Sims 4 Studio binary, then **Only
@@ -92,7 +111,8 @@ Updates never overwrite it.
   or **Options > General**). Drag him out to let him walk around: the room stays, and he goes back there whenever he likes. Click him for quick actions. **Ask Lingo...** answers using Ollama
   on your PC, so nothing leaves your computer. Small models can be wrong: this guide counts.
 - **Choose another assistant**: click Lingo, then **Choose your assistant...** (or **Options > General**). The usual Lingo is
-  always there; the others are downloaded or added from a `.zip` file, and can be deleted. The packages hold only images.
+  always there; the others are downloaded or added from a `.zip` file, and can be deleted. The packages hold only images. With these assistants the menu also has **Size**:
+  small, large or very large.
 - **Support Lingo**: the program is free. Lingo may remind you now and then that you can offer a coffee; you can turn
   the reminder off in Options.
 
@@ -123,7 +143,9 @@ Settings are imported only if you tick them; API keys never. Restart the program
 | LM Studio (local) | free | OpenAI-compatible service at `http://localhost:1234/v1`, empty key. |
 | DeepL, DeepSeek, OpenRouter, Claude | paid | Optional. |
 
-API keys are typed in *Options > AI engines* and kept in the **Windows Credential Manager**, never in plain text.
+API keys are typed in *Options > AI engines* and kept in the **Windows Credential Manager**, never in plain text. With a paid AI service
+Lingo tells you the estimated cost first, and stops before going over the **spending limit** set there. If it does not know the
+price of the model it says so, and you can enter it (DeepL charges by the character: the limit does not apply).
 
 ## 10. Where the files are
 
@@ -131,3 +153,5 @@ API keys are typed in *Options > AI engines* and kept in the **Windows Credentia
 - `glossario_utente.yaml`, `regole.yaml`: your terms and rules.
 - `prefs\config.xml`: your settings (do not share it).
 - `logs\sims4translator.log`: the log.
+- `recupero\`: the copy of the rows not saved yet. If Lingo closes suddenly, it offers to recover them at the next start.
+- `dictionary\name.dct.bak`: the dictionary as it was before the last save.

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="da_DK" name="Dansk (Danish)" version="2.0.5" authors="Marianne Topping">
+<ts language="da_DK" name="Dansk (Danish)" version="2.0.6" authors="Marianne Topping">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -402,6 +402,26 @@
   </context>
   <context name="Messages">
     <string>
+      <source>A translation is in progress: wait for it to finish or stop it, then try again.</source>
+      <translation>En oversættelse er i gang: vent, til den er færdig, eller stop den, og prøv igen.</translation>
+    </string>
+    <string>
+      <source>Lingo closed before your work was saved. {} rows can be recovered:</source>
+      <translation>Lingo lukkede, før dit arbejde blev gemt. {} rækker kan gendannes:</translation>
+    </string>
+    <string>
+      <source>Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.</source>
+      <translation>Vil du gendanne dem? Hvis du vælger Nej, bliver kopien i mappen "recupero" i {} dage.</translation>
+    </string>
+    <string>
+      <source>{} rows recovered. Remember to save them.</source>
+      <translation>{} rækker gendannet. Husk at gemme dem.</translation>
+    </string>
+    <string>
+      <source>{} rows could not be recovered, because the file is missing or has changed.</source>
+      <translation>{} rækker kunne ikke gendannes, fordi filen mangler eller er ændret.</translation>
+    </string>
+    <string>
       <source>Save dictionary for modified packages?</source>
       <translation>Gem ordbog for ændrede pakker?</translation>
     </string>
@@ -562,8 +582,20 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
   </context>
   <context name="OptionsDialog">
     <string>
-      <source>Lingo may remind you now and then that you can donate</source>
-      <translation>Lingo må en gang imellem minde om, at man kan donere</translation>
+      <source>Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)</source>
+      <translation>Pris for den OpenAI-kompatible tjeneste i dollar pr. million tokens (kun hvis Lingo ikke kender den)</translation>
+    </string>
+    <string>
+      <source>Texts sent:</source>
+      <translation>Sendte tekster:</translation>
+    </string>
+    <string>
+      <source>Translations received:</source>
+      <translation>Modtagne oversættelser:</translation>
+    </string>
+    <string>
+      <source>Lingo may remind you now and then that you can donate or leave a star</source>
+      <translation>Lingo må af og til minde dig om, at du kan donere eller give en stjerne</translation>
     </string>
     <string>
       <source>NOT FOUND</source>
@@ -1332,6 +1364,46 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
   </context>
   <context name="TranslateDialog">
     <string>
+      <source>The texts refused by {} go to the fallback engine {}, which is a paid service: Lingo cannot estimate its cost or stop it at the spending limit.</source>
+      <translation>Tekster, som {} afviser, går til reservemotoren {}, som er en betalt tjeneste: Lingo kan ikke beregne prisen eller stoppe den ved forbrugsgrænsen.</translation>
+    </string>
+    <string>
+      <source>Cost of the translation</source>
+      <translation>Pris for oversættelsen</translation>
+    </string>
+    <string>
+      <source>{} charges by the character: about {} characters will be sent. The spending limit does not apply to this service.</source>
+      <translation>{} tager betaling pr. tegn: der sendes ca. {} tegn. Forbrugsgrænsen gælder ikke for denne tjeneste.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Lingo does not know the price of this model, so it cannot estimate the cost or stop at the spending limit. You can enter the price in Options &gt; AI engines.</source>
+      <translation>{} rækker sendes til {}. Lingo kender ikke prisen på denne model og kan derfor ikke beregne prisen eller stoppe ved forbrugsgrænsen. Du kan angive prisen i Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Estimated cost: about {} $.</source>
+      <translation>{} rækker sendes til {}. Anslået pris: ca. {} $.</translation>
+    </string>
+    <string>
+      <source>This is more than your spending limit ({} $): only part of the rows will be translated.</source>
+      <translation>Det er mere end din forbrugsgrænse ({} $): kun en del af rækkerne bliver oversat.</translation>
+    </string>
+    <string>
+      <source>The translation stops in any case before going over your limit of {} $.</source>
+      <translation>Oversættelsen stopper under alle omstændigheder, før den overskrider din grænse på {} $.</translation>
+    </string>
+    <string>
+      <source>You have not set a spending limit (Options &gt; AI engines).</source>
+      <translation>Du har ikke angivet en forbrugsgrænse (Indstillinger &gt; AI-motorer).</translation>
+    </string>
+    <string>
+      <source>Do you want to start?</source>
+      <translation>Vil du starte?</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Brugt: ca. {} $.</translation>
+    </string>
+    <string>
       <source>Translate</source>
       <translation>Oversæt</translation>
     </string>
@@ -1436,6 +1508,14 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
   </context>
   <context name="Donate">
     <string>
+      <source>If you like me, give me a star on GitHub: it's free and it helps a lot!</source>
+      <translation>Hvis du kan lide mig, så giv mig en stjerne på GitHub: det er gratis og hjælper rigtig meget!</translation>
+    </string>
+    <string>
+      <source>Show me how</source>
+      <translation>Vis mig hvordan</translation>
+    </string>
+    <string>
       <source>Support</source>
       <translation>Støt</translation>
     </string>
@@ -1491,6 +1571,14 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>Leave a star on GitHub</source>
+      <translation>Giv en stjerne på GitHub</translation>
+    </string>
+    <string>
+      <source>It's free: it helps me make Lingo known</source>
+      <translation>Det er gratis og hjælper mig med at gøre Lingo kendt</translation>
+    </string>
     <string>
       <source>Version {}</source>
       <translation>Version {}</translation>
@@ -2044,6 +2132,34 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
   </context>
   <context name="ScanDialog">
     <string>
+      <source>Ignore this mod</source>
+      <translation>Ignorer dette mod</translation>
+    </string>
+    <string>
+      <source>Ignored</source>
+      <translation>Ignoreret</translation>
+    </string>
+    <string>
+      <source>It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select it and press "{}".</source>
+      <translation>Det vises ikke længere i listerne, heller ikke når det ændres. For at få det tilbage: sæt hak ved "{}", vælg det og tryk på "{}".</translation>
+    </string>
+    <string>
+      <source>Update my translations...</source>
+      <translation>Opdater mine oversættelser...</translation>
+    </string>
+    <string>
+      <source>Finds the mods you translated that have changed and translates only the new lines.</source>
+      <translation>Finder de mods, du har oversat, og som er ændret, og oversætter kun de nye linjer.</translation>
+    </string>
+    <string>
+      <source>Check the Mods folder...</source>
+      <translation>Tjek Mods-mappen...</translation>
+    </string>
+    <string>
+      <source>Looks for double or old translation files. It changes nothing.</source>
+      <translation>Leder efter dobbelte eller gamle oversættelsesfiler. Den ændrer intet.</translation>
+    </string>
+    <string>
       <source>Close</source>
       <translation>Luk</translation>
     </string>
@@ -2586,6 +2702,22 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
   </context>
   <context name="Assistant">
     <string>
+      <source>Size</source>
+      <translation>Størrelse</translation>
+    </string>
+    <string>
+      <source>Small</source>
+      <translation>Lille</translation>
+    </string>
+    <string>
+      <source>Large</source>
+      <translation>Stor</translation>
+    </string>
+    <string>
+      <source>Very large</source>
+      <translation>Meget stor</translation>
+    </string>
+    <string>
       <source>Merry Christmas! Shall we translate something under the tree?</source>
       <translation>Glædelig jul! Skal vi oversætte noget under træet?</translation>
     </string>
@@ -2728,12 +2860,16 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
   </context>
   <context name="Privacy">
     <string>
+      <source>While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.</source>
+      <translation>Mens du arbejder, gemmes en gendannelseskopi af de rækker, du ændrer, i mappen "recupero" på din computer. Den slettes, når du lukker programmet normalt; hvis du afviser at gendanne den, efter 14 dage.</translation>
+    </string>
+    <string>
       <source>Privacy notice</source>
       <translation>Meddelelse om beskyttelse af personlige oplysninger</translation>
     </string>
     <string>
-      <source>Last updated: 23 December 2026.</source>
-      <translation>Senest opdateret: 23. december 2026.</translation>
+      <source>Last updated: 29 December 2026.</source>
+      <translation>Senest opdateret: 29. december 2026.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2823,6 +2959,22 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>You chose to ignore this mod.</source>
+      <translation>Du har valgt at ignorere dette mod.</translation>
+    </string>
+    <string>
+      <source>it contains only internal codes: there is nothing to translate</source>
+      <translation>indeholder kun interne koder: der er intet at oversætte</translation>
+    </string>
+    <string>
+      <source>{} internal codes of the mod left as they are.</source>
+      <translation>{} interne koder fra moddet er uændrede.</translation>
+    </string>
+    <string>
+      <source>Spending limit reached: the next request would go over {} $. Spent so far: about {} $.</source>
+      <translation>Forbrugsgrænsen er nået: den næste forespørgsel ville overskride {} $. Brugt indtil nu: ca. {} $.</translation>
+    </string>
     <string>
       <source>refused by the service</source>
       <translation>afvist af tjenesten</translation>
@@ -3522,6 +3674,360 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
     <string>
       <source>Start</source>
       <translation>Start</translation>
+    </string>
+  </context>
+  <context name="TranslationUpdate">
+    <string>
+      <source>Update my translations</source>
+      <translation>Opdater mine oversættelser</translation>
+    </string>
+    <string>
+      <source>These are the mods you already translated that have changed. Lingo keeps the lines that are still good, takes the ones it knows from your dictionaries and translates only the new ones. Nothing is written until you press Save, and the mods themselves are never changed: only the translation files are.</source>
+      <translation>Dette er de mods, du allerede har oversat, og som er ændret. Lingo beholder de linjer, der stadig er gode, tager dem, den kender, fra dine ordbøger og oversætter kun de nye. Intet skrives, før du trykker på Gem, og selve modsene ændres aldrig: kun oversættelsesfilerne.</translation>
+    </string>
+    <string>
+      <source>Translate with:</source>
+      <translation>Oversæt med:</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Stop</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Hvad det er</translation>
+    </string>
+    <string>
+      <source>Save...</source>
+      <translation>Gem...</translation>
+    </string>
+    <string>
+      <source>Comparing your translations with the mods...</source>
+      <translation>Sammenligner dine oversættelser med modsene...</translation>
+    </string>
+    <string>
+      <source>Your translations are up to date: there is nothing to do.</source>
+      <translation>Dine oversættelser er opdaterede: der er intet at gøre.</translation>
+    </string>
+    <string>
+      <source>Translating...</source>
+      <translation>Oversætter...</translation>
+    </string>
+    <string>
+      <source>Do you want to save?</source>
+      <translation>Vil du gemme?</translation>
+    </string>
+    <string>
+      <source>Mod</source>
+      <translation>Mod</translation>
+    </string>
+    <string>
+      <source>Already translated</source>
+      <translation>Allerede oversat</translation>
+    </string>
+    <string>
+      <source>From the dictionaries</source>
+      <translation>Fra ordbøgerne</translation>
+    </string>
+    <string>
+      <source>New</source>
+      <translation>Nye</translation>
+    </string>
+    <string>
+      <source>Changed by the author</source>
+      <translation>Ændret af forfatteren</translation>
+    </string>
+    <string>
+      <source>Still to translate</source>
+      <translation>Mangler oversættelse</translation>
+    </string>
+    <string>
+      <source>To check</source>
+      <translation>Skal tjekkes</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+    <string>
+      <source>Translation (double click to correct)</source>
+      <translation>Oversættelse (dobbeltklik for at rette)</translation>
+    </string>
+    <string>
+      <source>to check</source>
+      <translation>skal tjekkes</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: it will see the changes only after a restart.</source>
+      <translation>The Sims 4 kører: spillet ser først ændringerne efter en genstart.</translation>
+    </string>
+    <string>
+      <source>Done: {} mods updated.</source>
+      <translation>Færdig: {} mods opdateret.</translation>
+    </string>
+    <string>
+      <source>Translate the new lines ({})</source>
+      <translation>Oversæt de nye linjer ({})</translation>
+    </string>
+    <string>
+      <source>{} mods selected: {} lines ready to be saved, {} still to translate.</source>
+      <translation>{} mods valgt: {} linjer klar til at blive gemt, {} mangler oversættelse.</translation>
+    </string>
+    <string>
+      <source>{} lines of {} mods are about to be saved.</source>
+      <translation>{} linjer fra {} mods bliver nu gemt.</translation>
+    </string>
+    <string>
+      <source>These files could not be saved and are as they were before:</source>
+      <translation>Disse filer kunne ikke gemmes og er, som de var før:</translation>
+    </string>
+    <string>
+      <source>To check:</source>
+      <translation>Skal tjekkes:</translation>
+    </string>
+    <string>
+      <source>You have translated lines that are not saved in the files yet. Lingo keeps the automatic translations for the next time, but not the corrections you typed.
+
+Close anyway?</source>
+      <translation>Du har oversatte linjer, som endnu ikke er gemt i filerne. Lingo gemmer de automatiske oversættelser til næste gang, men ikke de rettelser, du selv har skrevet.
+
+Luk alligevel?</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} filer kunne ikke læses.</translation>
+    </string>
+    <string>
+      <source>The translation stopped before the end. The lines already translated are kept.</source>
+      <translation>Oversættelsen stoppede før tid. De linjer, der allerede er oversat, beholdes.</translation>
+    </string>
+    <string>
+      <source>{} lines are not translated yet: they stay in the original language.</source>
+      <translation>{} linjer er ikke oversat endnu: de forbliver på originalsproget.</translation>
+    </string>
+    <string>
+      <source>{} lines are marked "to check".</source>
+      <translation>{} linjer er markeret "skal tjekkes".</translation>
+    </string>
+    <string>
+      <source>It was: {}</source>
+      <translation>Før var det: {}</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Brugt: cirka {} $.</translation>
+    </string>
+    <string>
+      <source>Translation files that change (a copy of each is kept next to it): {}</source>
+      <translation>Oversættelsesfiler, der ændres (en kopi af hver beholdes ved siden af): {}</translation>
+    </string>
+    <string>
+      <source>New translation files: {}</source>
+      <translation>Nye oversættelsesfiler: {}</translation>
+    </string>
+    <string>
+      <source>it is in use by another program (probably The Sims 4 is open)</source>
+      <translation>den bruges af et andet program (The Sims 4 er sandsynligvis åbent)</translation>
+    </string>
+    <string>
+      <source>The dictionary "{}" could not be updated: {}</source>
+      <translation>Ordbogen "{}" kunne ikke opdateres: {}</translation>
+    </string>
+  </context>
+  <context name="ModsCheck">
+    <string>
+      <source>Careful: {} of these are still in use. Without them those texts go back to the original language.</source>
+      <translation>Pas på: {} af disse bruges stadig. Uden dem vises de tekster igen på originalsproget.</translation>
+    </string>
+    <string>
+      <source>Ignored mods ({})...</source>
+      <translation>Ignorerede mods ({})...</translation>
+    </string>
+    <string>
+      <source>Choose a mod to see it in the list again.</source>
+      <translation>Vælg et mod for at se det i listen igen.</translation>
+    </string>
+    <string>
+      <source>Open and translate</source>
+      <translation>Åbn og oversæt</translation>
+    </string>
+    <string>
+      <source>All {} files</source>
+      <translation>Alle {} filer</translation>
+    </string>
+    <string>
+      <source>Check of the Mods folder</source>
+      <translation>Tjek af Mods-mappen</translation>
+    </string>
+    <string>
+      <source>If a part of the game is still in the original language, the cause is often a double or old translation file. Here are the ones Lingo found. This check changes nothing: if you want, tick the files you do not need and move them to a copy folder outside Mods. Nothing is ever deleted.</source>
+      <translation>Hvis en del af spillet stadig er på originalsproget, skyldes det ofte en dobbelt eller gammel oversættelsesfil. Her er dem, Lingo har fundet. Tjekket ændrer intet: hvis du vil, kan du markere de filer, du ikke har brug for, og flytte dem til en kopimappe uden for Mods. Intet bliver nogensinde slettet.</translation>
+    </string>
+    <string>
+      <source>Move the ticked files...</source>
+      <translation>Flyt de markerede filer...</translation>
+    </string>
+    <string>
+      <source>Put back the last move...</source>
+      <translation>Læg de senest flyttede filer tilbage...</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Gå til filen</translation>
+    </string>
+    <string>
+      <source>Save the report...</source>
+      <translation>Gem rapporten...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Luk</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Hvad det er</translation>
+    </string>
+    <string>
+      <source>Checking...</source>
+      <translation>Tjekker...</translation>
+    </string>
+    <string>
+      <source>No double or old translation found.</source>
+      <translation>Ingen dobbelte eller gamle oversættelser fundet.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: close it first, then try again.</source>
+      <translation>The Sims 4 kører: luk spillet først, og prøv igen.</translation>
+    </string>
+    <string>
+      <source>Translation file</source>
+      <translation>Oversættelsesfil</translation>
+    </string>
+    <string>
+      <source>Explanation</source>
+      <translation>Forklaring</translation>
+    </string>
+    <string>
+      <source>Date</source>
+      <translation>Dato</translation>
+    </string>
+    <string>
+      <source>Double</source>
+      <translation>Dobbelt</translation>
+    </string>
+    <string>
+      <source>Partly double</source>
+      <translation>Delvist dobbelt</translation>
+    </string>
+    <string>
+      <source>Mod not found</source>
+      <translation>Mod ikke fundet</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Skal opdateres</translation>
+    </string>
+    <string>
+      <source>You can move it.</source>
+      <translation>Du kan flytte den.</translation>
+    </string>
+    <string>
+      <source>This file also contains the mod itself, so it cannot be moved from here.</source>
+      <translation>Denne fil indeholder også selve moddet, så den kan ikke flyttes herfra.</translation>
+    </string>
+    <string>
+      <source>{} files put back in their place.</source>
+      <translation>{} filer lagt tilbage på plads.</translation>
+    </string>
+    <string>
+      <source>Files that are empty or cannot be read:</source>
+      <translation>Filer, der er tomme eller ikke kan læses:</translation>
+    </string>
+    <string>
+      <source>Mods folder report</source>
+      <translation>Rapport om Mods-mappen</translation>
+    </string>
+    <string>
+      <source>All its lines are also in a newer file: {}.</source>
+      <translation>Alle dens linjer findes også i en nyere fil: {}.</translation>
+    </string>
+    <string>
+      <source>Double: {}. Mod not found: {}. Partly double: {}. To update: {}.</source>
+      <translation>Dobbelte: {}. Mod ikke fundet: {}. Delvist dobbelte: {}. Skal opdateres: {}.</translation>
+    </string>
+    <string>
+      <source>Do you want to move them?</source>
+      <translation>Vil du flytte dem?</translation>
+    </string>
+    <string>
+      <source>These could not be moved:</source>
+      <translation>Disse kunne ikke flyttes:</translation>
+    </string>
+    <string>
+      <source>These stay in the copy folder, because there is another file in their place or they cannot be written:</source>
+      <translation>Disse bliver i kopimappen, fordi der ligger en anden fil på deres plads, eller fordi de ikke kan skrives:</translation>
+    </string>
+    <string>
+      <source>{} lines are also in: {}. {} have a different text. The game uses only one of the two files: look at them before moving anything.</source>
+      <translation>{} linjer findes også i: {}. {} har en anden tekst. Spillet bruger kun én af de to filer: se på dem, før du flytter noget.</translation>
+    </string>
+    <string>
+      <source>{} files are empty or cannot be read (they are listed in the report).</source>
+      <translation>{} filer er tomme eller kan ikke læses (de står i rapporten).</translation>
+    </string>
+    <string>
+      <source>{} files moved to:</source>
+      <translation>{} filer flyttet til:</translation>
+    </string>
+    <string>
+      <source>Do you want to put the files of this folder back where they were?</source>
+      <translation>Vil du lægge filerne i denne mappe tilbage, hvor de var?</translation>
+    </string>
+    <string>
+      <source>{} lines have a different text: the game uses only one of the two files, and it could be the old one.</source>
+      <translation>{} linjer har en anden tekst: spillet bruger kun én af de to filer, og det kan være den gamle.</translation>
+    </string>
+    <string>
+      <source>No mod in this folder contains these {} lines: the mod was probably removed or replaced by a version made differently. If you no longer use it, you can move the file.</source>
+      <translation>Ingen mod i denne mappe indeholder disse {} linjer: moddet er sandsynligvis fjernet eller erstattet af en version, der er lavet anderledes. Hvis du ikke bruger det længere, kan du flytte filen.</translation>
+    </string>
+    <string>
+      <source>Compared with the mod: {}.</source>
+      <translation>Sammenlignet med moddet: {}.</translation>
+    </string>
+    <string>
+      <source>Do not move it: open the mod, or use "Update my translations".</source>
+      <translation>Flyt den ikke: åbn moddet, eller brug "Opdater mine oversættelser".</translation>
+    </string>
+    <string>
+      <source>{} lines are missing</source>
+      <translation>{} linjer mangler</translation>
+    </string>
+    <string>
+      <source>{} are still in the original language</source>
+      <translation>{} er stadig på originalsproget</translation>
+    </string>
+    <string>
+      <source>{} are no longer used by the mod</source>
+      <translation>{} bruges ikke længere af moddet</translation>
+    </string>
+    <string>
+      <source>They go to this folder, and you can put them back whenever you want:</source>
+      <translation>De kommer i denne mappe, og du kan lægge dem tilbage, når du vil:</translation>
+    </string>
+    <string>
+      <source>These {} files are moved out of Mods:</source>
+      <translation>Disse {} filer flyttes ud af Mods:</translation>
+    </string>
+  </context>
+  <context name="CheckAll">
+    <string>
+      <source>Select or deselect all</source>
+      <translation>Vælg eller fravælg alle</translation>
     </string>
   </context>
 </ts>

@@ -39,7 +39,7 @@ MAX_FILES = 20000
 MAX_UNPACKED = 2 * 1024 ** 3
 
 # Quello che e' dell'utente: l'aggiornamento non lo sostituisce e non lo cancella mai.
-USER_DIRS = ('dictionary', 'stanze', 'assistenti', 'logs', 'backup_import')
+USER_DIRS = ('dictionary', 'stanze', 'assistenti', 'logs', 'backup_import', 'recupero')
 USER_FILES = ('config.xml', 'scan_marks.json', 'scan_cache.json', 'scan_last.json', 'glossario_utente.yaml',
               'scelte_traduzioni.yaml', 'regole_it.yaml', 'regole.yaml', 'regole_aggiunte.yaml')     # le regole proprie non si sovrascrivono mai
 

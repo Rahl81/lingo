@@ -55,6 +55,15 @@ class OpenAICompatEngine(AiEngine):
     def slow(self) -> bool:
         return is_local_address(ai_config.openai_settings()['base_url'])
 
+    @property
+    def paid(self) -> bool:
+        return not self.slow and not ai_config.openai_settings()['model'].endswith(':free')      # OpenRouter: modelli gratuiti
+
+    @property
+    def price(self):
+        from engines import spending
+        return ai_config.own_price() or spending.list_price(ai_config.openai_settings()['model'])
+
     def complete(self, system_prompt: str, user_message: str) -> Completion:
         return self.complete_group(system_prompt, user_message)
 
@@ -86,6 +95,9 @@ class OpenAICompatEngine(AiEngine):
             'temperature': 0.3,
             'stream': False,
         }
+
+        if s['model'] == 'deepseek-flash' and ai_config.is_deepseek(s['base_url']):
+            body['thinking'] = {'type': 'disabled'}      # parte col ragionamento acceso: per tradurre costa e rallenta soltanto
 
         url = s['base_url'] + '/chat/completions'
         response, error = post_json_with_retry(url, body, headers, self._throttle, self.label,

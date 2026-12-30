@@ -3,6 +3,7 @@
 import os
 import json
 import glob
+import shutil
 from PySide6.QtCore import QObject, Signal, QThreadPool, QRunnable
 
 from packer import Packer, safe_decompress
@@ -15,8 +16,10 @@ from singletons.config import config
 from singletons.interface import interface
 from singletons.signals import progress_signals, storage_signals
 from singletons.state import app_state
+from storages.recovery import recovery
 from utils.app_log import log
 from utils.functions import text_to_stbl
+from utils.safe_write import keep_backup, replacing
 from utils.constants import *
 
 
@@ -130,7 +133,14 @@ class DictionariesStorage:
     def read_dictionary(self, dictionary_name: str, version: int, items: list) -> None:
         name = dictionary_name.lower()
 
-        for i, item in enumerate(items):
+        for item in self.current_format(version, items):
+            if item[1] and item[1] != item[2]:
+                self.update_hash(name, item)
+
+    @staticmethod
+    def current_format(version: int, items: list) -> list:
+        """Le voci di un dizionario di qualunque versione come [id, originale, traduzione, commento]."""
+        for item in items:
             if version == 1:
                 item[0] = int(item[0], 16)
                 item.append(0)
@@ -140,9 +150,44 @@ class DictionariesStorage:
 
             if version < 4:
                 item.pop(3)
+        return items
 
-            if item[1] and item[1] != item[2]:
-                self.update_hash(name, item)
+    def rows_of(self, name: str) -> list:
+        """Tutte le voci del dizionario di un mod, anche quelle lasciate uguali all'originale; [] se non c'e' o e' rovinato."""
+        path = os.path.join(self.directory, name + '.dct')
+        if not os.path.isfile(path):
+            return []
+        try:
+            return self.current_format(*self.read_file(path))
+        except Exception as e:
+            log.warning('Dizionario illeggibile, lo salto: %s (%s)', os.path.basename(path), e)
+            return []
+
+    def merge(self, name: str, rows: dict) -> None:
+        """Aggiunge o aggiorna righe {id: (originale, traduzione)} nel dizionario di un mod; le altre voci restano."""
+        path = os.path.join(self.directory, name + '.dct')
+        items = self.rows_of(name)
+        if not items and os.path.isfile(path):
+            keep_backup(path)                      # rovinato o vuoto: si rifa', ma il file di prima resta
+        left = dict(rows)
+        for item in items:
+            if item[0] in rows:
+                source, translation = rows[item[0]]
+                item[1], item[2] = text_to_stbl(source), text_to_stbl(translation)
+                left.pop(item[0], None)
+        items += [[sid, text_to_stbl(source), text_to_stbl(translation), ''] for sid, (source, translation) in left.items()]
+        self.__write(name, items)
+
+        key = name.lower()                         # e subito in memoria, senza ricaricare tutti i dizionari
+        for sid, (source, translation) in rows.items():
+            source, translation = text_to_stbl(source), text_to_stbl(translation)
+            self.__sid[sid] = [v for v in self.__sid.get(sid, []) if v[0] != key]
+            if source and source != translation:
+                self.__sid[sid].insert(0, (key, source, translation, ''))
+                known = self.__sources.setdefault(source, [])
+                if translation not in known:
+                    known.append(translation)
+                    self.model.append([[key, source, translation, len(source)]])
 
     def update_hash(self, name: str, item: list):
         self.__sid.setdefault(item[0], []).append((name, item[1], item[2], item[3]))
@@ -170,21 +215,13 @@ class DictionariesStorage:
                 if p.modified or force:
                     self.save_standalone(p.name, storage.items(key=p.key))
                     p.modify(False)
+                    recovery.forget(p.key)
         elif package is not None and (package.modified or force):
             self.save_standalone(package.name, storage.items(key=package.key))
             package.modify(False)
+            recovery.forget(package.key)
 
     def save_standalone(self, name, items):
-        if not os.path.isdir(self.directory):
-            os.mkdir(self.directory)
-
-        path = os.path.join(self.directory, name + '.dct')
-
-        f = Packer(b'', mode='w')
-
-        f.put_raw_bytes(b'DCT')
-        f.put_byte(DICTIONARY_VERSION)
-
         _items = []
 
         for item in items:
@@ -196,7 +233,34 @@ class DictionariesStorage:
                     item.comment
                 ])
 
-        f.put_json(_items)
+        self.__write(name, _items)
 
-        with open(path, 'w+b') as fp:
-            fp.write(f.get_content())
+    def __write(self, name: str, items: list) -> None:
+        if not os.path.isdir(self.directory):
+            os.mkdir(self.directory)
+
+        path = os.path.join(self.directory, name + '.dct')
+
+        f = Packer(b'', mode='w')
+
+        f.put_raw_bytes(b'DCT')
+        f.put_byte(DICTIONARY_VERSION)
+
+        f.put_json(items)
+
+        self.__keep_previous(path)
+        with replacing(path) as tmp:
+            with open(tmp, 'wb') as fp:
+                fp.write(f.get_content())
+
+    def __keep_previous(self, path: str) -> None:
+        """Il dizionario com'era prima resta accanto (.dct.bak); uno rovinato non prende il posto di una copia buona."""
+        if not os.path.exists(path):
+            return
+        try:
+            self.read_file(path)
+        except Exception as e:
+            log.warning('Dizionario illeggibile, non ne faccio la copia: %s (%s)', os.path.basename(path), e)
+            return
+        with replacing(path + '.bak') as tmp:
+            shutil.copy2(path, tmp)

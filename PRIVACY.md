@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 23 dicembre 2026.
+Ultimo aggiornamento: 29 dicembre 2026.
 
 ## In breve
 
@@ -9,6 +9,8 @@ L'autore di Lingo (Rahl81) non raccoglie, non riceve e non conserva alcun dato a
 ## Cosa resta sul tuo computer
 
 Impostazioni, dizionari, memoria di traduzione, glossario, regole e registri sono file sul tuo computer. Le chiavi API e la password del proxy stanno nella Gestione credenziali di Windows. I registri possono contenere percorsi dei file, quindi anche il tuo nome utente di Windows: non vengono mai inviati da soli.
+
+Mentre lavori, una copia di recupero delle righe che cambi resta nella cartella "recupero" sul tuo computer. Si cancella quando chiudi normalmente il programma; se non vuoi recuperarla, dopo 14 giorni.
 
 ## Quando qualcosa esce dal tuo computer
 
@@ -37,7 +39,7 @@ Contatto: apri una segnalazione su <https://github.com/Rahl81/lingo/issues> (è 
 
 # Privacy notice
 
-Last updated: 23 December 2026.
+Last updated: 29 December 2026.
 
 ## In short
 
@@ -46,6 +48,8 @@ The author of Lingo (Rahl81) does not collect, receive or store any data through
 ## What stays on your computer
 
 Settings, dictionaries, translation memory, glossary, rules and logs are files on your computer. API keys and the proxy password are kept in the Windows Credential Manager. Logs can contain file paths, which may include your Windows user name: they are never sent automatically.
+
+While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.
 
 ## When data leaves your computer
 

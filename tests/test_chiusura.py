@@ -56,6 +56,6 @@ def test_la_scansione_si_ferma_anche_mentre_cerca_i_file(tmp_path, monkeypatch):
     assert len(ms.find_packages(str(tmp_path))) == 5
     assert ms.find_packages(str(tmp_path), True, lambda: True) == []
     letti = []
-    monkeypatch.setattr(ms, '_read_tables', lambda path, dest: letti.append(path) or {})
+    monkeypatch.setattr(ms, 'read_tables', lambda path, dest: letti.append(path) or {})
     ms.build_translation_index(['a', 'b'], 'ITA_IT', lambda: True)
     assert letti == []

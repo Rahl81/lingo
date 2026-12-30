@@ -21,6 +21,11 @@ class TranslationEngine(ABC):
     # True: prima dell'invio segnaposto e tag diventano (0), (1)... e poi si rimettono (Google, DeepL, MyMemory)
     protects_placeholders = True
 
+    # Servizio a pagamento? E a quale prezzo (engines/spending.py; None = non si sa)
+    paid = False
+    price = None
+    by_characters = False          # si paga a caratteri e non a token (DeepL)
+
     @property
     def label(self) -> str:
         """Nome da mostrare; `name` resta quello interno, salvato nelle impostazioni."""

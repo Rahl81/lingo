@@ -6,6 +6,7 @@ from PySide6.QtCore import QObject, Signal
 from storages.records import MainRecord
 
 from singletons.state import app_state
+from storages.recovery import recovery
 
 
 class UndoSignals(QObject):
@@ -42,8 +43,9 @@ class Undo:
         if not self.__wrapper:
             return
 
+        wrapped, self.__wrapper = self.__wrapper, []        # una traduzione in corso puo' aggiungerne altre intanto
         packages = {}
-        for item in self.__wrapper:
+        for item in wrapped:
             package_key = item[0].package
             packages.setdefault(package_key, []).append(item)
 
@@ -54,8 +56,7 @@ class Undo:
             package.modify()
 
         self.__records = self.__records[-20:] + [records]
-
-        self.__wrapper = []
+        recovery.record([item[0] for item in wrapped])
 
         self.signals.updated.emit()
 
@@ -65,6 +66,7 @@ class Undo:
                 package = app_state.packages_storage.find(key)
                 if package:
                     record.restore()
+                    recovery.record([item[0] for item in record.items])
                     package.modify(record.modified if package.modified else True)
             del self.__records[-1]
             self.signals.restored.emit()

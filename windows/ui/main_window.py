@@ -14,7 +14,7 @@ from widgets.sidebar import QSideBar
 from widgets.tableview import QMainTableView
 from widgets.toolbar import QToolBar
 
-from utils.constants import APP_NAME, APP_VERSION, APP_RELEASE_CANDITATE
+from utils.constants import APP_NAME, APP_VERSION, APP_LABEL
 from singletons.interface import interface
 
 
@@ -25,8 +25,8 @@ class Ui_MainWindow(object):
         MainWindow.setMinimumSize(935, 620)
 
         title = f'{APP_NAME} {APP_VERSION}'
-        if APP_RELEASE_CANDITATE:
-            title += ' RC'
+        if APP_LABEL:
+            title += f' {APP_LABEL}'
 
         MainWindow.setWindowTitle(title)
         MainWindow.setWindowIcon(QIcon(':/logo.ico'))

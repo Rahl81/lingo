@@ -52,6 +52,13 @@ class ClaudeEngine(AiEngine):
     def available(self) -> bool:
         return credentials.has_key(credentials.KEY_CLAUDE)
 
+    paid = True
+
+    @property
+    def price(self):
+        from engines import spending
+        return spending.list_price(ai_config.claude_model())
+
     def complete(self, system_prompt: str, user_message: str) -> Completion:
         try:
             key = credentials.get_key(credentials.KEY_CLAUDE)

@@ -1,3 +1,21 @@
+## Version 2.0.6 · 30 December 2026
+
+- **Update my translations**: when a mod gets a new version, Lingo keeps the lines that are still good, reuses your dictionaries and translates only the new ones. You see everything before saving. The button is in the scan window.
+- **Mods folder check**: it finds double, old or orphaned translations, often the reason why the game shows English text. Nothing is deleted: if you want, it moves the files to a backup folder, and you can put them back. From there you can open and translate a mod at once, and the window stays open while you work.
+- **Internal codes are no longer translated**: names such as `posturalpost_moduletwo_sub` or `File_Name.package` do not count as lines to do and are not sent to the engine, not even when you translate from scratch. Mods that contain only those disappear from the list. Translations you already have stay.
+- **Ignore this mod**: it no longer appears in the lists, not even when it changes. You can always bring it back.
+- **Select all**: a box at the top of the lists ticks or clears everything at once.
+- **Gender codes always in pairs**: if the engine writes `{M0.x}` and forgets `{F0.y}`, Lingo asks again, and tells you if the row is still wrong. For Italian it completes the safe endings by itself. The problem is also shown when you open the row.
+- **A new assistant, Lingo Androide**: a female android who walks, waves, talks and points. Click Lingo, then *Choose your assistant*.
+- **Bigger assistants, in proportion to the room**: they grow with the window, and you choose their *Size* in their menu. The room gets a little wider when there is space, so that gestures are never cut off.
+- **Your work is safe**: if the program or the computer stops suddenly, Lingo offers to recover the rows you had not saved the next time you open it.
+- **Safer saving**: if something goes wrong while saving, the dictionary and the mod stay as they were. The previous version of each dictionary is kept too. The same goes for your settings.
+- **Finalizing more than once** the same mod now works, and the copy of the original is never overwritten.
+- **A real spending limit**: with a paid AI service Lingo tells you the estimated cost first, and stops before going over the limit you chose. It also warns you if the fallback engine is paid and its price is unknown.
+- **DeepSeek**: Lingo uses the new model, deepseek-flash. If you had the old one, deepseek-chat, it changes by itself.
+- **A star on GitHub**: the Help window shows how to leave one, with pictures. It is free. Now and then Lingo mentions it too, instead of the coffee.
+- **Exiting or opening another file** always asks whether you want to save.
+
 ## Version 2.0.5 · 29 December 2026
 
 - **Languages first**: on the first start Lingo asks which language the program should use and which one you want to translate into. If you are updating you see it once, with your languages already selected.

@@ -1,3 +1,21 @@
+## Versione 2.0.6 · 30 dicembre 2026
+
+- **Aggiorna le mie traduzioni**: quando un mod cambia versione, Lingo tiene le righe ancora buone, riusa i tuoi dizionari e traduce solo quelle nuove. Vedi tutto prima di salvare. Il pulsante è nella finestra della scansione.
+- **Controllo della cartella Mods**: trova le traduzioni doppie, vecchie o rimaste senza il loro mod, spesso la causa dell'inglese nel gioco. Non cancella niente: se vuoi, sposta i file in una cartella di copia, e puoi rimetterli a posto. Da lì apri e traduci subito un mod, e la finestra resta aperta mentre lavori.
+- **I codici interni non si traducono più**: nomi come `posturalpost_moduletwo_sub` o `Nome_File.package` non contano come righe da fare e non si mandano al motore, nemmeno con *Traduci da zero*. I mod che contengono solo quelli spariscono dall'elenco. Le traduzioni che hai già restano.
+- **Ignora questo mod**: non compare più negli elenchi, nemmeno quando cambia. Si può sempre rimettere.
+- **Seleziona tutti**: una casella in cima agli elenchi spunta o toglie tutto in un colpo.
+- **Maschile e femminile sempre in coppia**: se il motore scrive `gelos{M0.o}` e dimentica `{F0.a}`, Lingo lo completa da solo. Quando non è sicuro richiede la riga, e se resta sbagliata la segnala. Il problema si legge anche aprendo la riga.
+- **Un nuovo assistente, Lingo Androide**: una donna androide che cammina, saluta, parla e indica. Clicca su Lingo, poi *Scegli il tuo assistente*.
+- **Assistenti più grandi, in proporzione alla stanza**: crescono con la finestra, e nel loro menu scegli la *Grandezza*. La stanza si allarga un po' quando c'è posto, così i gesti si vedono interi.
+- **Il lavoro non si perde**: se il programma o il computer si spegne all'improvviso, alla riapertura Lingo propone di recuperare le righe che non avevi salvato.
+- **Salvataggi più sicuri**: se qualcosa va storto mentre salvi, il dizionario e il mod restano com'erano. Di ogni dizionario resta anche la versione di prima. Vale anche per le impostazioni.
+- **Finalizzare più volte** lo stesso mod ora funziona, e la copia dell'originale non viene mai sovrascritta.
+- **Tetto di spesa vero**: con un servizio IA a pagamento Lingo dice prima il costo stimato, e si ferma prima di superare il limite che hai scelto. Ti avvisa anche se il motore di riserva è a pagamento e non ne conosce il prezzo.
+- **DeepSeek**: Lingo usa il modello nuovo, deepseek-flash. Se avevi quello vecchio, deepseek-chat, cambia da solo.
+- **Una stella su GitHub**: nella finestra Aiuto c'è come metterla, con le immagini. È gratis. Ogni tanto lo ricorda anche Lingo, al posto del caffè.
+- **Uscire o aprire un altro file** chiede sempre se vuoi salvare.
+
 ## Versione 2.0.5 · 29 dicembre 2026
 
 - **Le lingue si scelgono subito**: al primo avvio Lingo chiede in che lingua vuoi il programma e in che lingua vuoi tradurre. Chi aggiorna lo vede una volta, con le sue lingue già scelte.

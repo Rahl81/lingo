@@ -10,7 +10,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QDialog, QHBoxLayout, QLabel, QPushButton, QVBoxLayout
 
 from singletons.interface import interface
-from utils.constants import APP_NAME, APP_VERSION
+from utils.constants import APP_LABEL, APP_NAME, APP_VERSION
 
 ORIGINAL_URL = 'https://github.com/voky1/sims4-translator'
 
@@ -18,7 +18,7 @@ ORIGINAL_URL = 'https://github.com/voky1/sims4-translator'
 def about_html() -> str:
     t = lambda s: interface.text('AboutDialog', s)
     return (
-        f"<h2>{APP_NAME} {APP_VERSION}</h2>"
+        f"<h2>{' '.join(filter(None, (APP_NAME, APP_VERSION, APP_LABEL)))}</h2>"
         f"<p>{t('Translator for The Sims 4 mods and packages.')}</p>"
         f"<p>{t('Created by Rahl81, with the help of Claude Code (Anthropic).')}</p>"
         f"<p>{t('Fork of the project by voky1, released under the MIT license (see the LICENSE file).')}<br>"

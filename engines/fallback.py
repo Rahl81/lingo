@@ -10,6 +10,15 @@ from engines.ai_base import BatchResult, refused_reason
 from singletons.messages import msg
 
 
+def usable_engine(primary_name: str = ''):
+    """Il motore di riserva scelto nelle Opzioni, se puo' davvero servire; altrimenti None."""
+    name = ai_config.fallback_engine()
+    engine = engines.get_engine(name) if name else None
+    if not engine or not engine.available or engine.name.lower() == (primary_name or '').lower():
+        return None
+    return engine
+
+
 def translate_refused(result: BatchResult, primary_name: str = '',
                       should_stop: Optional[Callable[[], Optional[str]]] = None) -> Optional[str]:
     """Passa al motore di riserva le stringhe rifiutate. Restituisce un messaggio per il log (None = niente da dire).
@@ -21,9 +30,8 @@ def translate_refused(result: BatchResult, primary_name: str = '',
     if not refused:
         return None
 
-    name = ai_config.fallback_engine()
-    engine = engines.get_engine(name) if name else None
-    if not engine or not engine.available or engine.name.lower() == (primary_name or '').lower():
+    engine = usable_engine(primary_name)
+    if engine is None:
         why = refused_reason() + '; ' + msg('no usable fallback engine (it is chosen in Options > AI engines)')
         for text in refused:
             result.failed[text] = why

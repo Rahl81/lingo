@@ -25,6 +25,7 @@ from .guide_dialog import GuideDialog
 from .help_dialog import HelpDialog
 from themes import palettes
 from .scan_dialog import ScanDialog
+from .translation_update_dialog import TranslationUpdateDialog
 from .about_dialog import AboutDialog
 from .privacy_dialog import PrivacyDialog
 from .assistant_glue import AssistantMixin
@@ -34,7 +35,7 @@ from .edit_dialog import commit_translation
 
 from engines import prompt
 from singletons.config import config
-from utils import app_log, game_guard, icons
+from utils import app_log, game_guard, icons, mod_scan
 from utils.app_log import log
 from singletons.interface import interface
 from singletons.messages import msg
@@ -42,6 +43,8 @@ from singletons.translator import translator
 from singletons.rule_issues import rule_issues
 from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
+from engines.http import cancel_event
+from storages.recovery import KEEP_DAYS, orphans, recovery, row_key
 from singletons.undo import undo
 from utils.functions import open_supported, open_xml, save_package, save_xml
 from utils.constants import *
@@ -136,7 +139,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_export_binary_s4s.triggered.connect(self.export_translation_binary_s4s)
         self.action_save_dictionary.triggered.connect(self.save_dictionary)
         self.action_close.triggered.connect(self.close_package)
-        self.action_exit.triggered.connect(sys.exit)
+        self.action_exit.triggered.connect(lambda: self.close())       # come la X: prima chiede se salvare
 
         self.action_replace.triggered.connect(self.replace)
         self.action_translate_from_dictionaries.triggered.connect(self.translate_from_dict)
@@ -199,6 +202,8 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.help_dialog = None                  # si crea la prima volta che serve
         self.scan_dialog = ScanDialog()          # senza genitore: può andare dietro alla finestra principale e ridursi a icona
         self.scan_dialog.open_requested.connect(self.open_from_scan)
+        self.scan_dialog.open_in_front.connect(self.open_in_front)
+        self.scan_dialog.update_requested.connect(self.update_translations)
         self.about_dialog = AboutDialog(self)
         self.privacy_dialog = PrivacyDialog(self)
         self.translate_dialog = TranslateDialog()
@@ -340,13 +345,19 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         super().dragMoveEvent(event)
 
     def dropEvent(self, event):
-        self.load(event.mimeData().text().replace('file:///', ''))
+        if self.check_modified(True):
+            self.load(event.mimeData().text().replace('file:///', ''))
 
     def closeEvent(self, event):
+        undo.commit()                      # con una traduzione in corso le righe gia' pronte contano come modifiche
         if self.check_modified(True):
+            if self.translate_dialog.busy:
+                cancel_event.set()
+            recovery.finish()
             config.save()
             if self.help_dialog is not None:
                 self.help_dialog.close()
+            self.scan_dialog.close_check()
             self.scan_dialog.close()       # senza genitore non si chiuderebbe da sola con il programma
             event.accept()
         else:
@@ -626,15 +637,15 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         return True
 
     @staticmethod
-    def load(filename: str, added: bool = False):
+    def load(filename: str, added: bool = False, existing: dict = None):
         if filename:
             if not app_state.dictionaries_storage.loaded:
                 app_state.dictionaries_storage.load()
-            app_state.packages_storage.load(filename, added)
+            app_state.packages_storage.load(filename, added, existing)
 
     def open_file(self, added: bool = False):
         filename = open_supported(True)
-        if filename:
+        if filename and (added or self.check_modified(True)):
             self.load(filename, added)
 
     def load_file(self):
@@ -1197,6 +1208,92 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         resta aperta (la chiude l'utente)."""
         if paths and self.check_modified(True):
             self.load(list(paths))
+
+    def open_in_front(self, paths: list, translation: str = ''):
+        """Dal controllo della cartella Mods: si apre il mod e si passa subito qui a tradurlo; quella finestra resta aperta."""
+        if self.isMinimized():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+        existing = {}
+        if translation:                        # una traduzione "unita" non e' nel dizionario di questo mod: si legge da li'
+            try:
+                dest = config.value('translation', 'destination')
+                existing = mod_scan.read_tables(translation, dest).get(dest, {})
+            except Exception as e:
+                log.warning('Traduzione non leggibile: %s (%s)', os.path.basename(translation), e)
+        if paths and self.check_modified(True):
+            self.load(list(paths), existing=existing)
+
+    def update_translations(self, results: list, patterns: list, only: list = ()):
+        """Dalla scansione: aggiorna le traduzioni dei mod cambiati. Una traduzione alla volta, e con i dizionari a posto."""
+        if self.translate_dialog.busy:
+            QMessageBox.information(self.scan_dialog, self.scan_dialog.windowTitle(), interface.text(
+                'Messages', 'A translation is in progress: wait for it to finish or stop it, then try again.'))
+            return
+        if not self.check_modified(True):
+            return
+        dialog = TranslationUpdateDialog(results, patterns, QApplication.activeWindow() or self.scan_dialog, only)
+        dialog.saved.connect(self.scan_dialog.refresh_after_save)
+        dialog.ignore_requested.connect(self.scan_dialog.set_ignored)
+        dialog.search()
+        dialog.exec()
+        dialog.deleteLater()
+
+    def after_start(self):
+        self.offer_recovery()
+        self.offer_first_scan()
+
+    def offer_recovery(self):
+        """Se l'ultima volta il programma si e' interrotto, propone di riprendere le righe non salvate."""
+        found = orphans()
+        if not found:
+            return
+        files = {}
+        for orphan in found:
+            for path, rows in orphan.files.items():
+                files.setdefault(path, {}).update({tuple(r[:4]): r for r in rows})
+        t = lambda s: interface.text('Messages', s)
+        names = '\n'.join('• ' + os.path.basename(p) for p in list(files)[:10]) + ('\n...' if len(files) > 10 else '')
+        log.info('Copia di recupero trovata: %d file', len(files))
+        answer = QMessageBox.question(
+            self, self.windowTitle(),
+            t('Lingo closed before your work was saved. {} rows can be recovered:').format(sum(map(len, files.values())))
+            + '\n\n' + names + '\n\n'
+            + t('Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.').format(KEEP_DAYS),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.Yes)
+        if answer != QMessageBox.StandardButton.Yes:
+            for orphan in found:
+                orphan.set_aside()
+            return
+        recovered, lost = self.recover(files)
+        for orphan in found:
+            orphan.set_aside() if lost else orphan.delete()
+        text = t('{} rows recovered. Remember to save them.').format(recovered)
+        if lost:
+            text += '\n\n' + t('{} rows could not be recovered, because the file is missing or has changed.').format(lost)
+        QMessageBox.information(self, self.windowTitle(), text)
+
+    def recover(self, files: dict) -> tuple:
+        """Riapre i file e rimette le righe. Restituisce (righe rimesse, righe che non si sono potute rimettere)."""
+        storage = app_state.packages_storage
+        present = [p for p in files if os.path.isfile(p)]
+        if present:
+            self.load(present)
+        paths = {p.key: os.path.abspath(p.path) for p in storage.packages}
+        done = 0
+        for item in storage.model.items:
+            row = files.get(paths.get(item.package), {}).get(row_key(item))
+            if row is None:
+                continue
+            undo.wrap(item)
+            item.translate, item.translate_old, item.flag, item.comment = row.translate, row.translate_old, row.flag, row.comment
+            done += 1
+        undo.commit()
+        rule_issues.check_items(storage.model.items)
+        self.colorbar.resfesh()
+        self.tableview.refresh()
+        return done, sum(map(len, files.values())) - done
 
     def offer_first_scan(self):
         """Al primo avvio propone di scansionare la cartella dei mod (una volta sola)."""

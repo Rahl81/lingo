@@ -83,10 +83,10 @@ def test_i_collegamenti_portano_alle_pagine_giuste(finestra, monkeypatch):
     from windows import help_dialog
     aperti = []
     monkeypatch.setattr(help_dialog.QDesktopServices, 'openUrl', lambda url: aperti.append(url.toString()))
-    for chiave in ('report', 'idea', 'voky1'):
+    for chiave in ('report', 'idea', 'voky1', 'star'):
         finestra.rows[chiave].click()
     pagina = f'https://github.com/{PROJECT_REPO}/issues'
-    assert aperti == [pagina, pagina, help_dialog.ORIGINAL_URL]
+    assert aperti == [pagina, pagina, help_dialog.ORIGINAL_URL, 'https://github.com/Rahl81/lingo#-leave-a-star']
 
 
 def test_tastiera(finestra):

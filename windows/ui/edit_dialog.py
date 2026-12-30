@@ -92,6 +92,7 @@ class Ui_EditDialog(object):
         self.btn_translate.setAutoDefault(False)
 
         self.lbl_status = QLabel(EditDialog)
+        self.lbl_status.setWordWrap(True)          # un avviso lungo va a capo, non allarga la finestra
 
         self.btn_ok = QPushButton(EditDialog)
         self.btn_cancel = QPushButton(EditDialog)
@@ -103,8 +104,7 @@ class Ui_EditDialog(object):
 
         hlayout.addWidget(self.cb_api)
         hlayout.addWidget(self.btn_translate)
-        hlayout.addWidget(self.lbl_status)
-        hlayout.addStretch()
+        hlayout.addWidget(self.lbl_status, 1)
         hlayout.addWidget(self.btn_cancel)
         hlayout.addWidget(self.btn_ok)
 

@@ -42,7 +42,14 @@ class Offer:
 
 CATALOG = (
     Offer('lingo-3d', 'Lingo 3D', 11348934, '0cc3c65c130e070d7ab5dc6d2445c19fd61fb95b0b260ccb12823945855eb20b'),
+    Offer('lingo-androide-f', 'Lingo Androide (donna)', 6672105, 'c190876803d3a7394b9f5730886ecd0b644cc38317ff7c6bc36b79c41428841e'),
 )
+
+
+# Quanto arrivano i gesti a sinistra e a destra dei piedi, in punti dell'immagine, per i pacchetti che non lo dicono
+# da soli ("reach" in model.json). Senza nessuna misura si conta l'immagine intera.
+REACH = {'lingo-3d': (286, 283), 'lingo-androide-f': (171, 182)}
+HAT = {'lingo-androide-f': 0.40}           # grandezza del cappello di Natale ("hat" in model.json); di solito 0.56
 
 
 @dataclass(frozen=True)
@@ -64,6 +71,14 @@ class Robot:
     feet: Tuple[float, float]
     walk_speed: float                           # punti al secondo nel riquadro 166x200
     moves: Dict[str, Move]
+    reach: Tuple[float, float]                  # quanto arrivano i gesti a sinistra e a destra dei piedi
+    hat: float = 0.56
+
+    @property
+    def top(self) -> float:
+        """Dove comincia la testa da fermo, in punti dell'immagine."""
+        head = self.moves['idle'].head
+        return min(max(0.0, head[0][1]), self.feet[1] * 0.6) if head else 0.0
 
 
 def _number(value, low, high) -> float:
@@ -98,9 +113,15 @@ def parse(data: dict, path: str, exists: Callable[[str], bool]) -> Robot:
         if not _FILE.fullmatch(preview) or not exists(preview):
             raise ValueError('manca l\'anteprima')
         name = ' '.join(str(data['name']).split())[:40] or data['id']
-        return Robot(data['id'], name, path, preview, (width, height), _point(data['feet']),
-                     _number(data['walk_speed'], 5, 600), moves)
-    except (KeyError, TypeError, AttributeError) as e:
+        feet = _number(data['feet'][0], 1, width - 1), _number(data['feet'][1], height * 0.3, height)
+        reach = data.get('reach') or REACH.get(data['id']) or (feet[0], width - feet[0])
+        reach = tuple(_number(r, 10, 2000) for r in reach)
+        if len(data['feet']) != 2 or len(reach) != 2:
+            raise ValueError('misure non valide')
+        return Robot(data['id'], name, path, preview, (width, height), feet,
+                     _number(data['walk_speed'], 5, 600), moves, reach,
+                     _number(data.get('hat') or HAT.get(data['id']) or 0.56, 0.1, 2))
+    except (KeyError, IndexError, TypeError, AttributeError) as e:
         raise ValueError(f'model.json non valido: {e!r}') from e
 
 

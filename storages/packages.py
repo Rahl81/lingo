@@ -2,7 +2,6 @@
 
 import os
 import operator
-import pathlib
 import gc
 import json
 import ntpath
@@ -18,6 +17,7 @@ from packer.resource import ResourceID
 from packer.stbl import Stbl
 
 from .container import Container
+from .recovery import recovery
 from .records import MainRecord
 
 from models.main import Model, ProxyModel
@@ -29,7 +29,8 @@ from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
 from utils.app_log import log
-from utils.functions import text_to_stbl, compare, fnv64, prettify, create_temporary_copy
+from utils.functions import text_to_stbl, compare, fnv64, prettify
+from utils.safe_write import keep_backup, replacing
 from utils.verify import verify_package
 from utils.constants import *
 
@@ -119,7 +120,8 @@ class PackagesStorage:
 
         return items
 
-    def load(self, files: Union[list, str], added: bool = False) -> None:
+    def load(self, files: Union[list, str], added: bool = False, existing: dict = None) -> None:
+        """`existing` {tabella: {id: testo}}: traduzione gia' fatta in un altro file, per le righe che il dizionario non ha."""
         if not isinstance(files, list):
             files = [files]
 
@@ -208,6 +210,11 @@ class PackagesStorage:
                                 flag = FLAG_TRANSLATED
                                 if len(_translated) > 1:
                                     flag = FLAG_PROGRESS
+
+                        if existing and flag == FLAG_UNVALIDATED and dest == source:
+                            there = text_to_stbl(existing.get(rid.base_instance, {}).get(sid) or '')
+                            if there and there != source:
+                                dest, flag = there, FLAG_TRANSLATED
 
                     __rid = rid
                     if not group_original:
@@ -356,12 +363,13 @@ class PackagesStorage:
             interface.text('System', 'Saving package {}...').format(os.path.basename(path)),
             len(stbl.keys()))
 
-        with DbpfPackage.write(path) as outpkg:
-            for rid, inst in stbl.items():
-                outpkg.put(rid, inst.binary)
-                progress_signals.increment.emit()
-
-        progress_signals.finished.emit()
+        try:
+            with replacing(path) as tmp, DbpfPackage.write(tmp) as outpkg:
+                for rid, inst in stbl.items():
+                    outpkg.put(rid, inst.binary)
+                    progress_signals.increment.emit()
+        finally:
+            progress_signals.finished.emit()
 
         self.verify_saved(path, {(r.group, r.instance): s.count for r, s in stbl.items()})
 
@@ -379,51 +387,48 @@ class PackagesStorage:
             magic = f.read(4)
 
         if magic == b'DBPF':
-            is_temp = False
-
             if config.value('save', 'backup') and fpath.lower() == tpath.lower():
-                fpath = self.current_package.backup(fpath)
-            else:
-                fpath = create_temporary_copy(fpath)
-                is_temp = True
+                keep_backup(fpath)
 
-            dbfile = DbpfPackage(fpath, mode='r')
-            outpkg = DbpfPackage(tpath, mode='w')
+            # si legge dal mod e si scrive accanto: il mod si sostituisce solo quando quello nuovo e' completo
+            with replacing(tpath) as tmp:
+                dbfile = outpkg = None
+                try:
+                    dbfile = DbpfPackage(fpath, mode='r')
+                    outpkg = DbpfPackage(tmp, mode='w')
 
-            instances = dbfile.search()
+                    instances = dbfile.search()
 
-            progress_signals.initiate.emit(
-                interface.text('System', 'Saving package {}...').format(os.path.basename(tpath)),
-                len(instances))
+                    progress_signals.initiate.emit(
+                        interface.text('System', 'Saving package {}...').format(os.path.basename(tpath)),
+                        len(instances))
 
-            language_dest = config.value('translation', 'destination')
+                    language_dest = config.value('translation', 'destination')
 
-            for rid in instances:
-                if rid.language == language_dest:
-                    for r, s in stbl.items():
-                        if r.group == rid.group and r.instance == rid.instance:
-                            outpkg.put(r, s.binary)
-                            del stbl[r]
-                            break
-                else:
-                    content = dbfile[rid].content
-                    if content:
-                        outpkg.put(rid, content)
+                    for rid in instances:
+                        if rid.language == language_dest:
+                            for r, s in stbl.items():
+                                if r.group == rid.group and r.instance == rid.instance:
+                                    outpkg.put(r, s.binary)
+                                    del stbl[r]
+                                    break
+                        else:
+                            content = dbfile[rid].content
+                            if content:
+                                outpkg.put(rid, content)
 
-                progress_signals.increment.emit()
+                        progress_signals.increment.emit()
 
-            dbfile.close()
+                    for rid, s in stbl.items():
+                        outpkg.put(rid, s.binary)
 
-            if is_temp:
-                file_to_rem = pathlib.Path(fpath)
-                file_to_rem.unlink()
-
-            for rid, s in stbl.items():
-                outpkg.put(rid, s.binary)
-
-            outpkg.commit()
-
-            progress_signals.finished.emit()
+                    outpkg.commit()
+                    outpkg = None
+                finally:
+                    for package in (dbfile, outpkg):
+                        if package is not None:
+                            package.close()
+                    progress_signals.finished.emit()
 
             self.verify_saved(tpath, {(r.group, r.instance): s.count for r, s in expected.items()})
 
@@ -449,6 +454,7 @@ class PackagesStorage:
 
         if package_key and len(self.packages) > 1:
             undo.clean(package_key)
+            recovery.forget(package_key)
 
             items = []
 
@@ -469,6 +475,8 @@ class PackagesStorage:
 
         else:
             undo.clean()
+            for package in self.packages:
+                recovery.forget(package.key)
             self.model.clear()
             self.packages.clear()
             self.signals.cleared.emit()

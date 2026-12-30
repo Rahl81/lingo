@@ -16,7 +16,7 @@ from singletons.state import app_state
 from themes import palettes
 from widgets.assistant import ASSISTANT_NAME, QAssistant
 from widgets import room
-from utils.constants import KOFI_URL
+from utils.constants import KOFI_URL, STAR_URL
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 
@@ -112,6 +112,8 @@ DONATE_PHRASES = (
     'My creator runs on coffee, I run on your clicks. Fancy offering one on Ko-fi? Only if you feel like it!',
     'No subscriptions, no tricks: just a little robot holding an empty cup. Donations are appreciated, never due.',
 )
+# ogni tanto, al posto del caffe': una stella non costa niente
+STAR_PHRASE = "If you like me, give me a star on GitHub: it's free and it helps a lot!"
 
 
 class AssistantMixin:
@@ -128,6 +130,7 @@ class AssistantMixin:
         self.assistant.ask_opened.connect(self.assistant_warm_up)
         self.room.set_room(str(config.value('assistant', 'room') or ''))
         self.room.menu_wanted.connect(self.room_menu)
+        self.assistant.set_size(str(config.value('assistant', 'size') or ''))
         self.assistant.set_robot(robots.load(str(config.value('assistant', 'model') or '')))
         self.__chat_history = []
         QApplication.instance().aboutToQuit.connect(stop_threads)
@@ -289,6 +292,10 @@ class AssistantMixin:
         entries.append(('tip', self.assistant_text('Give me a tip'), None))
         entries.append(None)
         entries.append(('robot', interface.text('RobotDialog', 'Choose your assistant...'), None))
+        if self.assistant.player is not None:                    # il Lingo di base ha una grandezza sola
+            names = (('normal', 'Small'), ('large', 'Large'), ('huge', 'Very large'))
+            entries.append(('size', self.assistant_text('Size'),
+                            [('size_' + n, self.assistant_text(t), n == self.assistant.size_name) for n, t in names]))
         entries.append(('free', self.assistant_text('Let me walk around the window'), not self.in_room()))
         if not self.in_room():
             entries.append(('still', self.assistant_text('Stay still'), self.assistant.still))
@@ -303,6 +310,9 @@ class AssistantMixin:
             self.assistant_tip(force=True)
         elif key == 'robot':
             self.robot_dialog()
+        elif key.startswith('size_'):
+            config.set_value('assistant', 'size', key[5:])
+            self.assistant.set_size(key[5:])
         elif key == 'free':
             self.assistant_free(self.in_room())
         elif key == 'still':
@@ -342,6 +352,9 @@ class AssistantMixin:
     def donate_open(self) -> None:
         QDesktopServices.openUrl(QUrl(KOFI_URL))
 
+    def star_open(self) -> None:
+        QDesktopServices.openUrl(QUrl(STAR_URL))
+
     def donate_tick(self, now: float) -> bool:
         """Quando e' ora, Lingo lo dice; se e' nascosto, zitto o impegnato aspetta. True se ha parlato."""
         if now < self.__donate_at or not config.value('assistant', 'donations'):
@@ -351,9 +364,11 @@ class AssistantMixin:
                 or QApplication.activeModalWidget() is not None):
             return False
         self.__donate_at = now + DONATE_EVERY
-        self.__chat_action = 'donate'
-        lingo.say(interface.text('Donate', random.choice(DONATE_PHRASES)), 25_000, wave=True, happy=True,
-                  action_label=interface.text('Donate', 'Offer a coffee'))
+        phrase = random.choice(DONATE_PHRASES + (STAR_PHRASE,))
+        star = phrase == STAR_PHRASE
+        self.__chat_action = 'star' if star else 'donate'
+        lingo.say(interface.text('Donate', phrase), 25_000, wave=True, happy=True,
+                  action_label=interface.text('Donate', 'Show me how' if star else 'Offer a coffee'))
         return True
 
     def assistant_loaded(self) -> None:
@@ -445,5 +460,7 @@ class AssistantMixin:
             action, self.__chat_action = self.__chat_action, None
             if action == 'donate':
                 self.donate_open()
+            elif action == 'star':
+                self.star_open()
             else:
                 self.assistant_chosen(action)

@@ -145,3 +145,55 @@ def test_tradurre_dal_tasto_destro_convalida_come_il_menu(monkeypatch):
         'Open': Response(200, 'Apri', ()), 'Close': Response(200, 'Chiudi', ('segnaposto',)), 'Save': Response(200, 'Salva', ())})
     assert [r.translate for r in righe] == ['Apri', 'Chiudi', 'Salva']
     assert [r.flag for r in righe] == [FLAG_VALIDATED, FLAG_PROGRESS, FLAG_VALIDATED]    # con problemi: da rivedere
+
+
+# --- codici interni del mod (segnalazione 3 su GitHub) ---------------------------------------------------------------
+
+CODICE = 'Tralfaz_Boss_XMLInject_Ambient_Bedtime_STBL'
+
+
+def test_da_zero_i_codici_interni_non_vanno_al_motore(ambiente):
+    d, righe, motore, chiamate = ambiente
+    righe += [riga(3, CODICE), riga(4, CODICE)]
+    righe[3].translate = 'Tralfaz_Capo_XMLInject_Ora_Della_Nanna'           # rovinato da una traduzione di prima
+    d.translate(from_scratch=True)
+    attendi(d)
+    assert chiamate == [] and sorted(motore.inviati) == ['Close', 'Open']
+    assert [r.translate for r in righe] == ['Motore:Open', 'Motore:Close', CODICE, CODICE]
+    assert all(r.flag != FLAG_UNVALIDATED for r in righe)
+
+
+def test_da_zero_con_soli_codici_il_motore_non_parte(ambiente):
+    d, righe, motore, _chiamate = ambiente
+    righe[:] = [riga(1, CODICE)]
+    d.translate(from_scratch=True)
+    attendi(d)
+    assert motore.inviati == [] and righe[0].translate == CODICE
+
+
+def test_dal_tasto_destro_i_codici_restano(ambiente, monkeypatch):
+    d, righe, motore, _chiamate = ambiente
+    righe.append(riga(3, CODICE))
+    monkeypatch.setattr(app_state.tableview.__class__, 'selected_items', lambda s: [righe[0], righe[2]])
+    d.rb_selection.setChecked(True)
+    d.translate(from_scratch=True)
+    attendi(d)
+    assert motore.inviati == ['Open'] and righe[2].translate == CODICE
+
+
+def test_normale_un_codice_gia_tradotto_a_mano_resta(ambiente, monkeypatch):
+    d, righe, motore, _chiamate = ambiente
+    monkeypatch.undo()                                                    # qui serve la ricerca vera
+    righe = [riga(1, CODICE), riga(2, CODICE)]
+    righe[0].translate = 'Ora della nanna'
+    found = memory.lookup([CODICE], search=lambda t: [], ready=lambda: True)
+    assert memory.apply_to_items(righe, found) == []
+    assert [r.translate for r in righe] == ['Ora della nanna', CODICE]
+
+
+def test_senza_memoria_i_codici_restano_e_vince_la_scelta_dell_utente(monkeypatch):
+    motore = Finto()
+    r = memory.translate_batch(motore, [CODICE, 'Open'], use_memory=False)
+    assert motore.inviati == ['Open'] and r.translations[CODICE] == CODICE
+    monkeypatch.setattr(memory.obey, 'imposed', lambda s, d=None: 'Nanna' if s == CODICE else None)
+    assert memory.from_scratch([CODICE]).hits == {CODICE: 'Nanna'}

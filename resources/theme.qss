@@ -212,6 +212,17 @@ QGroupBox::title {
     margin: 0 3px;
 }
 
+QTableView::indicator {
+    width: 16px;
+    height: 16px;
+}
+QTableView::indicator:unchecked {
+    image: url(:/images/__THEME__/checkbox_unchecked.png);
+}
+QTableView::indicator:checked {
+    image: url(:/images/__THEME__/checkbox_checked.png);
+}
+
 QCheckBox {
     spacing: 5px;
     outline: none;

@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QTableWidget, Q
     QLabel, QMessageBox, QHeaderView, QAbstractItemView, QComboBox
 
 import engines
-from engines import http, review
+from engines import http, review, spending
 from engines.ai_base import AiEngine
 from singletons.config import config
 from singletons.interface import interface
@@ -17,6 +17,8 @@ from singletons.signals import color_signals
 from singletons.state import app_state
 from singletons.undo import undo
 from utils.constants import *
+from widgets.check_all import CheckAll
+from windows import spending_question
 
 COL_APPLY, COL_SOURCE, COL_CURRENT, COL_PROPOSED, COL_REASON = range(5)
 SCOPE_ISSUES, SCOPE_UNVALIDATED, SCOPE_ALL, SCOPE_SELECTION = range(4)
@@ -83,6 +85,7 @@ class ReviewDialog(QDialog):
         header.setSectionResizeMode(COL_APPLY, QHeaderView.ResizeMode.ResizeToContents)
         for col in (COL_SOURCE, COL_CURRENT, COL_PROPOSED, COL_REASON):
             header.setSectionResizeMode(col, QHeaderView.ResizeMode.Stretch)
+        self.check_all = CheckAll(self.table, COL_APPLY)
         layout.addWidget(self.table, 1)
 
         self.lbl_status = QLabel(self)
@@ -173,6 +176,12 @@ class ReviewDialog(QDialog):
             return
 
         pairs = [(i.source, i.translate) for i in items]
+        agreed, first_call = spending_question.agree(self, engine, [a + b for a, b in pairs],
+                                                     len(review.review_prompt()) if engine.paid else 0,
+                                                     len(review.make_groups(pairs)))
+        if not agreed:
+            return
+        self.__meter = spending.start(first_call)
         http.cancel_event.clear()
         self.__running = True
         self.__proposals = []
@@ -193,6 +202,7 @@ class ReviewDialog(QDialog):
     def on_finished(self, result: review.ReviewResult):
         t = lambda s: interface.text('ReviewDialog', s)
         self.__running = False
+        spending.finish(self.__meter)
         self.btn_start.setText(t('Start review'))
         self.__proposals = result.proposals
 

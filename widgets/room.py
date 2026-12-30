@@ -95,6 +95,7 @@ class QRoom(QWidget):
     """Il pannello a destra. Disegna lo sfondo una volta sola per ogni misura."""
 
     WIDTH = 214
+    EDGE, TOP, BOTTOM = 10, 8, 10         # spazio vuoto a destra, sopra e sotto l'immagine
     menu_wanted = Signal(object)          # tasto destro: scegli la stanza (posizione sullo schermo)
 
     def __init__(self, parent=None):
@@ -105,6 +106,11 @@ class QRoom(QWidget):
         self.__name = LIBRARY
         self.__cache = None
         self.setVisible(False)
+
+    def widen(self, extra: int) -> None:
+        """Più larga del solito, per un assistente grande che apre le braccia."""
+        if self.width() != self.WIDTH + extra:
+            self.setFixedWidth(self.WIDTH + extra)
 
     @property
     def name(self) -> str:

@@ -14,7 +14,7 @@ if (-not $Dist) { $Dist = Join-Path $root 'dist' }
 $out = Join-Path $Dist $nome
 
 # I file dell'utente stanno accanto all'.exe e PyInstaller svuota la cartella di uscita: si mettono al sicuro e si rimettono.
-$utente = @('prefs\config.xml', 'prefs\scan_marks.json', 'prefs\scan_cache.json', 'prefs\scan_last.json', 'glossario_utente.yaml', 'scelte_traduzioni.yaml', 'regole.yaml', 'regole_aggiunte.yaml', 'stanze', 'assistenti', 'dictionary', 'logs', 'backup_import')
+$utente = @('prefs\config.xml', 'prefs\scan_marks.json', 'prefs\scan_cache.json', 'prefs\scan_last.json', 'glossario_utente.yaml', 'scelte_traduzioni.yaml', 'regole.yaml', 'regole_aggiunte.yaml', 'stanze', 'assistenti', 'dictionary', 'logs', 'backup_import', 'recupero')
 # Copia un file o una cartella del riparo al suo posto. Una cartella va copiata per contenuto: se la destinazione esiste
 # gia' (compilazione fallita a meta') Copy-Item la annida dentro se stessa (dictionary\dictionary).
 function Copy-Utente($da, $a) {
@@ -75,7 +75,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # File che il programma legge e scrive accanto all'.exe (percorsi relativi alla cartella del programma).
 # config.xml (impostazioni e chiavi personali) e sync.py non vengono mai copiati.
-robocopy (Join-Path $root 'prefs') (Join-Path $out 'prefs') /E /XF config.xml sync.py /XD __pycache__ /NFL /NDL /NJH /NJS | Out-Null
+robocopy (Join-Path $root 'prefs') (Join-Path $out 'prefs') /E /XF config.xml config.xml.tmp sync.py /XD __pycache__ /NFL /NDL /NJH /NJS | Out-Null
 robocopy (Join-Path $root 'fonts') (Join-Path $out 'fonts') /E /NFL /NDL /NJH /NJS | Out-Null
 foreach ($f in 'regole_it.yaml', 'regole_modello.yaml', 'LICENSE', 'README.md', 'PRIVACY.md', 'GUIDA.md', 'GUIDE.md', 'NOVITA.md', 'NEWS.md') {
     if (Test-Path (Join-Path $root $f)) { Copy-Item (Join-Path $root $f) $out -Force }     # regole_it.yaml manca nella copia pubblica

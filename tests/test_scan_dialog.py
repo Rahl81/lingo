@@ -247,7 +247,7 @@ def test_segna_come_tradotto_nasconde_e_si_ricorda(app, cartella, monkeypatch):
     d2.close()
 
 
-def test_menu_tasto_destro_ha_le_tre_voci(app, cartella, monkeypatch):
+def test_menu_tasto_destro_ha_tutte_le_voci(app, cartella, monkeypatch):
     monkeypatch.setattr(sd, 'CACHE_FILE', str(cartella / 'cache.json'))
     monkeypatch.setattr(sd, 'MARKS_FILE', str(cartella / 'marks.json'))
     monkeypatch.setattr(config, 'save', lambda: None)
@@ -255,8 +255,8 @@ def test_menu_tasto_destro_ha_le_tre_voci(app, cartella, monkeypatch):
     avvia(app, d, cartella)
     d.table.selectRow(righe(d)['nuovo.package'])
     voci = {a.text(): a.isEnabled() for a in d.build_menu().actions()}
-    assert list(voci.values()) == [True, True, False, True, True]   # aprire, segnare, [togliere no], vai al file, rinomina
-    assert len(voci) == 5
+    assert list(voci.values()) == [True, True, True, False, True, True]   # aprire, segnare, ignorare, [togliere no], vai al file, rinomina
+    assert len(voci) == 6
     d.close()
 
 

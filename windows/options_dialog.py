@@ -291,7 +291,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.gb_interface.setTitle(interface.text('OptionsDialog', 'Interface'))
         self.cb_update.setText(interface.text('OptionsDialog', 'Check for updates when the program starts'))
         self.cb_splash.setText(interface.text('OptionsDialog', 'Startup screen that scans the mods folder'))
-        self.cb_donate.setText(interface.text('OptionsDialog', 'Lingo may remind you now and then that you can donate'))
+        self.cb_donate.setText(interface.text('OptionsDialog', 'Lingo may remind you now and then that you can donate or leave a star'))
         self.cb_backup.setText(interface.text('OptionsDialog', 'Create backup package before finalization'))
         self.cb_experemental.setText(interface.text('OptionsDialog',
                                                     'Saving translation without conflicts (experemental)'))

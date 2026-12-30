@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="zh_TW" name="中文 (Chinese)" version="2.0.5" authors="Tina.">
+<ts language="zh_TW" name="中文 (Chinese)" version="2.0.6" authors="Tina.">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -402,6 +402,26 @@
   </context>
   <context name="Messages">
     <string>
+      <source>A translation is in progress: wait for it to finish or stop it, then try again.</source>
+      <translation>正在进行翻译：请等待完成或将其停止，然后重试。</translation>
+    </string>
+    <string>
+      <source>Lingo closed before your work was saved. {} rows can be recovered:</source>
+      <translation>Lingo 在保存您的工作之前关闭了。可以恢复 {} 行：</translation>
+    </string>
+    <string>
+      <source>Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.</source>
+      <translation>要恢复它们吗？如果选择“否”，副本会在“recupero”文件夹中保留 {} 天。</translation>
+    </string>
+    <string>
+      <source>{} rows recovered. Remember to save them.</source>
+      <translation>已恢复 {} 行。请记得保存。</translation>
+    </string>
+    <string>
+      <source>{} rows could not be recovered, because the file is missing or has changed.</source>
+      <translation>有 {} 行无法恢复，因为文件缺失或已更改。</translation>
+    </string>
+    <string>
       <source>Save dictionary for modified packages?</source>
       <translation>是否保存已修改package为词典？</translation>
     </string>
@@ -559,8 +579,20 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="OptionsDialog">
     <string>
-      <source>Lingo may remind you now and then that you can donate</source>
-      <translation>Lingo 可以偶尔提醒你可以捐赠</translation>
+      <source>Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)</source>
+      <translation>OpenAI 兼容服务的价格，每百万 token 的美元数（仅当 Lingo 不知道时填写）</translation>
+    </string>
+    <string>
+      <source>Texts sent:</source>
+      <translation>发送的文本：</translation>
+    </string>
+    <string>
+      <source>Translations received:</source>
+      <translation>收到的翻译：</translation>
+    </string>
+    <string>
+      <source>Lingo may remind you now and then that you can donate or leave a star</source>
+      <translation>Lingo 可以偶尔提醒你可以捐赠或点一颗星</translation>
     </string>
     <string>
       <source>NOT FOUND</source>
@@ -1329,6 +1361,46 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="TranslateDialog">
     <string>
+      <source>The texts refused by {} go to the fallback engine {}, which is a paid service: Lingo cannot estimate its cost or stop it at the spending limit.</source>
+      <translation>被 {} 拒绝的文本会交给备用引擎 {}，这是一项付费服务：Lingo 无法估算其费用，也无法在达到花费上限时停止它。</translation>
+    </string>
+    <string>
+      <source>Cost of the translation</source>
+      <translation>翻译费用</translation>
+    </string>
+    <string>
+      <source>{} charges by the character: about {} characters will be sent. The spending limit does not apply to this service.</source>
+      <translation>{} 按字符收费：将发送约 {} 个字符。花费上限不适用于此服务。</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Lingo does not know the price of this model, so it cannot estimate the cost or stop at the spending limit. You can enter the price in Options &gt; AI engines.</source>
+      <translation>{} 行将发送给 {}。Lingo 不知道此模型的价格，因此无法估算费用，也无法在达到花费上限时停止。您可以在“选项 &gt; AI 引擎”中输入价格。</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Estimated cost: about {} $.</source>
+      <translation>{} 行将发送给 {}。预计费用：约 {} $。</translation>
+    </string>
+    <string>
+      <source>This is more than your spending limit ({} $): only part of the rows will be translated.</source>
+      <translation>这超过了您的花费上限（{} $）：只会翻译一部分行。</translation>
+    </string>
+    <string>
+      <source>The translation stops in any case before going over your limit of {} $.</source>
+      <translation>无论如何，翻译都会在超过您的上限 {} $ 之前停止。</translation>
+    </string>
+    <string>
+      <source>You have not set a spending limit (Options &gt; AI engines).</source>
+      <translation>您没有设置花费上限（选项 &gt; AI 引擎）。</translation>
+    </string>
+    <string>
+      <source>Do you want to start?</source>
+      <translation>要开始吗？</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>已花费：约 {} $。</translation>
+    </string>
+    <string>
       <source>Translate</source>
       <translation>翻译</translation>
     </string>
@@ -1433,6 +1505,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="Donate">
     <string>
+      <source>If you like me, give me a star on GitHub: it's free and it helps a lot!</source>
+      <translation>如果你喜欢我，就在 GitHub 上给我点一颗星吧：免费，而且帮助很大！</translation>
+    </string>
+    <string>
+      <source>Show me how</source>
+      <translation>怎么做</translation>
+    </string>
+    <string>
       <source>Support</source>
       <translation>支持</translation>
     </string>
@@ -1488,6 +1568,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>Leave a star on GitHub</source>
+      <translation>在 GitHub 上点一颗星</translation>
+    </string>
+    <string>
+      <source>It's free: it helps me make Lingo known</source>
+      <translation>免费：能帮我让更多人知道 Lingo</translation>
+    </string>
     <string>
       <source>Version {}</source>
       <translation>版本 {}</translation>
@@ -2041,6 +2129,34 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="ScanDialog">
     <string>
+      <source>Ignore this mod</source>
+      <translation>忽略此模组</translation>
+    </string>
+    <string>
+      <source>Ignored</source>
+      <translation>已忽略</translation>
+    </string>
+    <string>
+      <source>It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select it and press "{}".</source>
+      <translation>它不再出现在列表中,即使有变化也不会。要恢复:勾选“{}”,选中它并按“{}”。</translation>
+    </string>
+    <string>
+      <source>Update my translations...</source>
+      <translation>更新我的翻译...</translation>
+    </string>
+    <string>
+      <source>Finds the mods you translated that have changed and translates only the new lines.</source>
+      <translation>找出你翻译过且已发生变化的模组，只翻译新增的行。</translation>
+    </string>
+    <string>
+      <source>Check the Mods folder...</source>
+      <translation>检查 Mods 文件夹...</translation>
+    </string>
+    <string>
+      <source>Looks for double or old translation files. It changes nothing.</source>
+      <translation>查找重复或过时的翻译文件。不会更改任何内容。</translation>
+    </string>
+    <string>
       <source>Close</source>
       <translation>关闭</translation>
     </string>
@@ -2583,6 +2699,22 @@ Your settings, dictionaries and glossary are not touched.</source>
   </context>
   <context name="Assistant">
     <string>
+      <source>Size</source>
+      <translation>大小</translation>
+    </string>
+    <string>
+      <source>Small</source>
+      <translation>小</translation>
+    </string>
+    <string>
+      <source>Large</source>
+      <translation>大</translation>
+    </string>
+    <string>
+      <source>Very large</source>
+      <translation>特大</translation>
+    </string>
+    <string>
       <source>Merry Christmas! Shall we translate something under the tree?</source>
       <translation>圣诞快乐！要在圣诞树下翻译点什么吗？</translation>
     </string>
@@ -2725,12 +2857,16 @@ Your settings, dictionaries and glossary are not touched.</source>
   </context>
   <context name="Privacy">
     <string>
+      <source>While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.</source>
+      <translation>工作时，您更改的行会有一份恢复副本保存在您电脑上的“recupero”文件夹中。正常关闭程序时会将其删除；如果您拒绝恢复，则在 14 天后删除。</translation>
+    </string>
+    <string>
       <source>Privacy notice</source>
       <translation>隐私声明</translation>
     </string>
     <string>
-      <source>Last updated: 23 December 2026.</source>
-      <translation>最后更新：2026 年 12 月 23 日。</translation>
+      <source>Last updated: 29 December 2026.</source>
+      <translation>最后更新：2026 年 12 月 29 日。</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2820,6 +2956,22 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>You chose to ignore this mod.</source>
+      <translation>您选择了忽略此模组。</translation>
+    </string>
+    <string>
+      <source>it contains only internal codes: there is nothing to translate</source>
+      <translation>只包含内部代码:没有需要翻译的内容</translation>
+    </string>
+    <string>
+      <source>{} internal codes of the mod left as they are.</source>
+      <translation>{} 个模组内部代码保持原样。</translation>
+    </string>
+    <string>
+      <source>Spending limit reached: the next request would go over {} $. Spent so far: about {} $.</source>
+      <translation>已达到花费上限：下一次请求将超过 {} $。目前已花费：约 {} $。</translation>
+    </string>
     <string>
       <source>refused by the service</source>
       <translation>被服务拒绝</translation>
@@ -3519,6 +3671,360 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Start</source>
       <translation>开始</translation>
+    </string>
+  </context>
+  <context name="TranslationUpdate">
+    <string>
+      <source>Update my translations</source>
+      <translation>更新我的翻译</translation>
+    </string>
+    <string>
+      <source>These are the mods you already translated that have changed. Lingo keeps the lines that are still good, takes the ones it knows from your dictionaries and translates only the new ones. Nothing is written until you press Save, and the mods themselves are never changed: only the translation files are.</source>
+      <translation>这些是你已经翻译过、但内容有变化的模组。Lingo 会保留仍然有效的行，从你的词典中取用已知的行，只翻译新增的行。在你点击“保存”之前不会写入任何内容，模组本身也绝不会被修改：只有翻译文件会改变。</translation>
+    </string>
+    <string>
+      <source>Translate with:</source>
+      <translation>翻译引擎：</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>停止</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>说明</translation>
+    </string>
+    <string>
+      <source>Save...</source>
+      <translation>保存...</translation>
+    </string>
+    <string>
+      <source>Comparing your translations with the mods...</source>
+      <translation>正在将你的翻译与模组进行比较...</translation>
+    </string>
+    <string>
+      <source>Your translations are up to date: there is nothing to do.</source>
+      <translation>你的翻译已是最新：无需任何操作。</translation>
+    </string>
+    <string>
+      <source>Translating...</source>
+      <translation>正在翻译...</translation>
+    </string>
+    <string>
+      <source>Do you want to save?</source>
+      <translation>要保存吗？</translation>
+    </string>
+    <string>
+      <source>Mod</source>
+      <translation>模组</translation>
+    </string>
+    <string>
+      <source>Already translated</source>
+      <translation>已翻译</translation>
+    </string>
+    <string>
+      <source>From the dictionaries</source>
+      <translation>来自词典</translation>
+    </string>
+    <string>
+      <source>New</source>
+      <translation>新增</translation>
+    </string>
+    <string>
+      <source>Changed by the author</source>
+      <translation>作者已修改</translation>
+    </string>
+    <string>
+      <source>Still to translate</source>
+      <translation>待翻译</translation>
+    </string>
+    <string>
+      <source>To check</source>
+      <translation>待检查</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>Translation (double click to correct)</source>
+      <translation>译文（双击可修改）</translation>
+    </string>
+    <string>
+      <source>to check</source>
+      <translation>待检查</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: it will see the changes only after a restart.</source>
+      <translation>《模拟人生4》正在运行：重新启动后才会看到更改。</translation>
+    </string>
+    <string>
+      <source>Done: {} mods updated.</source>
+      <translation>完成：已更新 {} 个模组。</translation>
+    </string>
+    <string>
+      <source>Translate the new lines ({})</source>
+      <translation>翻译新增行（{}）</translation>
+    </string>
+    <string>
+      <source>{} mods selected: {} lines ready to be saved, {} still to translate.</source>
+      <translation>已选择 {} 个模组：{} 行可保存，{} 行待翻译。</translation>
+    </string>
+    <string>
+      <source>{} lines of {} mods are about to be saved.</source>
+      <translation>即将保存 {} 行，涉及 {} 个模组。</translation>
+    </string>
+    <string>
+      <source>These files could not be saved and are as they were before:</source>
+      <translation>以下文件无法保存，仍保持原样：</translation>
+    </string>
+    <string>
+      <source>To check:</source>
+      <translation>请检查：</translation>
+    </string>
+    <string>
+      <source>You have translated lines that are not saved in the files yet. Lingo keeps the automatic translations for the next time, but not the corrections you typed.
+
+Close anyway?</source>
+      <translation>有些已翻译的行尚未保存到文件中。Lingo 会为下次保留自动翻译，但不会保留你手动输入的修改。
+
+仍要关闭吗？</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>{} 个文件无法读取。</translation>
+    </string>
+    <string>
+      <source>The translation stopped before the end. The lines already translated are kept.</source>
+      <translation>翻译提前停止。已翻译的行会保留。</translation>
+    </string>
+    <string>
+      <source>{} lines are not translated yet: they stay in the original language.</source>
+      <translation>{} 行尚未翻译：将保持原文。</translation>
+    </string>
+    <string>
+      <source>{} lines are marked "to check".</source>
+      <translation>{} 行标记为“待检查”。</translation>
+    </string>
+    <string>
+      <source>It was: {}</source>
+      <translation>之前是：{}</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>已花费：约 {} $。</translation>
+    </string>
+    <string>
+      <source>Translation files that change (a copy of each is kept next to it): {}</source>
+      <translation>将更改的翻译文件（每个文件旁会保留一份副本）：{}</translation>
+    </string>
+    <string>
+      <source>New translation files: {}</source>
+      <translation>新的翻译文件：{}</translation>
+    </string>
+    <string>
+      <source>it is in use by another program (probably The Sims 4 is open)</source>
+      <translation>正被其他程序使用（可能《模拟人生4》已打开）</translation>
+    </string>
+    <string>
+      <source>The dictionary "{}" could not be updated: {}</source>
+      <translation>无法更新词典“{}”：{}</translation>
+    </string>
+  </context>
+  <context name="ModsCheck">
+    <string>
+      <source>Careful: {} of these are still in use. Without them those texts go back to the original language.</source>
+      <translation>注意:其中 {} 个仍在使用。移走后,这些文本会变回原始语言。</translation>
+    </string>
+    <string>
+      <source>Ignored mods ({})...</source>
+      <translation>已忽略的模组 ({})...</translation>
+    </string>
+    <string>
+      <source>Choose a mod to see it in the list again.</source>
+      <translation>选择一个模组,让它重新出现在列表中。</translation>
+    </string>
+    <string>
+      <source>Open and translate</source>
+      <translation>打开并翻译</translation>
+    </string>
+    <string>
+      <source>All {} files</source>
+      <translation>全部 {} 个文件</translation>
+    </string>
+    <string>
+      <source>Check of the Mods folder</source>
+      <translation>检查 Mods 文件夹</translation>
+    </string>
+    <string>
+      <source>If a part of the game is still in the original language, the cause is often a double or old translation file. Here are the ones Lingo found. This check changes nothing: if you want, tick the files you do not need and move them to a copy folder outside Mods. Nothing is ever deleted.</source>
+      <translation>如果游戏的某些部分仍显示原文，原因往往是重复或过时的翻译文件。以下是 Lingo 找到的文件。此检查不会更改任何内容：如果需要，请勾选你不需要的文件，将其移到 Mods 之外的备份文件夹。绝不会删除任何文件。</translation>
+    </string>
+    <string>
+      <source>Move the ticked files...</source>
+      <translation>移动勾选的文件...</translation>
+    </string>
+    <string>
+      <source>Put back the last move...</source>
+      <translation>还原上次移动...</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>转到文件</translation>
+    </string>
+    <string>
+      <source>Save the report...</source>
+      <translation>保存报告...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>说明</translation>
+    </string>
+    <string>
+      <source>Checking...</source>
+      <translation>正在检查...</translation>
+    </string>
+    <string>
+      <source>No double or old translation found.</source>
+      <translation>未发现重复或过时的翻译。</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: close it first, then try again.</source>
+      <translation>《模拟人生4》正在运行：请先关闭游戏，然后重试。</translation>
+    </string>
+    <string>
+      <source>Translation file</source>
+      <translation>翻译文件</translation>
+    </string>
+    <string>
+      <source>Explanation</source>
+      <translation>解释</translation>
+    </string>
+    <string>
+      <source>Date</source>
+      <translation>日期</translation>
+    </string>
+    <string>
+      <source>Double</source>
+      <translation>重复</translation>
+    </string>
+    <string>
+      <source>Partly double</source>
+      <translation>部分重复</translation>
+    </string>
+    <string>
+      <source>Mod not found</source>
+      <translation>未找到模组</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>待更新</translation>
+    </string>
+    <string>
+      <source>You can move it.</source>
+      <translation>可以移动它。</translation>
+    </string>
+    <string>
+      <source>This file also contains the mod itself, so it cannot be moved from here.</source>
+      <translation>此文件还包含模组本身，因此无法从这里移动。</translation>
+    </string>
+    <string>
+      <source>{} files put back in their place.</source>
+      <translation>已将 {} 个文件放回原处。</translation>
+    </string>
+    <string>
+      <source>Files that are empty or cannot be read:</source>
+      <translation>空文件或无法读取的文件：</translation>
+    </string>
+    <string>
+      <source>Mods folder report</source>
+      <translation>Mods 文件夹报告</translation>
+    </string>
+    <string>
+      <source>All its lines are also in a newer file: {}.</source>
+      <translation>其所有行也都在较新的文件中：{}。</translation>
+    </string>
+    <string>
+      <source>Double: {}. Mod not found: {}. Partly double: {}. To update: {}.</source>
+      <translation>重复：{}。未找到模组：{}。部分重复：{}。待更新：{}。</translation>
+    </string>
+    <string>
+      <source>Do you want to move them?</source>
+      <translation>要移动它们吗？</translation>
+    </string>
+    <string>
+      <source>These could not be moved:</source>
+      <translation>以下文件无法移动：</translation>
+    </string>
+    <string>
+      <source>These stay in the copy folder, because there is another file in their place or they cannot be written:</source>
+      <translation>以下文件留在备份文件夹中，因为原位置已有其他文件或无法写入：</translation>
+    </string>
+    <string>
+      <source>{} lines are also in: {}. {} have a different text. The game uses only one of the two files: look at them before moving anything.</source>
+      <translation>{} 行也在：{}。{} 行的文本不同。游戏只使用其中一个文件：移动之前请先查看。</translation>
+    </string>
+    <string>
+      <source>{} files are empty or cannot be read (they are listed in the report).</source>
+      <translation>{} 个文件为空或无法读取（已列在报告中）。</translation>
+    </string>
+    <string>
+      <source>{} files moved to:</source>
+      <translation>已将 {} 个文件移动到：</translation>
+    </string>
+    <string>
+      <source>Do you want to put the files of this folder back where they were?</source>
+      <translation>要将此文件夹中的文件放回原处吗？</translation>
+    </string>
+    <string>
+      <source>{} lines have a different text: the game uses only one of the two files, and it could be the old one.</source>
+      <translation>{} 行的文本不同：游戏只使用其中一个文件，而且可能是旧的那个。</translation>
+    </string>
+    <string>
+      <source>No mod in this folder contains these {} lines: the mod was probably removed or replaced by a version made differently. If you no longer use it, you can move the file.</source>
+      <translation>此文件夹中没有模组包含这 {} 行：该模组可能已被移除，或被制作方式不同的版本取代。如果你不再使用它，可以移动此文件。</translation>
+    </string>
+    <string>
+      <source>Compared with the mod: {}.</source>
+      <translation>与模组相比：{}。</translation>
+    </string>
+    <string>
+      <source>Do not move it: open the mod, or use "Update my translations".</source>
+      <translation>不要移动它：请打开该模组，或使用“更新我的翻译”。</translation>
+    </string>
+    <string>
+      <source>{} lines are missing</source>
+      <translation>缺少 {} 行</translation>
+    </string>
+    <string>
+      <source>{} are still in the original language</source>
+      <translation>{} 行仍为原文</translation>
+    </string>
+    <string>
+      <source>{} are no longer used by the mod</source>
+      <translation>{} 行已不再被模组使用</translation>
+    </string>
+    <string>
+      <source>They go to this folder, and you can put them back whenever you want:</source>
+      <translation>它们将移到此文件夹，你可以随时放回：</translation>
+    </string>
+    <string>
+      <source>These {} files are moved out of Mods:</source>
+      <translation>这 {} 个文件将移出 Mods：</translation>
+    </string>
+  </context>
+  <context name="CheckAll">
+    <string>
+      <source>Select or deselect all</source>
+      <translation>全选或全不选</translation>
     </string>
   </context>
 </ts>

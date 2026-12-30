@@ -5,7 +5,7 @@ e, se ci si clicca, propone le azioni piu' semplici. Le frasi le scrive il progr
 import math
 import random
 
-from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QRectF, QTimer, Qt, Signal
+from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QRectF, QSize, QTimer, Qt, Signal
 from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QLinearGradient, QPainter, QPainterPath, QPen,
                            QPolygonF, QRadialGradient)
 from PySide6.QtWidgets import QApplication, QLineEdit, QMenu, QWidget
@@ -20,6 +20,16 @@ LOGICAL_W, LOGICAL_H = 166.0, 200.0
 ROBOT_H = 165.0                 # altezza del robot; le immagini sono alte il doppio (330 punti)
 GROUND = 195.0                  # dove appoggiano i piedi
 CENTER_X = LOGICAL_W / 2
+
+# Gli assistenti fatti di immagini crescono con la stanza (il Lingo di base resta sempre uguale)
+# Dai piedi alla testa, rispetto all'altezza della stanza. 'large' e' una persona adulta in proporzione a mobili e pareti
+SIZES = {'normal': 0.40, 'large': 0.60, 'huge': 0.75}
+DEFAULT_SIZE = 'large'
+FEET_SHARE = 0.03               # quanto stanno sopra il fondo della stanza
+WIDEN_MAX = {'normal': 80, 'large': 110, 'huge': 200}      # di quanto si puo' allargare al massimo la stanza per i gesti...
+WIDEN_FROM = 1000               # ...usando meta' dello spazio oltre questa larghezza (alla tabella serve posto)
+HAT_ROOM = 0.13                 # spazio sopra la testa per il cappello di Natale, rispetto alla figura
+UNDER_FEET = 0.05               # spazio sotto i piedi per l'ombra
 
 # Misure in punti delle immagini. L'asse del corpo tiene il robot allo stesso posto quando cambia immagine (la
 # cartellina sporge da un lato solo); centro e cima della testa servono per il cappello di Babbo Natale.
@@ -111,7 +121,7 @@ def draw_hat(p: QPainter) -> None:
     p.restore()
 
 
-def draw_shadow(p: QPainter, pose: Pose, height: float) -> None:
+def draw_shadow(p: QPainter, pose: Pose, height: float, radius: float = 60) -> None:
     """L'ombra a terra; si stringe quando il robot sale."""
     squeeze = max(0.6, 1.0 - 0.02 * height)
     p.setPen(Qt.PenStyle.NoPen)
@@ -119,11 +129,11 @@ def draw_shadow(p: QPainter, pose: Pose, height: float) -> None:
         p.save()
         p.translate(CENTER_X, GROUND - 4)
         p.scale(1.0, 0.15)                                   # un cerchio sfumato, schiacciato sul pavimento
-        shadow = QRadialGradient(QPointF(0, 0), 60 * squeeze)
+        shadow = QRadialGradient(QPointF(0, 0), radius * squeeze)
         for stop, alpha in ((0, 170), (0.55, 120), (1, 0)):
             shadow.setColorAt(stop, QColor(0, 0, 0, alpha))
         p.setBrush(shadow)
-        p.drawEllipse(QPointF(0, 0), 60 * squeeze, 60 * squeeze)
+        p.drawEllipse(QPointF(0, 0), radius * squeeze, radius * squeeze)
         p.restore()
     else:
         p.setBrush(QColor(0, 0, 0, 38))
@@ -137,14 +147,14 @@ def draw_player(p: QPainter, player: Player, pose: Pose) -> None:
     width, height = player.robot.frame
     unit = LOGICAL_H / height
     left, top = CENTER_X - player.robot.feet[0] * unit, GROUND - player.robot.feet[1] * unit
-    draw_shadow(p, pose, player.lift() * unit)
+    draw_shadow(p, pose, player.lift() * unit, min(60, max(player.robot.reach) * unit - 1))     # intera, mai tagliata ai lati
     scale = abs(p.worldTransform().m11()) or 1.0
     player.draw(p, QRectF(left, top, width * unit, LOGICAL_H), max(1, round(LOGICAL_H * scale * p.device().devicePixelRatioF())))
     head = player.head()
     if pose.hat and head:
         p.save()
         p.translate(left + head[0] * unit, top + head[1] * unit)
-        p.scale(0.56, 0.56)
+        p.scale(player.robot.hat, player.robot.hat)
         p.translate(-50, -5)
         draw_hat(p)
         p.restore()
@@ -259,7 +269,7 @@ class QBubble(QWidget):
         y = anchor.bottom() + 2 if self.__below else anchor.top() - self.height() + 6
         x = anchor.center().x() - self.width() // 2
         x = max(4, min(x, parent.width() - self.width() - 4))
-        self.move(x, max(0, y))
+        self.move(x, max(0, min(y, parent.height() - self.height())))
         self.__tail_x = max(self.PAD + 6, min(anchor.center().x() - x, self.width() - self.PAD - 6))
         self.update()
 
@@ -360,7 +370,7 @@ class QAskBox(QWidget):
         self.__below = anchor.top() - self.height() - 2 < 0
         y = anchor.bottom() + 2 if self.__below else anchor.top() - self.height() + 6
         x = max(4, min(anchor.center().x() - self.width() // 2, parent.width() - self.width() - 4))
-        self.move(x, max(0, y))
+        self.move(x, max(0, min(y, parent.height() - self.height())))
         self.__tail_x = max(20, min(anchor.center().x() - x, self.width() - 20))
         self.edit.setGeometry(10, (self.TAIL if self.__below else 0) + 8, self.WIDTH - 20, self.HEIGHT - 16)
         self.update()
@@ -395,11 +405,14 @@ class QAssistant(QWidget):
     action_clicked = Signal()     # il pulsante nel fumetto
     ask_opened = Signal()
 
-    WIDTH, HEIGHT = 166, 200
+    WIDTH, HEIGHT = 166, 200       # il Lingo di base
 
     def __init__(self, parent: QWidget):
         super().__init__(parent)
         self.setFixedSize(self.WIDTH, self.HEIGHT)
+        self.size_name = DEFAULT_SIZE   # la grandezza scelta dall'utente (SIZES)
+        self.__scale = 0.0              # punti dello schermo per ogni punto dell'immagine (assistenti di immagini)
+        self.__feet = GROUND            # a che altezza del riquadro appoggia i piedi
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setToolTip(ASSISTANT_NAME)
         self.menu_provider = lambda: []
@@ -441,7 +454,59 @@ class QAssistant(QWidget):
     def set_robot(self, robot) -> None:
         """Cambia assistente (None = il Lingo di base)."""
         self.player = Player(robot) if robot is not None else None
+        self.fit()
+        self.stand_at_home()
+        self.clamp()
         self.update()
+
+    def set_size(self, name: str) -> None:
+        """Cambia la grandezza (solo per gli assistenti di immagini): si vede subito."""
+        self.size_name = name if name in SIZES else DEFAULT_SIZE
+        self.fit()
+        self.stand_at_home()
+        self.clamp()
+        self.update()
+
+    def __back_to_base(self) -> None:
+        if self.player is None:
+            self.set_robot(None)
+
+    # --- grandezza ------------------------------------------------------------------------------------------------
+
+    def fit(self) -> None:
+        """Da' alla figura la grandezza giusta per la stanza, tenendo i piedi dove sono. I gesti devono starci tutti."""
+        room = self.den if self.den is not None and not self.den.isHidden() else None
+        extra = 0
+        if self.player is None:
+            width, height, feet, self.__scale = self.WIDTH, self.HEIGHT, GROUND, 0.0
+        else:
+            robot = self.player.robot
+            body, reach = robot.feet[1] - robot.top, max(robot.reach)
+            if room is None:
+                self.__scale = self.HEIGHT / robot.frame[1]
+            else:
+                self.__scale = SIZES[self.size_name] * (room.height() - room.TOP - room.BOTTOM) / body
+                space = room.WIDTH - room.EDGE
+                extra = max(0, min(math.ceil(2 * reach * self.__scale) - space, WIDEN_MAX[self.size_name],
+                                   (self.parentWidget().width() - WIDEN_FROM) // 2))
+                self.__scale = min(self.__scale, (space + extra) / (2 * reach))
+            tall = body * self.__scale
+            feet = round(tall * (1 + HAT_ROOM))
+            width, height = max(2, round(2 * reach * self.__scale)), feet + max(6, round(tall * UNDER_FEET))
+        if room is not None:
+            room.widen(extra)
+        if self.size() != QSize(width, height) or self.__feet != feet:
+            x, y = self.x() + self.width() / 2, self.y() + self.__feet
+            self.__feet = feet
+            self.setFixedSize(width, height)
+            self.move(round(x - width / 2), round(y - feet))
+
+    def figure(self) -> QRect:
+        """Dove si vede la figura, senza lo spazio tenuto per il cappello: il fumetto parte da li'."""
+        box = self.geometry()
+        if self.player is not None and not self.pose.hat:
+            box.setTop(box.top() + round(self.__feet * HAT_ROOM / (1 + HAT_ROOM)) - 8)     # il fumetto non copre la testa
+        return box
 
     def __react(self, wave: bool, happy: bool, point: bool = False) -> None:
         if self.player is not None and (wave or happy or point):
@@ -461,7 +526,7 @@ class QAssistant(QWidget):
 
     def limits(self) -> QRect:
         parent = self.parentWidget().rect()
-        return QRect(0, 0, max(0, parent.width() - self.WIDTH), max(0, parent.height() - self.HEIGHT))
+        return QRect(0, 0, max(0, parent.width() - self.width()), max(0, parent.height() - self.height()))
 
     def clamp(self) -> None:
         box = self.limits()
@@ -475,11 +540,15 @@ class QAssistant(QWidget):
 
     def eventFilter(self, obj, event):
         if obj is self.parentWidget() and event.type() == QEvent.Type.Resize:
+            self.fit()
             if self.__room() is None and event.oldSize().height() > 0:      # tiene i piedi alla stessa distanza dal fondo
                 self.move(self.x(), self.y() + event.size().height() - event.oldSize().height())
             self.clamp()
         elif obj is self.den and event.type() in (QEvent.Type.Resize, QEvent.Type.Move, QEvent.Type.Show):
+            self.fit()
             self.stand_at_home()
+            if self.__room() is None:
+                self.clamp()
         return super().eventFilter(obj, event)
 
     def settle(self, room, free: bool = False) -> None:
@@ -492,6 +561,7 @@ class QAssistant(QWidget):
         self.__target_x = None
         if room is not None:
             room.installEventFilter(self)
+        self.fit()
         if free:
             self.visiting = self.inside_den()               # se e' gia' li' ci resta un momento, poi esce
             self.__wander_left = random.randint(90, 200)
@@ -515,7 +585,11 @@ class QAssistant(QWidget):
     def __den_spot(self) -> QPoint:
         """Il suo posto nella stanza, con i piedi sul pavimento."""
         corner = self.den.mapTo(self.parentWidget(), QPoint(0, 0))
-        return QPoint(corner.x() + (self.den.width() - 10 - self.WIDTH) // 2, corner.y() + self.den.height() - self.HEIGHT - 26)
+        x = corner.x() + (self.den.width() - self.den.EDGE - self.width()) // 2
+        if self.player is None:
+            return QPoint(x, corner.y() + self.den.height() - self.HEIGHT - 26)
+        drawn = self.den.height() - self.den.TOP - self.den.BOTTOM
+        return QPoint(x, corner.y() + self.den.TOP + round(drawn * (1 - FEET_SHARE)) - self.__feet)
 
     def stand_at_home(self) -> None:
         if self.den is None or self.__dragging:
@@ -552,14 +626,14 @@ class QAssistant(QWidget):
             if not self.visiting and random.random() < 0.4:
                 self.go_home()
                 return
-            away = max(0, self.den.mapTo(self.parentWidget(), QPoint(0, 0)).x() - self.WIDTH)      # fuori dalla stanza
+            away = max(0, self.den.mapTo(self.parentWidget(), QPoint(0, 0)).x() - self.width())      # fuori dalla stanza
         self.walk_to(random.randint(0, away), self.__roam_y if self.visiting else None)
 
     def follow_bubble(self) -> None:
         if self.bubble.isVisible():
-            self.bubble.place(self.geometry())
+            self.bubble.place(self.figure())
         if self.ask_box.isVisible():
-            self.ask_box.place(self.geometry())
+            self.ask_box.place(self.figure())
 
     # --- parlare e muoversi ---------------------------------------------------------------------------------------
 
@@ -567,7 +641,7 @@ class QAssistant(QWidget):
             action_label: str = '') -> None:
         if not self.isVisible():
             return
-        self.bubble.show_text(text, self.geometry(), milliseconds, action_label)
+        self.bubble.show_text(text, self.figure(), milliseconds, action_label)
         if wave:
             self.__wave_left = 70
         if happy:
@@ -585,7 +659,7 @@ class QAssistant(QWidget):
         self.bubble.stop()
         if placeholder:
             self.ask_box.set_placeholder(placeholder)
-        self.ask_box.open_at(self.geometry())
+        self.ask_box.open_at(self.figure())
         self.ask_opened.emit()
 
     def walk_to(self, x: int, y: int = None) -> None:
@@ -618,7 +692,9 @@ class QAssistant(QWidget):
         walking = self.__target_x is not None
         if walking:
             dx = self.__target_x - self.__walk_x
-            speed = self.player.robot.walk_speed * TICK_MS / 1000 if self.player is not None else WALK_SPEED
+            speed = WALK_SPEED
+            if self.player is not None:                     # piu' e' grande, piu' lunghi sono i passi
+                speed = self.player.robot.walk_speed * TICK_MS / 1000 * self.__scale * self.player.robot.frame[1] / LOGICAL_H
             dy = self.__target_y - self.__walk_y
             distance = math.hypot(dx, dy)
             if distance <= speed:
@@ -671,12 +747,16 @@ class QAssistant(QWidget):
 
     def paintEvent(self, event):
         p = QPainter(self)
-        p.scale(self.width() / LOGICAL_W, self.height() / LOGICAL_H)
         if self.player is not None:
+            size = self.__scale * self.player.robot.frame[1] / LOGICAL_H
+            p.translate(self.width() / 2, self.__feet)
+            p.scale(size, size)
+            p.translate(-CENTER_X, -GROUND)
             draw_player(p, self.player, self.pose)
-            if not self.player.broken:
-                return
-            self.player = None                                 # immagini rovinate o cancellate: torna il Lingo di base
+            if self.player.broken:                             # immagini rovinate o cancellate: torna il Lingo di base
+                self.player = None
+                QTimer.singleShot(0, self, self.__back_to_base)
+            return
         draw_robot(p, self.pose)
 
     # --- mouse ---------------------------------------------------------------------------------------------------
@@ -725,21 +805,28 @@ class QAssistant(QWidget):
         """Apre il menu e aspetta la scelta (nei test si sostituisce, perche' e' una finestra che blocca)."""
         return menu.exec(pos)
 
-    def show_menu(self) -> None:
-        entries = self.menu_provider()
-        if not entries:
-            return
-        menu = QMenu(self)
+    def fill_menu(self, menu: QMenu, entries: list) -> None:
+        """Le voci: (nome interno, testo, spunta o None); al posto della spunta un elenco apre un sottomenu."""
         for entry in entries:
             if entry is None:
                 menu.addSeparator()
                 continue
             key, text, checked = entry
+            if isinstance(checked, list):
+                self.fill_menu(menu.addMenu(text), checked)
+                continue
             action = menu.addAction(text)
             if checked is not None:
                 action.setCheckable(True)
                 action.setChecked(checked)
             action.setData(key)
+
+    def show_menu(self) -> None:
+        entries = self.menu_provider()
+        if not entries:
+            return
+        menu = QMenu(self)
+        self.fill_menu(menu, entries)
         self.__menu_open = True
         self.bubble.stop()
         # il menu si apre sopra il robot se in basso non c'e' spazio

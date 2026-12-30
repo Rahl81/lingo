@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QDialog, QFrame, QGridLayout, QHBoxLayout, QLabel
 from engines import translation_file
 from singletons.interface import interface
 from themes import palettes
-from utils.constants import APP_NAME, APP_VERSION, KOFI_URL, PROJECT_REPO
+from utils.constants import APP_NAME, APP_VERSION, KOFI_URL, PROJECT_REPO, STAR_URL
 from widgets.help_parts import HelpColors, HelpPage, HelpRow, LingoPicture, SpeechBubble, TextTabs, heading
 from windows.about_dialog import ORIGINAL_URL
 
@@ -197,6 +197,8 @@ class HelpDialog(QDialog):
             (t('I want to lend a hand'), (
                 row('idea', 'idea', t('Suggest an idea or a translation'), t('Improve Lingo or add your language'),
                     lambda: self.open_url(ISSUES_URL), True),
+                row('star', 'star', t('Leave a star on GitHub'), t("It's free: it helps me make Lingo known"),
+                    lambda: self.open_url(STAR_URL), True),
                 row('coffee', 'coffee', interface.text('Donate', 'Offer a coffee'), t('On Ko-fi, always optional'),
                     window.action_donate.trigger, True)))))
 

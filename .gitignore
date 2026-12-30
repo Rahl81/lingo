@@ -16,7 +16,7 @@ venv/
 build/
 dist/
 dictionary/
-prefs/config.xml
+prefs/config.xml*
 prefs/interface/sync.py
 setup.py
 
@@ -30,6 +30,7 @@ prefs/scan_marks.json
 prefs/scan_last.json
 logs/
 backup_import/
+recupero/
 scelte_traduzioni.yaml
 
 # file da pubblicare nelle Release (si creano con tools/make_release.py)

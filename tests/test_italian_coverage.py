@@ -18,7 +18,9 @@ def _is_text_call(node) -> bool:
 
 def _own_context(rel: str):
     """Contesto delle frasi scritte come self.t('frase'): vale per i file che definiscono t() come metodo."""
-    return {os.path.join('windows', 'ollama_panel.py'): 'OptionsDialog'}.get(rel)
+    return {os.path.join('windows', 'ollama_panel.py'): 'OptionsDialog',
+            os.path.join('windows', 'mods_check_dialog.py'): 'ModsCheck',
+            os.path.join('windows', 'translation_update_dialog.py'): 'TranslationUpdate'}.get(rel)
 
 
 def phrases_in_code() -> dict:

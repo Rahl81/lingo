@@ -13,7 +13,7 @@ from storages.records import MainRecord
 from themes import palettes
 
 import engines
-from engines import check_placeholders, memory, fallback, obey, prompt
+from engines import check_placeholders, genders, memory, fallback, obey, prompt, spending
 from engines.ai_base import AiEngine
 from engines.http import cancel_event, CODICE_ANNULLATO
 from engines.rules import fix_text
@@ -25,6 +25,8 @@ from singletons.signals import progress_signals, color_signals
 from singletons.state import app_state
 from singletons.translator import translator
 from singletons.undo import undo
+from storages.recovery import recovery
+from windows import spending_question
 from utils.app_log import log
 from utils.functions import text_to_stbl, text_to_edit
 from utils.constants import *
@@ -63,6 +65,7 @@ class TranslateSignals(QObject):
     outcome = Signal(int, int, int)   # righe tradotte, da rivedere, non tradotte
     warning = Signal(str)
     error = Signal(str)
+    limit = Signal(str)               # raggiunto il tetto di spesa
 
 
 class BatchTranslateWorker(QRunnable):
@@ -90,7 +93,8 @@ class BatchTranslateWorker(QRunnable):
         if decided is not None:
             return decided, []
         translated = fix_text(source, translated)
-        problems = check_placeholders(source, translated) + obey.problems(source, translated)
+        problems = check_placeholders(source, translated) + obey.problems(source, translated) \
+            + genders.problems(translated, source=source)
         if (problems or obey.lost_numbers(source, translated)) and not cancel_event.is_set():
             again = translator.translate(self.engine, source)
             if again.status_code == 200:
@@ -156,6 +160,8 @@ class BatchTranslateWorker(QRunnable):
             cancel_event.set()               # subito, da qui: aspettando la finestra partirebbe un'altra richiesta a vuoto
 
         rows = chunk if is_fast else [chunk]
+        if response.status_code == 200:
+            recovery.record(rows)
         review = sum(1 for i in rows if i.flag == FLAG_PROGRESS)
         done = len(rows) if response.status_code == 200 else 0
         if response.status_code != CODICE_ANNULLATO:
@@ -196,7 +202,8 @@ class AiBatchWorker(QRunnable):
         for item in self.items:
             translation = result.translations.get(item.source)
             if translation is None:
-                if item.source.strip() and item.source in result.failed and not cancel_event.is_set():
+                if item.source.strip() and item.source in result.failed and not cancel_event.is_set() \
+                        and not result.stopped:
                     failed += 1
                     if not result.error:         # un errore che ferma tutto si dice una volta sola, non riga per riga
                         self.signals.warning.emit(
@@ -212,8 +219,13 @@ class AiBatchWorker(QRunnable):
             else:
                 ok += 1
 
+        recovery.record([i for i in self.items if i.source in result.translations])
         self.signals.progress.emit(self.number, len(self.items))
         self.signals.outcome.emit(ok, review, failed)
+        why = spending.stop_reason(self.engine)
+        if why and not cancel_event.is_set():
+            self.signals.limit.emit(why)
+            cancel_event.set()
         if result.error and result.status_code != CODICE_ANNULLATO and not cancel_event.is_set():
             self.signals.error.emit(result.error)
             cancel_event.set()
@@ -258,6 +270,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.__error = False
         self.__log = []
         self.__ai_engine = None
+        self.__meter = None
 
         self.__done = {}               # gruppo -> righe pronte
         self.__total = 0
@@ -290,6 +303,10 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.log_box.setTitle(interface.text('TranslateDialog', 'Log'))
         self.cb_skip_dict.setText(interface.text('TranslateDialog', 'Translate from scratch (do not use the dictionaries)'))
         self.cb_skip_dict.setToolTip(interface.text('TranslateDialog', 'The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.'))
+
+    @property
+    def busy(self) -> bool:
+        return self.__translating
 
     def engine_name(self) -> str:
         return self.cb_api.currentData() or self.cb_api.currentText()
@@ -367,11 +384,28 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
 
         # Memoria di traduzione, per tutti i motori: quello che i dizionari già sanno non si manda al motore
         if from_scratch:
-            found = memory.MemoryLookup(to_translate=[i.source for i in items])    # traduzione da zero: nessuna ricerca nei dizionari
+            found = memory.from_scratch([i.source for i in items])                 # nessuna ricerca nei dizionari
             self.__log.append(interface.text('TranslateDialog', 'Translating from scratch: the dictionaries are not used.'))
+            if found.codes:
+                self.__log.append(msg('{} internal codes of the mod left as they are.', found.codes))
         else:
             found = memory.lookup([i.source for i in items])
-        items = memory.apply_to_items(items, found, on_change=undo.wrap)
+
+        engine = engines.get_engine(self.engine_name())
+        first_call = 0.0
+        reserve = fallback.usable_engine(engine.name) if isinstance(engine, AiEngine) else None
+        if engine is not None and (engine.paid or spending_question.unknown_cost(reserve)):
+            # quanto costa si dice prima di cambiare qualsiasi riga
+            wanted = set(found.to_translate)
+            to_send = [i for i in items if i.source in wanted]
+            groups = len(ai_groups(to_send, engine)) if isinstance(engine, AiEngine) else 1
+            system = len(engine.system_prompt()) if isinstance(engine, AiEngine) else 0
+            agreed, first_call = spending_question.agree(self, engine, [i.source for i in to_send], system, groups, reserve)
+            if not agreed:
+                progress_signals.finished.emit()
+                return
+
+        items = memory.apply_to_items(items, found, on_change=undo.wrap, keep_codes=not from_scratch)
         if not from_scratch:
             self.__log.append(found.summary())
         self.print_log()
@@ -384,9 +418,9 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             progress_signals.finished.emit()
             return
 
+        recovery.record([i for i in app_state.packages_storage.items() if i.source in found.hits])
         self.btn_translate.setText(interface.text('TranslateDialog', 'Stop translate'))
 
-        engine = engines.get_engine(self.engine_name())
         self.__ai_engine = engine if isinstance(engine, AiEngine) else None
 
         if self.__ai_engine:
@@ -403,6 +437,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         log.info('Traduzione avviata: motore %s, %d stringhe in %d gruppi%s', self.engine_name(), len(items),
                  len(chunk_items), ', da zero (senza dizionari)' if from_scratch else '')
         cancel_event.clear()
+        self.__meter = spending.start(first_call)
 
         self.__done, self.__counts, self.__total = {}, [0, 0, 0], len(items)
         self.__stopping = self.__first_answer = False
@@ -426,6 +461,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             worker.signals.outcome.connect(self.__add_outcome)
             worker.signals.warning.connect(self.__warning_translate_chunk)
             worker.signals.error.connect(self.__error_translate_chunk)
+            worker.signals.limit.connect(self.__limit_reached)
             worker.signals.finished.connect(self.__finished_translate_chunk)
             self.__pool.start(worker)
 
@@ -481,6 +517,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             log.info('Traduzione finita: %d avvisi%s', getattr(self, '_TranslateDialog__warn_count', 0),
                      ', interrotta da un errore' if self.__error else '')
             self.__ticker.stop()
+            spending.finish(self.__meter)
             cancel_event.clear()          # altrimenti anche la prossima traduzione di una riga sola risulterebbe interrotta
             t = lambda s: interface.text('TranslateDialog', s)
             self.progress.setVisible(False)
@@ -489,6 +526,8 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             self.lbl_progress.setText(t('Finished: {} translated, {} to review, {} not translated.').format(*self.__counts))
             if self.__counts != [0, 0, 0]:
                 self.__log.append(self.lbl_progress.text())
+            if self.__meter.spent:
+                self.__log.append(t('Spent: about {} $.').format(spending.money(self.__meter.spent)))
             self.print_log()
             self.cb_api.setEnabled(True)
             self.btn_translate.setEnabled(True)
@@ -512,6 +551,13 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             self.__log.append(self.__red(text))
             self.print_log()
             self.stop_translate()
+
+    @Slot(str)
+    def __limit_reached(self, text: str):
+        log.info('Traduzione fermata dal tetto di spesa')
+        self.__log.append(self.__red(text))
+        self.print_log()
+        self.stop_translate()
 
     @Slot(str)
     def __warning_translate_chunk(self, text: str):

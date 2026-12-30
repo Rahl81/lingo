@@ -172,6 +172,7 @@ def review_pairs(engine: AiEngine, pairs: List[Tuple[str, str]], system_prompt: 
                  max_pairs: Optional[int] = None, max_chars: int = MAX_CHARS,
                  on_progress: Optional[Callable[[int, int], None]] = None,
                  should_stop: Optional[Callable[[], Optional[str]]] = None) -> ReviewResult:
+    from engines import spending
     from engines.rules import fix_text      # import qui: rules importa moduli che importano questo
 
     system = system_prompt or review_prompt()
@@ -193,7 +194,8 @@ def review_pairs(engine: AiEngine, pairs: List[Tuple[str, str]], system_prompt: 
     queue = deque(make_groups(unique, max_pairs, max_chars))
     while queue:
         group = queue.popleft()
-        why_stop = http.cancel_event.is_set() and msg('Review stopped.') or (should_stop() if should_stop else None)
+        why_stop = http.cancel_event.is_set() and msg('Review stopped.') or (should_stop() if should_stop else None) \
+            or spending.stop_reason(engine)
         if why_stop:
             result.stopped = why_stop
             give_up([group] + list(queue), why_stop)
@@ -205,6 +207,7 @@ def review_pairs(engine: AiEngine, pairs: List[Tuple[str, str]], system_prompt: 
         result.calls += 1
         result.input_tokens += completion.input_tokens or 0
         result.output_tokens += completion.output_tokens or 0
+        spending.charge(engine, completion)
 
         if completion.status_code != 200:
             if completion.status_code == http.CODICE_ANNULLATO:

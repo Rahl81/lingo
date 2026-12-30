@@ -291,11 +291,6 @@ class Container:
             path = os.path.join(self.directory, self.name + '.package')
         app_state.packages_storage.finalize(self.path, path)
 
-    def backup(self, path: str = None) -> str:
-        backup = (path if path else self.path) + '.backup'
-        os.rename(self.path, backup)
-        return backup
-
     def modify(self, state: bool = True) -> None:
         self.modified = state
 

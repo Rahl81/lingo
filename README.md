@@ -4,51 +4,49 @@
 >
 > *In italiano: se usi Lingo e ti piace, lasciami una stella. È gratis e mi aiuta molto.*
 
-## ⚠️ If Microsoft Defender blocks Lingo 2.0.5
+## ⚠️ If Microsoft Defender blocks Lingo
 
-**What happens:** Defender may report `Lingo.exe` as `Trojan:Script/Wacatac.B!ml` or `Trojan:Win32/Wacatac.C!ml` and put it in quarantine, even while you are using it. Lingo then closes or no longer starts. It happened on my own PC too.
+**What happened:** with version 2.0.5, Defender may report `Lingo.exe` as `Trojan:Script/Wacatac.B!ml` or `Trojan:Win32/Wacatac.C!ml` and put it in quarantine. Lingo then closes or no longer starts. It happened on my own PC too.
 
-**What I think:** I believe it is a false alarm, but Microsoft has not confirmed it yet. On VirusTotal 3 engines out of 54 flag this file. The source code is public in this repository.
+**Version 2.0.6 is a new file:** on 30 December 2026 I scanned it with Defender on my PC and it found nothing. I cannot rule out a warning on other PCs.
 
-**What I have done:** on 29 December 2026 I sent the file to Microsoft for analysis. I will update this note when they answer.
+**What I think:** I believe it is a false alarm. On 29 December 2026 I sent version 2.0.5 to Microsoft for analysis and I will update this note when they answer. The source code is public in this repository.
 
 **Your data is safe:** Defender removes only `Lingo.exe`. Dictionaries, glossary, rules and settings stay in the program folder. Do not delete that folder.
 
 **What you can do**
-- **Safest choice:** wait for Microsoft's answer. Meanwhile you can use [version 2.0.1](https://github.com/Rahl81/lingo/releases/tag/v2.0.1), extracted into a separate folder.
+- **If you have 2.0.5:** download the latest version from the [Releases](https://github.com/Rahl81/lingo/releases) page and extract it over the program folder.
+- **If Defender blocks the latest version too:** the safest choice is to wait and to open an issue with the name shown by Defender. It helps me report it.
 - **If you decide to trust the file and restore it:**
   1. Open **Windows Security → Virus & threat protection → Protection history**.
   2. Open the entry about `Lingo.exe` and check that the path is your Lingo folder.
   3. Choose **Actions → Restore**. Defender may block it again.
-  4. Before opening it, check that it is the original file. In PowerShell, inside the Lingo folder, run `Get-FileHash .\Lingo.exe`. The result must be:
+  4. Before opening it, check that it is the original file. In PowerShell, inside the Lingo folder, run `Get-FileHash .\Lingo.exe`. The result must be the one written on the release page of your version. For 2.0.5 it is:
      `0B6711E8923FB06F29D7DFEAF83593B89261420CDAE8E97FDC672EE6BE6B0CAF`
      If it is different, do not open it.
 - **Do not turn off your antivirus,** and download Lingo only from this page.
 
-If it happens to you, open an issue and write the name shown by Defender: it helps me report it.
+### In italiano: se Microsoft Defender blocca Lingo
 
-### In italiano: se Microsoft Defender blocca Lingo 2.0.5
+**Cosa è successo:** con la versione 2.0.5 Defender può segnalare `Lingo.exe` come `Trojan:Script/Wacatac.B!ml` o `Trojan:Win32/Wacatac.C!ml` e metterlo in quarantena. Lingo allora si chiude o non parte più. È successo anche sul mio PC.
 
-**Cosa succede:** Defender può segnalare `Lingo.exe` come `Trojan:Script/Wacatac.B!ml` o `Trojan:Win32/Wacatac.C!ml` e metterlo in quarantena, anche mentre lo usi. Lingo allora si chiude o non parte più. È successo anche sul mio PC.
+**La versione 2.0.6 è un file nuovo:** il 30 dicembre 2026 l'ho controllata con Defender sul mio PC e non ha trovato niente. Non posso escludere un avviso su altri PC.
 
-**Cosa ne penso:** credo sia un falso allarme, ma Microsoft non l'ha ancora confermato. Su VirusTotal lo segnalano 3 antivirus su 54. Il codice è pubblico in questo progetto.
-
-**Cosa ho fatto:** il 29 dicembre 2026 ho inviato il file a Microsoft per l'analisi. Aggiornerò questa nota quando rispondono.
+**Cosa ne penso:** credo sia un falso allarme. Il 29 dicembre 2026 ho inviato la 2.0.5 a Microsoft per l'analisi e aggiornerò questa nota quando rispondono. Il codice è pubblico in questo progetto.
 
 **I tuoi dati sono al sicuro:** Defender toglie solo `Lingo.exe`. Dizionari, glossario, regole e impostazioni restano nella cartella del programma. Non cancellarla.
 
 **Cosa puoi fare**
-- **La scelta più prudente:** aspetta la risposta di Microsoft. Intanto puoi usare la [versione 2.0.1](https://github.com/Rahl81/lingo/releases/tag/v2.0.1), estratta in una cartella separata.
+- **Se hai la 2.0.5:** scarica l'ultima versione dalla pagina [Releases](https://github.com/Rahl81/lingo/releases) ed estraila sopra la cartella del programma.
+- **Se Defender blocca anche l'ultima versione:** la scelta più prudente è aspettare e aprire una segnalazione con il nome indicato da Defender. Mi aiuta a segnalarlo.
 - **Se decidi di fidarti e ripristinare il file:**
   1. Apri **Sicurezza di Windows → Protezione da virus e minacce → Cronologia protezione**.
   2. Apri la voce su `Lingo.exe` e controlla che il percorso sia la tua cartella di Lingo.
   3. Scegli **Azioni → Ripristina**. Defender potrebbe bloccarlo di nuovo.
-  4. Prima di aprirlo, controlla che sia il file originale. In PowerShell, dentro la cartella di Lingo, scrivi `Get-FileHash .\Lingo.exe`. Il risultato deve essere:
+  4. Prima di aprirlo, controlla che sia il file originale. In PowerShell, dentro la cartella di Lingo, scrivi `Get-FileHash .\Lingo.exe`. Il risultato deve essere quello scritto nella pagina della tua versione. Per la 2.0.5 è:
      `0B6711E8923FB06F29D7DFEAF83593B89261420CDAE8E97FDC672EE6BE6B0CAF`
      Se è diverso, non aprirlo.
 - **Non spegnere l'antivirus** e scarica Lingo solo da questa pagina.
-
-Se succede anche a te, apri una segnalazione e scrivi il nome indicato da Defender: mi aiuta a segnalarlo.
 
 ---
 
@@ -99,6 +97,9 @@ Windows may show a warning because the program is not signed with a commercial c
   PC, free) and Claude.
 - Game codes and placeholders are protected and checked; quality check, glossary, AI review.
 - Scan of the Mods folder to see what is still to translate.
+- Update of your translations when a mod changes: only the new lines are translated.
+- Check of the Mods folder: double, old or orphaned translation files.
+- Recovery of unsaved work after a sudden stop, and a real spending limit for paid AI services.
 - Default translation rules for every language of the game; you can add your own (see `regole_modello.yaml`).
 - Interface in several languages, with a built-in editor to fix or add one and propose it to the project.
 - Import and export of dictionaries, rules and glossary (also from the original program).

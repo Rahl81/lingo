@@ -14,6 +14,15 @@ class DeepLEngine(TranslationEngine):
     def available(self) -> bool:
         return credentials.has_key(credentials.KEY_DEEPL)
 
+    by_characters = True
+
+    @property
+    def paid(self) -> bool:
+        try:
+            return ':fx' not in (credentials.get_key(credentials.KEY_DEEPL) or ':fx')        # :fx = piano gratuito
+        except credentials.CredentialError:
+            return False
+
     def translate(self, text: str, xml_mode=True) -> Response:
         try:
             api_key = credentials.get_key(credentials.KEY_DEEPL)

@@ -4,8 +4,9 @@ APP_NAME = 'Lingo - Sims 4 Translator'
 APP_EXE_NAME = 'Lingo'
 KOFI_URL = 'https://ko-fi.com/rahl81'      # donazioni volontarie
 PROJECT_REPO = 'Rahl81/lingo'      # repository del progetto su GitHub (proprietario/nome)
-APP_VERSION = '2.0.5'
-APP_RELEASE_CANDITATE = False
+STAR_URL = f'https://github.com/{PROJECT_REPO}#-leave-a-star'      # come mettere una stella, con le immagini
+APP_VERSION = '2.0.6'
+APP_LABEL = ''                     # 'Beta' durante le prove, vuoto quando la versione si pubblica
 DICTIONARY_VERSION = 4
 
 COLUMN_MAIN_INDEX = 1

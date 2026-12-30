@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="ru_RU" name="Русский (Russian)" version="2.0.5" authors="">
+<ts language="ru_RU" name="Русский (Russian)" version="2.0.6" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -402,6 +402,26 @@
   </context>
   <context name="Messages">
     <string>
+      <source>A translation is in progress: wait for it to finish or stop it, then try again.</source>
+      <translation>Идёт перевод: дождитесь его окончания или остановите его, затем повторите попытку.</translation>
+    </string>
+    <string>
+      <source>Lingo closed before your work was saved. {} rows can be recovered:</source>
+      <translation>Lingo закрылся до сохранения вашей работы. Можно восстановить строк: {}</translation>
+    </string>
+    <string>
+      <source>Do you want to recover them? If you choose No, the copy stays in the "recupero" folder for {} days.</source>
+      <translation>Восстановить их? Если выбрать «Нет», копия останется в папке "recupero" на {} дней.</translation>
+    </string>
+    <string>
+      <source>{} rows recovered. Remember to save them.</source>
+      <translation>Восстановлено строк: {}. Не забудьте их сохранить.</translation>
+    </string>
+    <string>
+      <source>{} rows could not be recovered, because the file is missing or has changed.</source>
+      <translation>Не удалось восстановить строк: {}, потому что файл отсутствует или изменился.</translation>
+    </string>
+    <string>
       <source>Save dictionary for modified packages?</source>
       <translation>Сохранить словари у измененных пакетов?</translation>
     </string>
@@ -559,8 +579,20 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="OptionsDialog">
     <string>
-      <source>Lingo may remind you now and then that you can donate</source>
-      <translation>Lingo может иногда напоминать о возможности пожертвования</translation>
+      <source>Price of the OpenAI-compatible service, in dollars per million tokens (only if Lingo does not know it)</source>
+      <translation>Цена сервиса, совместимого с OpenAI, в долларах за миллион токенов (только если Lingo её не знает)</translation>
+    </string>
+    <string>
+      <source>Texts sent:</source>
+      <translation>Отправленные тексты:</translation>
+    </string>
+    <string>
+      <source>Translations received:</source>
+      <translation>Полученные переводы:</translation>
+    </string>
+    <string>
+      <source>Lingo may remind you now and then that you can donate or leave a star</source>
+      <translation>Lingo может иногда напоминать, что можно сделать пожертвование или поставить звезду</translation>
     </string>
     <string>
       <source>NOT FOUND</source>
@@ -1329,6 +1361,46 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="TranslateDialog">
     <string>
+      <source>The texts refused by {} go to the fallback engine {}, which is a paid service: Lingo cannot estimate its cost or stop it at the spending limit.</source>
+      <translation>Тексты, отклонённые {}, передаются резервному движку {} — это платный сервис: Lingo не может оценить его стоимость или остановить его на лимите расходов.</translation>
+    </string>
+    <string>
+      <source>Cost of the translation</source>
+      <translation>Стоимость перевода</translation>
+    </string>
+    <string>
+      <source>{} charges by the character: about {} characters will be sent. The spending limit does not apply to this service.</source>
+      <translation>{} берёт плату за символы: будет отправлено около {} символов. Лимит расходов на этот сервис не действует.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Lingo does not know the price of this model, so it cannot estimate the cost or stop at the spending limit. You can enter the price in Options &gt; AI engines.</source>
+      <translation>Строк: {}, получатель: {}. Lingo не знает цену этой модели, поэтому не может оценить стоимость или остановиться на лимите расходов. Цену можно указать в разделе Параметры &gt; ИИ-движки.</translation>
+    </string>
+    <string>
+      <source>{} rows will be sent to {}. Estimated cost: about {} $.</source>
+      <translation>Строк: {}, получатель: {}. Примерная стоимость: около {} $.</translation>
+    </string>
+    <string>
+      <source>This is more than your spending limit ({} $): only part of the rows will be translated.</source>
+      <translation>Это больше вашего лимита расходов ({} $): будет переведена только часть строк.</translation>
+    </string>
+    <string>
+      <source>The translation stops in any case before going over your limit of {} $.</source>
+      <translation>Перевод в любом случае остановится до превышения вашего лимита {} $.</translation>
+    </string>
+    <string>
+      <source>You have not set a spending limit (Options &gt; AI engines).</source>
+      <translation>Лимит расходов не задан (Параметры &gt; ИИ-движки).</translation>
+    </string>
+    <string>
+      <source>Do you want to start?</source>
+      <translation>Начать?</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Потрачено: около {} $.</translation>
+    </string>
+    <string>
       <source>Translate</source>
       <translation>Перевести</translation>
     </string>
@@ -1433,6 +1505,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="Donate">
     <string>
+      <source>If you like me, give me a star on GitHub: it's free and it helps a lot!</source>
+      <translation>Если я тебе нравлюсь, поставь мне звезду на GitHub: это бесплатно и очень помогает!</translation>
+    </string>
+    <string>
+      <source>Show me how</source>
+      <translation>Как это сделать</translation>
+    </string>
+    <string>
       <source>Support</source>
       <translation>Поддержать</translation>
     </string>
@@ -1488,6 +1568,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>Leave a star on GitHub</source>
+      <translation>Поставьте звезду на GitHub</translation>
+    </string>
+    <string>
+      <source>It's free: it helps me make Lingo known</source>
+      <translation>Это бесплатно и помогает мне рассказать о Lingo</translation>
+    </string>
     <string>
       <source>Version {}</source>
       <translation>Версия {}</translation>
@@ -2041,6 +2129,34 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="ScanDialog">
     <string>
+      <source>Ignore this mod</source>
+      <translation>Игнорировать этот мод</translation>
+    </string>
+    <string>
+      <source>Ignored</source>
+      <translation>Игнорируется</translation>
+    </string>
+    <string>
+      <source>It no longer appears in the lists, not even when it changes. To bring it back: tick "{}", select it and press "{}".</source>
+      <translation>Больше не появляется в списках, даже если изменится. Чтобы вернуть: отметьте «{}», выберите его и нажмите «{}».</translation>
+    </string>
+    <string>
+      <source>Update my translations...</source>
+      <translation>Обновить мои переводы...</translation>
+    </string>
+    <string>
+      <source>Finds the mods you translated that have changed and translates only the new lines.</source>
+      <translation>Находит переведённые вами моды, которые изменились, и переводит только новые строки.</translation>
+    </string>
+    <string>
+      <source>Check the Mods folder...</source>
+      <translation>Проверить папку Mods...</translation>
+    </string>
+    <string>
+      <source>Looks for double or old translation files. It changes nothing.</source>
+      <translation>Ищет повторяющиеся или старые файлы перевода. Ничего не изменяет.</translation>
+    </string>
+    <string>
       <source>Close</source>
       <translation>Закрыть</translation>
     </string>
@@ -2583,6 +2699,22 @@ Your settings, dictionaries and glossary are not touched.</source>
   </context>
   <context name="Assistant">
     <string>
+      <source>Size</source>
+      <translation>Размер</translation>
+    </string>
+    <string>
+      <source>Small</source>
+      <translation>Маленький</translation>
+    </string>
+    <string>
+      <source>Large</source>
+      <translation>Большой</translation>
+    </string>
+    <string>
+      <source>Very large</source>
+      <translation>Очень большой</translation>
+    </string>
+    <string>
       <source>Merry Christmas! Shall we translate something under the tree?</source>
       <translation>С Рождеством! Переведём что-нибудь под ёлкой?</translation>
     </string>
@@ -2725,12 +2857,16 @@ Your settings, dictionaries and glossary are not touched.</source>
   </context>
   <context name="Privacy">
     <string>
+      <source>While you work, a recovery copy of the rows you change is kept in the "recupero" folder on your computer. It is deleted when you close the program normally; if you refuse to recover it, after 14 days.</source>
+      <translation>Во время работы копия изменённых строк для восстановления хранится в папке "recupero" на вашем компьютере. Она удаляется при обычном закрытии программы; если вы откажетесь от восстановления — через 14 дней.</translation>
+    </string>
+    <string>
       <source>Privacy notice</source>
       <translation>Уведомление о конфиденциальности</translation>
     </string>
     <string>
-      <source>Last updated: 23 December 2026.</source>
-      <translation>Последнее обновление: 23 декабря 2026 г.</translation>
+      <source>Last updated: 29 December 2026.</source>
+      <translation>Последнее обновление: 29 декабря 2026 г.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2820,6 +2956,22 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>You chose to ignore this mod.</source>
+      <translation>Вы решили игнорировать этот мод.</translation>
+    </string>
+    <string>
+      <source>it contains only internal codes: there is nothing to translate</source>
+      <translation>содержит только внутренние коды: переводить нечего</translation>
+    </string>
+    <string>
+      <source>{} internal codes of the mod left as they are.</source>
+      <translation>Внутренние коды мода оставлены как есть: {}.</translation>
+    </string>
+    <string>
+      <source>Spending limit reached: the next request would go over {} $. Spent so far: about {} $.</source>
+      <translation>Лимит расходов достигнут: следующий запрос превысил бы {} $. Уже потрачено: около {} $.</translation>
+    </string>
     <string>
       <source>refused by the service</source>
       <translation>отклонено сервисом</translation>
@@ -3519,6 +3671,360 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Start</source>
       <translation>Начать</translation>
+    </string>
+  </context>
+  <context name="TranslationUpdate">
+    <string>
+      <source>Update my translations</source>
+      <translation>Обновить мои переводы</translation>
+    </string>
+    <string>
+      <source>These are the mods you already translated that have changed. Lingo keeps the lines that are still good, takes the ones it knows from your dictionaries and translates only the new ones. Nothing is written until you press Save, and the mods themselves are never changed: only the translation files are.</source>
+      <translation>Это моды, которые вы уже переводили и которые изменились. Lingo сохраняет ещё подходящие строки, берёт известные из ваших словарей и переводит только новые. Ничего не записывается, пока вы не нажмёте «Сохранить», а сами моды никогда не изменяются: меняются только файлы перевода.</translation>
+    </string>
+    <string>
+      <source>Translate with:</source>
+      <translation>Переводить с помощью:</translation>
+    </string>
+    <string>
+      <source>Stop</source>
+      <translation>Стоп</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Что это</translation>
+    </string>
+    <string>
+      <source>Save...</source>
+      <translation>Сохранить...</translation>
+    </string>
+    <string>
+      <source>Comparing your translations with the mods...</source>
+      <translation>Сравнение ваших переводов с модами...</translation>
+    </string>
+    <string>
+      <source>Your translations are up to date: there is nothing to do.</source>
+      <translation>Ваши переводы актуальны: делать ничего не нужно.</translation>
+    </string>
+    <string>
+      <source>Translating...</source>
+      <translation>Перевод...</translation>
+    </string>
+    <string>
+      <source>Do you want to save?</source>
+      <translation>Сохранить?</translation>
+    </string>
+    <string>
+      <source>Mod</source>
+      <translation>Мод</translation>
+    </string>
+    <string>
+      <source>Already translated</source>
+      <translation>Уже переведено</translation>
+    </string>
+    <string>
+      <source>From the dictionaries</source>
+      <translation>Из словарей</translation>
+    </string>
+    <string>
+      <source>New</source>
+      <translation>Новые</translation>
+    </string>
+    <string>
+      <source>Changed by the author</source>
+      <translation>Изменены автором</translation>
+    </string>
+    <string>
+      <source>Still to translate</source>
+      <translation>Осталось перевести</translation>
+    </string>
+    <string>
+      <source>To check</source>
+      <translation>Проверить</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>Translation (double click to correct)</source>
+      <translation>Перевод (двойной щелчок, чтобы исправить)</translation>
+    </string>
+    <string>
+      <source>to check</source>
+      <translation>проверить</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: it will see the changes only after a restart.</source>
+      <translation>The Sims 4 запущена: игра увидит изменения только после перезапуска.</translation>
+    </string>
+    <string>
+      <source>Done: {} mods updated.</source>
+      <translation>Готово: обновлено модов: {}.</translation>
+    </string>
+    <string>
+      <source>Translate the new lines ({})</source>
+      <translation>Перевести новые строки ({})</translation>
+    </string>
+    <string>
+      <source>{} mods selected: {} lines ready to be saved, {} still to translate.</source>
+      <translation>Выбрано модов: {}. Строк готово к сохранению: {}, осталось перевести: {}.</translation>
+    </string>
+    <string>
+      <source>{} lines of {} mods are about to be saved.</source>
+      <translation>Будет сохранено строк: {}, модов: {}.</translation>
+    </string>
+    <string>
+      <source>These files could not be saved and are as they were before:</source>
+      <translation>Эти файлы не удалось сохранить, они остались прежними:</translation>
+    </string>
+    <string>
+      <source>To check:</source>
+      <translation>Проверьте:</translation>
+    </string>
+    <string>
+      <source>You have translated lines that are not saved in the files yet. Lingo keeps the automatic translations for the next time, but not the corrections you typed.
+
+Close anyway?</source>
+      <translation>Есть переведённые строки, которые ещё не сохранены в файлах. Lingo сохранит автоматические переводы до следующего раза, но не ваши собственные исправления.
+
+Всё равно закрыть?</translation>
+    </string>
+    <string>
+      <source>{} files could not be read.</source>
+      <translation>Не удалось прочитать файлов: {}.</translation>
+    </string>
+    <string>
+      <source>The translation stopped before the end. The lines already translated are kept.</source>
+      <translation>Перевод остановился до завершения. Уже переведённые строки сохранены.</translation>
+    </string>
+    <string>
+      <source>{} lines are not translated yet: they stay in the original language.</source>
+      <translation>Ещё не переведено строк: {}. Они останутся на языке оригинала.</translation>
+    </string>
+    <string>
+      <source>{} lines are marked "to check".</source>
+      <translation>Строк с пометкой «проверить»: {}.</translation>
+    </string>
+    <string>
+      <source>It was: {}</source>
+      <translation>Было: {}</translation>
+    </string>
+    <string>
+      <source>Spent: about {} $.</source>
+      <translation>Потрачено: около {} $.</translation>
+    </string>
+    <string>
+      <source>Translation files that change (a copy of each is kept next to it): {}</source>
+      <translation>Изменяемые файлы перевода (рядом остаётся копия каждого): {}</translation>
+    </string>
+    <string>
+      <source>New translation files: {}</source>
+      <translation>Новые файлы перевода: {}</translation>
+    </string>
+    <string>
+      <source>it is in use by another program (probably The Sims 4 is open)</source>
+      <translation>используется другой программой (вероятно, открыта The Sims 4)</translation>
+    </string>
+    <string>
+      <source>The dictionary "{}" could not be updated: {}</source>
+      <translation>Не удалось обновить словарь «{}»: {}</translation>
+    </string>
+  </context>
+  <context name="ModsCheck">
+    <string>
+      <source>Careful: {} of these are still in use. Without them those texts go back to the original language.</source>
+      <translation>Внимание: ещё используются: {}. Без них эти тексты снова будут на языке оригинала.</translation>
+    </string>
+    <string>
+      <source>Ignored mods ({})...</source>
+      <translation>Игнорируемые моды ({})...</translation>
+    </string>
+    <string>
+      <source>Choose a mod to see it in the list again.</source>
+      <translation>Выберите мод, чтобы снова видеть его в списке.</translation>
+    </string>
+    <string>
+      <source>Open and translate</source>
+      <translation>Открыть и перевести</translation>
+    </string>
+    <string>
+      <source>All {} files</source>
+      <translation>Все файлы: {}</translation>
+    </string>
+    <string>
+      <source>Check of the Mods folder</source>
+      <translation>Проверка папки Mods</translation>
+    </string>
+    <string>
+      <source>If a part of the game is still in the original language, the cause is often a double or old translation file. Here are the ones Lingo found. This check changes nothing: if you want, tick the files you do not need and move them to a copy folder outside Mods. Nothing is ever deleted.</source>
+      <translation>Если часть игры остаётся на языке оригинала, причина часто в повторяющемся или старом файле перевода. Вот те, что нашёл Lingo. Проверка ничего не меняет: при желании отметьте ненужные файлы и переместите их в папку копий за пределами Mods. Ничего никогда не удаляется.</translation>
+    </string>
+    <string>
+      <source>Move the ticked files...</source>
+      <translation>Переместить отмеченные файлы...</translation>
+    </string>
+    <string>
+      <source>Put back the last move...</source>
+      <translation>Вернуть последнее перемещение...</translation>
+    </string>
+    <string>
+      <source>Go to the file</source>
+      <translation>Перейти к файлу</translation>
+    </string>
+    <string>
+      <source>Save the report...</source>
+      <translation>Сохранить отчёт...</translation>
+    </string>
+    <string>
+      <source>Close</source>
+      <translation>Закрыть</translation>
+    </string>
+    <string>
+      <source>What it is</source>
+      <translation>Что это</translation>
+    </string>
+    <string>
+      <source>Checking...</source>
+      <translation>Проверка...</translation>
+    </string>
+    <string>
+      <source>No double or old translation found.</source>
+      <translation>Повторяющихся или старых переводов не найдено.</translation>
+    </string>
+    <string>
+      <source>The Sims 4 is running: close it first, then try again.</source>
+      <translation>The Sims 4 запущена: сначала закройте игру, затем повторите попытку.</translation>
+    </string>
+    <string>
+      <source>Translation file</source>
+      <translation>Файл перевода</translation>
+    </string>
+    <string>
+      <source>Explanation</source>
+      <translation>Пояснение</translation>
+    </string>
+    <string>
+      <source>Date</source>
+      <translation>Дата</translation>
+    </string>
+    <string>
+      <source>Double</source>
+      <translation>Повтор</translation>
+    </string>
+    <string>
+      <source>Partly double</source>
+      <translation>Частичный повтор</translation>
+    </string>
+    <string>
+      <source>Mod not found</source>
+      <translation>Мод не найден</translation>
+    </string>
+    <string>
+      <source>To update</source>
+      <translation>Обновить</translation>
+    </string>
+    <string>
+      <source>You can move it.</source>
+      <translation>Его можно переместить.</translation>
+    </string>
+    <string>
+      <source>This file also contains the mod itself, so it cannot be moved from here.</source>
+      <translation>Этот файл содержит и сам мод, поэтому отсюда его переместить нельзя.</translation>
+    </string>
+    <string>
+      <source>{} files put back in their place.</source>
+      <translation>Возвращено файлов на место: {}.</translation>
+    </string>
+    <string>
+      <source>Files that are empty or cannot be read:</source>
+      <translation>Пустые или нечитаемые файлы:</translation>
+    </string>
+    <string>
+      <source>Mods folder report</source>
+      <translation>Отчёт о папке Mods</translation>
+    </string>
+    <string>
+      <source>All its lines are also in a newer file: {}.</source>
+      <translation>Все его строки есть и в более новом файле: {}.</translation>
+    </string>
+    <string>
+      <source>Double: {}. Mod not found: {}. Partly double: {}. To update: {}.</source>
+      <translation>Повторы: {}. Мод не найден: {}. Частичные повторы: {}. Обновить: {}.</translation>
+    </string>
+    <string>
+      <source>Do you want to move them?</source>
+      <translation>Переместить их?</translation>
+    </string>
+    <string>
+      <source>These could not be moved:</source>
+      <translation>Эти файлы не удалось переместить:</translation>
+    </string>
+    <string>
+      <source>These stay in the copy folder, because there is another file in their place or they cannot be written:</source>
+      <translation>Эти остаются в папке копий, потому что на их месте другой файл или их нельзя записать:</translation>
+    </string>
+    <string>
+      <source>{} lines are also in: {}. {} have a different text. The game uses only one of the two files: look at them before moving anything.</source>
+      <translation>Строк, которые есть и в другом файле: {} ({}). С другим текстом: {}. Игра использует только один из этих файлов: посмотрите их, прежде чем что-то перемещать.</translation>
+    </string>
+    <string>
+      <source>{} files are empty or cannot be read (they are listed in the report).</source>
+      <translation>Пустых или нечитаемых файлов: {} (они указаны в отчёте).</translation>
+    </string>
+    <string>
+      <source>{} files moved to:</source>
+      <translation>Перемещено файлов: {}. Папка:</translation>
+    </string>
+    <string>
+      <source>Do you want to put the files of this folder back where they were?</source>
+      <translation>Вернуть файлы из этой папки туда, где они были?</translation>
+    </string>
+    <string>
+      <source>{} lines have a different text: the game uses only one of the two files, and it could be the old one.</source>
+      <translation>Строк с другим текстом: {}. Игра использует только один из файлов, и это может быть старый.</translation>
+    </string>
+    <string>
+      <source>No mod in this folder contains these {} lines: the mod was probably removed or replaced by a version made differently. If you no longer use it, you can move the file.</source>
+      <translation>Ни один мод в этой папке не содержит этих строк ({}): вероятно, мод удалён или заменён версией, сделанной иначе. Если вы им больше не пользуетесь, файл можно переместить.</translation>
+    </string>
+    <string>
+      <source>Compared with the mod: {}.</source>
+      <translation>По сравнению с модом: {}.</translation>
+    </string>
+    <string>
+      <source>Do not move it: open the mod, or use "Update my translations".</source>
+      <translation>Не перемещайте его: откройте мод или используйте «Обновить мои переводы».</translation>
+    </string>
+    <string>
+      <source>{} lines are missing</source>
+      <translation>не хватает строк: {}</translation>
+    </string>
+    <string>
+      <source>{} are still in the original language</source>
+      <translation>ещё на языке оригинала: {}</translation>
+    </string>
+    <string>
+      <source>{} are no longer used by the mod</source>
+      <translation>больше не используются модом: {}</translation>
+    </string>
+    <string>
+      <source>They go to this folder, and you can put them back whenever you want:</source>
+      <translation>Они попадут в эту папку, и вы сможете вернуть их в любой момент:</translation>
+    </string>
+    <string>
+      <source>These {} files are moved out of Mods:</source>
+      <translation>Эти файлы ({}) будут перемещены из Mods:</translation>
+    </string>
+  </context>
+  <context name="CheckAll">
+    <string>
+      <source>Select or deselect all</source>
+      <translation>Выбрать все или снять выбор</translation>
     </string>
   </context>
 </ts>

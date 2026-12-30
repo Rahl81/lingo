@@ -39,7 +39,10 @@ ERROR = 'error'
 _NOISE = re.compile(r'\{[^{}]*\}|</?[a-zA-Z][^>]*>|&[a-zA-Z]+;|&#\d+;|\\n')
 _LETTER = re.compile(r'[^\W\d_]')
 
-CACHE_VERSION = 2
+CACHE_VERSION = 3
+
+ONLY_CODES = 'contiene solo codici interni'
+IGNORED = 'ignorato'             # nota di un file MARKED che l'utente non vuole piu' vedere, nemmeno se cambia
 
 
 @dataclass
@@ -64,9 +67,34 @@ class ScanResult:
         return round(100 * self.translated / self.total) if self.total else 0
 
 
+# Nomi che l'autore usa dentro il mod: una sola "parola" con trattini bassi, un nome di file, variabileScrittaCosi, un sito
+_CODE = re.compile(r'(?=\S*[A-Za-z0-9]_[A-Za-z0-9])[!-;=?-\[\]-z|~]+'
+                   r'|[^\s{}<>]+\.(?:package|ts4script)'
+                   r'|[a-z][a-z0-9]*(?:[A-Z][A-Za-z0-9]*)+(?:-[A-Za-z0-9]+)?'
+                   r'|(?:https?://|www\.)[^\s{}<>]+')
+
+
+def is_code(text: str) -> bool:
+    """Un codice interno del mod (posturalpost_moduletwo_sub), non una frase: di norma resta com'e'."""
+    return bool(_CODE.fullmatch((text or '').strip()))
+
+
+_ANIMATOR = re.compile(r'(?:\d+_)?WW_([^_\s.]+)', re.IGNORECASE)
+
+
+def stays(text: str, path: str) -> bool:
+    """In questo mod il testo resta com'e': un codice interno, o il nome dell'autore di animazioni (Quin in WW_Quin_...)."""
+    if is_code(text):
+        return True
+    author = _ANIMATOR.match(os.path.basename(path))
+    return bool(author) and (text or '').strip().lower() == author.group(1).lower()
+
+
 def has_letters(text: str) -> bool:
     """Il testo è davvero traducibile? No se, tolti segnaposto e tag, non ha lettere o è una sola parola in maiuscolo
-    (nomi e sigle come SHUSHU, OK, DJ: si scrivono uguali in tutte le lingue)."""
+    (nomi e sigle come SHUSHU, OK, DJ: si scrivono uguali in tutte le lingue) o è un codice interno del mod."""
+    if is_code(text):
+        return False
     clean = _NOISE.sub('', text or '').strip()
     if not _LETTER.search(clean):
         return False
@@ -88,7 +116,7 @@ def build_translation_index(files: Iterable[str], dest: str, cancelled: Optional
         if cancelled and cancelled():
             break
         try:
-            tables = _read_tables(path, dest).get(dest, {})
+            tables = read_tables(path, dest).get(dest, {})
         except Exception:
             continue
         for base, strings in tables.items():
@@ -123,7 +151,7 @@ def scan_package(path: str, source: str, dest: str, companions: Iterable[str] = 
         return ScanResult(path, ERROR, note=str(exc) or exc.__class__.__name__)
 
 
-def _read_tables(path: str, only: str = '') -> Dict[str, Dict[int, Dict[int, str]]]:
+def read_tables(path: str, only: str = '') -> Dict[str, Dict[int, Dict[int, str]]]:
     tables: Dict[str, Dict[int, Dict[int, str]]] = {}     # lingua -> {istanza base -> {id: testo}}
     with DbpfPackage.read(path) as package:
         for rid in package.search_stbl():
@@ -135,12 +163,12 @@ def _read_tables(path: str, only: str = '') -> Dict[str, Dict[int, Dict[int, str
 
 
 def _scan(path: str, source: str, dest: str, companions: List[str], index: Optional[TranslationIndex] = None) -> ScanResult:
-    tables = _read_tables(path)
+    tables = read_tables(path)
     used: List[str] = []
     from_index = 0
     for extra in companions:
         try:
-            extra_tables = _read_tables(extra, dest).get(dest, {})
+            extra_tables = read_tables(extra, dest).get(dest, {})
         except Exception:
             continue            # un file di traduzione illeggibile non blocca l'analisi dell'originale
         if extra_tables:
@@ -183,10 +211,13 @@ def _scan(path: str, source: str, dest: str, companions: List[str], index: Optio
                     dst[sid] = new
                     from_index += 1
 
-    total = translated = untranslated = missing = 0
+    total = translated = untranslated = missing = codes = 0
     for base, strings in src_tables.items():
         dst = dst_tables.get(base, {})
         for sid, text in strings.items():
+            if dst.get(sid, text) == text and stays(text, path):
+                codes += 1                   # non c'e' niente da tradurre; se l'utente l'ha tradotto conta come le altre
+                continue
             total += 1
             if sid not in dst:
                 missing += 1
@@ -194,6 +225,8 @@ def _scan(path: str, source: str, dest: str, companions: List[str], index: Optio
                 untranslated += 1
             else:
                 translated += 1
+    if codes and not total:
+        return ScanResult(path, COMPLETE, codes, codes, source_used=source_used, note=ONLY_CODES, companions=tuple(used))
     obsolete = sum(1 for base, dst in dst_tables.items() for sid in dst if sid not in src_tables.get(base, {}))
 
     if translated == 0:
@@ -288,9 +321,12 @@ class ScanMarks:
         st = os.stat(path)
         return [int(st.st_mtime), st.st_size]
 
-    def mark(self, path: str) -> None:
+    def mark(self, path: str, ignored: bool = False) -> None:
+        """`ignored`: il mod non interessa proprio, quindi la segnalazione resta anche quando il file cambia."""
         try:
             self.__data[path] = {'stamp': self._stamp(path), 'when': int(time.time())}
+            if ignored:
+                self.__data[path]['ignored'] = True
         except OSError:
             return
         self.save()
@@ -303,10 +339,15 @@ class ScanMarks:
         entry = self.__data.get(path)
         if not entry:
             return False
+        if entry.get('ignored'):
+            return True
         try:
             return entry.get('stamp') == self._stamp(path)
         except OSError:
             return False
+
+    def is_ignored(self, path: str) -> bool:
+        return bool(self.__data.get(path, {}).get('ignored'))
 
     def count(self) -> int:
         return len(self.__data)
@@ -388,7 +429,7 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
         if cancelled and cancelled():
             break
         if marks and marks.is_marked(path):
-            results.append(ScanResult(path, MARKED))
+            results.append(ScanResult(path, MARKED, note=IGNORED if marks.is_ignored(path) else ''))
             if progress:
                 progress(i, len(files), path)
             continue
@@ -411,6 +452,13 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
     return results
 
 
+def translation_paths(results: Iterable[ScanResult], dest: str, patterns: Iterable[str] = ()) -> List[str]:
+    """I file di traduzione di un elenco, anche quelli che l'utente ha segnato a mano come tradotti."""
+    patterns = list(patterns)
+    return [r.path for r in results if r.status == TRANSLATION_FILE
+            or r.status == MARKED and is_translation_file(r.path, dest, patterns)]
+
+
 _BAD_NAME = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 
 
@@ -420,6 +468,9 @@ def note_text(note: str) -> str:
     Nei risultati (e nella memoria della scansione, che resta su disco) le note sono scritte in una forma fissa: si
     traducono solo quando si mostrano, così cambiare lingua non obbliga a rifare la scansione.
     """
+    if note == IGNORED:
+        return msg('You chose to ignore this mod.')
+    note = note.replace(ONLY_CODES, msg('it contains only internal codes: there is nothing to translate'))
     note = note.replace('contiene solo la lingua di destinazione', msg('it contains only the target language'))
     note = re.sub(r'originale non presente: usata la lingua (\S+)',
                   lambda m: msg('the original is missing: the language {} was used', m.group(1)), note)

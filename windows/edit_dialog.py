@@ -153,29 +153,29 @@ class EditDialog(QDialog, Ui_EditDialog):
             self.txt_translate_diff.setVisible(False)
             self.lbl_translate_diff.setVisible(False)
 
+        issues = rule_issues.check_item(item)              # che cosa non va in questa riga si legge subito
+        self.show_status(msg('Check the translation: {}', '; '.join(i.message for i in issues)) if issues else '', bool(issues))
+
         self.txt_resource.setText('Record: STBL - 0x{instance:016x}[0x{id:08x}]'.format(instance=item.resource.instance,
                                                                                         id=item.id))
+
+    def show_status(self, text: str, problem: bool = False):
+        self.lbl_status.setStyleSheet(f'color: {palettes.current().TEXT_ERROR};' if problem else '')
+        self.lbl_status.setText(text)
 
     def ok_click(self):
         commit_translation(self.item, self.txt_translate.toPlainText(), self.txt_comment.text(), self.__text_on_open)
         self.close()
 
     def translate_click(self):
-        self.lbl_status.setStyleSheet('')
-        self.lbl_status.setText(interface.text('EditWindow', 'Loading...'))
+        self.show_status(interface.text('EditWindow', 'Loading...'))
         QApplication.processEvents()
         response = translator.translate(self.cb_api.currentData() or '', self.item.source)
         if response.status_code == 200:
             self.txt_translate.setPlainText(text_to_edit(response.text))
-            self.lbl_status.setText('')
-            if response.warnings:
-                color = palettes.current().TEXT_ERROR
-                self.lbl_status.setStyleSheet(f'color: {color};')
-                self.lbl_status.setText(msg('Check the translation: {}', '; '.join(response.warnings)))
+            self.show_status(msg('Check the translation: {}', '; '.join(response.warnings)) if response.warnings else '', True)
         else:
-            color = palettes.current().TEXT_ERROR
-            self.lbl_status.setStyleSheet(f'color: {color};')
-            self.lbl_status.setText(response.text)
+            self.show_status(response.text, True)
 
     def cancel_click(self):
         self.close()

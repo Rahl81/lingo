@@ -49,7 +49,8 @@ bene qui: togli la spunta a tutto tranne «Non tradotte» e scorri solo quelle.
 6. **File > Salva** scrive la traduzione nel pacchetto. Dopo il salvataggio il programma **riapre il file e lo
    verifica** (lingua, tabelle, stringhe): se trova problemi te lo dice.
 
-**Finalizza il package** crea il pacchetto pronto per il gioco (prima fa una copia di backup, se l'opzione è attiva).
+**Finalizza il package** crea il pacchetto pronto per il gioco. Se l'opzione è attiva, prima fa una copia: `.backup` è
+l'originale e non cambia più, `.previous.backup` è il mod com'era prima dell'ultima volta.
 
 ## 3. Scansionare la cartella dei mod
 
@@ -81,6 +82,32 @@ Per sapere quali mod hanno ancora testi da tradurre: **File > Scansiona cartella
    nelle scansioni e, con *Mostra anche i file tradotti*, lo vedi in verde. Se il file cambia (per esempio il
    mod si aggiorna) la segnalazione decade da sola e il file torna in elenco. *Togli la segnalazione* lo
    rimette in elenco subito.
+   **Ignora questo mod** fa di più: il mod non compare più da nessuna parte, nemmeno quando cambia. Lo trovi anche in
+   *Aggiorna le mie traduzioni* e in *Controlla la cartella Mods*. Per rimetterlo in elenco usa *Togli la segnalazione*
+   (con *Mostra anche i file tradotti*), oppure *Mod ignorati* nella finestra del controllo.
+
+7. **Aggiorna le mie traduzioni...** serve quando i mod cambiano versione. Lingo tiene le righe ancora buone, prende dai
+   tuoi dizionari quelle che conosce e ti mostra quante restano da tradurre. Scegli i mod, premi *Traduci le righe
+   nuove* (con un servizio a pagamento vedi prima il costo stimato), controlla e correggi con un doppio clic, poi
+   *Salva...*: compare un riepilogo e solo dopo il tuo sì i file vengono scritti. I mod non si toccano mai: cambiano
+   solo i file di traduzione, e di ognuno resta una copia accanto.
+8. **Controlla la cartella Mods...** cerca la causa più comune dell'inglese nel gioco: traduzioni doppie, rimaste
+   senza il loro mod, o indietro rispetto al mod. È solo un rapporto. Se vuoi, metti la spunta ai file che non ti
+   servono e spostali: finiscono in *Lingo - traduzioni spostate*, accanto alla cartella Mods, e si possono rimettere a
+   posto. Non viene cancellato niente.
+   Per una riga *Da aggiornare* premi *Apri e traduci* (o doppio clic): il mod si apre con la traduzione che hai già.
+   Se la traduzione è unita, scegli prima quale mod. *Aggiorna le mie traduzioni...* lavora sulle righe spuntate o
+   selezionate, e scrive nel file di traduzione che hai già: per i file uniti è la strada migliore. La finestra resta
+   aperta mentre lavori e si aggiorna dopo ogni salvataggio.
+
+Questi due pulsanti si accendono a scansione finita, con *Includi le sottocartelle* attivo.
+
+I **codici interni** dei mod, come `posturalpost_moduletwo_sub` o `Nome_File.package`, non sono frasi: Lingo non li conta e
+non li traduce. Se ne hai già tradotto uno, la tua traduzione resta. Restano così anche con
+**Traduci da zero**. Per tradurne uno lo stesso, apri la riga e scrivi il testo a mano.
+
+Negli elenchi con le caselle, quella in cima alla colonna spunta o toglie tutto in un colpo; un trattino vuol dire che ne
+hai scelti solo alcuni.
 
 Il «già tradotto» è una **stima**: una frase che in italiano si scrive uguale all'inglese risulta non tradotta
 (nomi propri e sigle in maiuscolo non contano). La proposta di scansione compare una sola volta al primo avvio.
@@ -175,7 +202,8 @@ e dice quante righe ha cambiato.
   **Non parlare da solo** e **Nascondi**. Per farlo tornare: menu **Visualizzazione > Mostra assistente**.
 - **Scegliere un altro assistente**: clicca su Lingo e poi **Scegli il tuo assistente...** (oppure **Opzioni > Generale**).
   Il Lingo di base c'è sempre; gli altri si scaricano o si aggiungono da un file `.zip`, e si possono eliminare. I pacchetti
-  contengono solo immagini: Lingo rifiuta quelli con dentro altro.
+  contengono solo immagini: Lingo rifiuta quelli con dentro altro. Con questi assistenti nel menu c'è anche **Grandezza**:
+  piccola, grande o molto grande.
 - **Chiedere a Lingo**: nel suo menu scegli **Chiedi a Lingo...**, scrivi la domanda e premi Invio. Risponde con
   **Ollama in locale** (gratis, nulla esce dal tuo computer): serve Ollama con almeno un modello (vedi sezione 9).
   Se nella domanda nomini un'azione (aprire un file, la scansione, il glossario...), nel fumetto compare un
@@ -214,7 +242,9 @@ Se il programma non segnala problemi e in gioco vedi comunque l'inglese, di soli
 | DeepL, DeepSeek, OpenRouter, Claude | a pagamento | Facoltativi. |
 
 Le **chiavi** si scrivono in *Opzioni > Motori IA* e vengono conservate nel **Gestore credenziali di Windows**, mai
-in chiaro nei file né nel repository. Se un servizio IA rifiuta una frase (contenuti per adulti), la riga viene
+in chiaro nei file né nel repository. Con un servizio IA a pagamento Lingo dice prima il costo stimato, e si ferma prima di
+superare il **Tetto di spesa** scelto lì. Se non conosce il prezzo del modello te lo dice: puoi scriverlo tu (DeepL si paga a
+caratteri, il tetto non vale). Se un servizio IA rifiuta una frase (contenuti per adulti), la riga viene
 segnata e passata al **motore di riserva** scelto nelle Opzioni.
 
 ### Il dizionario dice "Manca ENG_US"
@@ -240,6 +270,8 @@ di `Data\Client`). Senza, si traduce lo stesso: manca solo il suggerimento delle
 - `prefs\config.xml`: le tue impostazioni (non va condiviso).
 - `prefs\scan_cache.json`: la memoria della scansione dei mod (si può cancellare, si rifà da sola).
 - `logs\sims4translator.log`: il registro (si esporta da Aiuto).
+- `recupero\`: la copia delle righe non ancora salvate. Se Lingo si chiude all'improvviso, alla riapertura propone di recuperarle.
+- `dictionary\nome.dct.bak`: il dizionario com'era prima dell'ultimo salvataggio.
 - `prefs\scan_marks.json`: i file che hai segnato come tradotti (non cancellarlo, o le segnalazioni si perdono).
 
 La pagina **Aiuto** (pulsante in fondo alla barra laterale) raccoglie guida, segnalazioni, aggiornamenti, novità e chi ha
