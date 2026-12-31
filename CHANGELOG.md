@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 2.0.8 - 2026-12-31
+
+- Installer: welcome page, Lingo wizard images (`installer/images`, four sizes)
+
 ## Version 2.0.7 - 2026-12-31
 
 - First start: Mods folder (real Documents folder, localized game folders) and translation engine (`engines/setup_choices.py`); welcome window changes language at once

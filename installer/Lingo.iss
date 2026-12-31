@@ -26,6 +26,10 @@ OutputBaseFilename=Lingo-{#Version}-setup
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+; Lingo nelle schermate: grande all'inizio e alla fine, la testa in alto nelle altre
+DisableWelcomePage=no
+WizardImageFile=images\wizard-100.bmp,images\wizard-150.bmp,images\wizard-200.bmp,images\wizard-250.bmp
+WizardSmallImageFile=images\small-100.bmp,images\small-150.bmp,images\small-200.bmp,images\small-250.bmp
 CloseApplications=yes
 
 [Languages]

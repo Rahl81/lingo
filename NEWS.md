@@ -1,3 +1,7 @@
+## Version 2.0.8 · 31 December 2026
+
+- **Lingo in the installer**: the setup file now has a welcome screen and shows Lingo at every step. The program works as in 2.0.7.
+
 ## Version 2.0.7 · 31 December 2026
 
 - **First start**: Lingo also asks for your Mods folder and translation engine (you can skip both). While translating you see which engine is working, and if Google or MyMemory do not answer you know within seconds.

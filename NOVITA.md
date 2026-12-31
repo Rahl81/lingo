@@ -1,3 +1,7 @@
+## Versione 2.0.8 · 31 dicembre 2026
+
+- **Lingo nell'installazione**: il file di installazione ora ha una schermata di benvenuto e mostra Lingo in ogni passaggio. Il programma funziona come nella 2.0.7.
+
 ## Versione 2.0.7 · 31 dicembre 2026
 
 - **Al primo avvio**: Lingo chiede anche la cartella dei mod e il motore di traduzione (si possono saltare). Mentre traduci si vede quale motore lavora, e se Google non risponde lo sai in pochi secondi. Annulla e Ripeti sono due frecce ben visibili,.
