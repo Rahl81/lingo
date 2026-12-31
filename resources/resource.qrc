@@ -38,6 +38,16 @@
     <file>images/rooms/garden.jpg</file>
     <file>images/rooms/plain.jpg</file>
     <file>images/rooms/christmas.jpg</file>
+    <file>images/rooms/newyear.jpg</file>
+    <file>images/hats/newyear.png</file>
+    <file>images/hats/christmas.png</file>
+    <file>images/hats/christmas_left.png</file>
+    <file>images/hats/christmas_right.png</file>
+    <file>images/rooms/carnival.jpg</file>
+    <file>images/rooms/valentine.jpg</file>
+    <file>images/rooms/easter.jpg</file>
+    <file>images/rooms/summer.jpg</file>
+    <file>images/rooms/halloween.jpg</file>
 
     <file>images/robots/lingo-3d.webp</file>
     <file>images/robots/lingo-androide-f.webp</file>

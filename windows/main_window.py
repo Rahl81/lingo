@@ -343,6 +343,20 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
         self.assistant_start()
         self.update_start()
 
+    def open_from_windows(self, files: list) -> bool:
+        """File arrivati da "Apri con Lingo". False se adesso c'e' una finestra di dialogo aperta (si riprova)."""
+        if not self.isVisible():
+            return False
+        if self.isMinimized():
+            self.showNormal()
+        self.raise_()
+        self.activateWindow()
+        if QApplication.activeModalWidget() is not None:
+            return False
+        if self.check_modified(True):              # con modifiche non salvate chiede, come trascinando un file
+            self.load(files)
+        return True
+
     def dragEnterEvent(self, event):
         event.setAccepted(False)
         filename = event.mimeData().text().lower()

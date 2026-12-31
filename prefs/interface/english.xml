@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="2.0.8" authors="">
+<ts language="en_US" name="English" version="2.0.9" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3667,6 +3667,34 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation/>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation/>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation/>
     </string>
@@ -4396,6 +4424,20 @@ Close anyway?</source>
     </string>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
       <translation/>
     </string>
   </context>

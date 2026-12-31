@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="pt_BR" name="Português (Brasil)" version="2.0.8" authors="luana67">
+<ts language="pt_BR" name="Português (Brasil)" version="2.0.9" authors="luana67">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3687,6 +3687,34 @@ Ele não contém chaves de API, textos de mods nem caminhos pessoais.</translati
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation>Halloween</translation>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation>Ano Novo</translation>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation>Carnaval</translation>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation>Dia dos Namorados</translation>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation>Páscoa</translation>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation>Verão</translation>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation>Mudar o fundo nas datas festivas</translation>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation>Sala de aula</translation>
     </string>
@@ -4419,6 +4447,20 @@ Fechar mesmo assim?</translation>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
       <translation>Linhas ignoradas porque não são deste mod: {}.</translation>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation>Abrir com o Lingo</translation>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation>Adicionar "Abrir com o Lingo" ao botão direito nos arquivos de mods</translation>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
+      <translation>O Windows não permitiu alterar o menu.</translation>
     </string>
   </context>
 </ts>

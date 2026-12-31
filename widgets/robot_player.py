@@ -104,10 +104,15 @@ class Player:
     def cached(self) -> int:
         return len(self.__cache)
 
-    def head(self):
-        """Cima della testa in punti dell'immagine, o None se il modello non lo dice."""
+    def head(self, smooth: bool = False):
+        """Cima della testa in punti dell'immagine, o None se il modello non lo dice.
+        `smooth`: media con le immagini vicine, cosi' il cappello non trema."""
         points = self.robot.moves[self.move].head
-        return points[self.index] if points else None
+        if not points or not smooth:
+            return points[self.index] if points else None
+        near = [points[(self.index + i) % len(points) if self.robot.moves[self.move].loop
+                       else max(0, min(len(points) - 1, self.index + i))] for i in (-1, 0, 1)]
+        return sum(x for x, _ in near) / 3, sum(y for _, y in near) / 3
 
     def lift(self) -> float:
         """Di quanti punti dell'immagine è staccato da terra (l'ombra si stringe)."""

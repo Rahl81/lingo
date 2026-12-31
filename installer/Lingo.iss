@@ -51,6 +51,12 @@ it.KeepData=Vuoi conservare i tuoi dizionari, il glossario, le regole e le impos
 it.DeleteCopies=Vuoi cancellare anche le copie di sicurezza in questa cartella?%n%n%1%n%nConsiglio: No.
 en.StartMenuIcon=Add Lingo to the Windows Start menu
 it.StartMenuIcon=Aggiungi Lingo al menu Start di Windows
+en.OpenWith=Open with Lingo
+it.OpenWith=Apri con Lingo
+en.OpenWithTask=Add "Open with Lingo" to the right-click menu of mod files
+it.OpenWithTask=Aggiungi "Apri con Lingo" al tasto destro sui file dei mod
+en.OpenWithGroup=Right-click menu:
+it.OpenWithGroup=Menu del tasto destro:
 en.BackupTitle=Safety copy
 en.BackupText=Lingo can save a copy of dictionaries, glossary and rules by itself when you close it.
 en.BackupAsk=Choose whether you want the safety copy:
@@ -69,6 +75,7 @@ en.DeleteCopies=Do you also want to delete the safety copies in this folder?%n%n
 [Tasks]
 Name: "startmenuicon"; Description: "{cm:StartMenuIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+Name: "openwith"; Description: "{cm:OpenWithTask}"; GroupDescription: "{cm:OpenWithGroup}"
 
 [Files]
 Source: "{#Source}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -76,6 +83,19 @@ Source: "{#Source}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs cre
 [Icons]
 Name: "{autoprograms}\Lingo"; Filename: "{app}\Lingo.exe"; Tasks: startmenuicon
 Name: "{autodesktop}\Lingo"; Filename: "{app}\Lingo.exe"; Tasks: desktopicon
+
+; le stesse chiavi di utils/shell_menu.py; il doppio clic resta al programma di prima
+[Registry]
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.package\shell\Lingo"; ValueType: string; ValueName: ""; ValueData: "{cm:OpenWith}"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.package\shell\Lingo"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\Lingo.exe"",0"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.package\shell\Lingo"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.package\shell\Lingo"; ValueType: string; ValueName: "NeverDefault"; ValueData: ""; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.package\shell\Lingo\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Lingo.exe"" ""%1"""; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.stbl\shell\Lingo"; ValueType: string; ValueName: ""; ValueData: "{cm:OpenWith}"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.stbl\shell\Lingo"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\Lingo.exe"",0"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.stbl\shell\Lingo"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.stbl\shell\Lingo"; ValueType: string; ValueName: "NeverDefault"; ValueData: ""; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\SystemFileAssociations\.stbl\shell\Lingo\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Lingo.exe"" ""%1"""; Tasks: openwith
 
 [Run]
 Filename: "{app}\Lingo.exe"; Description: "{cm:LaunchProgram,Lingo}"; Flags: nowait postinstall skipifsilent
@@ -267,6 +287,17 @@ begin
   end;
 end;
 
+{ la voce "Apri con Lingo", messa dall'installatore o dalle Opzioni: si toglie solo se apre questa copia }
+procedure DeleteOpenWith(Extension: String);
+var
+  Key, Command: String;
+begin
+  Key := 'Software\Classes\SystemFileAssociations\' + Extension + '\shell\Lingo';
+  if RegQueryStringValue(HKCU, Key + '\command', '', Command) then
+    if Pos(Lowercase(ExpandConstant('"{app}\Lingo.exe"')), Lowercase(Command)) = 1 then
+      RegDeleteKeyIncludingSubkeys(HKCU, Key);
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   App: String;
@@ -279,6 +310,8 @@ begin
     if not KeepKeys then
       Exec(App + '\Lingo.exe', '--uninstall-cleanup', App, SW_HIDE, ewWaitUntilTerminated, Code);
     DeleteCopiesIfAsked;
+    DeleteOpenWith('.package');
+    DeleteOpenWith('.stbl');
   end
   else if CurUninstallStep = usPostUninstall then
   begin

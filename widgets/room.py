@@ -7,18 +7,22 @@ Le stanze sono immagini realistiche dentro il programma (resources/images/rooms)
 import os
 import shutil
 
-from PySide6.QtCore import QRectF, Qt, Signal
+from PySide6.QtCore import QFile, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QImageReader, QPainter, QPainterPath, QPixmap
 from PySide6.QtWidgets import QSizePolicy, QWidget
 
+from engines import holidays
 from themes import palettes
 
 LIBRARY, CLASSROOM, NIGHT, GARDEN, PLAIN, CHRISTMAS = 'library', 'classroom', 'night', 'garden', 'plain', 'christmas'
 ROOMS = (LIBRARY, CLASSROOM, NIGHT, GARDEN, PLAIN, CHRISTMAS)
+# sfondi delle feste (engines/holidays.py): l'immagine e' resources/images/rooms/<nome>.jpg; finche' manca non si vedono
+HOLIDAY_ROOMS = holidays.NAMES
 # Il pannello è più stretto delle immagini: per ognuna, il punto (in pixel) da tenere al centro, la larghezza che deve
 # restare intera e quanto è alto il soffitto liscio che si può allungare (0 = si taglia ai lati)
 VIEW = {LIBRARY: (430, 0, 0), CLASSROOM: (228, 0, 0), NIGHT: (330, 0, 0), GARDEN: (385, 0, 0), PLAIN: (400, 0, 0),
-        CHRISTMAS: (200, 384, 235)}
+        CHRISTMAS: (200, 384, 235),
+        holidays.SUMMER: (330, 0, 0)}                      # si tiene in vista l'ombrellone
 FOLDER = 'stanze'
 EXTENSIONS = ('.png', '.jpg', '.jpeg', '.webp', '.bmp')
 MAX_SIDE = 2400            # un'immagine più grande si rimpicciolisce mentre si legge
@@ -30,6 +34,11 @@ def own_images() -> list:
         return sorted((f for f in os.listdir(FOLDER) if f.lower().endswith(EXTENSIONS)), key=str.lower)
     except OSError:
         return []
+
+
+def has_image(name: str) -> bool:
+    """True se nel programma c'e' l'immagine di quella stanza."""
+    return QFile.exists(f':/images/rooms/{name}.jpg')
 
 
 def read_image(path: str) -> QPixmap:
@@ -64,7 +73,9 @@ def _draw_own(p: QPainter, image: QPixmap, width: int, height: int) -> None:
 
 def draw_room(p: QPainter, name: str, width: int, height: int) -> None:
     p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
-    if name not in ROOMS:
+    if name in HOLIDAY_ROOMS and not has_image(name):
+        name = LIBRARY
+    if name not in ROOMS + HOLIDAY_ROOMS:
         image = read_image(os.path.join(FOLDER, os.path.basename(name or '')))
         if not image.isNull():
             _draw_own(p, image, width, height)
@@ -73,7 +84,7 @@ def draw_room(p: QPainter, name: str, width: int, height: int) -> None:
     image = QPixmap(f':/images/rooms/{name}.jpg')
     if image.isNull():
         return
-    center, needed, ceiling = VIEW[name]
+    center, needed, ceiling = VIEW.get(name, (image.width() / 2, 0, 0))     # le feste: si tiene il centro
     scale = max(width / image.width(), height / image.height())
     if ceiling:                                              # non taglia i lati di quello che deve restare intero
         scale = min(scale, max(width / needed, width / image.width()))
@@ -87,7 +98,7 @@ def draw_room(p: QPainter, name: str, width: int, height: int) -> None:
     else:
         used = height / scale
         p.drawPixmap(QRectF(0, 0, width, height), image, QRectF(x, image.height() - used, shown, used))
-    if palettes.current().IS_DARK and name not in (NIGHT, CHRISTMAS):
+    if palettes.current().IS_DARK and name not in (NIGHT, CHRISTMAS, holidays.NEW_YEAR, holidays.HALLOWEEN):
         p.fillRect(QRectF(0, 0, width, height), QColor(0, 0, 0, 60))     # con i temi scuri la luce si abbassa un po'
 
 

@@ -8,7 +8,7 @@
 
 **What happened:** with version 2.0.5, Defender may report `Lingo.exe` as `Trojan:Script/Wacatac.B!ml` or `Trojan:Win32/Wacatac.C!ml` and put it in quarantine. Lingo then closes or no longer starts. It happened on my own PC too.
 
-**Version 2.0.8 is a new file:** on 31 December 2026 I scanned it with Defender on my PC and it found nothing. I cannot rule out a warning on other PCs.
+**Version 2.0.9 is a new file:** on 31 December 2026 I scanned it with Defender on my PC and it found nothing. I cannot rule out a warning on other PCs.
 
 **What I think:** I believe it is a false alarm. On 29 December 2026 I sent version 2.0.5 to Microsoft for analysis and I will update this note when they answer. The source code is public in this repository.
 
@@ -30,7 +30,7 @@
 
 **Cosa è successo:** con la versione 2.0.5 Defender può segnalare `Lingo.exe` come `Trojan:Script/Wacatac.B!ml` o `Trojan:Win32/Wacatac.C!ml` e metterlo in quarantena. Lingo allora si chiude o non parte più. È successo anche sul mio PC.
 
-**La versione 2.0.8 è un file nuovo:** il 31 dicembre 2026 l'ho controllata con Defender sul mio PC e non ha trovato niente. Non posso escludere un avviso su altri PC.
+**La versione 2.0.9 è un file nuovo:** il 31 dicembre 2026 l'ho controllata con Defender sul mio PC e non ha trovato niente. Non posso escludere un avviso su altri PC.
 
 **Cosa ne penso:** credo sia un falso allarme. Il 29 dicembre 2026 ho inviato la 2.0.5 a Microsoft per l'analisi e aggiornerò questa nota quando rispondono. Il codice è pubblico in questo progetto.
 

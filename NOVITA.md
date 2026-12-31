@@ -1,3 +1,9 @@
+## Versione 2.0.9 · 31 dicembre 2026
+
+- **Apri con Lingo**: con il tasto destro su un file `.package` o `.stbl` lo apri in Lingo. Il doppio clic resta al programma di prima. Lo attivi nell'installazione o nelle Opzioni. Con il menu di serie di Windows 11 la voce è sotto *Mostra altre opzioni*. Se Lingo è già aperto, il file arriva in quella finestra.
+- **Sfondi delle feste**: a Natale, Capodanno, Carnevale, San Valentino, Pasqua, d'estate e a Halloween la stanza di Lingo cambia da sola, poi torna la tua. Puoi spegnerlo nelle Opzioni, o scegliere quegli sfondi quando vuoi.
+- **Cappelli delle feste**: a Capodanno gli assistenti mettono il cappellino a cono, a Natale quello di Babbo Natale.
+
 ## Versione 2.0.8 · 31 dicembre 2026
 
 - **Lingo nell'installazione**: il file di installazione ora ha una schermata di benvenuto e mostra Lingo in ogni passaggio. Il programma funziona come nella 2.0.7.

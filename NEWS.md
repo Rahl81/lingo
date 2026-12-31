@@ -1,3 +1,9 @@
+## Version 2.0.9 · 31 December 2026
+
+- **Open with Lingo**: right-click a `.package` or `.stbl` file to open it in Lingo. Double-click still opens your usual program. Turn it on in the installer or in Options. With the default Windows 11 menu it is under *Show more options*. If Lingo is already open, the file goes to that window.
+- **Holiday backgrounds**: at Christmas, New Year, Carnival, Valentine's Day, Easter, in summer and at Halloween Lingo's room changes by itself, then yours comes back. You can turn it off in Options, or pick those backgrounds any time.
+- **Holiday hats**: at New Year the assistants wear a party hat, at Christmas a Santa hat.
+
 ## Version 2.0.8 · 31 December 2026
 
 - **Lingo in the installer**: the setup file now has a welcome screen and shows Lingo at every step. The program works as in 2.0.7.

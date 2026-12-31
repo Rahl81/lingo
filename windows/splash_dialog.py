@@ -34,7 +34,7 @@ class LingoPicture(QWidget):
         self.scale = height / LOGICAL_H
         self.setFixedSize(round(LOGICAL_W * self.scale), height)
         self.pose = Pose()
-        self.pose.hat = palettes.current().NAME == 'xmas'
+        self.pose.hat = 'christmas' if palettes.current().NAME == 'xmas' else ''
 
     def paintEvent(self, event):
         p = QPainter(self)

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="da_DK" name="Dansk (Danish)" version="2.0.8" authors="Marianne Topping">
+<ts language="da_DK" name="Dansk (Danish)" version="2.0.9" authors="Marianne Topping">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3650,6 +3650,34 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation>Halloween</translation>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation>Nytår</translation>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation>Fastelavn</translation>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation>Valentinsdag</translation>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation>Påske</translation>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation>Sommer</translation>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation>Skift baggrund på helligdage</translation>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation>Klasseværelse</translation>
     </string>
@@ -4382,6 +4410,20 @@ Luk alligevel?</translation>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
       <translation>Rækker ignoreret, fordi de ikke er fra denne mod: {}.</translation>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation>Åbn med Lingo</translation>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation>Tilføj "Åbn med Lingo" til højreklik på mod-filer</translation>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
+      <translation>Windows tillod ikke at ændre menuen.</translation>
     </string>
   </context>
 </ts>

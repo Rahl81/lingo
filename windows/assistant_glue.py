@@ -4,16 +4,17 @@
 import os
 import random
 import time
-from datetime import datetime
+from datetime import date, datetime
 
 from PySide6.QtCore import QLocale, QThread, QTimer, Signal
 from PySide6.QtWidgets import QApplication, QMenu
 
-from engines import assistant_chat, ollama_tools, robots
+from engines import assistant_chat, holidays, ollama_tools, robots
 from singletons.config import config
 from singletons.interface import interface
 from singletons.state import app_state
 from themes import palettes
+from widgets import hats
 from widgets.assistant import ASSISTANT_NAME, QAssistant
 from widgets import room
 from utils.constants import KOFI_URL, STAR_URL
@@ -41,6 +42,10 @@ def room_labels() -> dict:
     t = lambda s: interface.text('Room', s)
     labels = {room.LIBRARY: t('Library'), room.CLASSROOM: t('Classroom'), room.NIGHT: t('Study at night'),
               room.GARDEN: t('Garden'), room.PLAIN: t('Simple'), room.CHRISTMAS: t('Christmas')}
+    feasts = {holidays.NEW_YEAR: t('New Year'), holidays.CARNIVAL: t('Carnival'),
+              holidays.VALENTINE: t("Valentine's Day"), holidays.EASTER: t('Easter'), holidays.SUMMER: t('Summer'),
+              holidays.HALLOWEEN: t('Halloween')}
+    labels.update({name: label for name, label in feasts.items() if room.has_image(name)})
     labels.update({name: os.path.splitext(name)[0] for name in room.own_images()})
     return labels
 
@@ -128,7 +133,10 @@ class AssistantMixin:
         self.assistant.question_asked.connect(self.assistant_question)
         self.assistant.action_clicked.connect(self.assistant_action_clicked)
         self.assistant.ask_opened.connect(self.assistant_warm_up)
-        self.room.set_room(str(config.value('assistant', 'room') or ''))
+        self.room.set_room(self.room_today())
+        self.__holiday_timer = QTimer(self)              # anche se Lingo resta aperto oltre la mezzanotte
+        self.__holiday_timer.timeout.connect(self.room_refresh)
+        self.__holiday_timer.start(60_000)
         self.room.menu_wanted.connect(self.room_menu)
         self.assistant.set_size(str(config.value('assistant', 'size') or ''))
         self.assistant.set_robot(robots.load(str(config.value('assistant', 'model') or '')))
@@ -136,7 +144,7 @@ class AssistantMixin:
         QApplication.instance().aboutToQuit.connect(stop_threads)
         self.__chat_busy = False
         self.__chat_action = None
-        self.assistant.pose.hat = self.xmas_theme()      # con il tema Natale Lingo mette il cappello
+        self.hat_refresh()
         self.assistant.still = bool(config.value('assistant', 'still'))
         self.assistant.quiet = bool(config.value('assistant', 'quiet'))
         self.__assistant_started = False
@@ -152,6 +160,17 @@ class AssistantMixin:
 
         storage = app_state.packages_storage
         storage.signals.loaded.connect(self.assistant_on_loaded)
+
+    def hat_refresh(self) -> None:
+        if getattr(self, 'assistant', None) is not None:
+            self.assistant.set_hat(self.hat_today())
+
+    def hat_today(self) -> str:
+        """Il cappello dello sfondo della festa; con il tema Natale, quello di Natale."""
+        name = self.room.name
+        if not hats.image(name).isNull():
+            return name
+        return 'christmas' if self.xmas_theme() else ''
 
     @staticmethod
     def xmas_theme() -> bool:
@@ -218,9 +237,31 @@ class AssistantMixin:
         self.assistant.settle(self.room, free=not self.in_room())
         self.assistant.raise_()
 
+    @staticmethod
+    def room_today(day: date = None) -> str:
+        """Lo sfondo da mostrare oggi: quello della festa, oppure quello scelto."""
+        return holidays.background(str(config.value('assistant', 'room') or ''), day or date.today(),
+                                   bool(config.value('assistant', 'holidays')),
+                                   str(config.value('assistant', 'holiday_skip') or ''), room.has_image)
+
+    def room_refresh(self, day: date = None) -> None:
+        name = self.room_today(day)
+        if (name or room.LIBRARY) != self.room.name:
+            self.room.set_room(name)
+            self.hat_refresh()
+
+    def room_holidays(self, on: bool) -> None:
+        """Accende o spegne il cambio automatico per le feste."""
+        config.set_value('assistant', 'holidays', bool(on))
+        config.set_value('assistant', 'holiday_skip', '')
+        self.room_refresh()
+
     def room_choose(self, name: str) -> None:
         config.set_value('assistant', 'room', name)
+        # scelto durante una festa: si vede subito, e la festa non lo ricopre
+        config.set_value('assistant', 'holiday_skip', holidays.skip_key(date.today()))
         self.room.set_room(name)
+        self.hat_refresh()
 
     def room_menu(self, position) -> None:
         menu = QMenu(self)
@@ -229,8 +270,14 @@ class AssistantMixin:
             action.setCheckable(True)
             action.setChecked(name == self.room.name)
             action.setData(name)
+        menu.addSeparator()
+        automatic = menu.addAction(interface.text('Room', 'Change the background for holidays'))
+        automatic.setCheckable(True)
+        automatic.setChecked(bool(config.value('assistant', 'holidays')))
         chosen = QAssistant.run_menu(menu, position)
-        if chosen is not None:
+        if chosen is automatic:
+            self.room_holidays(automatic.isChecked())
+        elif chosen is not None:
             self.room_choose(chosen.data())
 
     def robot_choose(self, robot_id: str) -> None:

@@ -10,6 +10,7 @@ from PySide6.QtGui import (QColor, QFont, QFontMetrics, QImage, QLinearGradient,
                            QPolygonF, QRadialGradient)
 from PySide6.QtWidgets import QApplication, QLineEdit, QMenu, QWidget
 
+from widgets import hats
 from widgets.robot_player import Player
 import resource_rc  # noqa: F401  (le immagini di Lingo stanno nelle risorse compilate)
 
@@ -28,7 +29,9 @@ DEFAULT_SIZE = 'large'
 FEET_SHARE = 0.03               # quanto stanno sopra il fondo della stanza
 WIDEN_MAX = {'normal': 80, 'large': 110, 'huge': 200}      # di quanto si puo' allargare al massimo la stanza per i gesti...
 WIDEN_FROM = 1000               # ...usando meta' dello spazio oltre questa larghezza (alla tabella serve posto)
-HAT_ROOM = 0.13                 # spazio sopra la testa per il cappello di Natale, rispetto alla figura
+HAT_ROOM = 0.13                 # spazio sopra la testa, rispetto alla figura...
+HAT_ON_ROOM = 0.22              # ...e quando porta un cappello
+BASE_ROOM = 44                  # lo stesso per il Lingo di base, in punti del riquadro
 UNDER_FEET = 0.05               # spazio sotto i piedi per l'ombra
 
 # Misure in punti delle immagini. L'asse del corpo tiene il robot allo stesso posto quando cambia immagine (la
@@ -61,7 +64,7 @@ class Pose:
         self.step = 0.0           # fase della camminata (0 = fermo)
         self.look = 0.0           # da che parte cammina: -1 sinistra, 1 destra
         self.walking = False
-        self.hat = False          # cappello di Babbo Natale (tema Natale)
+        self.hat = ''             # il cappello della festa (vedi widgets/hats.py), '' = nessuno
         self.grounded = False     # sul pavimento di una stanza: ombra più grande e sfumata
 
 
@@ -150,8 +153,18 @@ def draw_player(p: QPainter, player: Player, pose: Pose) -> None:
     draw_shadow(p, pose, player.lift() * unit, min(60, max(player.robot.reach) * unit - 1))     # intera, mai tagliata ai lati
     scale = abs(p.worldTransform().m11()) or 1.0
     player.draw(p, QRectF(left, top, width * unit, LOGICAL_H), max(1, round(LOGICAL_H * scale * p.device().devicePixelRatioF())))
-    head = player.head()
-    if pose.hat and head:
+    head = player.head(smooth=True)
+    if pose.hat and head and hats.fitted(pose.hat, player.robot.id):
+        p.save()
+        p.translate(left, top)
+        p.scale(unit, unit)
+        view = {'walk_left': 'left', 'walk_right': 'right'}.get(player.move, 'front')
+        frame = player.image(max(1, round(LOGICAL_H * scale * p.device().devicePixelRatioF())))
+        hats.wear(p, pose.hat, player.robot.id, view, head, frame, (width, height))
+        p.restore()
+    elif pose.hat and head and not hats.draw(p, pose.hat, player.robot.id,
+                                          QPointF(left + head[0] * unit, top + head[1] * unit), unit,
+                                          right=player.move == 'walk_right'):
         p.save()
         p.translate(left + head[0] * unit, top + head[1] * unit)
         p.scale(player.robot.hat, player.robot.hat)
@@ -204,8 +217,14 @@ def draw_robot(p: QPainter, pose: Pose) -> None:
         put(f'walk_{view}_body')
     p.restore()
 
-    if pose.hat:
-        head_x, head_top = measures['head']
+    head_x, head_top = measures['head']
+    if pose.hat and hats.fitted(pose.hat, 'base'):
+        image = frame_image('front' if view == 'front' else f'walk_{view}_body', height)
+        p.translate(left, top + drop * UNIT)
+        p.scale(UNIT, UNIT)
+        hats.wear(p, pose.hat, 'base', view, measures['head'], image, (image.width() * 330 / image.height(), 330))
+    elif pose.hat and not hats.draw(p, pose.hat, 'base',
+                                  QPointF(left + head_x * UNIT, top + (head_top + drop) * UNIT), UNIT, right=view == 'right'):
         p.translate(left + head_x * UNIT, top + (head_top + drop) * UNIT)
         p.scale(1.05, 1.05)
         p.translate(-50, -8)                                # draw_hat ha la testa centrata in x=50, cima in y=8
@@ -422,7 +441,6 @@ class QAssistant(QWidget):
         self.bubble.action_clicked.connect(self.action_clicked)
 
         self.pose = Pose()
-        self.pose.hat = False
         self.player = None              # le movenze di un altro assistente (None = il Lingo di base)
         self.thinking = False           # sta aspettando la risposta a una domanda
         self.home = None                # la stanza, se deve starci sempre (None = libero di girare)
@@ -459,6 +477,13 @@ class QAssistant(QWidget):
         self.clamp()
         self.update()
 
+    def set_hat(self, name: str) -> None:
+        if name != self.pose.hat:
+            self.pose.hat = name
+            self.fit()
+            self.stand_at_home()
+            self.update()
+
     def set_size(self, name: str) -> None:
         """Cambia la grandezza (solo per gli assistenti di immagini): si vede subito."""
         self.size_name = name if name in SIZES else DEFAULT_SIZE
@@ -478,7 +503,8 @@ class QAssistant(QWidget):
         room = self.den if self.den is not None and not self.den.isHidden() else None
         extra = 0
         if self.player is None:
-            width, height, feet, self.__scale = self.WIDTH, self.HEIGHT, GROUND, 0.0
+            room_above = BASE_ROOM if self.pose.hat else 0          # con il cappello serve un po' di cielo
+            width, height, feet, self.__scale = self.WIDTH, self.HEIGHT + room_above, GROUND + room_above, 0.0
         else:
             robot = self.player.robot
             body, reach = robot.feet[1] - robot.top, max(robot.reach)
@@ -491,7 +517,7 @@ class QAssistant(QWidget):
                                    (self.parentWidget().width() - WIDEN_FROM) // 2))
                 self.__scale = min(self.__scale, (space + extra) / (2 * reach))
             tall = body * self.__scale
-            feet = round(tall * (1 + HAT_ROOM))
+            feet = round(tall * (1 + (HAT_ON_ROOM if self.pose.hat else HAT_ROOM)))
             width, height = max(2, round(2 * reach * self.__scale)), feet + max(6, round(tall * UNDER_FEET))
         if room is not None:
             room.widen(extra)
@@ -504,7 +530,9 @@ class QAssistant(QWidget):
     def figure(self) -> QRect:
         """Dove si vede la figura, senza lo spazio tenuto per il cappello: il fumetto parte da li'."""
         box = self.geometry()
-        if self.player is not None and not self.pose.hat:
+        if self.player is None:
+            box.setTop(box.top() + int(self.__feet - GROUND))
+        elif not self.pose.hat:
             box.setTop(box.top() + round(self.__feet * HAT_ROOM / (1 + HAT_ROOM)) - 8)     # il fumetto non copre la testa
         return box
 
@@ -587,7 +615,7 @@ class QAssistant(QWidget):
         corner = self.den.mapTo(self.parentWidget(), QPoint(0, 0))
         x = corner.x() + (self.den.width() - self.den.EDGE - self.width()) // 2
         if self.player is None:
-            return QPoint(x, corner.y() + self.den.height() - self.HEIGHT - 26)
+            return QPoint(x, corner.y() + self.den.height() - (self.HEIGHT - int(GROUND)) - 26 - int(self.__feet))
         drawn = self.den.height() - self.den.TOP - self.den.BOTTOM
         return QPoint(x, corner.y() + self.den.TOP + round(drawn * (1 - FEET_SHARE)) - self.__feet)
 
@@ -757,6 +785,7 @@ class QAssistant(QWidget):
                 self.player = None
                 QTimer.singleShot(0, self, self.__back_to_base)
             return
+        p.translate(0, self.__feet - GROUND)
         draw_robot(p, self.pose)
 
     # --- mouse ---------------------------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="fr_FR" name="Français (French)" version="2.0.8" authors="Eli.Dev">
+<ts language="fr_FR" name="Français (French)" version="2.0.9" authors="Eli.Dev">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3650,6 +3650,34 @@ Il ne contient ni clés API, ni textes de mods, ni chemins personnels.</translat
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation>Halloween</translation>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation>Nouvel An</translation>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation>Carnaval</translation>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation>Saint-Valentin</translation>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation>Pâques</translation>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation>Été</translation>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation>Changer le fond les jours de fête</translation>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation>Salle de classe</translation>
     </string>
@@ -4382,6 +4410,20 @@ Fermer quand même ?</translation>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
       <translation>Lignes ignorées car elles ne viennent pas de ce mod : {}.</translation>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation>Ouvrir avec Lingo</translation>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation>Ajouter « Ouvrir avec Lingo » au clic droit sur les fichiers de mods</translation>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
+      <translation>Windows n’a pas permis de modifier le menu.</translation>
     </string>
   </context>
 </ts>

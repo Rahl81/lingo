@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 2.0.9 - 2026-12-31
+
+- "Open with Lingo" in the right-click menu of `.package` and `.stbl` files (installer task and Options), single window for files opened from Windows
+- Holiday hats (`widgets/hats.py`): New Year party hat, fitted Santa hat per assistant and view
+- Holiday room backgrounds with a calendar (`engines/holidays.py`), switched automatically, also past midnight
+
 ## Version 2.0.8 - 2026-12-31
 
 - Installer: welcome page, Lingo wizard images (`installer/images`, four sizes)

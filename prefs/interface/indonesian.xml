@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.8" authors="wahyudiZulhaidar">
+<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.9" authors="wahyudiZulhaidar">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3650,6 +3650,34 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation>Halloween</translation>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation>Tahun Baru</translation>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation>Karnaval</translation>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation>Hari Valentine</translation>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation>Paskah</translation>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation>Musim panas</translation>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation>Ganti latar pada hari raya</translation>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation>Ruang kelas</translation>
     </string>
@@ -4382,6 +4410,20 @@ Tetap tutup?</translation>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
       <translation>Baris diabaikan karena bukan dari mod ini: {}.</translation>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation>Buka dengan Lingo</translation>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation>Tambahkan "Buka dengan Lingo" ke klik kanan pada berkas mod</translation>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
+      <translation>Windows tidak mengizinkan mengubah menu.</translation>
     </string>
   </context>
 </ts>

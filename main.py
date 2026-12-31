@@ -4,6 +4,9 @@ import os
 import sys
 import glob
 
+# I file passati da Windows ("Apri con Lingo"): si leggono qui, prima di cambiare cartella
+ARGUMENT_FILES = [os.path.abspath(a) for a in sys.argv[1:] if os.path.isfile(a)]
+
 # Tutti i percorsi del programma (prefs/, fonts/, dictionary/) sono relativi alla cartella corrente.
 # Va impostata PRIMA di importare i moduli del progetto: alcuni leggono la configurazione all'import.
 # Accanto all'.exe se il programma è compilato, altrimenti la cartella di main.py.
@@ -43,7 +46,8 @@ from themes import palettes
 from themes.stylesheet import apply_theme
 from widgets import festive
 from singletons.config import config
-from utils import app_icons, app_log, button_labels, installed, qt_translations
+from utils import app_icons, app_log, button_labels, installed, qt_translations, shell_menu, single_window
+from singletons.interface import interface
 from engines import backup
 from utils.constants import APP_VERSION
 
@@ -57,6 +61,16 @@ def main():
     installed.refresh_version()
 
     app = QApplication(sys.argv)
+
+    # con un file da aprire e Lingo gia' aperto, lo si passa a quella finestra
+    files = single_window.files_from(ARGUMENT_FILES)
+    name = single_window.channel(sys.executable if getattr(sys, 'frozen', False) else __file__)
+    first = single_window.is_first(name)
+    if files and not first and single_window.send(name, files):
+        sys.exit(0)
+    receiver = single_window.Receiver(name, files, app) if first else None
+    if receiver is None and files:
+        receiver = single_window.Receiver(name + '-altra', files, app)     # la prima non risponde: si apre qui
 
     migrate_plaintext_deepl_key()  # sposta la vecchia chiave DeepL da config.xml al Gestore credenziali
     migrate_plaintext_password()   # idem per l'eventuale password del proxy
@@ -83,6 +97,12 @@ def main():
     button_labels.install(app)      # Sì/No/Annulla... nella lingua dell'interfaccia
 
     window = MainWindow()
+    exe = shell_menu.program()
+    if shell_menu.is_registered(exe):              # il testo della voce segue la lingua di Lingo
+        try:
+            shell_menu.register(exe, interface.text('ShellMenu', 'Open with Lingo'))
+        except OSError:
+            pass
     app_icons.apply(app_icons.valid(config.value('interface', 'icon')), window)
     if palettes.current().NAME == 'xmas':
         festive.install(app, window)        # ghirlanda, neve e lucine (tema Natale)
@@ -91,12 +111,15 @@ def main():
         QTimer.singleShot(800, window.after_start)     # lavoro da recuperare, poi la proposta unica al primo avvio
         if to_set_up:
             QTimer.singleShot(900, window.set_up_engine)
+        if receiver is not None:
+            QTimer.singleShot(1000, lambda: receiver.ready(window.open_from_windows))
 
     def quit_from_splash():
         window.scan_dialog.close()      # ferma la scansione
         app.quit()
 
-    splash = SplashDialog(window.scan_dialog) if config.value('scan', 'on_start') else None
+    # chi apre un file da Windows vuole quel file: niente scansione all'avvio
+    splash = SplashDialog(window.scan_dialog) if config.value('scan', 'on_start') and not files else None
     if splash:
         splash.ready.connect(open_window)
         splash.closed.connect(quit_from_splash)

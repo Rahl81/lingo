@@ -91,7 +91,7 @@ class LingoPicture(QWidget):
     def __init__(self, hat=False, parent=None):
         super().__init__(parent)
         self.pose = Pose()
-        self.pose.hat = hat
+        self.pose.hat = 'christmas' if hat else ''
         # il disegno ha dello spazio sopra la testa: si toglie, tranne quello che serve al cappello
         self.__top = 8 if hat else 24
         self.setMinimumHeight(120)

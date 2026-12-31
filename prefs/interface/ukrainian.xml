@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.8" authors="Roman Kozin">
+<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.9" authors="Roman Kozin">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3650,6 +3650,34 @@ It contains no API keys, no mod texts and no personal paths.</source>
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation>Гелловін</translation>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation>Новий рік</translation>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation>Карнавал</translation>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation>День святого Валентина</translation>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation>Великдень</translation>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation>Літо</translation>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation>Змінювати тло на свята</translation>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation>Клас</translation>
     </string>
@@ -4382,6 +4410,20 @@ Close anyway?</source>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
       <translation>Пропущено рядків не з цього мода: {}.</translation>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation>Відкрити в Lingo</translation>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation>Додати «Відкрити в Lingo» в меню правої кнопки для файлів модів</translation>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
+      <translation>Windows не дозволила змінити меню.</translation>
     </string>
   </context>
 </ts>

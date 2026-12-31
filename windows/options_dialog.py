@@ -3,7 +3,7 @@
 from PySide6.QtCore import Qt, QCoreApplication, QObject, QTimer, QAbstractTableModel, \
     Signal, Slot, QThreadPool, QRunnable
 import os
-from PySide6.QtWidgets import QFileDialog, QHeaderView, QStyledItemDelegate, QDialog, QMessageBox, \
+from PySide6.QtWidgets import QFileDialog, QCheckBox, QHeaderView, QStyledItemDelegate, QDialog, QMessageBox, \
     QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from utils import app_icons
@@ -20,6 +20,7 @@ from storages.records import MainRecord
 
 import themes.dark as dark
 from themes import palettes
+from utils import shell_menu
 
 from engines.network import PROXY_MODES, PROXY_MANUAL
 from engines import backup, proxy_secret
@@ -243,6 +244,8 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.btn_room.clicked.connect(self.room_add)
         self.btn_robot.clicked.connect(self.robot_choose)
         self.btn_robot.setVisible(hasattr(self.parent(), 'robot_dialog'))
+        self.__add_holiday_row()
+        self.__add_shell_row()
         self.__add_backup_row()
         self.cb_update.setChecked(bool(config.value('update', 'check')))
         self.cb_update.toggled.connect(lambda on: config.set_value('update', 'check', bool(on)))
@@ -287,6 +290,36 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.__progress = 0
 
         self.retranslate()
+
+    def __add_holiday_row(self):
+        self.cb_holidays = QCheckBox(self)
+        self.cb_holidays.setChecked(bool(config.value('assistant', 'holidays')))
+        self.cb_update.parentWidget().layout().addWidget(self.cb_holidays)
+        self.cb_holidays.toggled.connect(self.holidays_toggle)
+
+    def holidays_toggle(self, on):
+        if hasattr(self.parent(), 'room_holidays'):
+            self.parent().room_holidays(on)
+        else:
+            config.set_value('assistant', 'holidays', bool(on))
+
+    def __add_shell_row(self):
+        """La voce "Apri con Lingo": solo nel programma compilato."""
+        self.cb_shell = QCheckBox(self)
+        self.cb_shell.setChecked(shell_menu.is_registered(shell_menu.program()))
+        self.cb_update.parentWidget().layout().addWidget(self.cb_shell)
+        self.cb_shell.setVisible(bool(shell_menu.program()))
+        self.cb_shell.toggled.connect(self.shell_toggle)
+
+    def shell_toggle(self, on):
+        try:
+            if on:
+                shell_menu.register(shell_menu.program(), interface.text('ShellMenu', 'Open with Lingo'))
+            else:
+                shell_menu.unregister()
+        except OSError:
+            QMessageBox.warning(self, self.windowTitle(),
+                                interface.text('ShellMenu', 'Windows did not allow changing the menu.'))
 
     def __add_backup_row(self):
         """La cartella della copia di sicurezza, sotto le altre scelte dell'interfaccia."""
@@ -363,6 +396,8 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.lbl_room.setText(interface.text('OptionsDialog', 'Lingo\'s room'))
         self.btn_room.setText(interface.text('OptionsDialog', 'Add an image...'))
         self.btn_robot.setText(interface.text('RobotDialog', 'Choose your assistant...'))
+        self.cb_holidays.setText(interface.text('Room', 'Change the background for holidays'))
+        self.cb_shell.setText(interface.text('ShellMenu', 'Add "Open with Lingo" to the right-click menu of mod files'))
         self.fill_rooms()
         self.btn_translation.setText(interface.text('OptionsDialog', 'Translate the interface...'))
 

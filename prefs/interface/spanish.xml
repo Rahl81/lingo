@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="es_ES" name="Español (Spanish)" version="2.0.8" authors="Onnya">
+<ts language="es_ES" name="Español (Spanish)" version="2.0.9" authors="Onnya">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -3647,6 +3647,34 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
   </context>
   <context name="Room">
     <string>
+      <source>Halloween</source>
+      <translation>Halloween</translation>
+    </string>
+    <string>
+      <source>New Year</source>
+      <translation>Año Nuevo</translation>
+    </string>
+    <string>
+      <source>Carnival</source>
+      <translation>Carnaval</translation>
+    </string>
+    <string>
+      <source>Valentine's Day</source>
+      <translation>San Valentín</translation>
+    </string>
+    <string>
+      <source>Easter</source>
+      <translation>Pascua</translation>
+    </string>
+    <string>
+      <source>Summer</source>
+      <translation>Verano</translation>
+    </string>
+    <string>
+      <source>Change the background for holidays</source>
+      <translation>Cambiar el fondo en las fiestas</translation>
+    </string>
+    <string>
       <source>Classroom</source>
       <translation>Aula</translation>
     </string>
@@ -4379,6 +4407,20 @@ Close anyway?</source>
     <string>
       <source>Rows ignored because they are not from this mod: {}.</source>
       <translation>Filas ignoradas porque no son de este mod: {}.</translation>
+    </string>
+  </context>
+  <context name="ShellMenu">
+    <string>
+      <source>Open with Lingo</source>
+      <translation>Abrir con Lingo</translation>
+    </string>
+    <string>
+      <source>Add "Open with Lingo" to the right-click menu of mod files</source>
+      <translation>Añadir "Abrir con Lingo" al clic derecho en los archivos de mods</translation>
+    </string>
+    <string>
+      <source>Windows did not allow changing the menu.</source>
+      <translation>Windows no permitió cambiar el menú.</translation>
     </string>
   </context>
 </ts>

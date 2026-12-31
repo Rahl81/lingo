@@ -153,6 +153,8 @@ class ConfigManager:
             'shown': True,           # il robottino Lingo e' visibile
             'place': 'room',         # 'room' = nella sua stanza a destra, 'free' = in giro per la finestra
             'room': 'library',       # lo sfondo della stanza (widgets/room.py) o il nome di un'immagine in 'stanze'
+            'holidays': True,        # nei giorni di festa la stanza cambia da sola (engines/holidays.py)
+            'holiday_skip': '',      # festa durante la quale l'utente ha scelto un altro sfondo
             'model': '',             # l'assistente scelto (engines/robots.py); vuoto = il Lingo di base
             'size': 'large',         # grandezza degli assistenti di immagini: normal, large, huge (widgets/assistant.py)
             'still': False,          # resta fermo invece di girare
