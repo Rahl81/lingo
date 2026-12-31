@@ -114,6 +114,33 @@ def make_groups(texts: List[str], max_items: int = MAX_ITEMS, max_chars: int = M
     return groups
 
 
+def repair_brackets(source: str, value: str) -> str:
+    """Una frase tutta tra parentesi che torna con parentesi raddoppiate, '((Del bagno)', o con ornamenti che
+    l'originale non ha, '(- Del bagno -)' e '($Del bagno$)', si rimette a posto."""
+    s, v = source.strip(), value.strip()
+    if '*' not in s and '*' in v:                       # grassetto e corsivo "da chat" che il modello aggiunge
+        v = v.replace('**', '').strip()
+        if len(v) > 2 and v.startswith('*') and v.endswith('*'):
+            v = v[1:-1].strip()
+        value = v
+    if '}' not in s:
+        v = v.rstrip('}')                   # la graffa del JSON finita dentro il testo
+    if not (s.startswith('(') and s.endswith(')') and s.count('(') == 1 and s.count(')') == 1):
+        return value
+    if v and '(' not in v and ')' not in v:
+        return f'({v})'                            # parentesi sparite: l'originale era tutto tra parentesi
+    if not (v.startswith('(') and v.endswith(')')):
+        return value
+    inner = v.lstrip('(').rstrip(')').strip()
+    if '(' in inner or ')' in inner:
+        return value
+    words = s[1:-1].strip()
+    for mark in '-–—$*~_':
+        if words and mark not in (words[0], words[-1]) and inner.startswith(mark) and inner.endswith(mark):
+            inner = inner.strip(mark).strip()
+    return f'({inner})'
+
+
 def _check_value(value) -> Tuple[Optional[str], Optional[str]]:
     """(motivo del problema, valore pulito). Un solo dei due è None."""
     if value is None:
@@ -274,7 +301,7 @@ class AiEngine(TranslationEngine):
 
                     from engines import genders
                     from engines.rules import fix_text  # qui: rules importa moduli che importano questo
-                    value = match_case(text, fix_text(text, value))   # prima i tag di genere, poi le maiuscole
+                    value = match_case(text, fix_text(text, repair_brackets(text, value)))   # prima i tag di genere, poi le maiuscole
                     if looks_like_refusal(text, value):
                         result.refused.add(text)   # 'Non posso tradurre questo...': non è una traduzione
                         result.failed[text] = refused_reason()

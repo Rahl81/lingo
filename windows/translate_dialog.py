@@ -3,7 +3,7 @@
 import html
 
 from PySide6.QtCore import Qt, QElapsedTimer, QObject, QThreadPool, QRunnable, QTimer, Signal, Slot
-from PySide6.QtWidgets import QDialog
+from PySide6.QtWidgets import QDialog, QLabel
 from typing import Union, List
 
 from windows.ui.translate_dialog import Ui_TranslateDialog
@@ -27,6 +27,7 @@ from singletons.translator import translator
 from singletons.undo import undo
 from storages.recovery import recovery
 from windows import spending_question
+from utils import app_log
 from utils.app_log import log
 from utils.functions import text_to_stbl, text_to_edit
 from utils.constants import *
@@ -81,7 +82,10 @@ class BatchTranslateWorker(QRunnable):
         self.signals = TranslateSignals()
 
     def __flag_problems(self, item: MainRecord, problems: list):
-        """Segnaposto alterati: la riga resta 'da rivedere' (non convalidata) e l'utente viene avvisato."""
+        """Segnaposto alterati, o riga rimasta nella lingua originale: resta 'da rivedere' e l'utente viene avvisato."""
+        if not problems and obey.without_engine(text_to_edit(item.source)) is None \
+                and obey.left_as_is(item.source, item.translate):
+            problems = [msg('left in the original language: check it')]
         if problems:
             item.flag = FLAG_PROGRESS
             anteprima = item.source[:40] + ('...' if len(item.source) > 40 else '')
@@ -205,6 +209,7 @@ class AiBatchWorker(QRunnable):
                 if item.source.strip() and item.source in result.failed and not cancel_event.is_set() \
                         and not result.stopped:
                     failed += 1
+                    app_log.row_problem(item, 'Riga non tradotta', result.failed[item.source])
                     if not result.error:         # un errore che ferma tutto si dice una volta sola, non riga per riga
                         self.signals.warning.emit(
                             msg('Not translated "{}": {}', self.__preview(item.source), result.failed[item.source]))
@@ -212,9 +217,12 @@ class AiBatchWorker(QRunnable):
             undo.wrap(item)
             item.translate = translation
             problems = result.warnings.get(item.source)
+            if not problems and obey.without_engine(item.source) is None and obey.left_as_is(item.source, translation):
+                problems = [msg('left in the original language: check it')]
             item.flag = FLAG_PROGRESS if problems else auto_flag()
             if problems:
                 review += 1
+                app_log.row_problem(item, 'Riga da rivedere', '; '.join(map(str, problems)))
                 self.signals.warning.emit(msg('To review "{}": {}', self.__preview(item.source), '; '.join(problems)))
             else:
                 ok += 1
@@ -282,6 +290,13 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.__ticker.setInterval(1000)
         self.__ticker.timeout.connect(self.__show_progress)
 
+        self.lbl_engine = QLabel(self)                     # il motore in uso si deve vedere bene
+        self.lbl_engine.setStyleSheet('font-weight: bold')
+        row = self.cb_api.parentWidget().layout()
+        bottom = next(row.itemAt(i).layout() for i in range(row.count())
+                      if row.itemAt(i).layout() and row.itemAt(i).layout().indexOf(self.cb_api) >= 0)
+        bottom.insertWidget(bottom.indexOf(self.cb_api), self.lbl_engine)
+
         self.check_api()
 
         self.retranslate()
@@ -300,6 +315,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.rb_fast.setText(interface.text('TranslateDialog', 'Multiline translation'))
         self.lbl_slow.setText(interface.text('TranslateDialog', 'Slow but more accurate translation.'))
         self.lbl_fast.setText(interface.text('TranslateDialog', 'A faster, but perhaps less accurate translation.'))
+        self.lbl_engine.setText(interface.text('WelcomeDialog', 'Translation engine'))
         self.log_box.setTitle(interface.text('TranslateDialog', 'Log'))
         self.cb_skip_dict.setText(interface.text('TranslateDialog', 'Translate from scratch (do not use the dictionaries)'))
         self.cb_skip_dict.setToolTip(interface.text('TranslateDialog', 'The engine translates every selected string, ignoring what the dictionaries already know. The dictionaries are not changed.'))
@@ -319,7 +335,14 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         for name in translator.engines:
             self.cb_api.addItem(engines.engine_label(name), name)
         engine_index = self.cb_api.findData(engine)
+        self.cb_api.blockSignals(engine_index < 0)        # se il motore scelto non e' pronto resta la scelta salvata
         self.cb_api.setCurrentIndex(engine_index if engine_index >= 0 else 0)
+        self.cb_api.blockSignals(False)
+        self.check_api()
+        if engine and engine_index < 0:
+            self.__log = [self.__red(msg('{0} is not ready: {1} will be used. To set it up: Options > AI engines.',
+                                         engines.engine_label(engine), self.cb_api.currentText()))]
+            self.print_log()
         self.cb_skip_dict.setChecked(bool(config.value('translation', 'skip_dictionaries')))
 
     def keyPressEvent(self, event):
@@ -492,6 +515,7 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         seconds = self.__clock.elapsed() // 1000
         elapsed = f'{seconds // 60}:{seconds % 60:02d}'
         t = lambda s: interface.text('TranslateDialog', s)
+        engine = engines.engine_label(self.engine_name()) + '  ·  '
         if self.__stopping:
             self.lbl_progress.setText(t('Stopping...'))
             return
@@ -499,12 +523,12 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         if self.__first_answer:
             self.progress.setRange(0, self.__total)
             self.progress.setValue(done)
-            self.lbl_progress.setText(t('{} of {} rows - {}').format(done, self.__total, elapsed))
+            self.lbl_progress.setText(engine + t('{} of {} rows - {}').format(done, self.__total, elapsed))
         elif self.__ai_engine and self.__ai_engine.slow and seconds >= 5:
-            self.lbl_progress.setText(t('Waiting for the first answer ({}). The model is loading into memory: the first '
+            self.lbl_progress.setText(engine + t('Waiting for the first answer ({}). The model is loading into memory: the first '
                                         'time it can take a few minutes.').format(elapsed))
         else:
-            self.lbl_progress.setText(t('Waiting for the first answer ({})...').format(elapsed))
+            self.lbl_progress.setText(engine + t('Waiting for the first answer ({})...').format(elapsed))
 
     @Slot()
     def __finished_translate_chunk(self):

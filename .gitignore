@@ -28,6 +28,9 @@ glossario_utente.yaml
 prefs/scan_cache.json
 prefs/scan_marks.json
 prefs/scan_last.json
+prefs/update_release.json
+prefs/backup_dir.txt
+backup_folder.txt
 logs/
 backup_import/
 recupero/
@@ -41,3 +44,4 @@ regole.yaml
 regole_aggiunte.yaml
 stanze/
 assistenti/
+chat/

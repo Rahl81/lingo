@@ -15,7 +15,7 @@ from singletons.interface import interface
 # 'h' = titolo, 'p' = paragrafo, 'l' = voce di elenco
 TEXT = (
     ('h', 'Privacy notice'),
-    ('p', 'Last updated: 29 December 2026.'),
+    ('p', 'Last updated: 30 December 2026.'),
     ('h', 'In short'),
     ('p', 'The author of Lingo (Rahl81) does not collect, receive or store any data through the program. There is no account, no advertising, no statistics and no tracking. Some functions do need the internet: they are listed below.'),
     ('h', 'What stays on your computer'),
@@ -25,7 +25,7 @@ TEXT = (
     ('l', 'Online translation (Google, MyMemory, DeepL or an online AI service you set up): the texts to translate are sent to that service, with your API key when it needs one. AI services also receive your translation rules and glossary terms. Do not translate texts containing personal data.'),
     ('l', 'Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.'),
     ('l', 'Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.'),
-    ('l', 'Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.'),
+    ('l', 'Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.'),
     ('p', 'These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).'),
     ('h', 'Donations'),
     ('p', 'Donations are voluntary and happen on Ko-fi, outside the program. Ko-fi and the payment service may show the author your name, email address and message: they are used only to manage the donation and to thank you.'),

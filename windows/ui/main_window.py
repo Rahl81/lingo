@@ -8,6 +8,7 @@ from PySide6.QtGui import QAction, QIcon
 from widgets.colorbar import QColorBar
 from widgets.focus_panel import QFocusPanel
 from widgets.filterbar import QFilterBar
+from widgets.guidebar import QGuideBar
 from widgets.headerbar import QHeaderBar
 from widgets.room import QRoom
 from widgets.sidebar import QSideBar
@@ -78,6 +79,10 @@ class Ui_MainWindow(object):
         self.action_undo.setIcon(QIcon(':/images/undo.png'))
         self.action_undo.setShortcut('Ctrl+Z')
 
+        self.action_redo = QAction(MainWindow)
+        self.action_redo.setEnabled(False)
+        self.action_redo.setShortcut('Ctrl+Y')
+
         self.action_help = QAction(MainWindow)
         self.action_guide = QAction(MainWindow)
         self.action_about = QAction(MainWindow)
@@ -107,6 +112,11 @@ class Ui_MainWindow(object):
         self.action_translate = QAction(MainWindow)
         self.action_translate.setEnabled(False)
         self.action_translate.setIcon(QIcon(':/images/api.png'))
+
+        self.action_chat = QAction(MainWindow)
+        self.action_chat.setEnabled(False)
+
+        self.action_first_mod = QAction(MainWindow)
 
         self.action_scan_mods = QAction(MainWindow)
         self.action_export_log = QAction(MainWindow)
@@ -230,12 +240,14 @@ class Ui_MainWindow(object):
         self.menu_translation.addAction(self.action_reset_all_translations)
         self.menu_translation.addSeparator()
         self.menu_translation.addAction(self.action_translate)
+        self.menu_translation.addAction(self.action_chat)
         self.menu_translation.addSeparator()
         self.menu_translation.addAction(self.action_check_translations)
         self.menu_translation.addAction(self.action_consistency)
         self.menu_translation.addAction(self.action_ai_review)
         self.menu_translation.addSeparator()
         self.menu_translation.addAction(self.action_undo)
+        self.menu_translation.addAction(self.action_redo)
         self.menu_view.addAction(self.action_insert)
         self.menu_view.addAction(self.action_focus)
         self.menu_view.addAction(self.action_menubar)
@@ -255,6 +267,7 @@ class Ui_MainWindow(object):
         self.menu_group.addAction(self.action_group_lowbit)
         self.menu_help.addAction(self.action_help)
         self.menu_help.addSeparator()
+        self.menu_help.addAction(self.action_first_mod)
         self.menu_help.addAction(self.action_guide)
         self.menu_help.addAction(self.action_about)
         self.menu_help.addAction(self.action_privacy)
@@ -292,12 +305,15 @@ class Ui_MainWindow(object):
         self.sidebar.add_separator()
         self.sidebar.add_action(self.action_load_file, 'open')
         self.sidebar.add_action(self.action_save, 'save')
+        self.sidebar.add_action(self.action_close, 'close', danger=True)          # rosso: chiude il mod aperto
         self.sidebar.add_action(self.action_translate, 'translate')
-        # sempre visibili sotto Traduzione automatica: le stesse azioni del menu File
+        # sempre visibili sotto Traduzione automatica: la chat, e le stesse azioni del menu File
+        self.sidebar.add_action(self.action_chat, 'chat', lambda: interface.text('ChatDialog', 'DeepSeek chat'), sub=True)
         self.sidebar.add_action(self.action_import_translation, 'import', sub=True)
         self.sidebar.add_action(self.menu_export_translation.menuAction(), 'export', menu=self.menu_export_translation,
                                 sub=True)
         self.sidebar.add_action(self.action_check_translations, 'check')
+        self.sidebar.add_action(self.action_ai_review, 'review')
         self.sidebar.add_action(self.action_scan_mods, 'scan')
         self.sidebar.add_action(self.action_glossary, 'glossary')
         self.sidebar.add_action(self.action_focus, 'focus')
@@ -316,6 +332,8 @@ class Ui_MainWindow(object):
         self.headerbar.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
         self.colorbar.counts.connect(self.headerbar.set_counts)
         self.headerbar.btn_close.clicked.connect(self.action_close.trigger)
+        self.headerbar.add_action(self.action_undo, 'undo')
+        self.headerbar.add_action(self.action_redo, 'redo')
 
         outer = QHBoxLayout(centralwidget)
         outer.setContentsMargins(0, 0, 0, 0)
@@ -330,6 +348,8 @@ class Ui_MainWindow(object):
         self.room = QRoom(MainWindow)                # la stanza di Lingo
         outer.addWidget(self.room)
 
+        self.guidebar = QGuideBar(MainWindow)        # "il primo mod in 3 passi"
+        layout.addWidget(self.guidebar)
         layout.addWidget(self.headerbar)
         layout.addWidget(self.colorbar)
         self.filterbar = QFilterBar(MainWindow)

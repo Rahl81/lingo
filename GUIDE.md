@@ -15,6 +15,8 @@ the **Help** button at the bottom of the sidebar: guide, reports, updates, news 
 
 ## 2. Translating a mod
 
+The first time, Lingo walks you through **Your first mod in 3 steps**: open, translate, save. You find it again in **Help**.
+
 The sidebar on the left holds the everyday commands: open, save, translate, check, scan mods, glossary and (at the
 bottom) options, update and support. Hover an icon to read its name. The first button widens the sidebar and shows
 the labels. The top menu bar is hidden at start: use **Menu > Menu bar** to show it. Right below **Batch
@@ -29,7 +31,11 @@ Export lets you pick the format). They are active when a file is open.
 3. **Translate from dictionaries** fills the rows that already have a translation in your dictionaries.
 4. **Batch translate...** sends rows to an engine (Google, MyMemory, DeepL, AI). Rows with problems (for example
    damaged placeholders) always stay to be reviewed.
-5. Double-click a row to edit it by hand.
+   **With the DeepSeek chat** (below *Batch translate*): Lingo prepares the file in `chat\`, copies the rules and opens the website.
+   In the chat press Ctrl+V, drag the file in and send; then download the translated file and press **Import the translated file...**.
+   You need a DeepSeek account. If the chat stops halfway, import what you have, then prepare only the missing rows again.
+5. **Search**: the box at the top looks in the original and in the translation together; next to it you can limit it to one column
+   or to the ID. Double-click a row to edit it by hand.
 6. **File > Save** writes the translation into the package. The program then **reopens the file and checks it**.
 
 **Finalize package** creates the package ready for the game (with a backup first, if that option is on).

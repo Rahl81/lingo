@@ -1,3 +1,21 @@
+## Version 2.0.7 · 31 December 2026
+
+- **First start**: Lingo also asks for your Mods folder and translation engine (you can skip both). While translating you see which engine is working, and if Google or MyMemory do not answer you know within seconds.
+- **Rows left in English** (with at least two words) are no longer validated on their own.
+- **New update window**: when a version is out, at startup you see yours, the new one, its size and what is new. It is downloaded only if you ask. You can tell it not to show at startup: the *Update* button stays coloured.
+- **Installer**: if you like, install Lingo as a normal program, with a desktop shortcut, and uninstall it from Windows, choosing whether to keep your dictionaries.
+- **Safety copy**: choose a folder in Options and, when you close, Lingo saves dictionaries, glossary and rules there (the last 5 copies are kept).
+- **Search finds everything**: it looks in the original and in the translation together. Next to the box you read where it is searching, and you can limit it to one column or to the ID.
+- **No more double articles before names**: AI models, especially small ones in Ollama, sometimes wrote things like `Il/La {0.String}` or added words such as `simName`. Now the instructions forbid it, and Lingo asks again when it finds invented words. If they stay, the row is marked to review.
+- **DeepSeek with the chat**: Lingo prepares the file and the rules, opens the website, then imports the translated file and checks every row. The button is below *Batch translate*.
+- **Your first mod in 3 steps**: at the first start Lingo walks you from one button to the next. You can skip it, and find it again in *Help*.
+- **New sidebar buttons**: *Close*, red and easy to see, and *AI review*.
+- **Import translation**: a file with rows not translated yet no longer empties those rows.
+- **Text in brackets with Ollama**: no more "invalid JSON" error, and Lingo removes doubled brackets and dashes, "$" or asterisks added by the model.
+- **Undo and Redo**: two arrows at the top (Ctrl+Z and Ctrl+Y), up to 50 steps, also after translating many rows. They do not roll back a saved file: after undoing, save again.
+- **"Sim" stays "Sim"**: Lingo fixes `un{M0.Sim}{F0.Sima}` and reports "Sima", "Sime", "Simi" and added asterisks, also when they come from a dictionary.
+- **A more useful log**: for every row not translated or to review it writes the file, row number, ID and reason (never the text).
+
 ## Version 2.0.6 · 30 December 2026
 
 - **Update my translations**: when a mod gets a new version, Lingo keeps the lines that are still good, reuses your dictionaries and translates only the new ones. You see everything before saving. The button is in the scan window.

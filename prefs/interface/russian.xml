@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="ru_RU" name="Русский (Russian)" version="2.0.6" authors="">
+<ts language="ru_RU" name="Русский (Russian)" version="2.0.7" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -190,6 +190,10 @@
     <string>
       <source>Undo</source>
       <translation>Отмена</translation>
+    </string>
+    <string>
+      <source>Redo</source>
+      <translation>Повторить</translation>
     </string>
     <string>
       <source>About Qt...</source>
@@ -1256,6 +1260,26 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="ToolBar">
+    <string>
+      <source>Original and translation</source>
+      <translation>Оригинал и перевод</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригинал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Перевод</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
+    </string>
+    <string>
+      <source>Where to search</source>
+      <translation>Где искать</translation>
+    </string>
     <string>
       <source>-- All files --</source>
       <translation>-- Все файлы --</translation>
@@ -2521,6 +2545,36 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <translation>Заголовок скопирован в буфер обмена. Перетащите "{}" на страницу GitHub.</translation>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>Сохранение резервной копии...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>Резервная копия при закрытии: {}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>выключена</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>Чтобы вернуть данные, используйте «Импорт данных» и выберите файл .zip.</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Выбрать папку...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>Выключить</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>Выберите папку вне папки программы.</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Cancel</source>
@@ -2545,18 +2599,6 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
       <translation>Сейчас не удалось проверить обновления. Проверьте подключение к интернету и попробуйте позже.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation>Доступна версия {} (у вас {}). Скачать и установить её сейчас?
-
-Ваши настройки, словари и глоссарий не изменятся.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
-      <translation>Доступна версия {} (у вас {}). Эта копия запущена из исходного кода и не может обновиться сама. Открыть страницу загрузки?</translation>
     </string>
     <string>
       <source>Downloading version {}...</source>
@@ -2589,6 +2631,58 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation>Доступна версия {}: нажмите, чтобы обновить.</translation>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>Доступно обновление</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>Доступна новая версия программы!</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>Текущая версия</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>Доступная версия</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>Размер</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>Что нового в этой версии</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo может сам скачать и установить её, а затем откроется снова. Настройки, словари и глоссарий не изменяются.</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>Эта копия запущена из исходного кода и не может обновиться сама.</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>Страница версий</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>Не показывать это окно при запуске</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>Позже</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>Скачать и обновить</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>Открыть страницу загрузки</translation>
     </string>
   </context>
   <context name="DataTransfer">
@@ -2865,8 +2959,8 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation>Уведомление о конфиденциальности</translation>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
-      <translation>Последнее обновление: 29 декабря 2026 г.</translation>
+      <source>Last updated: 30 December 2026.</source>
+      <translation>Последнее обновление: 30 декабря 2026 г.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2901,8 +2995,8 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation>Ollama: перевод выполняется на вашем компьютере. Проверка обновлений Ollama, её установка и загрузка моделей обращаются к GitHub и ollama.com, только когда вы об этом просите.</translation>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
-      <translation>Ссылки (Ko-fi, GitHub, Ollama) и "Отправить в проект" открывают ваш браузер. Что вы там загрузите или напишете, решаете вы, и на GitHub это общедоступно.</translation>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Ссылки (Ko-fi, GitHub, Ollama, DeepSeek) и "Отправить в проект" открывают ваш браузер. Что вы там загрузите или напишете, решаете вы, и на GitHub это общедоступно.</translation>
     </string>
     <string>
       <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
@@ -2956,6 +3050,14 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>brackets different from the original</source>
+      <translation>скобки отличаются от оригинала</translation>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation>"{}" нет в оригинале</translation>
+    </string>
     <string>
       <source>You chose to ignore this mod.</source>
       <translation>Вы решили игнорировать этот мод.</translation>
@@ -3440,6 +3542,22 @@ Your settings, dictionaries and glossary are not touched.</source>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation>переведено по частям, чтобы сохранить коды: проверьте фразу</translation>
     </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>Перевод с помощью {}...</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>Выберите другой движок или повторите позже.</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} не готов: будет использован {1}. Настройка: Настройки &gt; ИИ-движки.</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>осталась на языке оригинала: проверьте</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3671,6 +3789,70 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Start</source>
       <translation>Начать</translation>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>Ещё две настройки</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>Их можно пропустить и изменить позже в настройках.</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>Папка модов</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>Выбрать...</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>Папка не найдена: выберите её или пропустите.</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>Движок перевода</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>Бесплатно, без регистрации. После множества запросов может на время перестать отвечать.</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>Бесплатно, без регистрации, с дневным лимитом.</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>Бесплатно на вашем ПК: нужны Ollama и загруженная модель.</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>Платный сервис: нужен ваш ключ API.</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>Нужен ваш ключ API (есть бесплатный тариф).</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>готов</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>нужно настроить</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>рекомендуется</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>После запуска Lingo откроет окно, чтобы завершить настройку.</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Пропустить</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4025,6 +4207,178 @@ Close anyway?</source>
     <string>
       <source>Select or deselect all</source>
       <translation>Выбрать все или снять выбор</translation>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation>Первый мод за 3 шага</translation>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation>Я проведу вас, кнопка за кнопкой</translation>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation>Шаг 1 из 3: откройте мод</translation>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation>Шаг 2 из 3: переведите</translation>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation>Шаг 3 из 3: сохраните</translation>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation>Отлично: ваш первый мод переведён!</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation>Привет, я Lingo! Выберите файл .package мода или позвольте мне посмотреть в папке Mods и сказать, какие нужно перевести.</translation>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation>Выберите, кто переводит, и нажмите кнопку запуска. Для начала подойдёт Google: бесплатно и без учётной записи.</translation>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation>Просмотрите переводы: дважды щёлкните строку, чтобы исправить её. Затем сохраните: я создам новый файл рядом с модом, а сам мод не изменится.</translation>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation>Запустите игру и посмотрите. Это руководство всегда есть в меню «Справка».</translation>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation>Готово</translation>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation>Пропустить</translation>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation>Чат DeepSeek</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation>Перевести в чате DeepSeek...</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation>Перевести в чате DeepSeek</translation>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation>Чат находится на сайте DeepSeek, вы пользуетесь им со своей учётной записью. Я готовлю файл и правила, вы переносите их туда и возвращаете перевод сюда.</translation>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation>1. Подготовка</translation>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation>2. В чате</translation>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation>3. Верните перевод</translation>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation>Разделить на файлы поменьше (если чат останавливается на полпути)</translation>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation>Подготовить и открыть чат</translation>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation>Скопировать правила ещё раз</translation>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation>Показать файл</translation>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation>Щёлкните поле сообщения и нажмите Ctrl+V: появятся правила. Затем перетащите файл из папки в чат и отправьте. Когда ответ будет готов, скачайте переведённый файл.</translation>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation>Заменить и уже подтверждённые переводы</translation>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation>Импортировать переведённый файл...</translation>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation>Вставить скопированный ответ</translation>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation>Если чат даёт текст вместо файла: скопируйте его целиком и нажмите здесь</translation>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation>Я проверяю коды, метки и глоссарий в каждой строке: сомнительные помечаются для проверки.</translation>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation>Тексты файла попадают в DeepSeek, только когда вы их отправите. Его серверы находятся в Китае: не отправляйте личные данные.</translation>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation>Только ещё не переведённые строки</translation>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation>Все строки</translation>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation>Только выбранные строки</translation>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Правила скопированы: вставьте их в чат с помощью Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation>Не удалось записать файл: {}</translation>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation>Не удалось прочитать файл: {}</translation>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Готово: строк: {}, файлов: {}. Правила скопированы: вставьте их в чат с помощью Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation>Здесь нет переведённых строк. Нужен файл (или весь текст), который вернул чат.</translation>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation>Эти строки не относятся к открытому моду.</translation>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation>Импортировано строк: {}. На проверку: {}. Ещё не переведено: {}.</translation>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation>Чтобы закончить, выберите «Только ещё не переведённые строки» и подготовьте снова.</translation>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation>Пропущено строк не из этого мода: {}.</translation>
     </string>
   </context>
 </ts>

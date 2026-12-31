@@ -137,7 +137,7 @@ def test_errore_di_scrittura_messaggio_chiaro(tmp_path, monkeypatch):
     aggiornato = []
     falso = SimpleNamespace(windowTitle=lambda: 't', confirm_write=lambda p: True,
                             scan_dialog=SimpleNamespace(refresh_after_save=lambda: aggiornato.append(1)),
-                            assistant_saved=lambda: None)
+                            assistant_saved=lambda: None, first_mod_saved=lambda: None)
 
     def boom():
         raise PermissionError('accesso negato')

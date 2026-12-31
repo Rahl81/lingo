@@ -1,3 +1,21 @@
+## Versione 2.0.7 · 31 dicembre 2026
+
+- **Al primo avvio**: Lingo chiede anche la cartella dei mod e il motore di traduzione (si possono saltare). Mentre traduci si vede quale motore lavora, e se Google non risponde lo sai in pochi secondi. Annulla e Ripeti sono due frecce ben visibili,.
+- **Righe rimaste in inglese** (con almeno due parole): non vengono più convalidate da sole.
+- **Finestra di aggiornamento nuova**: quando esce una versione, all'avvio vedi quella che hai, quella nuova, la dimensione e le novità. Si scarica solo se lo chiedi. Puoi dire di non mostrarla più all'avvio: il pulsante *Aggiornamento* resta colorato.
+- **File di installazione**: se preferisci, installi Lingo come un normale programma, con il collegamento sul desktop, e lo disinstalli da Windows scegliendo se tenere i tuoi dizionari.
+- **Copia di sicurezza**: scegli una cartella nelle Opzioni e, quando chiudi, Lingo ci salva dizionari, glossario e regole (restano le ultime 5 copie).
+- **La ricerca trova tutto**: cerca insieme nell'originale e nella traduzione. Accanto alla casella c'è scritto dove sta cercando, e puoi limitarla a una sola colonna o all'ID.
+- **Basta "Il/La" davanti ai nomi**: i modelli IA, soprattutto quelli piccoli di Ollama, a volte scrivevano `Il/La {0.String}` o aggiungevano parole come `simName`. Ora le istruzioni lo vietano, Lingo toglie da solo l'articolo doppio e rifà la riga se trova parole inventate. Se restano, la riga è da rivedere.
+- **DeepSeek con la chat**: Lingo prepara il file e le regole, apre il sito, e poi importa il file tradotto controllando ogni riga. Il pulsante è sotto *Traduzione Automatica*.
+- **Il primo mod in 3 passi**: al primo avvio Lingo ti accompagna da un pulsante all'altro. Si può saltare, e si ritrova in *Aiuto*.
+- **Pulsanti nuovi nella barra laterale**: *Chiudi*, rosso e ben visibile, e *Revisione IA*.
+- **Importa traduzione**: un file con righe non ancora tradotte non svuota più quelle righe.
+- **Frasi tra parentesi con Ollama**: non danno più l'errore "JSON non valido" e Lingo toglie le parentesi raddoppiate e i trattini, i "$" e gli asterischi aggiunti dal modello.
+- **Annulla e Ripeti**: due pulsanti in alto (Ctrl+Z e Ctrl+Y), fino a 50 passaggi, anche dopo una traduzione di molte righe. Non riportano indietro un file già salvato: dopo aver annullato, salva di nuovo.
+- **"Sim" resta "Sim"**: Lingo corregge `un{M0.Sim}{F0.Sima}` e segnala "Sima", "Sime", "Simi" e gli asterischi aggiunti, anche quando arrivano da un dizionario.
+- **Registro più utile**: per ogni riga non tradotta o da rivedere scrive il file, il numero di riga, l'ID e il motivo (mai il testo).
+
 ## Versione 2.0.6 · 30 dicembre 2026
 
 - **Aggiorna le mie traduzioni**: quando un mod cambia versione, Lingo tiene le righe ancora buone, riusa i tuoi dizionari e traduce solo quelle nuove. Vedi tutto prima di salvare. Il pulsante è nella finestra della scansione.

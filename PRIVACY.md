@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 29 dicembre 2026.
+Ultimo aggiornamento: 30 dicembre 2026.
 
 ## In breve
 
@@ -21,7 +21,7 @@ Mentre lavori, una copia di recupero delle righe che cambi resta nella cartella 
 
 - Ollama: la traduzione avviene sul tuo computer. Controllare gli aggiornamenti di Ollama, installarlo o scaricare modelli contatta GitHub e ollama.com, solo quando lo chiedi tu.
 
-- I collegamenti (Ko-fi, GitHub, Ollama) e "Invia al progetto" aprono il browser. Quello che carichi o scrivi lì lo decidi tu, e su GitHub è pubblico.
+- I collegamenti (Ko-fi, GitHub, Ollama, DeepSeek) e "Invia al progetto" aprono il browser. Quello che carichi o scrivi lì lo decidi tu, e su GitHub è pubblico.
 
 Questi servizi ricevono il tuo indirizzo IP e dati tecnici, come qualsiasi sito, e li trattano secondo le loro informative. Alcuni sono fuori dall'Unione Europea (per esempio DeepSeek è in Cina).
 
@@ -39,7 +39,7 @@ Contatto: apri una segnalazione su <https://github.com/Rahl81/lingo/issues> (è 
 
 # Privacy notice
 
-Last updated: 29 December 2026.
+Last updated: 30 December 2026.
 
 ## In short
 
@@ -60,7 +60,7 @@ While you work, a recovery copy of the rows you change is kept in the "recupero"
 
 - Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.
 
-- Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.
+- Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.
 
 These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).
 

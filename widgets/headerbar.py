@@ -50,6 +50,9 @@ class QHeaderBar(QFrame):
         top.addWidget(self.lbl_title, 1)
         top.addWidget(self.lbl_counts)
 
+        self.__top = top
+        self.__tools = []          # (pulsante, azione, icona): Annulla e Ripeti
+
         layout = QVBoxLayout(self)
         layout.setContentsMargins(2, 2, 2, 4)
         layout.setSpacing(6)
@@ -61,6 +64,33 @@ class QHeaderBar(QFrame):
         self.__counts = (0, 0, 0, 0)
 
         self.refresh()
+
+    def add_action(self, action, name):
+        """Un pulsante con la sola freccia, grande e sempre in vista, che segue l'azione del menu (attivo o no). Il nome
+        e la scorciatoia si leggono passandoci sopra."""
+        button = QPushButton(self)
+        button.setObjectName('headerclose')
+        button.setFixedSize(40, 32)              # misura fissa: non si schiaccia mai, qualunque sia la finestra
+        button.setStyleSheet('padding: 0')
+        button.setIconSize(QSize(24, 24))
+        button.setAutoDefault(False)
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.setFocusPolicy(Qt.FocusPolicy.TabFocus)
+        button.clicked.connect(lambda _checked=False: action.trigger())
+        self.__top.insertWidget(self.__top.count() - 1, button)      # prima del conteggio delle righe
+        self.__tools.append((button, action, name))
+        action.changed.connect(self.__sync_tools)
+        self.__sync_tools()
+        return button
+
+    def __sync_tools(self):
+        for button, action, name in self.__tools:
+            text = action.text().replace('&', '')
+            keys = action.shortcut().toString()
+            button.setAccessibleName(text)
+            button.setIcon(QIcon(icons.pixmap(name, palettes.current().TEXT, 24, 1.0 if action.isEnabled() else 0.45)))
+            button.setEnabled(action.isEnabled())
+            button.setToolTip(f'{text} ({keys})' if keys else text)
 
     def set_title(self, title, files=1):
         """title: nome del file in mostra (None se non c'e' nulla di aperto); files: quanti file sono aperti."""
@@ -78,6 +108,7 @@ class QHeaderBar(QFrame):
         done = translated + validated
 
         self.btn_close.setVisible(self.__title is not None)
+        self.__sync_tools()
         self.btn_close.setToolTip(interface.text('MainWindow', 'Close'))
 
         if self.__title is None:

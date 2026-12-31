@@ -4,20 +4,34 @@ import os
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 
 import pytest
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QDialog, QMessageBox
 
 from engines import updater
 from singletons.config import config
 from singletons.state import app_state
 from storages.dictionaries import DictionariesStorage
 from storages.packages import PackagesStorage
-from windows import update_glue
+from windows import update_dialog, update_glue
 from windows.main_window import MainWindow
 
 
 @pytest.fixture(scope='module')
 def app():
     return QApplication.instance() or QApplication([])
+
+
+SI, NO = QDialog.DialogCode.Accepted, QDialog.DialogCode.Rejected
+
+
+@pytest.fixture(autouse=True)
+def cartella_finta(tmp_path, monkeypatch):
+    # le prove non scrivono nelle impostazioni vere
+    monkeypatch.setattr(update_glue, 'CACHE', str(tmp_path / 'update_release.json'))
+    monkeypatch.setattr(config, 'save', lambda: None)
+    vecchio = config.value('update', 'popup')
+    config.set_value('update', 'popup', True)
+    yield
+    config.set_value('update', 'popup', vecchio)
 
 
 @pytest.fixture
@@ -37,8 +51,11 @@ def finestra(app):
     app_state.set_current_instance(0)
 
 
+PAGINA = 'https://github.com/Rahl81/lingo/releases/tag/v9.0.0'
+
+
 def release():
-    return updater.Release('9.0.0', 'v9.0.0', 'Novita', 'https://x', 'Lingo-9.0.0-windows.zip', 1, 'ab', 'https://pagina')
+    return updater.Release('9.0.0', 'v9.0.0', 'Novita', 'https://x', 'Lingo-9.0.0-windows.zip', 1, 'ab', PAGINA)
 
 
 def test_voce_di_menu_e_opzione(finestra):
@@ -90,21 +107,21 @@ def test_controllo_riuscito_segna_la_data_ma_un_errore_no(finestra, monkeypatch)
 def test_da_codice_sorgente_propone_la_pagina_e_non_scarica(finestra, monkeypatch):
     aperti, scaricati = [], []
     monkeypatch.setattr(updater, 'can_apply', lambda: False)
-    monkeypatch.setattr(QMessageBox, 'exec', lambda self: QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(update_dialog.UpdateDialog, 'exec', lambda self: SI)
     monkeypatch.setattr(update_glue.QDesktopServices, 'openUrl', lambda url: aperti.append(url.toString()))
     monkeypatch.setattr(finestra, 'update_download', lambda r: scaricati.append(r))
     finestra.update_offer(release())
-    assert aperti == ['https://pagina'] and scaricati == []
+    assert aperti == [PAGINA] and scaricati == []
 
 
 def test_se_l_utente_dice_no_non_si_scarica_niente(finestra, monkeypatch):
     scaricati = []
     monkeypatch.setattr(updater, 'can_apply', lambda: True)
-    monkeypatch.setattr(QMessageBox, 'exec', lambda self: QMessageBox.StandardButton.No)
+    monkeypatch.setattr(update_dialog.UpdateDialog, 'exec', lambda self: NO)
     monkeypatch.setattr(finestra, 'update_download', lambda r: scaricati.append(r))
     finestra.update_offer(release())
     assert scaricati == []
-    monkeypatch.setattr(QMessageBox, 'exec', lambda self: QMessageBox.StandardButton.Yes)
+    monkeypatch.setattr(update_dialog.UpdateDialog, 'exec', lambda self: SI)
     finestra.update_offer(release())
     assert len(scaricati) == 1
 
@@ -155,3 +172,52 @@ def test_il_colore_resta_al_riavvio_finche_non_si_aggiorna(finestra):
         assert not finestra.sidebar.alerted(finestra.action_check_updates)
     finally:
         config.set_value('update', 'available', vecchia)
+
+
+def test_finestra_versioni_dimensione_e_novita_formattate(finestra):
+    r = updater.Release('9.0.0', 'v9.0.0', '## Novita\n\n- **Prima** cosa', 'https://x', 'a.zip', 190 * 1024 * 1024, 'ab')
+    d = update_dialog.UpdateDialog(r, True, True)
+    assert [v.text() for v in d.values][1] == '9.0.0'
+    assert d.values[2].text().startswith('190') and d.values[2].text().endswith('MB')
+    testo = d.notes.toPlainText()
+    assert 'Prima cosa' in testo and '**' not in testo and '##' not in testo
+    assert not d.cb_hide.isChecked()
+
+
+def test_pagina_fuori_dal_progetto_non_si_apre():
+    r = release()
+    r.page = 'https://altrosito.example/x'
+    assert update_dialog.page_url(r) == updater.RELEASES_PAGE
+
+
+def test_non_mostrare_piu_all_avvio_ma_dal_pulsante_si(finestra, monkeypatch):
+    aperte = []
+
+    def chiudi_spuntando(self):
+        aperte.append(1)
+        self.cb_hide.setChecked(True)
+        return NO
+
+    monkeypatch.setattr(update_dialog.UpdateDialog, 'exec', chiudi_spuntando)
+    finestra.update_on_result(updater.CheckResult(updater.NEWER, release()), True)
+    assert aperte == [1] and config.value('update', 'popup') is False
+    finestra.update_on_result(updater.CheckResult(updater.NEWER, release()), True)      # all'avvio: niente finestra
+    assert aperte == [1]
+    finestra.update_clicked()                                                           # su richiesta: si'
+    assert aperte == [1, 1]
+
+
+def test_riavvio_lo_stesso_giorno_ripropone_senza_chiedere_a_github(finestra, monkeypatch):
+    update_glue.save_release(release())
+    proposte, controlli = [], []
+    monkeypatch.setattr(updater, 'can_apply', lambda: True)
+    monkeypatch.setattr(update_glue.QTimer, 'singleShot', lambda ms, f: f())
+    monkeypatch.setattr(finestra, 'update_offer', lambda r: proposte.append(r.version))
+    monkeypatch.setattr(finestra, 'update_run_check', lambda s: controlli.append(1))
+    config.set_value('update', 'check', True)
+    config.set_value('update', 'last', update_glue.date.today().isoformat())
+    finestra.update_start()
+    assert proposte == ['9.0.0'] and controlli == []
+    update_glue.save_release(None)
+    finestra.update_start()
+    assert proposte == ['9.0.0']

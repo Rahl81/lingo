@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 MARKER = '.copia_pubblica'
 # restano solo nella nostra versione
 PRIVATE = ('regole_it.yaml', 'regole.yaml', 'regole_aggiunte.yaml', 'stanze/*', 'assistenti/*', 'recupero/*', 'CLAUDE.md', 'PIANO_*.md', 'glossario_utente.yaml', 'scelte_traduzioni.yaml', '*.dct', '*.pem',
-           'prefs/config.xml*', 'prefs/scan_*.json', 'docs/*')
+           'prefs/config.xml*', 'prefs/scan_*.json', 'prefs/update_release.json', 'prefs/backup_dir.txt', 'backup_folder.txt', 'docs/*',
+           'tools/passa_lingo.ps1')
 
 
 def is_private(rel: str) -> bool:

@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional
 
-from engines import default_rules, genders, obey
+from engines import default_rules, genders, invented, obey
 from engines.casing import match_case, unshout, _split, _WORD
 from engines.placeholders import check_placeholders, remove_invented_codes, remove_invented_wrapping
 from engines.prompt import defaults_active, rules_for
@@ -105,6 +105,8 @@ def fix_text(source: str, translation: str, rules_path: Optional[str] = None, de
     translation = remove_invented_wrapping(source, remove_invented_codes(source, translation))
     italian = _is_italian(destination)
     rules = rules_for(_destination(destination), rules_path)
+    if italian:
+        translation = invented.clean(source, translation)
     text = genders.pair(source, fix_gender_forms(source, translation), destination) if italian else translation
     if defaults_active(rules_path):
         text = default_rules.fix(source, text, _destination(destination))
@@ -152,6 +154,7 @@ def check_text(source: str, translation: str, rules_path: Optional[str] = None,
                 continue
 
     issues += [Issue('segnaposto', p) for p in check_placeholders(source, translation)]
+    issues += [Issue('inventata', p) for p in invented.problems(source, translation)]
     issues += [Issue('segnaposto', p) for p in obey.lost_symbols(source, translation, destination)]
 
     # Tag di genere: {M0.o} vuole {F0.a} (stesso numero di Sim) e viceversa

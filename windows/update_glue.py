@@ -4,13 +4,15 @@
 Non si installa mai nulla senza il permesso dell'utente (vedi engines/updater.py per le regole di sicurezza).
 """
 
+import json
 import os
 import shutil
+from dataclasses import asdict
 from datetime import date
 
 from PySide6.QtCore import QThread, QTimer, QUrl, Signal, Qt
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import QApplication, QMessageBox, QProgressDialog
+from PySide6.QtWidgets import QApplication, QDialog, QMessageBox, QProgressDialog
 
 from engines import updater
 from singletons.config import config
@@ -18,8 +20,38 @@ from singletons.interface import interface
 from storages.recovery import recovery
 from utils.app_log import log
 from utils.constants import APP_NAME, APP_VERSION
+from utils.safe_write import replacing
+from windows.update_dialog import UpdateDialog, page_url
 
 _threads = []
+
+# L'ultima versione nuova trovata: cosi' la finestra ricompare a ogni avvio senza richiedere di nuovo a GitHub.
+# Non serve fidarsi del file: quello che si scarica deve comunque avere impronta e firma giuste.
+CACHE = './prefs/update_release.json'
+
+
+def save_release(release) -> None:
+    """Ricorda la versione trovata; con None la dimentica."""
+    try:
+        if release is None:
+            if os.path.exists(CACHE):
+                os.remove(CACHE)
+            return
+        with replacing(CACHE) as tmp:
+            with open(tmp, 'w', encoding='utf-8') as f:
+                json.dump(asdict(release), f, ensure_ascii=False)
+    except OSError as e:
+        log.warning('Impossibile ricordare la versione nuova: %s', e)
+
+
+def load_release():
+    """La versione ricordata, solo se e' ancora piu' nuova di quella in uso."""
+    try:
+        with open(CACHE, encoding='utf-8') as f:
+            release = updater.Release(**json.load(f))
+        return release if updater.is_newer(release.version) else None
+    except (OSError, ValueError, TypeError, AttributeError):
+        return None
 
 
 def _keep(thread):
@@ -99,11 +131,17 @@ class UpdateMixin:
     # --- controllo -----------------------------------------------------------------------------------------------
 
     def update_start(self) -> None:
-        """All'avvio, a finestra pronta: controlla in silenzio (al massimo una volta al giorno)."""
+        """All'avvio, a finestra pronta: controlla in silenzio (al massimo una volta al giorno). Se una versione
+        nuova e' gia' nota, la finestra ricompare senza ricontrollare."""
         if not config.value('update', 'check') or not updater.can_apply():
             return
         today = date.today().isoformat()
         if config.value('update', 'last') == today:
+            release = load_release()
+            if release is not None:
+                self.__update_release = release
+                if config.value('update', 'popup'):
+                    QTimer.singleShot(4000, lambda: self.update_offer(release))
             return
         QTimer.singleShot(4000, lambda: self.update_run_check(True))
 
@@ -129,9 +167,11 @@ class UpdateMixin:
             self.__update_release = result.release if result.status == updater.NEWER else None
             version = result.release.version if result.status == updater.NEWER else ''
             config.set_value('update', 'available', version)
+            save_release(self.__update_release)
             self.update_show_alert(version)
         if result.status == updater.NEWER:
-            self.update_offer(result.release)
+            if not silent or config.value('update', 'popup'):
+                self.update_offer(result.release)
         elif silent:
             return
         elif result.status == updater.CURRENT:
@@ -147,24 +187,14 @@ class UpdateMixin:
     # --- scarico e installazione ---------------------------------------------------------------------------------
 
     def update_offer(self, release) -> None:
-        t = lambda s: interface.text('Update', s)
-        box = QMessageBox(self)
-        box.setWindowTitle(t('Updates'))
-        box.setIcon(QMessageBox.Icon.Question)
-        if updater.can_apply():
-            box.setText(t('Version {} is available (you have {}). Download and install it now?\n\nYour settings, '
-                          'dictionaries and glossary are not touched.').format(release.version, APP_VERSION))
-        else:
-            box.setText(t('Version {} is available (you have {}). This copy runs from the source code, so it cannot '
-                          'update itself. Open the download page?').format(release.version, APP_VERSION))
-        if release.notes.strip():
-            box.setDetailedText(release.notes.strip()[:3000])
-        box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
-        box.setDefaultButton(QMessageBox.StandardButton.Yes)
-        if box.exec() != QMessageBox.StandardButton.Yes:
+        dialog = UpdateDialog(release, updater.can_apply(), bool(config.value('update', 'popup')), self)
+        answer = dialog.exec()
+        config.set_value('update', 'popup', not dialog.cb_hide.isChecked())
+        config.save()
+        if answer != QDialog.DialogCode.Accepted:
             return
         if not updater.can_apply():
-            QDesktopServices.openUrl(QUrl(release.page))
+            QDesktopServices.openUrl(QUrl(page_url(release)))
             return
         self.update_download(release)
 

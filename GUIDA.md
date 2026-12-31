@@ -17,6 +17,8 @@ l'interfaccia in italiano.
 
 ## 2. Tradurre un mod
 
+La prima volta Lingo ti accompagna con **Il primo mod in 3 passi**: apri, traduci, salva. Lo ritrovi in **Aiuto**.
+
 La barra a icone a sinistra raccoglie i comandi di tutti i giorni: apri, salva, traduci, controlla, scansione mod,
 glossario e (in basso) opzioni. Passa il mouse su un'icona per leggere il nome. Sopra la tabella vedi il nome del
 file e quante righe sono già tradotte. I menu in alto restano quelli di sempre.
@@ -44,7 +46,11 @@ bene qui: togli la spunta a tutto tranne «Non tradotte» e scorri solo quelle.
    "tradotte, da controllare" spegni **Convalida subito le traduzioni automatiche** in Opzioni > Generale. Le righe
    con problemi (segnaposto rovinati) restano sempre da rivedere. Per rifare una traduzione senza
    riusare i dizionari (anche quello del file stesso) attiva **Traduci da zero (non usare i dizionari)**.
-5. Doppio clic su una riga per modificarla a mano. Tasto destro: *Convalida come [tradotto]*, *[lavori in corso]*,
+   **Con la chat di DeepSeek** (sotto *Traduzione Automatica*): Lingo prepara il file in `chat\`, copia le regole e apre il sito.
+   Nella chat premi Ctrl+V, trascina il file e invia; poi scarichi il file tradotto e premi **Importa il file tradotto...**.
+   Serve un account DeepSeek. Se la chat si ferma a metà importa quello che c'è, poi prepara di nuovo solo le righe mancanti.
+5. **Cerca**: la casella in alto cerca insieme nell'originale e nella traduzione; accanto scegli se limitarla a una colonna o all'ID.
+   Doppio clic su una riga per modificarla a mano. Tasto destro: *Convalida come [tradotto]*, *[lavori in corso]*,
    *Annulla la Traduzione*.
 6. **File > Salva** scrive la traduzione nel pacchetto. Dopo il salvataggio il programma **riapre il file e lo
    verifica** (lingua, tabelle, stringhe): se trova problemi te lo dice.

@@ -17,6 +17,7 @@ from singletons.signals import color_signals, storage_signals
 from singletons.state import app_state
 from singletons.translator import translator
 from singletons.undo import undo
+from utils import app_log
 from utils.functions import text_to_edit, text_to_stbl
 from utils.constants import *
 
@@ -168,9 +169,13 @@ class EditDialog(QDialog, Ui_EditDialog):
         self.close()
 
     def translate_click(self):
-        self.show_status(interface.text('EditWindow', 'Loading...'))
+        self.show_status(msg('Translating with {}...', engines.engine_label(self.cb_api.currentData() or 'google')))
         QApplication.processEvents()
         response = translator.translate(self.cb_api.currentData() or '', self.item.source)
+        if response.status_code != 200:
+            app_log.row_problem(self.item, 'Riga non tradotta', response.text)
+        elif response.warnings:
+            app_log.row_problem(self.item, 'Riga da rivedere', '; '.join(map(str, response.warnings)))
         if response.status_code == 200:
             self.txt_translate.setPlainText(text_to_edit(response.text))
             self.show_status(msg('Check the translation: {}', '; '.join(response.warnings)) if response.warnings else '', True)

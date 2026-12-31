@@ -21,6 +21,7 @@ ICONS = {
     'translate': '<path d="M4 5h7"/><path d="M9 3v2c0 4.418-2.239 8-5 8"/><path d="M5 9c-.003 2.144 2.952 3.908 6.7 4"/>'
                  '<path d="M12 20l4-9l4 9"/><path d="M19.1 18h-6.2"/>',
     'check': '<path d="M7 12l5 5l10-10"/><path d="M2 12l5 5m5-5l5-5"/>',
+    'review': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.7 10.7l2 2l3.6-3.9"/>',
     'scan': '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
             '<path d="M12 12l6-6"/>',
     'glossary': '<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/><path d="M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0"/>'
@@ -34,12 +35,10 @@ ICONS = {
     'coffee': '<path d="M4 9h13v6a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5h-1.7"/>'
               '<path d="M10.5 16.2l-2.3-2.2a1.5 1.5 0 0 1 2.3-1.9a1.5 1.5 0 0 1 2.3 1.9z" fill="currentColor"/>'
               '<path d="M8 3v3"/><path d="M12 3v3"/>',
+    'undo': '<path d="M9 14l-4-4l4-4"/><path d="M5 10h9a5 5 0 0 1 0 10h-3"/>',
+    'redo': '<path d="M15 14l4-4l-4-4"/><path d="M19 10h-9a5 5 0 0 0 0 10h3"/>',
     'menu': '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
     'panel': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16"/>',
-    'search_source': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
-    'search_dest': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5h6"/>'
-                   '<path d="M11.5 8l2.5 2.5l-2.5 2.5"/>',
-    'search_id': '<path d="M9.5 4l-2 16"/><path d="M16.5 4l-2 16"/><path d="M5 9h15"/><path d="M4 15h15"/>',
     'flag_0': '<circle cx="12" cy="12" r="8"/>',
     'flag_1': '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
     'flag_2': '<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5l4.5-5"/>',
@@ -52,6 +51,8 @@ ICONS = {
     'news': '<path d="M11 4l2 5.5l5.5 2l-5.5 2l-2 5.5l-2-5.5l-5.5-2l5.5-2z"/><path d="M19 3v4"/><path d="M17 5h4"/>',
     'problem': '<path d="M5 5h14a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-4 3v-3h-2a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1z"/>'
                '<path d="M12 8v4"/><path d="M12 14.5h.01"/>',
+    'chat': '<path d="M4 5h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-6l-3 3v-3h-2a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/>'
+            '<path d="M19 9h1a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3-3h-5"/>',
     'log': '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/><path d="M14 3v4h4"/>'
            '<path d="M9 12h6"/><path d="M9 16h6"/>',
     'idea': '<path d="M9.5 17c0-2.2-3.5-3.4-3.5-7.2a6 6 0 0 1 12 0c0 3.8-3.5 5-3.5 7.2z"/><path d="M10 20.5h4"/>',

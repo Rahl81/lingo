@@ -50,7 +50,7 @@ def _obey_retry(text: str, response: Response, again) -> Response:
         second = again(obey.with_terms(text))           # con i termini del glossario già scritti nella frase
         if second.status_code != 200:
             return Response(200, response.text, tuple(faults(response.text)))
-        value = _polish(text, second.text)
+        value = polish(text, second.text)
         if not faults(value):
             return Response(200, value)
 
@@ -65,14 +65,14 @@ def _obey_retry(text: str, response: Response, again) -> Response:
 
     whole = obey.translate_pieces(text, pieces)
     if whole is not None:
-        whole = _polish(text, whole)
+        whole = polish(text, whole)
         if len(faults(whole)) < len(faults(response.text)) or not faults(whole):
             note = [msg('translated in pieces to keep the codes: check the sentence')] if obey.many_pieces(text) else []
             return Response(200, whole, tuple(faults(whole) + note))
     return Response(200, response.text, tuple(faults(response.text)))
 
 
-def _polish(text: str, value: str) -> str:
+def polish(text: str, value: str) -> str:
     """Correzioni certe: tag di genere, simboli, maiuscole, poi i segnaposto."""
     from engines.rules import fix_text
     return repair_placeholders(text, repair_entities(text, match_case(text, fix_text(text, value))))
@@ -93,7 +93,7 @@ def translate(engine_name: str, text: str, enforce: bool = True) -> Response:
         response = engine.translate(text)
         if response.status_code != 200:
             return response
-        value = _polish(text, response.text)
+        value = polish(text, response.text)
         return Response(200, value, tuple(response.warnings) or tuple(check_placeholders(text, value) + obey.problems(text, value)))
 
     def ask(value: str) -> Response:
@@ -106,7 +106,7 @@ def translate(engine_name: str, text: str, enforce: bool = True) -> Response:
     response = ask(text)
     if response.status_code != 200:
         return response
-    response = Response(200, _polish(text, response.text))
+    response = Response(200, polish(text, response.text))
     if enforce:
         return _obey_retry(text, response, ask)
     return Response(200, response.text, tuple(check_placeholders(text, response.text)))

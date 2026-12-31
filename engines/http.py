@@ -125,7 +125,7 @@ def request_with_retry(method: str, url: str, headers: dict, throttle: Throttle,
             last_error = msg('connection failed ({})', e.__class__.__name__)
 
         if attempt < max_attempts:
-            if not pause(wait if wait is not None else delay):
+            if not pause(min(wait, max_delay) if wait is not None else delay):
                 return None, Response(CODICE_ANNULLATO, msg('Translation stopped.'))
             delay = min(max_delay, delay * 2)
 
@@ -133,7 +133,8 @@ def request_with_retry(method: str, url: str, headers: dict, throttle: Throttle,
         text = msg('{} has temporarily blocked the requests (error 429) after {} attempts. '
                    'Wait a few minutes and try again, or choose another engine.', service, max_attempts)
     else:
-        text = msg('{}: translation failed after {} attempts ({}).', service, max_attempts, last_error)
+        text = (msg('{}: translation failed after {} attempts ({}).', service, max_attempts, last_error) + ' '
+                + msg('Choose another engine or try again later.'))
     return None, Response(last_status, text)
 
 

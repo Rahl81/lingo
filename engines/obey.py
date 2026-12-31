@@ -40,6 +40,16 @@ def _rules(destination: Optional[str]) -> dict:
     return rules_for(_language(destination))
 
 
+def left_as_is(source: str, translation: str) -> bool:
+    """La 'traduzione' e' l'originale tale e quale e dentro ci sono almeno due parole: va guardata, non convalidata.
+    Una parola sola (nomi propri, "OK", "Hotel") puo' restare uguale, e cosi' i nomi interni del gioco."""
+    from utils.mod_scan import is_code
+    if translation.strip() != source.strip() or is_code(source):
+        return False
+    plain = re.sub(r'<[^>]*>|\{[^}]*\}|\[[^\]]*\]|\\n', ' ', source)
+    return len(re.findall(r'[^\W\d_]{2,}', plain)) >= 2
+
+
 def has_words(text: str) -> bool:
     """C'è qualcosa da tradurre? '{0.String} (§ 200)' no: è fatto solo di codici, numeri e simboli."""
     return any(_WORD.search(part) for part in _CUT.split(text or '')[::2])
@@ -243,8 +253,9 @@ def many_pieces(source: str, destination: Optional[str] = None) -> bool:
 # --- controllo unico ----------------------------------------------------------------------------------------------------
 
 def problems(source: str, translation: str, destination: Optional[str] = None) -> List[str]:
-    """Che cosa non è stato rispettato: simboli e termini del glossario (i codici li controlla check_placeholders)."""
-    return (lost_symbols(source, translation, destination)
+    """Che cosa non è stato rispettato: parole inventate, simboli e termini del glossario (i codici li controlla check_placeholders)."""
+    from engines import invented
+    return (invented.problems(source, translation) + lost_symbols(source, translation, destination)
             + [term_message(e) for e in missing_terms(source, translation, destination)])
 
 

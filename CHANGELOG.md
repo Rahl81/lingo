@@ -1,5 +1,28 @@
 # Changelog
 
+## Version 2.0.7 - 2026-12-31
+
+- First start: Mods folder (real Documents folder, localized game folders) and translation engine (`engines/setup_choices.py`); welcome window changes language at once
+- Google and MyMemory give up after 3 short attempts; engine name shown while translating
+- A translation identical to a source with two or more words is left to review
+- Undo/Redo are icon buttons of fixed size
+- Search: looks in source and translation by default; the unlabelled toggle is replaced by a drop-down (both, original, translation, ID)
+- AI prompts: explicit rule about placeholders that become names. New `engines/invented.py`: double articles before a name placeholder
+  (`Il/La {0.String}`) are removed in Italian, code names written outside the braces (`simName`, `String`) make the row be asked again and then reported;
+  also in "Check translations" and for translations taken from dictionaries
+- Manual translation with the DeepSeek chat (`utils/chat_file.py`, `windows/chat_dialog.py`): writes `chat/<mod>.xml` and copies the rules; the answer
+  (one or more files, or pasted text) is matched by table, id and source, then checked like any engine. The program sends nothing to the site
+- First start: "Your first mod in 3 steps" bar, also in the Help menu
+- Sidebar: Close (red) and AI review
+- Undo/Redo buttons in the header (Ctrl+Z, Ctrl+Y), 50 steps
+- "Sima/Sime/Simi" and symbols missing from the original are reported; invented gender tags on "Sim" are fixed
+- Ollama is now asked for JSON answers only (text in brackets often came back unreadable); doubled brackets are repaired
+- Rows not translated or to review are written in the log with file, ID and reason (never the text)
+- New update window (`windows/update_dialog.py`): versions, size, formatted notes, "do not show at startup" (`update/popup`); the last release found is kept in `prefs/update_release.json`
+- Installer (`installer/Lingo.iss`, `tools/make_installer.py`, Inno Setup): per user, desktop shortcut, safety copy page, clean uninstall with the choice to keep data
+- Safety copy on close (`engines/backup.py`, `save/backup_dir`)
+- XML import: entries with an empty `<Dest>` are skipped (they used to blank the row)
+
 ## Version 2.0.6 - 2026-12-30
 
 - Scan window > "Update my translations": for mods that changed, keeps valid rows, takes known ones from the mod's own dictionaries

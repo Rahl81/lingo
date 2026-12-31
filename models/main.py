@@ -120,7 +120,7 @@ class ProxyModel(QSortFilterProxyModel):
         self.__package = None
         self.__instance = None
         self.__text = None
-        self.__mode = SEARCH_IN_SOURCE
+        self.__mode = SEARCH_IN_BOTH
         self.__flags = []
         self.__different = False
         self.__flagged = False
@@ -185,6 +185,8 @@ class ProxyModel(QSortFilterProxyModel):
                 return self.__text in item[RECORD_MAIN_SOURCE].lower()
             elif self.__mode == SEARCH_IN_DESTINATION:
                 return self.__text in item[RECORD_MAIN_TRANSLATE].lower()
+            elif self.__mode == SEARCH_IN_BOTH:
+                return self.__text in item[RECORD_MAIN_SOURCE].lower() or self.__text in item[RECORD_MAIN_TRANSLATE].lower()
             else:
                 return False
 

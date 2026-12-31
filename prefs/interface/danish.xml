@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="da_DK" name="Dansk (Danish)" version="2.0.6" authors="Marianne Topping">
+<ts language="da_DK" name="Dansk (Danish)" version="2.0.7" authors="Marianne Topping">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -190,6 +190,10 @@
     <string>
       <source>Undo</source>
       <translation>Fortryd</translation>
+    </string>
+    <string>
+      <source>Redo</source>
+      <translation>Gentag</translation>
     </string>
     <string>
       <source>About Qt...</source>
@@ -1259,6 +1263,26 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
     </string>
   </context>
   <context name="ToolBar">
+    <string>
+      <source>Original and translation</source>
+      <translation>Original og oversættelse</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Original</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
+    </string>
+    <string>
+      <source>Where to search</source>
+      <translation>Hvor der søges</translation>
+    </string>
     <string>
       <source>-- All files --</source>
       <translation>-- Alle filer --</translation>
@@ -2524,6 +2548,36 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
       <translation>Original</translation>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>Gemmer sikkerhedskopien...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>Sikkerhedskopi ved lukning: {}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>slået fra</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>Få dine data tilbage med Importér data, og vælg .zip-filen.</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Vælg mappe...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>Slå fra</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>Vælg en mappe uden for programmets mappe.</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Cancel</source>
@@ -2548,18 +2602,6 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
       <translation>Der kunne ikke søges efter opdateringer nu. Kontrollér internetforbindelsen, og prøv igen senere.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation>Version {} er tilgængelig (du har {}). Vil du downloade og installere den nu?
-
-Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
-      <translation>Version {} er tilgængelig (du har {}). Denne kopi kører fra kildekoden og kan ikke opdatere sig selv. Vil du åbne downloadsiden?</translation>
     </string>
     <string>
       <source>Downloading version {}...</source>
@@ -2592,6 +2634,58 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation>Version {} er tilgængelig: Klik for at opdatere.</translation>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>Opdatering tilgængelig</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>Der er en ny version af programmet!</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>Nuværende version</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>Tilgængelig version</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>Størrelse</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>Nyt i denne version</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo kan selv hente og installere den og åbner derefter igen. Dine indstillinger, ordbøger og ordliste røres ikke.</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>Denne kopi kører fra kildekoden og kan derfor ikke opdatere sig selv.</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>Versionssiden</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>Vis ikke dette vindue ved start</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>Senere</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>Hent og opdater</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>Åbn downloadsiden</translation>
     </string>
   </context>
   <context name="DataTransfer">
@@ -2868,8 +2962,8 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
       <translation>Meddelelse om beskyttelse af personlige oplysninger</translation>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
-      <translation>Senest opdateret: 29. december 2026.</translation>
+      <source>Last updated: 30 December 2026.</source>
+      <translation>Senest opdateret: 30. december 2026.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2904,8 +2998,8 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
       <translation>Ollama: Oversættelsen kører på din computer. Når du søger efter opdateringer til Ollama, installerer det eller downloader modeller, kontaktes GitHub og ollama.com, kun når du beder om det.</translation>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
-      <translation>Links (Ko-fi, GitHub, Ollama) og "Send til projektet" åbner din browser. Hvad du uploader eller skriver der, bestemmer du selv, og på GitHub er det offentligt.</translation>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Links (Ko-fi, GitHub, Ollama, DeepSeek) og "Send til projektet" åbner din browser. Hvad du uploader eller skriver der, bestemmer du selv, og på GitHub er det offentligt.</translation>
     </string>
     <string>
       <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
@@ -2959,6 +3053,14 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>brackets different from the original</source>
+      <translation>parenteser anderledes end i originalen</translation>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation>"{}" findes ikke i originalen</translation>
+    </string>
     <string>
       <source>You chose to ignore this mod.</source>
       <translation>Du har valgt at ignorere dette mod.</translation>
@@ -3443,6 +3545,22 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation>oversat i stykker for at bevare koderne: tjek sætningen</translation>
     </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>Oversætter med {}...</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>Vælg en anden motor, eller prøv igen senere.</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} er ikke klar: {1} bruges. Sæt den op under: Indstillinger &gt; AI-motorer.</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>stadig på originalsproget: tjek den</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3674,6 +3792,70 @@ Dine indstillinger, ordbøger og din ordliste bliver ikke rørt.</translation>
     <string>
       <source>Start</source>
       <translation>Start</translation>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>To sidste ting</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>Du kan springe dem over og ændre dem senere under Indstillinger.</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>Mods-mappe</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>Vælg...</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>Mappen blev ikke fundet: vælg den, eller spring over.</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>Oversættelsesmotor</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>Gratis, uden tilmelding. Efter mange forespørgsler kan den holde op med at svare et stykke tid.</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>Gratis, uden tilmelding, med en daglig grænse.</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>Gratis på din pc: kræver Ollama og en hentet model.</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>Betalingstjeneste: kræver din API-nøgle.</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>Kræver din API-nøgle (der findes en gratis plan).</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>klar</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>skal sættes op</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>anbefalet</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>Efter start åbner Lingo vinduet, så opsætningen kan gøres færdig.</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Spring over</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4028,6 +4210,178 @@ Luk alligevel?</translation>
     <string>
       <source>Select or deselect all</source>
       <translation>Vælg eller fravælg alle</translation>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation>Din første mod i 3 trin</translation>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation>Jeg hjælper dig igennem, én knap ad gangen</translation>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation>Trin 1 af 3: åbn en mod</translation>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation>Trin 2 af 3: oversæt</translation>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation>Trin 3 af 3: gem</translation>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation>Godt gået: din første mod er oversat!</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation>Hej, jeg er Lingo! Vælg en mods .package-fil, eller lad mig kigge i din Mods-mappe og fortælle dig, hvilke der mangler en oversættelse.</translation>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation>Vælg, hvem der oversætter, og tryk på startknappen. Google er fin til at begynde med: gratis og uden konto.</translation>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation>Se oversættelserne igennem: dobbeltklik på en række for at rette den. Gem derefter: Jeg laver en ny fil ved siden af modden, og selve modden røres ikke.</translation>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation>Start spillet, og se resultatet. Du finder denne guide igen i menuen Hjælp.</translation>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation>Færdig</translation>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation>Spring guiden over</translation>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation>DeepSeek-chat</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation>Oversæt med DeepSeek-chatten...</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation>Oversæt med DeepSeek-chatten</translation>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation>Chatten ligger på DeepSeeks hjemmeside, og du bruger den med din egen konto. Jeg gør filen og reglerne klar; du tager dem med derhen og bringer oversættelsen tilbage hertil.</translation>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation>1. Gør klar</translation>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation>2. I chatten</translation>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation>3. Hent oversættelsen tilbage</translation>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation>Del op i mindre filer (hvis chatten stopper halvvejs)</translation>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation>Gør klar, og åbn chatten</translation>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation>Kopiér reglerne igen</translation>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation>Vis filen</translation>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation>Klik i beskedfeltet, og tryk på Ctrl+V: reglerne dukker op. Træk så filen fra mappen ind i chatten, og send. Når svaret er klar, henter du den oversatte fil.</translation>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation>Erstat også de oversættelser, der allerede er godkendt</translation>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation>Importér den oversatte fil...</translation>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation>Indsæt det kopierede svar</translation>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation>Hvis chatten giver dig tekst i stedet for en fil: kopiér det hele, og tryk her</translation>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation>Jeg tjekker koder, pladsholdere og ordliste i hver række: de tvivlsomme markeres til gennemsyn.</translation>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation>Filens tekster sendes først til DeepSeek, når du sender dem. Serverne står i Kina: send ikke personlige oplysninger.</translation>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation>Kun rækker, der ikke er oversat endnu</translation>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation>Alle rækker</translation>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation>Kun de valgte rækker</translation>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Reglerne er kopieret: indsæt dem i chatten med Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation>Filen kunne ikke skrives: {}</translation>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation>Filen kunne ikke læses: {}</translation>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Klar: rækker {}, filer {}. Reglerne er kopieret: indsæt dem i chatten med Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation>Jeg fandt ingen oversatte rækker her. Det skal være filen (eller hele teksten), som chatten gav tilbage.</translation>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation>Disse rækker hører ikke til den åbne mod.</translation>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation>Importerede rækker: {}. Til gennemsyn: {}. Mangler stadig: {}.</translation>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation>For at blive færdig: vælg "Kun rækker, der ikke er oversat endnu", og gør klar igen.</translation>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation>Rækker ignoreret, fordi de ikke er fra denne mod: {}.</translation>
     </string>
   </context>
 </ts>

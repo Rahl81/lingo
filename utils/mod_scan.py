@@ -543,8 +543,18 @@ def load_last_list(path: str, folder: str, subfolders: bool):
 
 def default_mods_folder() -> str:
     """Cartella dei mod di serie di The Sims 4, se esiste."""
-    docs = os.path.join(os.path.expanduser('~'), 'Documents', 'Electronic Arts', 'The Sims 4', 'Mods')
-    return docs if os.path.isdir(docs) else ''
+    from PySide6.QtCore import QStandardPaths       # la cartella Documenti vera, anche se spostata o su OneDrive
+    home = os.path.expanduser('~')
+    documents = [QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DocumentsLocation),
+                 os.path.join(home, 'Documents'), os.path.join(home, 'OneDrive', 'Documents'),
+                 os.path.join(home, 'OneDrive', 'Documenti')]
+    games = ('The Sims 4', 'Die Sims 4', 'Les Sims 4', 'Los Sims 4', 'De Sims 4')     # nome della cartella secondo la lingua
+    for docs in documents:
+        for game in games:
+            mods = os.path.join(docs, 'Electronic Arts', game, 'Mods')
+            if docs and os.path.isdir(mods):
+                return os.path.normpath(mods)
+    return ''
 
 
 def visible(results: Iterable[ScanResult], show_complete: bool = False,

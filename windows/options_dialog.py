@@ -3,7 +3,8 @@
 from PySide6.QtCore import Qt, QCoreApplication, QObject, QTimer, QAbstractTableModel, \
     Signal, Slot, QThreadPool, QRunnable
 import os
-from PySide6.QtWidgets import QFileDialog, QHeaderView, QStyledItemDelegate, QDialog, QMessageBox
+from PySide6.QtWidgets import QFileDialog, QHeaderView, QStyledItemDelegate, QDialog, QMessageBox, \
+    QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from utils import app_icons
 
@@ -21,7 +22,7 @@ import themes.dark as dark
 from themes import palettes
 
 from engines.network import PROXY_MODES, PROXY_MANUAL
-from engines import proxy_secret
+from engines import backup, proxy_secret
 from singletons.config import config
 from singletons.expansions import expansions, Expansion
 from singletons.interface import interface
@@ -242,6 +243,7 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
         self.btn_room.clicked.connect(self.room_add)
         self.btn_robot.clicked.connect(self.robot_choose)
         self.btn_robot.setVisible(hasattr(self.parent(), 'robot_dialog'))
+        self.__add_backup_row()
         self.cb_update.setChecked(bool(config.value('update', 'check')))
         self.cb_update.toggled.connect(lambda on: config.set_value('update', 'check', bool(on)))
         self.cb_splash.setChecked(bool(config.value('scan', 'on_start')))
@@ -286,7 +288,44 @@ class OptionsDialog(QDialog, Ui_OptionsDialog):
 
         self.retranslate()
 
+    def __add_backup_row(self):
+        """La cartella della copia di sicurezza, sotto le altre scelte dell'interfaccia."""
+        box = QWidget(self)
+        column = QVBoxLayout(box)
+        column.setContentsMargins(0, 6, 0, 0)
+        self.lbl_safety = QLabel(box)
+        self.lbl_safety.setWordWrap(True)
+        row = QHBoxLayout()
+        self.btn_safety = QPushButton(box)
+        self.btn_safety_off = QPushButton(box)
+        for button in (self.btn_safety, self.btn_safety_off):
+            button.setAutoDefault(False)
+            row.addWidget(button)
+        row.addStretch(1)
+        column.addWidget(self.lbl_safety)
+        column.addLayout(row)
+        self.cb_update.parentWidget().layout().addWidget(box)
+        self.btn_safety.clicked.connect(self.choose_safety_folder)
+        self.btn_safety_off.clicked.connect(lambda: (backup.set_folder(''), self.show_safety_folder()))
+
+    def show_safety_folder(self):
+        t = lambda s: interface.text('Backup', s)
+        path = backup.folder()
+        self.lbl_safety.setText(t('Safety copy when you close: {}').format(path or t('off')))
+        self.lbl_safety.setToolTip(t('To get your data back use Import data and choose the .zip file.'))
+        self.btn_safety.setText(t('Choose folder...'))
+        self.btn_safety_off.setText(t('Turn off'))
+        self.btn_safety_off.setEnabled(bool(path))
+
+    def choose_safety_folder(self):
+        path = QFileDialog.getExistingDirectory(self, interface.text('Backup', 'Choose folder...'), backup.folder())
+        if path and not backup.set_folder(path):
+            QMessageBox.warning(self, self.windowTitle(),
+                                interface.text('Backup', 'Choose a folder outside the program folder.'))
+        self.show_safety_folder()
+
     def retranslate(self):
+        self.show_safety_folder()
         self.setWindowTitle(interface.text('OptionsDialog', 'Options and dictionaries'))
         self.gb_interface.setTitle(interface.text('OptionsDialog', 'Interface'))
         self.cb_update.setText(interface.text('OptionsDialog', 'Check for updates when the program starts'))

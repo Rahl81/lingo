@@ -183,6 +183,8 @@ class HelpDialog(QDialog):
 
         self.__fill(TAB_HELP, (
             (t('I want to learn how to use it'), (
+                row('first_mod', 'focus', interface.text('FirstMod', 'Your first mod in 3 steps'),
+                    interface.text('FirstMod', 'I walk you through it, one button at a time'), self.first_mod),
                 row('guide', 'glossary', t('Open the guide'),
                     t('From the first translation to your own rules, step by step'), window.action_guide.trigger),
                 row('news', 'news', t("See what's new"), t('What changed in the latest versions'),
@@ -257,6 +259,10 @@ class HelpDialog(QDialog):
     def __tab_changed(self, index):
         self.pages.setCurrentIndex(index)
         self.bubble.set_text(self.phrases[index])
+
+    def first_mod(self):
+        self.close()                         # la guida e' nella finestra principale
+        self.__window.action_first_mod.trigger()
 
     def show_news(self):
         self.tabs.setCurrentIndex(TAB_NEWS)

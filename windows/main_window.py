@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 
+from engines import invented
 import os
 import re
 import sys
 import pyperclip
 import time
 from PySide6.QtCore import QItemSelectionModel, Qt, QTimer, QUrl, Slot
-from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QHeaderView, QMainWindow, QMenu, QMessageBox, QPushButton
+from PySide6.QtWidgets import QApplication, QDialog, QFileDialog, QHeaderView, QMainWindow, QMenu, QMessageBox, QProgressDialog, QPushButton
 from PySide6.QtGui import QAction, QDesktopServices, QIcon
 
 from .ui.main_window import Ui_MainWindow
@@ -14,6 +15,8 @@ from .ui.main_window import Ui_MainWindow
 from .edit_dialog import EditDialog
 from .consistency_dialog import ConsistencyDialog
 from windows import teach_dialog
+from windows.chat_dialog import ChatDialog
+from windows.first_mod import FirstModMixin
 from windows.data_dialog import DataDialog
 from .glossary_dialog import GlossaryDialog
 from .review_dialog import ReviewDialog
@@ -33,7 +36,7 @@ from .update_glue import UpdateMixin
 from .translate_dialog import TranslateDialog
 from .edit_dialog import commit_translation
 
-from engines import prompt
+from engines import backup, prompt
 from singletons.config import config
 from utils import app_log, game_guard, icons, mod_scan
 from utils.app_log import log
@@ -100,7 +103,7 @@ class ColumnAction(QAction):
             config.set_value('view', name, self.__checked)
 
 
-class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
+class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -149,7 +152,9 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_check_translations.triggered.connect(self.check_translations)
         self.action_consistency.triggered.connect(self.show_consistency)
         self.action_ai_review.triggered.connect(self.show_review)
+        self.action_chat.triggered.connect(self.show_chat)
         self.action_undo.triggered.connect(self.undo_restore)
+        self.action_redo.triggered.connect(self.redo_restore)
 
         self.action_focus.triggered.connect(self.focus_toggle)
         self.action_menubar.triggered.connect(self.menubar_toggle)
@@ -179,7 +184,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_num_source.triggered.connect(self.num_source)
         self.action_num_xml_dp.triggered.connect(self.num_xml_dp)
 
-        self.toolbar.search_toggle.triggered.connect(self.search_toggle)
+        self.toolbar.cb_search.currentIndexChanged.connect(self.search_where_changed)
         self.toolbar.filter_validate_0.triggered.connect(self.filter_timer_trigger)
         self.toolbar.filter_validate_1.triggered.connect(self.filter_timer_trigger)
         self.toolbar.filter_validate_2.triggered.connect(self.filter_timer_trigger)
@@ -191,8 +196,6 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.toolbar.edt_search.textChanged.connect(self.search_timer_trigger)
         self.toolbar.cb_files.currentIndexChanged.connect(self.change_file)
         self.toolbar.cb_instances.currentIndexChanged.connect(self.change_instance)
-
-        self.__search_flag = SEARCH_IN_SOURCE
 
         self.edit_dialog = EditDialog()
         self.replace_dialog = ReplaceDialog()
@@ -258,6 +261,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         app_state.packages_storage.signals.cleared.connect(self.__packages_cleared)
 
         self.assistant_setup()
+        self.first_mod_setup()
         self.update_setup()
         self.retranslate()
 
@@ -273,6 +277,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_exit.setText(interface.text('MainWindow', 'Exit'))
         self.action_add_file.setText(interface.text('MainWindow', 'Add file...'))
         self.action_undo.setText(interface.text('MainWindow', 'Undo'))
+        self.action_redo.setText(interface.text('MainWindow', 'Redo'))
         self.action_help.setText(interface.text('MainWindow', 'Help') + '...')
         self.action_guide.setText(interface.text('MainWindow', 'User guide...'))
         self.action_scan_mods.setText(interface.text('MainWindow', 'Scan mods folder...'))
@@ -310,7 +315,9 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_num_xml_dp.setText(interface.text('MainWindow', 'XML format (Deaderpool\'s STBL editor)'))
         self.action_colorbar.setText(interface.text('MainWindow', 'Color visualization'))
         self.action_focus.setText(interface.text('MainWindow', 'Focus view'))
+        self.action_chat.setText(interface.text('ChatDialog', 'Translate with the DeepSeek chat...'))
         self.assistant_retranslate()
+        self.first_mod_retranslate()
         self.focuspanel.retranslate()
         self.menu_file.setTitle(interface.text('MainWindow', 'File'))
         self.menu_export_translation.setTitle(interface.text('MainWindow', 'Export translation'))
@@ -332,6 +339,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
     def showEvent(self, event):
         app_state.set_tableview(self.tableview)
         app_state.set_monospace(self.monospace)
+        self.first_mod_start()             # prima del saluto di Lingo, che segna 'gia' presentato'
         self.assistant_start()
         self.update_start()
 
@@ -348,6 +356,19 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         if self.check_modified(True):
             self.load(event.mimeData().text().replace('file:///', ''))
 
+    def safety_copy(self) -> None:
+        """Alla chiusura: copia di dizionari, glossario, regole e impostazioni nella cartella scelta."""
+        if not backup.folder():
+            return
+        box = QProgressDialog(interface.text('Backup', 'Saving the safety copy...'), '', 0, 0, self)
+        box.setCancelButton(None)
+        box.setWindowModality(Qt.WindowModality.WindowModal)
+        box.setMinimumDuration(0)
+        box.show()
+        QApplication.processEvents()
+        backup.run()
+        box.close()
+
     def closeEvent(self, event):
         undo.commit()                      # con una traduzione in corso le righe gia' pronte contano come modifiche
         if self.check_modified(True):
@@ -355,6 +376,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
                 cancel_event.set()
             recovery.finish()
             config.save()
+            self.safety_copy()
             if self.help_dialog is not None:
                 self.help_dialog.close()
             self.scan_dialog.close_check()
@@ -400,26 +422,16 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         elif event.key() == Qt.Key.Key_Z and event.modifiers() and Qt.KeyboardModifier.ControlModifier:
             self.undo_restore()
 
+        elif event.key() == Qt.Key.Key_Y and event.modifiers() and Qt.KeyboardModifier.ControlModifier:
+            self.redo_restore()
+
         elif event.key() == Qt.Key.Key_T and event.modifiers() and Qt.KeyboardModifier.ControlModifier:
             self.translate()
 
         else:
             super().keyPressEvent(event)
 
-    def search_toggle(self):
-        if self.__search_flag == SEARCH_IN_SOURCE:
-            self.__search_flag = SEARCH_IN_DESTINATION
-            self.toolbar.search_toggle.setIcon(icons.icon('search_dest', 18))
-            self.toolbar.search_toggle.setToolTip(interface.text('ToolBar', 'Search in translation'))
-        elif self.__search_flag == SEARCH_IN_DESTINATION:
-            self.__search_flag = SEARCH_IN_ID
-            self.toolbar.search_toggle.setIcon(icons.icon('search_id', 18))
-            self.toolbar.search_toggle.setToolTip(interface.text('ToolBar', 'Search in ID'))
-        else:
-            self.__search_flag = SEARCH_IN_SOURCE
-            self.toolbar.search_toggle.setIcon(icons.icon('search_source', 18))
-            self.toolbar.search_toggle.setToolTip(interface.text('ToolBar', 'Search in original'))
-
+    def search_where_changed(self):
         if self.toolbar.edt_search.text():
             self.filter_timer_trigger()
 
@@ -477,6 +489,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         """Spegne ogni filtro e svuota la ricerca (il file e l'istanza scelti restano)."""
         toolbar = self.toolbar
         toolbar.edt_search.clear()
+        toolbar.cb_search.setCurrentIndex(0)
         toolbar.filter_issues.setChecked(False)
         toolbar.filter_validate_4.setChecked(False)
         for action in (toolbar.filter_validate_0, toolbar.filter_validate_1,
@@ -557,7 +570,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         storage.proxy.filter(package=cb_files.currentText() if cb_files.currentIndex() > 0 else None,
                              instance=cb_instances.currentText() if cb_instances.currentIndex() > 0 else 0,
                              text=self.toolbar.edt_search.text(),
-                             mode=self.__search_flag,
+                             mode=self.toolbar.cb_search.mode,
                              flags=flags,
                              different=different,
                              flagged=flagged)
@@ -595,6 +608,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         self.action_translate.setEnabled(state)
         self.action_check_translations.setEnabled(state)
         self.action_ai_review.setEnabled(state)
+        self.action_chat.setEnabled(state)
 
         self.action_finalize.setEnabled(state and not app_state.packages_storage.multiplied)
         self.action_finalize_as.setEnabled(state and not app_state.packages_storage.multiplied)
@@ -699,7 +713,8 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
                 if translated:
                     undo.wrap(item)
                     item.translate = translated[0]
-                    item.flag = FLAG_PROGRESS if len(translated) > 1 else FLAG_TRANSLATED
+                    item.flag = FLAG_PROGRESS if len(translated) > 1 or invented.fake_sim(item.source, item.translate) \
+                        else FLAG_TRANSLATED
 
         rule_issues.check_items(app_state.packages_storage.items())
         self.colorbar.resfesh()
@@ -808,6 +823,7 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
             log.info('Salvato: %s', name)
             self.scan_dialog.refresh_after_save()
             self.assistant_saved()
+            self.first_mod_saved()
         except (PermissionError, OSError) as exc:
             log.error('Salvataggio non riuscito: %s (%s)', name, exc)
             QMessageBox.critical(
@@ -996,6 +1012,10 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
             response = translator.translate(engine, item.source)
         finally:
             QApplication.restoreOverrideCursor()
+        if response.status_code != 200:
+            app_log.row_problem(item, 'Riga non tradotta', response.text)
+        elif response.warnings:
+            app_log.row_problem(item, 'Riga da rivedere', '; '.join(map(str, response.warnings)))
         if response.status_code == 200:
             panel.set_translation(response.text)
             if response.warnings:
@@ -1113,6 +1133,11 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
         dlg.exec()
         dlg.deleteLater()
 
+    def show_chat(self):
+        dlg = ChatDialog(self)
+        dlg.exec()
+        dlg.deleteLater()
+
     def show_consistency(self):
         dlg = ConsistencyDialog(self)
         dlg.exec()
@@ -1128,6 +1153,14 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
 
     def options(self):
         dlg = OptionsDialog(self)
+        dlg.exec()
+        dlg.deleteLater()
+
+    def set_up_engine(self):
+        """Le Opzioni gia' aperte sui motori IA (e DeepL e' nella prima pagina)."""
+        dlg = OptionsDialog(self)
+        if config.value('api', 'engine') != 'DeepL':
+            dlg.tabs.setCurrentWidget(dlg.tab_ai)
         dlg.exec()
         dlg.deleteLater()
 
@@ -1191,6 +1224,10 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
     @staticmethod
     def undo_restore():
         undo.restore()
+
+    @staticmethod
+    def redo_restore():
+        undo.redo()
 
     def show_about(self):
         self.about_dialog.retranslate()      # la lingua puo' essere cambiata
@@ -1449,10 +1486,12 @@ class MainWindow(AssistantMixin, UpdateMixin, QMainWindow, Ui_MainWindow):
     @Slot()
     def __undo_updated(self):
         self.action_undo.setEnabled(undo.available)
+        self.action_redo.setEnabled(undo.redo_available)
 
     @Slot()
     def __undo_restored(self):
         self.action_undo.setEnabled(undo.available)
+        self.action_redo.setEnabled(undo.redo_available)
         self.colorbar.resfesh()
         self.tableview.refresh()
 

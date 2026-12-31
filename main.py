@@ -9,6 +9,16 @@ import glob
 # Accanto all'.exe se il programma è compilato, altrimenti la cartella di main.py.
 os.chdir(os.path.dirname(os.path.abspath(sys.executable if getattr(sys, 'frozen', False) else __file__)))
 
+if '--uninstall-cleanup' in sys.argv:   # lo chiama il disinstallatore: toglie le chiavi salvate da Lingo
+    from engines import credentials
+    for name in (credentials.KEY_DEEPL, credentials.KEY_OPENAI, credentials.KEY_CLAUDE, credentials.KEY_PROXY):
+        try:
+            if not os.environ.get('LINGO_PROVA'):    # le prove non toccano le chiavi vere
+                credentials.delete_key(name)
+        except credentials.CredentialError:
+            pass
+    sys.exit(0)
+
 if '--selftest' in sys.argv:  # autodiagnosi (vedi selftest.py): prova le parti critiche senza aprire la finestra
     import selftest
     i = sys.argv.index('--selftest')
@@ -33,7 +43,8 @@ from themes import palettes
 from themes.stylesheet import apply_theme
 from widgets import festive
 from singletons.config import config
-from utils import app_icons, app_log, button_labels, qt_translations
+from utils import app_icons, app_log, button_labels, installed, qt_translations
+from engines import backup
 from utils.constants import APP_VERSION
 
 import resource_rc
@@ -42,6 +53,8 @@ import resource_rc
 def main():
     sys.argv += ['-style', 'windows']
     app_log.setup(APP_VERSION)      # registro su file (logs/sims4translator.log)
+    backup.take_installer_choice()
+    installed.refresh_version()
 
     app = QApplication(sys.argv)
 
@@ -59,8 +72,12 @@ def main():
 
     apply_theme(app)
     app_icons.apply(app_icons.valid(config.value('interface', 'icon')))      # anche per il benvenuto
-    if welcome_dialog.needed() and not welcome_dialog.WelcomeDialog().exec():
-        sys.exit(0)                 # chiusa senza scegliere: la domanda torna al prossimo avvio
+    to_set_up = False               # scelto al primo avvio un motore che ha ancora bisogno di chiave o di Ollama
+    if welcome_dialog.needed():
+        welcome = welcome_dialog.WelcomeDialog()
+        if not welcome.exec():
+            sys.exit(0)             # chiusa senza scegliere: la domanda torna al prossimo avvio
+        to_set_up = welcome.engine_choice is not None
 
     qt_translations.install(app)    # menu standard delle caselle (Annulla, Taglia, Copia...) nella lingua scelta
     button_labels.install(app)      # Sì/No/Annulla... nella lingua dell'interfaccia
@@ -72,6 +89,8 @@ def main():
     def open_window():
         window.show()
         QTimer.singleShot(800, window.after_start)     # lavoro da recuperare, poi la proposta unica al primo avvio
+        if to_set_up:
+            QTimer.singleShot(900, window.set_up_engine)
 
     def quit_from_splash():
         window.scan_dialog.close()      # ferma la scansione

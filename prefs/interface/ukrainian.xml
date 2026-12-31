@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.6" authors="Roman Kozin">
+<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.7" authors="Roman Kozin">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -190,6 +190,10 @@
     <string>
       <source>Undo</source>
       <translation>Відмінити</translation>
+    </string>
+    <string>
+      <source>Redo</source>
+      <translation>Повторити</translation>
     </string>
     <string>
       <source>About Qt...</source>
@@ -1193,6 +1197,26 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="ToolBar">
+    <string>
+      <source>Original and translation</source>
+      <translation>Оригінал і переклад</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Оригінал</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклад</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
+    </string>
+    <string>
+      <source>Where to search</source>
+      <translation>Де шукати</translation>
+    </string>
     <string>
       <source>-- All files --</source>
       <translation>-- Всі файли --</translation>
@@ -2524,6 +2548,36 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <translation>Заголовок скопійовано в буфер обміну. Перетягніть "{}" на сторінку GitHub.</translation>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>Збереження резервної копії...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>Резервна копія під час закриття: {}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>вимкнено</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>Щоб повернути дані, скористайтеся імпортом даних і виберіть файл .zip.</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Вибрати папку...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>Вимкнути</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>Виберіть папку поза папкою програми.</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Cancel</source>
@@ -2548,18 +2602,6 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
       <translation>Зараз не вдалося перевірити оновлення. Перевірте зʼєднання з інтернетом і спробуйте пізніше.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation>Доступна версія {} (у вас {}). Завантажити й установити її зараз?
-
-Ваші налаштування, словники й глосарій не зміняться.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
-      <translation>Доступна версія {} (у вас {}). Цю копію запущено з вихідного коду, тому вона не може оновитися сама. Відкрити сторінку завантаження?</translation>
     </string>
     <string>
       <source>Downloading version {}...</source>
@@ -2592,6 +2634,58 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation>Доступна версія {}: натисніть, щоб оновити.</translation>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>Доступне оновлення</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>Доступна нова версія програми!</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>Поточна версія</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>Доступна версія</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>Розмір</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>Що нового в цій версії</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo може сам завантажити та встановити її, а потім відкриється знову. Налаштування, словники та глосарій не змінюються.</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>Ця копія запущена з вихідного коду й не може оновитися сама.</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>Сторінка версій</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>Не показувати це вікно під час запуску</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>Пізніше</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>Завантажити та оновити</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>Відкрити сторінку завантаження</translation>
     </string>
   </context>
   <context name="DataTransfer">
@@ -2868,8 +2962,8 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation>Повідомлення про конфіденційність</translation>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
-      <translation>Останнє оновлення: 29 грудня 2026 р.</translation>
+      <source>Last updated: 30 December 2026.</source>
+      <translation>Останнє оновлення: 30 грудня 2026 р.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2904,8 +2998,8 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation>Ollama: переклад виконується на вашому компʼютері. Перевірка оновлень Ollama, її встановлення й завантаження моделей звертаються до GitHub та ollama.com, лише коли ви про це просите.</translation>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
-      <translation>Посилання (Ko-fi, GitHub, Ollama) та "Надіслати до проєкту" відкривають ваш браузер. Що ви там завантажите чи напишете, вирішуєте ви, і на GitHub це загальнодоступне.</translation>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Посилання (Ko-fi, GitHub, Ollama, DeepSeek) та "Надіслати до проєкту" відкривають ваш браузер. Що ви там завантажите чи напишете, вирішуєте ви, і на GitHub це загальнодоступне.</translation>
     </string>
     <string>
       <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
@@ -2959,6 +3053,14 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>brackets different from the original</source>
+      <translation>дужки відрізняються від оригіналу</translation>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation>"{}" немає в оригіналі</translation>
+    </string>
     <string>
       <source>You chose to ignore this mod.</source>
       <translation>Ви вирішили ігнорувати цей мод.</translation>
@@ -3443,6 +3545,22 @@ Your settings, dictionaries and glossary are not touched.</source>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation>перекладено частинами, щоб зберегти коди: перевірте фразу</translation>
     </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>Переклад за допомогою {}...</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>Виберіть інший рушій або спробуйте пізніше.</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} не готовий: буде використано {1}. Налаштування: Налаштування &gt; ШІ-рушії.</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>залишилася мовою оригіналу: перевірте</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3674,6 +3792,70 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Start</source>
       <translation>Почати</translation>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>Ще дві речі</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>Їх можна пропустити й змінити пізніше в налаштуваннях.</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>Тека модів</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>Вибрати...</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>Теку не знайдено: виберіть її або пропустіть.</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>Рушій перекладу</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>Безкоштовно, без реєстрації. Після багатьох запитів може на час перестати відповідати.</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>Безкоштовно, без реєстрації, з денним лімітом.</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>Безкоштовно на вашому ПК: потрібні Ollama та завантажена модель.</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>Платний сервіс: потрібен ваш ключ API.</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>Потрібен ваш ключ API (є безкоштовний тариф).</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>готовий</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>треба налаштувати</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>рекомендовано</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>Після запуску Lingo відкриє вікно, щоб завершити налаштування.</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Пропустити</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4028,6 +4210,178 @@ Close anyway?</source>
     <string>
       <source>Select or deselect all</source>
       <translation>Вибрати всі або зняти вибір</translation>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation>Перший мод за 3 кроки</translation>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation>Я проведу вас, кнопка за кнопкою</translation>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation>Крок 1 з 3: відкрийте мод</translation>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation>Крок 2 з 3: перекладіть</translation>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation>Крок 3 з 3: збережіть</translation>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation>Чудово: ваш перший мод перекладено!</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation>Привіт, я Lingo! Виберіть файл .package мода або дозвольте мені подивитися в теці Mods і сказати, які треба перекласти.</translation>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation>Виберіть, хто перекладає, і натисніть кнопку запуску. Для початку підійде Google: безкоштовно й без облікового запису.</translation>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation>Перегляньте переклади: двічі клацніть рядок, щоб виправити його. Потім збережіть: я створю новий файл поруч із модом, а сам мод не зміниться.</translation>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation>Запустіть гру й подивіться. Цей посібник завжди є в меню довідки.</translation>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation>Готово</translation>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation>Пропустити</translation>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation>Чат DeepSeek</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation>Перекласти в чаті DeepSeek...</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation>Перекласти в чаті DeepSeek</translation>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation>Чат розміщено на сайті DeepSeek, ви користуєтеся ним зі своїм обліковим записом. Я готую файл і правила, ви переносите їх туди й повертаєте переклад сюди.</translation>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation>1. Підготовка</translation>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation>2. У чаті</translation>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation>3. Поверніть переклад</translation>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation>Поділити на менші файли (якщо чат зупиняється на півдорозі)</translation>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation>Підготувати й відкрити чат</translation>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation>Скопіювати правила ще раз</translation>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation>Показати файл</translation>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation>Клацніть поле повідомлення й натисніть Ctrl+V: з'являться правила. Потім перетягніть файл із теки в чат і надішліть. Коли відповідь буде готова, завантажте перекладений файл.</translation>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation>Замінити й уже підтверджені переклади</translation>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation>Імпортувати перекладений файл...</translation>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation>Вставити скопійовану відповідь</translation>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation>Якщо чат дає текст замість файлу: скопіюйте його повністю й натисніть тут</translation>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation>Я перевіряю коди, мітки й глосарій у кожному рядку: сумнівні позначаються для перевірки.</translation>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation>Тексти файлу потрапляють до DeepSeek, лише коли ви їх надішлете. Його сервери в Китаї: не надсилайте особистих даних.</translation>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation>Лише ще не перекладені рядки</translation>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation>Усі рядки</translation>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation>Лише вибрані рядки</translation>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Правила скопійовано: вставте їх у чат за допомогою Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation>Не вдалося записати файл: {}</translation>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation>Не вдалося прочитати файл: {}</translation>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Готово: рядків: {}, файлів: {}. Правила скопійовано: вставте їх у чат за допомогою Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation>Тут немає перекладених рядків. Потрібен файл (або весь текст), який повернув чат.</translation>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation>Ці рядки не належать до відкритого мода.</translation>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation>Імпортовано рядків: {}. На перевірку: {}. Ще не перекладено: {}.</translation>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation>Щоб закінчити, виберіть «Лише ще не перекладені рядки» й підготуйте знову.</translation>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation>Пропущено рядків не з цього мода: {}.</translation>
     </string>
   </context>
 </ts>

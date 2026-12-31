@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="zh_TW" name="中文 (Chinese)" version="2.0.6" authors="Tina.">
+<ts language="zh_TW" name="中文 (Chinese)" version="2.0.7" authors="Tina.">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -190,6 +190,10 @@
     <string>
       <source>Undo</source>
       <translation>撤销</translation>
+    </string>
+    <string>
+      <source>Redo</source>
+      <translation>重做</translation>
     </string>
     <string>
       <source>About Qt...</source>
@@ -1256,6 +1260,26 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="ToolBar">
+    <string>
+      <source>Original and translation</source>
+      <translation>原文和译文</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>原文</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>译文</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
+    </string>
+    <string>
+      <source>Where to search</source>
+      <translation>搜索范围</translation>
+    </string>
     <string>
       <source>-- All files --</source>
       <translation>-- 所有文件 --</translation>
@@ -2521,6 +2545,36 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <translation>搜索...</translation>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>正在保存安全副本...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>关闭时的安全副本：{}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>已关闭</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>要找回数据，请使用“导入数据”并选择 .zip 文件。</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>选择文件夹...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>关闭</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>请选择程序文件夹以外的文件夹。</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Cancel</source>
@@ -2545,18 +2599,6 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
       <translation>现在无法检查更新。请检查网络连接，稍后再试。</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation>版本 {} 可用（您的版本是 {}）。现在下载并安装？
-
-您的设置、词典和术语表不会受影响。</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
-      <translation>版本 {} 可用（您的版本是 {}）。此副本从源代码运行，无法自行更新。打开下载页面？</translation>
     </string>
     <string>
       <source>Downloading version {}...</source>
@@ -2589,6 +2631,58 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation>版本 {} 可用：点击更新。</translation>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>有可用更新</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>程序有新版本可用！</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>当前版本</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>可用版本</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>大小</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>本版本新增内容</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo 可以自动下载并安装，然后重新打开。你的设置、词典和术语表不会被改动。</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>此副本从源代码运行，因此无法自行更新。</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>版本页面</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>启动时不显示此窗口</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>稍后</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>下载并更新</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>打开下载页面</translation>
     </string>
   </context>
   <context name="DataTransfer">
@@ -2865,8 +2959,8 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation>隐私声明</translation>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
-      <translation>最后更新：2026 年 12 月 29 日。</translation>
+      <source>Last updated: 30 December 2026.</source>
+      <translation>最后更新：2026 年 12 月 30 日。</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2901,8 +2995,8 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation>Ollama：翻译在您的电脑上运行。检查 Ollama 更新、安装 Ollama 或下载模型时会连接 GitHub 和 ollama.com，且仅在您要求时进行。</translation>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
-      <translation>链接（Ko-fi、GitHub、Ollama）和“发送到项目”会打开您的浏览器。您在那里上传或填写什么由您决定，在 GitHub 上这些内容是公开的。</translation>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>链接（Ko-fi、GitHub、Ollama、DeepSeek）和“发送到项目”会打开您的浏览器。您在那里上传或填写什么由您决定，在 GitHub 上这些内容是公开的。</translation>
     </string>
     <string>
       <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
@@ -2956,6 +3050,14 @@ Your settings, dictionaries and glossary are not touched.</source>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>brackets different from the original</source>
+      <translation>括号与原文不同</translation>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation>原文中没有“{}”</translation>
+    </string>
     <string>
       <source>You chose to ignore this mod.</source>
       <translation>您选择了忽略此模组。</translation>
@@ -3440,6 +3542,22 @@ Your settings, dictionaries and glossary are not touched.</source>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation>为保留代码而分段翻译：请检查句子</translation>
     </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>正在使用 {} 翻译…</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>请选择其他引擎或稍后再试。</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} 尚未就绪：将使用 {1}。设置方法：选项 &gt; AI 引擎。</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>仍是原文语言：请检查</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3671,6 +3789,70 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Start</source>
       <translation>开始</translation>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>最后两项</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>可以跳过，以后在“选项”中更改。</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>模组文件夹</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>选择…</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>未找到文件夹：请选择，或跳过。</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>翻译引擎</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>免费，无需注册。请求过多后可能暂时没有响应。</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>免费，无需注册，有每日限额。</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>在您的电脑上免费：需要 Ollama 和已下载的模型。</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>付费服务：需要您的 API 密钥。</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>需要您的 API 密钥（有免费方案）。</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>可用</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>待设置</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>推荐</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>启动后，Lingo 会打开窗口完成设置。</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>跳过</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4025,6 +4207,178 @@ Close anyway?</source>
     <string>
       <source>Select or deselect all</source>
       <translation>全选或全不选</translation>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation>三步翻译第一个模组</translation>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation>我会陪您一步一步完成</translation>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation>第 1 步(共 3 步):打开模组</translation>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation>第 2 步(共 3 步):翻译</translation>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation>第 3 步(共 3 步):保存</translation>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation>太好了:您的第一个模组已翻译完成!</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation>你好,我是 Lingo!请选择一个模组的 .package 文件,或者让我查看您的 Mods 文件夹,告诉您哪些需要翻译。</translation>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation>选择翻译引擎,然后按开始按钮。刚开始用 Google 就可以:免费,无需账号。</translation>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation>看一看译文:双击某一行即可修改。然后保存:我会在模组旁边创建一个新文件,不会改动模组本身。</translation>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation>启动游戏看看效果吧。您可以在“帮助”菜单中再次找到本指南。</translation>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation>完成</translation>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation>跳过指南</translation>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation>DeepSeek 聊天</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation>用 DeepSeek 聊天翻译...</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation>用 DeepSeek 聊天翻译</translation>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation>聊天在 DeepSeek 网站上,需用您自己的账号。我来准备文件和规则,您带过去,再把译文带回这里。</translation>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation>1. 准备</translation>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation>2. 在聊天中</translation>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation>3. 把译文带回来</translation>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation>拆分成较小的文件(如果聊天中途停止)</translation>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation>准备并打开聊天</translation>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation>再次复制规则</translation>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation>显示文件</translation>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation>点击消息框并按 Ctrl+V,规则就会出现。然后把文件夹中的文件拖到聊天里并发送。回答完成后,下载翻译好的文件。</translation>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation>同时替换已确认的译文</translation>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation>导入翻译好的文件...</translation>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation>粘贴复制的回答</translation>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation>如果聊天给出的是文本而不是文件:全部复制后按这里</translation>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation>我会检查每一行的代码、占位符和术语表:有疑问的会标记为待审阅。</translation>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation>只有当您发送时,文件中的文本才会传给 DeepSeek。其服务器位于中国:请勿发送个人数据。</translation>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation>仅尚未翻译的行</translation>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation>所有行</translation>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation>仅选中的行</translation>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation>规则已复制:用 Ctrl+V 粘贴到聊天中。</translation>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation>无法写入文件:{}</translation>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation>无法读取文件:{}</translation>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation>准备就绪:{} 行,{} 个文件。规则已复制:用 Ctrl+V 粘贴到聊天中。</translation>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation>这里没有找到已翻译的行。需要聊天返回的文件(或全部文本)。</translation>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation>这些行不属于当前打开的模组。</translation>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation>已导入:{} 行。待审阅:{}。仍需翻译:{}。</translation>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation>要完成翻译,请选择“仅尚未翻译的行”并重新准备。</translation>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation>已忽略不属于此模组的行:{}。</translation>
     </string>
   </context>
 </ts>

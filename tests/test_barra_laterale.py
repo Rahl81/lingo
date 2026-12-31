@@ -57,9 +57,10 @@ def test_barra_laterale_della_finestra_ha_le_azioni_giuste(app):
     ui.setupUi(w)
     azioni = [a for _b, a in ui.sidebar.buttons]
     assert [m for _b, m in ui.sidebar.menu_buttons] == [ui.menu_all]
-    assert azioni == [ui.action_load_file, ui.action_save, ui.action_translate,
-                      ui.action_import_translation, ui.menu_export_translation.menuAction(),
-                      ui.action_check_translations, ui.action_scan_mods, ui.action_glossary, ui.action_focus, ui.action_options,
+    assert azioni == [ui.action_load_file, ui.action_save, ui.action_close, ui.action_translate,
+                      ui.action_chat, ui.action_import_translation, ui.menu_export_translation.menuAction(),
+                      ui.action_check_translations, ui.action_ai_review, ui.action_scan_mods, ui.action_glossary,
+                      ui.action_focus, ui.action_options,
                       ui.action_check_updates, ui.action_donate, ui.action_help]
     # le azioni disattivate (nessun file) lo sono anche nella barra
     stati = {a: b.isEnabled() for b, a in ui.sidebar.buttons}
@@ -204,7 +205,7 @@ def test_icone_dei_filtri_in_ogni_tema(app):
             on = ic.pixmap(18, 18, QIcon.Mode.Normal, QIcon.State.On).toImage()
             alpha = lambda im: max(im.pixelColor(x, y).alpha() for x in range(im.width()) for y in range(im.height()))
             assert 0 < alpha(off) < alpha(on), f'{palette.NAME}/{name}'
-        for name in ('search_source', 'search_dest', 'search_id'):
+        for name in ('review', 'close'):
             assert not icons.icon(name, 18, palette=palette).isNull()
 
 
@@ -264,12 +265,12 @@ def test_importa_ed_esporta_sempre_visibili_sotto_traduzione_automatica(finestra
     w.resize(1180, 900)
     w.show()
     app.processEvents()
-    traduci, importa, esporta = (pulsante(w, a) for a in (w.action_translate, w.action_import_translation,
-                                                          w.menu_export_translation.menuAction()))
-    assert all(b.isVisible() and not b.isEnabled() for b in (traduci, importa, esporta))      # nessun file aperto
-    assert traduci.geometry().bottom() < importa.y() < esporta.y() < pulsante(w, w.action_check_translations).y()
-    assert importa.y() - traduci.geometry().bottom() < 10
-    assert importa.height() < traduci.height()                       # voci piu' piccole, rientrate
+    traduci, chat, importa, esporta = (pulsante(w, a) for a in (w.action_translate, w.action_chat, w.action_import_translation,
+                                                                w.menu_export_translation.menuAction()))
+    assert all(b.isVisible() and not b.isEnabled() for b in (traduci, chat, importa, esporta))      # nessun file aperto
+    assert traduci.geometry().bottom() < chat.y() < importa.y() < esporta.y() < pulsante(w, w.action_check_translations).y()
+    assert chat.y() - traduci.geometry().bottom() < 10 and importa.y() - chat.geometry().bottom() < 10
+    assert chat.height() == importa.height() < traduci.height()                       # voci piu' piccole, rientrate
     assert (importa.text().strip() != '') == larga and importa.toolTip() and esporta.toolTip()
     attiva(w)
     assert all(b.isEnabled() for b in (traduci, importa, esporta))

@@ -77,7 +77,8 @@ class MyMemoryEngine(TranslationEngine):
 
             url = 'https://api.mymemory.translated.net/get'
 
-            req, errore = get_with_retry(url, payload, {'User-Agent': USER_AGENT}, _throttle, 'MyMemory')
+            req, errore = get_with_retry(url, payload, {'User-Agent': USER_AGENT}, _throttle, 'MyMemory',
+                                      timeout=8, max_attempts=3, first_delay=2.0, max_delay=8.0)
             if errore:
                 return errore
 

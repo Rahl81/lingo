@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="pl_PL" name="Polski (Polish)" version="2.0.6" authors="Simowe Osiedle">
+<ts language="pl_PL" name="Polski (Polish)" version="2.0.7" authors="Simowe Osiedle">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -190,6 +190,10 @@
     <string>
       <source>Undo</source>
       <translation>Cofnij</translation>
+    </string>
+    <string>
+      <source>Redo</source>
+      <translation>Ponów</translation>
     </string>
     <string>
       <source>About Qt...</source>
@@ -1256,6 +1260,26 @@ Nie zawiera kluczy API, tekstów modów ani osobistych ścieżek.</translation>
     </string>
   </context>
   <context name="ToolBar">
+    <string>
+      <source>Original and translation</source>
+      <translation>Oryginał i tłumaczenie</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Oryginał</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Tłumaczenie</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
+    </string>
+    <string>
+      <source>Where to search</source>
+      <translation>Gdzie szukać</translation>
+    </string>
     <string>
       <source>-- All files --</source>
       <translation>-- Wszystkie pliki --</translation>
@@ -2521,6 +2545,36 @@ Nie zawiera kluczy API, tekstów modów ani osobistych ścieżek.</translation>
       <translation>Tytuł skopiowano do schowka. Upuść "{}" na stronie GitHuba.</translation>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>Zapisywanie kopii zapasowej...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>Kopia zapasowa przy zamykaniu: {}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>wyłączona</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>Aby odzyskać dane, użyj opcji Importuj dane i wybierz plik .zip.</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Wybierz folder...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>Wyłącz</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>Wybierz folder poza folderem programu.</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Cancel</source>
@@ -2545,18 +2599,6 @@ Nie zawiera kluczy API, tekstów modów ani osobistych ścieżek.</translation>
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
       <translation>Nie można teraz sprawdzić aktualizacji. Sprawdź połączenie z internetem i spróbuj później.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation>Dostępna jest wersja {} (masz {}). Pobrać i zainstalować ją teraz?
-
-Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
-      <translation>Dostępna jest wersja {} (masz {}). Ta kopia działa z kodu źródłowego, więc nie może sama się zaktualizować. Otworzyć stronę pobierania?</translation>
     </string>
     <string>
       <source>Downloading version {}...</source>
@@ -2589,6 +2631,58 @@ Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation>Dostępna jest wersja {}: kliknij, aby zaktualizować.</translation>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>Dostępna aktualizacja</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>Dostępna jest nowa wersja programu!</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>Obecna wersja</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>Dostępna wersja</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>Rozmiar</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>Nowości w tej wersji</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo może sam ją pobrać i zainstalować, a potem uruchomi się ponownie. Twoje ustawienia, słowniki i glosariusz pozostają bez zmian.</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>Ta kopia działa z kodu źródłowego, więc nie może się sama zaktualizować.</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>Strona wersji</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>Nie pokazuj tego okna przy starcie</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>Później</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>Pobierz i zaktualizuj</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>Otwórz stronę pobierania</translation>
     </string>
   </context>
   <context name="DataTransfer">
@@ -2865,8 +2959,8 @@ Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
       <translation>Informacja o prywatności</translation>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
-      <translation>Ostatnia aktualizacja: 29 grudnia 2026.</translation>
+      <source>Last updated: 30 December 2026.</source>
+      <translation>Ostatnia aktualizacja: 30 grudnia 2026.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2901,8 +2995,8 @@ Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
       <translation>Ollama: tłumaczenie odbywa się na twoim komputerze. Sprawdzanie aktualizacji Ollamy, jej instalacja i pobieranie modeli łączą się z GitHubem i ollama.com, tylko gdy o to poprosisz.</translation>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
-      <translation>Linki (Ko-fi, GitHub, Ollama) i "Wyślij do projektu" otwierają przeglądarkę. To, co tam prześlesz lub napiszesz, zależy od ciebie, a na GitHubie jest publiczne.</translation>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Linki (Ko-fi, GitHub, Ollama, DeepSeek) i "Wyślij do projektu" otwierają przeglądarkę. To, co tam prześlesz lub napiszesz, zależy od ciebie, a na GitHubie jest publiczne.</translation>
     </string>
     <string>
       <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
@@ -2956,6 +3050,14 @@ Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>brackets different from the original</source>
+      <translation>nawiasy inne niż w oryginale</translation>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation>"{}" nie występuje w oryginale</translation>
+    </string>
     <string>
       <source>You chose to ignore this mod.</source>
       <translation>Ten mod ma być ignorowany.</translation>
@@ -3440,6 +3542,22 @@ Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation>przetłumaczono w częściach, aby zachować kody: sprawdź zdanie</translation>
     </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>Tłumaczenie za pomocą {}...</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>Wybierz inny silnik lub spróbuj później.</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} nie jest gotowy: zostanie użyty {1}. Konfiguracja: Opcje &gt; Silniki AI.</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>pozostała w oryginalnym języku: sprawdź ją</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3671,6 +3789,70 @@ Twoje ustawienia, słowniki i glosariusz pozostaną bez zmian.</translation>
     <string>
       <source>Start</source>
       <translation>Rozpocznij</translation>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>Jeszcze dwie rzeczy</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>Możesz je pominąć i zmienić później w Opcjach.</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>Folder modów</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>Wybierz...</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>Nie znaleziono folderu: wybierz go lub pomiń.</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>Silnik tłumaczenia</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>Darmowy, bez rejestracji. Po wielu zapytaniach może na jakiś czas przestać odpowiadać.</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>Darmowy, bez rejestracji, z dziennym limitem.</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>Darmowy na twoim komputerze: wymaga Ollama i pobranego modelu.</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>Usługa płatna: wymaga twojego klucza API.</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>Wymaga twojego klucza API (jest plan darmowy).</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>gotowy</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>do skonfigurowania</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>zalecany</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>Po uruchomieniu Lingo otworzy okno, aby dokończyć konfigurację.</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Pomiń</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4025,6 +4207,178 @@ Zamknąć mimo to?</translation>
     <string>
       <source>Select or deselect all</source>
       <translation>Zaznacz lub odznacz wszystko</translation>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation>Twój pierwszy mod w 3 krokach</translation>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation>Przeprowadzę cię przez to, przycisk po przycisku</translation>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation>Krok 1 z 3: otwórz mod</translation>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation>Krok 2 z 3: przetłumacz</translation>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation>Krok 3 z 3: zapisz</translation>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation>Brawo: twój pierwszy mod jest przetłumaczony!</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation>Cześć, jestem Lingo! Wybierz plik .package moda albo pozwól mi zajrzeć do folderu Mods i wskazać, które wymagają tłumaczenia.</translation>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation>Wybierz, kto tłumaczy, i naciśnij przycisk startu. Na początek wystarczy Google: jest darmowy i nie wymaga konta.</translation>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation>Przejrzyj tłumaczenia: kliknij dwukrotnie wiersz, aby go poprawić. Potem zapisz: utworzę nowy plik obok moda, a sam mod pozostanie nietknięty.</translation>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation>Uruchom grę i zobacz efekt. Ten przewodnik znajdziesz ponownie w menu Pomoc.</translation>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation>Zakończ</translation>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation>Pomiń przewodnik</translation>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation>Czat DeepSeek</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation>Tłumacz za pomocą czatu DeepSeek...</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation>Tłumacz za pomocą czatu DeepSeek</translation>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation>Czat jest na stronie DeepSeek i korzystasz z niego na swoim koncie. Ja przygotowuję plik i reguły, a ty przenosisz je tam i przynosisz tłumaczenie tutaj.</translation>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation>1. Przygotuj</translation>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation>2. Na czacie</translation>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation>3. Przynieś tłumaczenie z powrotem</translation>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation>Podziel na mniejsze pliki (jeśli czat przerywa w połowie)</translation>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation>Przygotuj i otwórz czat</translation>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation>Skopiuj reguły ponownie</translation>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation>Pokaż plik</translation>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation>Kliknij pole wiadomości i naciśnij Ctrl+V: pojawią się reguły. Następnie przeciągnij plik z folderu do czatu i wyślij. Gdy odpowiedź będzie gotowa, pobierz przetłumaczony plik.</translation>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation>Zastąp także zatwierdzone już tłumaczenia</translation>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation>Importuj przetłumaczony plik...</translation>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation>Wklej skopiowaną odpowiedź</translation>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation>Jeśli czat poda tekst zamiast pliku: skopiuj całość i naciśnij tutaj</translation>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation>Sprawdzam kody, znaczniki i glosariusz w każdym wierszu: wątpliwe są oznaczane do sprawdzenia.</translation>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation>Teksty z pliku trafiają do DeepSeek dopiero, gdy je wyślesz. Serwery są w Chinach: nie wysyłaj danych osobowych.</translation>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation>Tylko wiersze jeszcze nieprzetłumaczone</translation>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation>Wszystkie wiersze</translation>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation>Tylko zaznaczone wiersze</translation>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Reguły skopiowane: wklej je na czacie za pomocą Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation>Nie udało się zapisać pliku: {}</translation>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation>Nie udało się odczytać pliku: {}</translation>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Gotowe: wiersze: {}, pliki: {}. Reguły są skopiowane: wklej je na czacie za pomocą Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation>Nie ma tu przetłumaczonych wierszy. Potrzebny jest plik (lub cały tekst) zwrócony przez czat.</translation>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation>Te wiersze nie należą do otwartego moda.</translation>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation>Zaimportowane wiersze: {}. Do sprawdzenia: {}. Jeszcze do przetłumaczenia: {}.</translation>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation>Aby dokończyć, wybierz „Tylko wiersze jeszcze nieprzetłumaczone” i przygotuj ponownie.</translation>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation>Pominięte wiersze, które nie pochodzą z tego moda: {}.</translation>
     </string>
   </context>
 </ts>

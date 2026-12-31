@@ -53,6 +53,12 @@ class _Anonymize(logging.Filter):
         return True
 
 
+def row_problem(item, what: str, reason) -> None:
+    """Scrive quale riga ha avuto un problema, in modo da poterla ritrovare: mai il testo del mod."""
+    log.warning('%s: file %s, riga %s, ID %s, tabella %s: %s', what, item.package, item.idx, item.id_hex,
+                item.instance_hex, reason)
+
+
 def log_path() -> str:
     return os.path.join(LOG_DIR, LOG_FILE)
 

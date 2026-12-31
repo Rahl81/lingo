@@ -75,6 +75,7 @@ class ConfigManager:
         },
         'save': {
             'backup': True,
+            'backup_dir': '',        # cartella della copia di sicurezza alla chiusura ('' = spenta)
             'experemental': False
         },
         'group': {
@@ -145,6 +146,7 @@ class ConfigManager:
         'update': {
             'check': True,           # all'avvio controlla se c'e' una versione nuova (al massimo una volta al giorno)
             'last': '',              # data dell'ultimo controllo riuscito
+            'popup': True,           # mostra la finestra della versione nuova a ogni avvio
             'available': ''          # versione nuova trovata e non ancora installata (colora il pulsante)
         },
         'assistant': {
@@ -157,6 +159,7 @@ class ConfigManager:
             'donations': True,       # ogni tanto Lingo ricorda che si puo' offrire un caffe'
             'quiet': False,          # non parla da solo
             'met': False,            # ha gia' fatto la presentazione
+            'first_mod': False,      # la guida "il primo mod in 3 passi" e' gia' stata fatta o saltata
             'x': -1,                 # dove l'utente l'ha lasciato (-1 = posto di partenza)
             'y': -1
         },

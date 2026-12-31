@@ -28,7 +28,8 @@ class GoogleEngine(TranslationEngine):
 
             url = 'https://translate.google.com/m?sl=auto'
 
-            req, errore = get_with_retry(url, payload, {'User-Agent': USER_AGENT}, _throttle, 'Google')
+            req, errore = get_with_retry(url, payload, {'User-Agent': USER_AGENT}, _throttle, 'Google',
+                                      timeout=8, max_attempts=3, first_delay=2.0, max_delay=8.0)
             if errore:
                 return errore
 

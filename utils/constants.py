@@ -5,8 +5,8 @@ APP_EXE_NAME = 'Lingo'
 KOFI_URL = 'https://ko-fi.com/rahl81'      # donazioni volontarie
 PROJECT_REPO = 'Rahl81/lingo'      # repository del progetto su GitHub (proprietario/nome)
 STAR_URL = f'https://github.com/{PROJECT_REPO}#-leave-a-star'      # come mettere una stella, con le immagini
-APP_VERSION = '2.0.6'
-APP_LABEL = ''                     # 'Beta' durante le prove, vuoto quando la versione si pubblica
+APP_VERSION = '2.0.7'
+APP_LABEL = ''                   # 'Beta' durante le prove, vuoto quando la versione si pubblica
 DICTIONARY_VERSION = 4
 
 COLUMN_MAIN_INDEX = 1
@@ -52,6 +52,7 @@ FLAG_REPLACED = 4
 SEARCH_IN_SOURCE = 0
 SEARCH_IN_DESTINATION = 1
 SEARCH_IN_ID = 2
+SEARCH_IN_BOTH = 3         # originale e traduzione insieme: la ricerca di base
 
 NUMERATION_STANDART = 0
 NUMERATION_SOURCE = 1

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 
+from engines import invented
 import os
 import operator
 import gc
@@ -215,6 +216,9 @@ class PackagesStorage:
                             there = text_to_stbl(existing.get(rid.base_instance, {}).get(sid) or '')
                             if there and there != source:
                                 dest, flag = there, FLAG_TRANSLATED
+
+                    if dest != source and invented.fake_sim(source, dest):
+                        flag = FLAG_PROGRESS                  # anche se arriva da un dizionario: non passa per buona
 
                     __rid = rid
                     if not group_original:
@@ -619,8 +623,9 @@ class PackagesStorage:
         else:
             for s in tree.findall('Content/Table/String'):
                 QApplication.processEvents()
-                sid = int(s.get('id'), 16)
-                table[sid] = text_to_stbl(s.find('Dest').text)
+                dest = s.find('Dest')
+                if dest is not None and dest.text:            # non tradotta: non deve svuotare la riga
+                    table[int(s.get('id'), 16)] = text_to_stbl(dest.text)
 
         return table
 

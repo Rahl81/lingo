@@ -8,6 +8,7 @@ from widgets.lineedit import QCleaningLineEdit
 
 from singletons.interface import interface
 from utils import icons
+from utils.constants import SEARCH_IN_BOTH, SEARCH_IN_DESTINATION, SEARCH_IN_ID, SEARCH_IN_SOURCE
 
 
 class QToolBar(ToolBar):
@@ -19,8 +20,6 @@ class QToolBar(ToolBar):
         self.setIconSize(QSize(18, 18))
         self.setFloatable(False)
         self.setContextMenuPolicy(Qt.ContextMenuPolicy.PreventContextMenu)
-
-        self.search_toggle = QAction(icons.icon('search_source', 18), None)
 
         self.filter_validate_3 = QAction(icons.filter_icon('flag_3', 'CHIP_TRANSLATED'), None)
         self.filter_validate_3.setCheckable(True)
@@ -47,13 +46,14 @@ class QToolBar(ToolBar):
         self.__issues = 0
 
         self.edt_search = FixedLineEdit()
+        self.cb_search = SearchComboBox()
         self.cb_files = FilesComboBox()
         self.cb_instances = InstancesComboBox()
 
         self.addSeparator()
         self.addWidget(self.edt_search)
         self.addSeparator()
-        self.addAction(self.search_toggle)
+        self.addWidget(self.cb_search)
 
         self.addSeparator()
 
@@ -92,7 +92,7 @@ class QToolBar(ToolBar):
         self.set_issue_count(self.__issues)
         self.filter_issues.setToolTip(interface.text('ToolBar', 'Show only the rows flagged by "{}"').format(
             interface.text('MainWindow', 'Check translations')))
-        self.search_toggle.setToolTip(interface.text('ToolBar', 'Search in original'))
+        self.cb_search.retranslate()
         self.filter_validate_0.setToolTip(interface.text('ToolBar', 'Not translated'))
         self.filter_validate_1.setToolTip(interface.text('ToolBar', 'Partial translation'))
         self.filter_validate_2.setToolTip(interface.text('ToolBar', 'Validated translation'))
@@ -127,6 +127,37 @@ class FixedLineEdit(QCleaningLineEdit):
     def keyReleaseEvent(self, event):
         if event.key() == Qt.Key.Key_Escape:
             self.clear()
+
+
+class SearchComboBox(QComboBox):
+    """Dove si cerca, scritto a parole. All'inizio in tutte e due le colonne."""
+
+    CHOICES = ((SEARCH_IN_BOTH, 'Original and translation'), (SEARCH_IN_SOURCE, 'Original'),
+               (SEARCH_IN_DESTINATION, 'Translation'), (SEARCH_IN_ID, 'ID'))
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setSizePolicy(QSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed))
+        for mode, _text in self.CHOICES:
+            self.addItem('', mode)
+
+    @property
+    def mode(self):
+        return self.currentData()
+
+    def retranslate(self):
+        for index, (_mode, text) in enumerate(self.CHOICES):
+            self.setItemText(index, interface.text('ToolBar', text))
+        self.setToolTip(interface.text('ToolBar', 'Where to search'))
+        self.fit()
+
+    def fit(self):
+        """La scelta si legge sempre intera, anche nella finestra piccola."""
+        self.setFixedWidth(max(self.fontMetrics().horizontalAdvance(self.itemText(i)) for i in range(self.count())) + 54)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        self.fit()                       # il carattere del tema si conosce solo adesso
 
 
 class InstancesComboBox(QComboBox):

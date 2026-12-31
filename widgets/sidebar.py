@@ -14,6 +14,8 @@ WIDTH_WIDE = 208
 HEIGHTS = (42, 32)
 HEIGHTS_DENSE = (32, 27)
 
+DANGER, DANGER_TEXT = '#c62828', '#ffffff'         # rosso con la scritta bianca: si legge in tutti i temi
+
 
 def capitalize_words(text):
     """Maiuscola a inizio di ogni parola ('Controlla traduzioni' -> 'Controlla Traduzioni'); il resto non cambia."""
@@ -45,6 +47,7 @@ class QSideBar(QFrame):
         self.__names = {}                 # pulsante -> nome dell'icona
         self.__subs = set()               # voci rientrate sotto un altro pulsante
         self.__dense = False
+        self.__danger = set()             # pulsanti rossi (chiudere il mod)
         self.__alerts = {}                # pulsante -> testo dell'avviso (pulsante colorato)
         self.toggle_button = None
         self.toggle_texts = ('', '')      # (scritta se compatta, scritta se estesa)
@@ -86,14 +89,17 @@ class QSideBar(QFrame):
         # il menu si apre di fianco al pulsante (con setMenu() lo stile sposterebbe icona e scritta)
         menu.popup(button.mapToGlobal(QPoint(button.width() + 4, 0)))
 
-    def add_action(self, action, name, label=None, menu=None, sub=False):
+    def add_action(self, action, name, label=None, menu=None, sub=False, danger=False):
         """'label' (funzione) cambia la scritta rispetto a quella dell'azione del menu.
 
         Con 'menu' il pulsante apre quel menu invece di far partire l'azione; scritta e stato attivo restano quelli
-        dell'azione. Con 'sub' e' una voce piu' piccola, rientrata sotto il pulsante precedente.
+        dell'azione. Con 'sub' e' una voce piu' piccola, rientrata sotto il pulsante precedente. Con 'danger' e' rosso
+        finche' si puo' premere.
         """
         button = self.__new_button(name, sub)
         button.setCheckable(action.isCheckable())
+        if danger:
+            self.__danger.add(button)
         if menu is None:
             button.clicked.connect(lambda _checked=False, a=action: a.trigger())
         else:
@@ -196,6 +202,9 @@ class QSideBar(QFrame):
             button.setIcon(QIcon(icons.pixmap(name, palette.BUTTON_DEFAULT_TEXT)))
             css = (f'background: {palette.BUTTON_DEFAULT}; color: {palette.BUTTON_DEFAULT_TEXT}; '
                    f'font-weight: bold; {css}')
+        elif button in self.__danger and button.isEnabled():
+            button.setIcon(QIcon(icons.pixmap(name, DANGER_TEXT)))
+            css = f'background: {DANGER}; color: {DANGER_TEXT}; font-weight: bold; {css}'
         elif name:
             button.setIcon(icons.icon(name))
         button.setStyleSheet(css)
@@ -220,6 +229,8 @@ class QSideBar(QFrame):
 
     def __sync(self, button, action):
         button.setEnabled(action.isEnabled())
+        if button in self.__danger:
+            self.__style(button)
         if button.isCheckable():
             button.setChecked(action.isChecked())
         self.__refresh_button(button, tooltip=self.__labels[button], shortcut=action.shortcut().toString())

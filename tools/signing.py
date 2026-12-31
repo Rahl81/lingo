@@ -4,7 +4,7 @@
   .venv\\Scripts\\python tools\\signing.py crea             crea la chiave (una volta sola)
   .venv\\Scripts\\python tools\\signing.py firma [file.zip]  firma lo zip da pubblicare (crea file.zip.sig)
 
-La chiave segreta sta in  %USERPROFILE%\\.lingo\\chiave_aggiornamenti.pem , cifrata con la frase. Fanne una copia di
+La chiave segreta sta in  %USERPROFILE%\\.rahl81-firma\\chiave_aggiornamenti.pem , cifrata con la frase. Fanne una copia di
 riserva (chiavetta): se si perde, i programmi gia' installati non accettano piu' aggiornamenti.
 """
 
@@ -26,7 +26,14 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey 
 from engines import signing, updater                                                       # noqa: E402
 from utils.constants import APP_EXE_NAME, APP_VERSION                                      # noqa: E402
 
-KEY_FILE = Path.home() / '.lingo' / 'chiave_aggiornamenti.pem'
+def key_path(home: Path) -> Path:
+    """La chiave sta in .rahl81-firma (un nome che i programmi di disinstallazione non collegano a Lingo).
+    Su un PC dove non e' ancora stata spostata si usa quella nel posto di prima, .lingo."""
+    new, old = (home / folder / 'chiave_aggiornamenti.pem' for folder in ('.rahl81-firma', '.lingo'))
+    return old if old.exists() and not new.exists() else new
+
+
+KEY_FILE = key_path(Path.home())
 PUBLIC_FILE = ROOT / 'engines' / 'update_key.py'
 MIN_PHRASE = 12
 

@@ -19,6 +19,7 @@ def salvati(monkeypatch):
     QApplication.instance() or QApplication([])
     volte = []
     monkeypatch.setattr(ConfigManager, 'save', lambda self: volte.append(1))
+    monkeypatch.setitem(config._ConfigManager__config['api'], 'engine', 'Google')   # cartella e motore: test_cartella_e_motore
     return volte
 
 
@@ -54,7 +55,7 @@ def test_chi_aggiorna_ritrova_le_sue_lingue(salvati):
     d = WelcomeDialog()
     assert d.cb_interface.currentData() == 'it_IT' and d.btn_next.text() == 'Continua'      # niente inglese a chi ha gia' scelto
     scegli(d.cb_interface, 'es_ES')
-    assert d.btn_next.text() == 'Continua'
+    assert d.btn_next.text() == interface.text('WelcomeDialog', 'Continue') != 'Continua'    # la finestra cambia subito
     d.accept()
     assert d.btn_next.text() == 'Empezar'                   # il secondo passo e' nella lingua appena scelta
     assert (d.cb_source.currentData(), d.cb_dest.currentData()) == ('FRE_FR', 'GER_DE') and d.btn_next.isEnabled()
@@ -94,5 +95,5 @@ def test_nomi_e_testi_in_tutte_le_lingue():
         testi = {s.findtext('source'): s.findtext('translation') for c in ElementTree.parse(path).getroot()
                  if c.get('name') == 'WelcomeDialog' for s in c}
         inglese = inglese or set(testi)
-        assert len(testi) == 13 and set(testi) == inglese
+        assert len(testi) == 29 and set(testi) == inglese
         assert path.endswith('english.xml') or all(testi.values()), path

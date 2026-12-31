@@ -2,6 +2,7 @@
 
 """Memoria di traduzione: prima si cerca nei dizionari (.dct), l'API riceve solo il testo davvero nuovo."""
 
+from engines import invented
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional, Set
 
@@ -169,5 +170,6 @@ def apply_to_items(items: list, found: MemoryLookup, on_change: Optional[Callabl
         if on_change:
             on_change(item)
         item.translate = translation
-        item.flag = FLAG_PROGRESS if item.source in found.ambiguous else FLAG_TRANSLATED
+        item.flag = FLAG_PROGRESS if item.source in found.ambiguous or invented.fake_sim(item.source, translation) \
+            else FLAG_TRANSLATED
     return remaining

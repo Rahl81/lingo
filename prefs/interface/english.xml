@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="en_US" name="English" version="2.0.6" authors="">
+<ts language="en_US" name="English" version="2.0.7" authors="">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -221,6 +221,10 @@
     </string>
     <string>
       <source>Undo</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Redo</source>
       <translation/>
     </string>
     <string>
@@ -1338,6 +1342,26 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
     <string>
       <source>To validate</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Original and translation</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation/>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Where to search</source>
       <translation/>
     </string>
   </context>
@@ -2491,6 +2515,36 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <translation/>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>Saving the safety copy...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>Safety copy when you close: {}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>off</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>To get your data back use Import data and choose the .zip file.</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Choose folder...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>Turn off</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>Choose a folder outside the program folder.</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Check for updates...</source>
@@ -2510,16 +2564,6 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
-      <translation/>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation/>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
       <translation/>
     </string>
     <string>
@@ -2555,6 +2599,58 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation/>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>Update available</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>A new version of the program is available!</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>Current version</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>Available version</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>Size</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>What is new in this version</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>This copy runs from the source code, so it cannot update itself.</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>Releases page</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>Do not show this window at startup</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>Later</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>Download and update</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>Open the download page</translation>
     </string>
   </context>
   <context name="Donate">
@@ -2707,7 +2803,7 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation/>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
+      <source>Last updated: 30 December 2026.</source>
       <translation/>
     </string>
     <string>
@@ -2743,7 +2839,7 @@ Your settings, dictionaries and glossary are not touched.</source>
       <translation/>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
       <translation/>
     </string>
     <string>
@@ -3458,6 +3554,30 @@ Your settings, dictionaries and glossary are not touched.</source>
       <source>{} internal codes of the mod left as they are.</source>
       <translation/>
     </string>
+    <string>
+      <source>brackets different from the original</source>
+      <translation/>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>Translating with {}...</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>Choose another engine or try again later.</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>left in the original language: check it</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3689,6 +3809,70 @@ Your settings, dictionaries and glossary are not touched.</source>
     <string>
       <source>Start</source>
       <translation/>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>Two last things</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>You can skip them and change them later in Options.</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>Mods folder</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>Choose...</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>Folder not found: choose it, or skip.</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>Translation engine</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>Free, no registration. After many requests it can stop answering for a while.</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>Free, no registration, with a daily limit.</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>Free on your PC: it needs Ollama and a downloaded model.</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>Paid service: it needs your API key.</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>It needs your API key (there is a free plan).</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>ready</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>to set up</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>recommended</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>After starting, Lingo opens the window to finish setting it up.</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Skip</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4040,6 +4224,178 @@ Close anyway?</source>
   <context name="CheckAll">
     <string>
       <source>Select or deselect all</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation/>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation/>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation/>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation/>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation/>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation/>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation/>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation/>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
       <translation/>
     </string>
   </context>

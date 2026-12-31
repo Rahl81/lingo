@@ -70,6 +70,7 @@ def chat(base_url: str, model: str, system_prompt: str, user_message: str, key: 
             'messages': [{'role': 'system', 'content': system_prompt}, {'role': 'user', 'content': user_message}],
             'stream': True,
             'think': False,
+            'format': 'json',                        # senza, certi modelli sbagliano le virgolette: risposta illeggibile
             'options': {'temperature': 0.3, 'num_ctx': size,
                         'num_predict': max(512, 2 * len(user_message))},     # un modello che si ripete non va avanti all'infinito
         }

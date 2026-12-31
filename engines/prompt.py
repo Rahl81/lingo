@@ -230,6 +230,15 @@ def _placeholder_example(italian: bool) -> str:
             '"{0.String}" and "{1.String}" as they are.')
 
 
+def _name_rule(italian: bool) -> str:
+    """Senza questa riga un modello piccolo mette 'Il/La' davanti ai segnaposto, e basta una riga cosi' per contagiare le altre
+    della stessa richiesta (aya-expanse:8b su un mod vero: 20 righe sbagliate su 38 senza, 0 con)."""
+    return ('A placeholder such as {0.String} or {0.SimFirstName} becomes the name of a person or a thing: never write an article '
+            'before it unless the original has one' + (' (no "Il/La {0.String}")' if italian else '') + ', and never write words such as '
+            '"SimName" or "String" outside the braces.'
+            + ('\nE.g. "{0.String} waves at you." -> "{0.String} ti saluta."' if italian else ''))
+
+
 def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] = None,
                         destination: Optional[str] = None) -> str:
     """Prompt di sistema completo per i motori IA."""
@@ -256,6 +265,7 @@ def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] 
         + _placeholder_example(italian),
         'Only the human-readable words around them are translated; the position of a placeholder may change to fit '
         'the grammar of the target language.',
+        _name_rule(italian),
         '',
         'CAPITALIZATION',
         _capitalization(destination),
@@ -264,6 +274,11 @@ def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] 
 
     if italian:
         parts += [''] + _italian_section(rules)
+        parts.append('"Sim" is invariable, for every gender: write "un Sim", "la Sim". The words "Sima", "Sime" and "Simi" '
+                     'do not exist, and the word "Sim" never gets gender tags.')
+        parts.append('A text entirely in parentheses such as "(From X)" says where a mood comes from: translate "From" as "Da" '
+                     '(dal, dalla, dall\', da un) and keep both parentheses, for example "(From Using The Toilet)" -> '
+                     '"(Dall\'uso del bagno)", "(From A Sim Asking)" -> "(Da un Sim che chiede)".')
 
     defaults = default_rules.for_language(destination) if defaults_active(rules_path) else None
     if defaults:

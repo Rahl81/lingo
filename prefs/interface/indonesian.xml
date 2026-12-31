@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.6" authors="wahyudiZulhaidar">
+<ts language="id_ID" name="Indonesia (Indonesian)" version="2.0.7" authors="wahyudiZulhaidar">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -190,6 +190,10 @@
     <string>
       <source>Undo</source>
       <translation>Urungkan</translation>
+    </string>
+    <string>
+      <source>Redo</source>
+      <translation>Ulangi</translation>
     </string>
     <string>
       <source>About Qt...</source>
@@ -1259,6 +1263,26 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
     </string>
   </context>
   <context name="ToolBar">
+    <string>
+      <source>Original and translation</source>
+      <translation>Asli dan terjemahan</translation>
+    </string>
+    <string>
+      <source>Original</source>
+      <translation>Asli</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Terjemahan</translation>
+    </string>
+    <string>
+      <source>ID</source>
+      <translation>ID</translation>
+    </string>
+    <string>
+      <source>Where to search</source>
+      <translation>Tempat mencari</translation>
+    </string>
     <string>
       <source>-- All files --</source>
       <translation>-- Semua berkas --</translation>
@@ -2524,6 +2548,36 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
       <translation>Judul disalin ke papan klip. Lepaskan "{}" di halaman GitHub.</translation>
     </string>
   </context>
+  <context name="Backup">
+    <string>
+      <source>Saving the safety copy...</source>
+      <translation>Menyimpan salinan cadangan...</translation>
+    </string>
+    <string>
+      <source>Safety copy when you close: {}</source>
+      <translation>Salinan cadangan saat ditutup: {}</translation>
+    </string>
+    <string>
+      <source>off</source>
+      <translation>mati</translation>
+    </string>
+    <string>
+      <source>To get your data back use Import data and choose the .zip file.</source>
+      <translation>Untuk mengembalikan data, gunakan Impor data dan pilih berkas .zip.</translation>
+    </string>
+    <string>
+      <source>Choose folder...</source>
+      <translation>Pilih folder...</translation>
+    </string>
+    <string>
+      <source>Turn off</source>
+      <translation>Matikan</translation>
+    </string>
+    <string>
+      <source>Choose a folder outside the program folder.</source>
+      <translation>Pilih folder di luar folder program.</translation>
+    </string>
+  </context>
   <context name="Update">
     <string>
       <source>Cancel</source>
@@ -2548,18 +2602,6 @@ Log tidak berisi kunci API, teks mod, atau jalur pribadi.</translation>
     <string>
       <source>Could not check for updates now. Check the internet connection and try again later.</source>
       <translation>Tidak dapat memeriksa pembaruan sekarang. Periksa koneksi internet dan coba lagi nanti.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). Download and install it now?
-
-Your settings, dictionaries and glossary are not touched.</source>
-      <translation>Versi {} tersedia (Anda memiliki {}). Unduh dan pasang sekarang?
-
-Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
-    </string>
-    <string>
-      <source>Version {} is available (you have {}). This copy runs from the source code, so it cannot update itself. Open the download page?</source>
-      <translation>Versi {} tersedia (Anda memiliki {}). Salinan ini berjalan dari kode sumber, jadi tidak dapat memperbarui dirinya sendiri. Buka halaman unduhan?</translation>
     </string>
     <string>
       <source>Downloading version {}...</source>
@@ -2592,6 +2634,58 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
     <string>
       <source>Version {} is available: click to update.</source>
       <translation>Versi {} tersedia: klik untuk memperbarui.</translation>
+    </string>
+    <string>
+      <source>Update available</source>
+      <translation>Pembaruan tersedia</translation>
+    </string>
+    <string>
+      <source>A new version of the program is available!</source>
+      <translation>Versi baru program sudah tersedia!</translation>
+    </string>
+    <string>
+      <source>Current version</source>
+      <translation>Versi saat ini</translation>
+    </string>
+    <string>
+      <source>Available version</source>
+      <translation>Versi tersedia</translation>
+    </string>
+    <string>
+      <source>Size</source>
+      <translation>Ukuran</translation>
+    </string>
+    <string>
+      <source>What is new in this version</source>
+      <translation>Yang baru di versi ini</translation>
+    </string>
+    <string>
+      <source>Lingo can download and install it by itself, then it opens again. Your settings, dictionaries and glossary are not touched.</source>
+      <translation>Lingo dapat mengunduh dan memasangnya sendiri, lalu terbuka kembali. Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
+    </string>
+    <string>
+      <source>This copy runs from the source code, so it cannot update itself.</source>
+      <translation>Salinan ini dijalankan dari kode sumber, jadi tidak dapat memperbarui dirinya sendiri.</translation>
+    </string>
+    <string>
+      <source>Releases page</source>
+      <translation>Halaman versi</translation>
+    </string>
+    <string>
+      <source>Do not show this window at startup</source>
+      <translation>Jangan tampilkan jendela ini saat mulai</translation>
+    </string>
+    <string>
+      <source>Later</source>
+      <translation>Nanti</translation>
+    </string>
+    <string>
+      <source>Download and update</source>
+      <translation>Unduh dan perbarui</translation>
+    </string>
+    <string>
+      <source>Open the download page</source>
+      <translation>Buka halaman unduhan</translation>
     </string>
   </context>
   <context name="DataTransfer">
@@ -2868,8 +2962,8 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
       <translation>Pemberitahuan privasi</translation>
     </string>
     <string>
-      <source>Last updated: 29 December 2026.</source>
-      <translation>Terakhir diperbarui: 29 Desember 2026.</translation>
+      <source>Last updated: 30 December 2026.</source>
+      <translation>Terakhir diperbarui: 30 Desember 2026.</translation>
     </string>
     <string>
       <source>In short</source>
@@ -2904,8 +2998,8 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
       <translation>Ollama: terjemahan berjalan di komputer Anda. Memeriksa pembaruan Ollama, memasangnya, atau mengunduh model akan menghubungi GitHub dan ollama.com, hanya saat Anda memintanya.</translation>
     </string>
     <string>
-      <source>Links (Ko-fi, GitHub, Ollama) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
-      <translation>Tautan (Ko-fi, GitHub, Ollama) dan "Kirim ke proyek" membuka peramban Anda. Apa yang Anda unggah atau tulis di sana terserah Anda, dan di GitHub bersifat publik.</translation>
+      <source>Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.</source>
+      <translation>Tautan (Ko-fi, GitHub, Ollama, DeepSeek) dan "Kirim ke proyek" membuka peramban Anda. Apa yang Anda unggah atau tulis di sana terserah Anda, dan di GitHub bersifat publik.</translation>
     </string>
     <string>
       <source>These services receive your IP address and technical data, as any website does, and handle them under their own privacy policies. Some are outside the European Union (for example DeepSeek is in China).</source>
@@ -2959,6 +3053,14 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
     </string>
   </context>
   <context name="Engines">
+    <string>
+      <source>brackets different from the original</source>
+      <translation>tanda kurung berbeda dari aslinya</translation>
+    </string>
+    <string>
+      <source>"{}" is not in the original</source>
+      <translation>"{}" tidak ada di teks asli</translation>
+    </string>
     <string>
       <source>You chose to ignore this mod.</source>
       <translation>Anda memilih untuk mengabaikan mod ini.</translation>
@@ -3443,6 +3545,22 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
       <source>translated in pieces to keep the codes: check the sentence</source>
       <translation>diterjemahkan sebagian-sebagian agar kode tetap utuh: periksa kalimatnya</translation>
     </string>
+    <string>
+      <source>Translating with {}...</source>
+      <translation>Menerjemahkan dengan {}...</translation>
+    </string>
+    <string>
+      <source>Choose another engine or try again later.</source>
+      <translation>Pilih mesin lain atau coba lagi nanti.</translation>
+    </string>
+    <string>
+      <source>{0} is not ready: {1} will be used. To set it up: Options &gt; AI engines.</source>
+      <translation>{0} belum siap: {1} akan dipakai. Untuk menyiapkannya: Opsi &gt; Mesin AI.</translation>
+    </string>
+    <string>
+      <source>left in the original language: check it</source>
+      <translation>masih dalam bahasa asli: periksa</translation>
+    </string>
   </context>
   <context name="TeachDialog">
     <string>
@@ -3674,6 +3792,70 @@ Pengaturan, kamus, dan glosarium Anda tidak diubah.</translation>
     <string>
       <source>Start</source>
       <translation>Mulai</translation>
+    </string>
+    <string>
+      <source>Two last things</source>
+      <translation>Dua hal terakhir</translation>
+    </string>
+    <string>
+      <source>You can skip them and change them later in Options.</source>
+      <translation>Anda bisa melewatinya dan mengubahnya nanti di Opsi.</translation>
+    </string>
+    <string>
+      <source>Mods folder</source>
+      <translation>Folder mod</translation>
+    </string>
+    <string>
+      <source>Choose...</source>
+      <translation>Pilih...</translation>
+    </string>
+    <string>
+      <source>Folder not found: choose it, or skip.</source>
+      <translation>Folder tidak ditemukan: pilih, atau lewati.</translation>
+    </string>
+    <string>
+      <source>Translation engine</source>
+      <translation>Mesin terjemahan</translation>
+    </string>
+    <string>
+      <source>Free, no registration. After many requests it can stop answering for a while.</source>
+      <translation>Gratis, tanpa pendaftaran. Setelah banyak permintaan bisa berhenti menjawab sementara.</translation>
+    </string>
+    <string>
+      <source>Free, no registration, with a daily limit.</source>
+      <translation>Gratis, tanpa pendaftaran, dengan batas harian.</translation>
+    </string>
+    <string>
+      <source>Free on your PC: it needs Ollama and a downloaded model.</source>
+      <translation>Gratis di PC Anda: perlu Ollama dan model yang sudah diunduh.</translation>
+    </string>
+    <string>
+      <source>Paid service: it needs your API key.</source>
+      <translation>Layanan berbayar: perlu kunci API Anda.</translation>
+    </string>
+    <string>
+      <source>It needs your API key (there is a free plan).</source>
+      <translation>Perlu kunci API Anda (ada paket gratis).</translation>
+    </string>
+    <string>
+      <source>ready</source>
+      <translation>siap</translation>
+    </string>
+    <string>
+      <source>to set up</source>
+      <translation>perlu disiapkan</translation>
+    </string>
+    <string>
+      <source>recommended</source>
+      <translation>disarankan</translation>
+    </string>
+    <string>
+      <source>After starting, Lingo opens the window to finish setting it up.</source>
+      <translation>Setelah mulai, Lingo membuka jendela untuk menyelesaikan penyiapan.</translation>
+    </string>
+    <string>
+      <source>Skip</source>
+      <translation>Lewati</translation>
     </string>
   </context>
   <context name="TranslationUpdate">
@@ -4028,6 +4210,178 @@ Tetap tutup?</translation>
     <string>
       <source>Select or deselect all</source>
       <translation>Pilih atau batalkan semua</translation>
+    </string>
+  </context>
+  <context name="FirstMod">
+    <string>
+      <source>Your first mod in 3 steps</source>
+      <translation>Mod pertama Anda dalam 3 langkah</translation>
+    </string>
+    <string>
+      <source>I walk you through it, one button at a time</source>
+      <translation>Saya temani, satu tombol setiap kali</translation>
+    </string>
+    <string>
+      <source>Step 1 of 3: open a mod</source>
+      <translation>Langkah 1 dari 3: buka mod</translation>
+    </string>
+    <string>
+      <source>Step 2 of 3: translate</source>
+      <translation>Langkah 2 dari 3: terjemahkan</translation>
+    </string>
+    <string>
+      <source>Step 3 of 3: save</source>
+      <translation>Langkah 3 dari 3: simpan</translation>
+    </string>
+    <string>
+      <source>Well done: your first mod is translated!</source>
+      <translation>Bagus: mod pertama Anda sudah diterjemahkan!</translation>
+    </string>
+    <string>
+      <source>Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones need a translation.</source>
+      <translation>Hai, saya Lingo! Pilih file .package sebuah mod, atau biarkan saya melihat folder Mods Anda dan memberi tahu mana yang perlu diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.</source>
+      <translation>Pilih penerjemahnya lalu tekan tombol mulai. Google cukup untuk permulaan: gratis dan tanpa akun.</translation>
+    </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, and the mod itself is not touched.</source>
+      <translation>Periksa terjemahannya: klik dua kali sebuah baris untuk memperbaikinya. Lalu simpan: saya membuat file baru di sebelah mod, dan mod itu sendiri tidak diubah.</translation>
+    </string>
+    <string>
+      <source>Start the game and take a look. You can find this guide again in the Help menu.</source>
+      <translation>Jalankan game dan lihat hasilnya. Panduan ini ada lagi di menu Bantuan.</translation>
+    </string>
+    <string>
+      <source>Finish</source>
+      <translation>Selesai</translation>
+    </string>
+    <string>
+      <source>Skip the guide</source>
+      <translation>Lewati panduan</translation>
+    </string>
+  </context>
+  <context name="ChatDialog">
+    <string>
+      <source>DeepSeek chat</source>
+      <translation>Chat DeepSeek</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat...</source>
+      <translation>Terjemahkan dengan chat DeepSeek...</translation>
+    </string>
+    <string>
+      <source>Translate with the DeepSeek chat</source>
+      <translation>Terjemahkan dengan chat DeepSeek</translation>
+    </string>
+    <string>
+      <source>The chat is on the DeepSeek website and you use it with your account. I prepare the file and the rules; you take them there and bring the translation back here.</source>
+      <translation>Chat ada di situs DeepSeek dan Anda memakainya dengan akun Anda. Saya menyiapkan file dan aturannya; Anda membawanya ke sana dan membawa terjemahannya kembali ke sini.</translation>
+    </string>
+    <string>
+      <source>1. Prepare</source>
+      <translation>1. Siapkan</translation>
+    </string>
+    <string>
+      <source>2. In the chat</source>
+      <translation>2. Di chat</translation>
+    </string>
+    <string>
+      <source>3. Bring the translation back</source>
+      <translation>3. Bawa kembali terjemahannya</translation>
+    </string>
+    <string>
+      <source>Split into smaller files (if the chat stops halfway)</source>
+      <translation>Bagi menjadi file lebih kecil (jika chat berhenti di tengah)</translation>
+    </string>
+    <string>
+      <source>Prepare and open the chat</source>
+      <translation>Siapkan dan buka chat</translation>
+    </string>
+    <string>
+      <source>Copy the rules again</source>
+      <translation>Salin aturan lagi</translation>
+    </string>
+    <string>
+      <source>Show the file</source>
+      <translation>Tampilkan file</translation>
+    </string>
+    <string>
+      <source>Click the message box and press Ctrl+V: the rules appear. Then drag the file from the folder into the chat and send. When the answer is ready, download the translated file.</source>
+      <translation>Klik kotak pesan lalu tekan Ctrl+V: aturannya muncul. Kemudian seret file dari folder ke chat dan kirim. Setelah jawabannya siap, unduh file yang sudah diterjemahkan.</translation>
+    </string>
+    <string>
+      <source>Also replace the translations already validated</source>
+      <translation>Ganti juga terjemahan yang sudah divalidasi</translation>
+    </string>
+    <string>
+      <source>Import the translated file...</source>
+      <translation>Impor file terjemahan...</translation>
+    </string>
+    <string>
+      <source>Paste the copied answer</source>
+      <translation>Tempel jawaban yang disalin</translation>
+    </string>
+    <string>
+      <source>If the chat gives you text instead of a file: copy it all, then press here</source>
+      <translation>Jika chat memberi teks, bukan file: salin semuanya lalu tekan di sini</translation>
+    </string>
+    <string>
+      <source>I check codes, placeholders and glossary in every row: the doubtful ones are marked to review.</source>
+      <translation>Saya memeriksa kode, placeholder, dan glosarium di setiap baris: yang meragukan ditandai untuk ditinjau.</translation>
+    </string>
+    <string>
+      <source>The texts of the file go to DeepSeek only when you send them. Its servers are in China: do not send personal data.</source>
+      <translation>Teks dalam file baru sampai ke DeepSeek saat Anda mengirimnya. Servernya ada di Tiongkok: jangan kirim data pribadi.</translation>
+    </string>
+    <string>
+      <source>Only the rows not translated yet</source>
+      <translation>Hanya baris yang belum diterjemahkan</translation>
+    </string>
+    <string>
+      <source>All rows</source>
+      <translation>Semua baris</translation>
+    </string>
+    <string>
+      <source>Only the selected rows</source>
+      <translation>Hanya baris yang dipilih</translation>
+    </string>
+    <string>
+      <source>Rules copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Aturan disalin: tempelkan di chat dengan Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>The file could not be written: {}</source>
+      <translation>File tidak dapat ditulis: {}</translation>
+    </string>
+    <string>
+      <source>The file could not be read: {}</source>
+      <translation>File tidak dapat dibaca: {}</translation>
+    </string>
+    <string>
+      <source>Ready: {} rows in {} files. The rules are copied: paste them in the chat with Ctrl+V.</source>
+      <translation>Siap: {} baris, {} file. Aturan sudah disalin: tempelkan di chat dengan Ctrl+V.</translation>
+    </string>
+    <string>
+      <source>I found no translated rows here. It must be the file (or the whole text) that the chat gave back.</source>
+      <translation>Tidak ada baris terjemahan di sini. Harus file (atau seluruh teks) yang dikembalikan chat.</translation>
+    </string>
+    <string>
+      <source>These rows do not belong to the open mod.</source>
+      <translation>Baris ini bukan milik mod yang terbuka.</translation>
+    </string>
+    <string>
+      <source>Imported rows: {}. To review: {}. Still to translate: {}.</source>
+      <translation>Baris diimpor: {}. Perlu ditinjau: {}. Belum diterjemahkan: {}.</translation>
+    </string>
+    <string>
+      <source>To finish, choose "Only the rows not translated yet" and prepare again.</source>
+      <translation>Untuk menyelesaikan, pilih "Hanya baris yang belum diterjemahkan" lalu siapkan lagi.</translation>
+    </string>
+    <string>
+      <source>Rows ignored because they are not from this mod: {}.</source>
+      <translation>Baris diabaikan karena bukan dari mod ini: {}.</translation>
     </string>
   </context>
 </ts>
