@@ -53,9 +53,14 @@ bene qui: togli la spunta a tutto tranne «Non tradotte» e scorri solo quelle.
    Doppio clic su una riga per modificarla a mano. Tasto destro: *Convalida come [tradotto]*, *[lavori in corso]*,
    *Annulla la Traduzione*.
 6. **File > Salva** scrive la traduzione nel pacchetto. Dopo il salvataggio il programma **riapre il file e lo
-   verifica** (lingua, tabelle, stringhe): se trova problemi te lo dice.
+   verifica** (lingua, tabelle, frasi): se trova problemi te lo dice.
 
-**Finalizza il package** crea il pacchetto pronto per il gioco. Se l'opzione è attiva, prima fa una copia: `.backup` è
+**Metti nel gioco** è il modo più semplice: scrive la traduzione dentro il mod, tiene sempre una copia dell'originale
+(`.backup`) e alla fine dice che cosa fare nel gioco.
+
+**Script dei mod (`.ts4script`).** I testi dello script compaiono nella stessa tabella. Quelli segnati "da confermare" restano in inglese finché non li controlli. Premi **Salva** una volta: Lingo crea il file di traduzione del mod e la copia tradotta dello script, in Documenti, nella cartella "Lingo - script tradotti". A gioco chiuso metti la copia in Mods al posto dello script originale e tieni l'originale fuori da Mods: mai tutti e due. Quando il mod si aggiorna, apri lo script nuovo e salva di nuovo. **File > Quali file devo tradurre?** ti dice quali file di un mod servono.
+
+**Finalizza il mod** crea il pacchetto pronto per il gioco. Se l'opzione è attiva, prima fa una copia: `.backup` è
 l'originale e non cambia più, `.previous.backup` è il mod com'era prima dell'ultima volta.
 
 ## 3. Scansionare la cartella dei mod
@@ -124,13 +129,13 @@ Utile se vuoi far tradurre a mano o con un altro strumento soltanto ciò che man
 
 1. **File > Esporta Traduzione** e scegli il formato (STBL, XML, XML per l'editor di Deaderpool, JSON o Binario di
    Sims 4 Studio).
-2. Nella finestra, sotto *Record Esportati*, scegli **Solo le stringhe non tradotte**.
+2. Nella finestra, sotto *Righe esportate*, scegli **Solo le frasi non tradotte**.
 3. Nel file ci sono solo le righe ancora da tradurre, con il **testo originale**. Traducile (in un editor di testo o
    in un altro strumento) **senza cambiare gli identificativi** (`Key` / `id` / `InstanceID`).
 4. Torna nel programma: **File > Importa Traduzione...**, scegli il file e *Importa*. Il programma abbina le righe
    per identificativo e **non tocca** quelle già tradotte.
 
-Le altre scelte: **Tutto**, **Tutto tranne le stringhe non tradotte** (la scelta di prima), **Solo Selezione**
+Le altre scelte: **Tutto**, **Tutto tranne le frasi non tradotte** (la scelta di prima), **Solo Selezione**
 (le righe selezionate, qualunque stato abbiano). Accanto a ogni scelta c'è **quante righe** finiranno nel file. Se con la scelta fatta non c'è niente da esportare, il programma
 te lo dice e non crea il file.
 
@@ -156,7 +161,7 @@ e dice quante righe ha cambiato.
   Per vedere **solo le righe segnalate** premi **Mostra solo le righe segnalate** nel messaggio di fine controllo,
   oppure il pulsante **Segnalate** (triangolo giallo, con il numero) sopra la tabella. Quando correggi una riga
   sparisce dall'elenco; **Mostra tutte le righe** riporta tutto come prima.
-- **Stringhe diverse** (il pulsante accanto) è un'altra cosa: mostra le righe in cui il testo originale è cambiato
+- **Frasi diverse** (il pulsante accanto) è un'altra cosa: mostra le righe in cui il testo originale è cambiato
   rispetto al tuo dizionario (per esempio dopo un aggiornamento del mod) o la traduzione importata è diversa dalla tua.
   Se non ce ne sono, il programma te lo dice.
 - **Opzioni > Glossario...**: aggiungi i tuoi termini fissi (file `glossario_utente.yaml`); si sommano a quelli di
@@ -284,3 +289,10 @@ La pagina **Aiuto** (pulsante in fondo alla barra laterale) raccoglie guida, seg
 collaborato. La finestra **Aiuto > Informazioni su...** mostra la versione del programma e i crediti tecnici.
 
 Per segnalare un problema o proporre una modifica, apri una segnalazione nel repository del progetto.
+
+## Glossari condivisi
+
+Nella finestra **Glossario**:
+
+- **Scarica i termini della comunità...** prende quelli della tua lingua. I **Nuovi** sono già spuntati; per quelli **Diversi** resta il tuo, se non scegli l'altro. **Togli i termini scaricati** li rimuove tutti.
+- **Condividi i miei termini...**: spunti solo quelli che vuoi dare, salvi il file e lo alleghi su GitHub (serve un account gratuito, e lì è pubblico). Entrano nel glossario comune solo dopo un controllo.

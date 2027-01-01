@@ -405,6 +405,11 @@ class ScanCache:
         except OSError:
             pass
 
+    def depends(self, path: str) -> None:
+        """Il risultato vale solo finché l'impronta `idx` resta quella (per gli script: i package vicini)."""
+        if path in self.__data:
+            self.__data[path]['dep'] = True
+
     def save(self) -> None:
         if not self.path:
             return
@@ -420,7 +425,10 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
                 patterns: Iterable[str] = (), marks: Optional[ScanMarks] = None, progress: Optional[Callable[[int, int, str], None]] = None,
                 cancelled: Optional[Callable[[], bool]] = None) -> List[ScanResult]:
     """Scansiona la cartella. `progress(fatti, totale, file)`; `cancelled()` per interrompere."""
+    from utils import script_scan       # qui: script_scan usa i risultati definiti in questo modulo
     files = find_packages(folder, subfolders, cancelled)
+    scripts = script_scan.find_scripts(folder, subfolders)
+    whole = len(files) + len(scripts)
     translation_files = [f for f in files if dest and is_translation_file(f, dest, patterns)]
     index = build_translation_index(translation_files, dest, cancelled) if translation_files else {}
     idx = index_stamp(translation_files)
@@ -431,12 +439,12 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
         if marks and marks.is_marked(path):
             results.append(ScanResult(path, MARKED, note=IGNORED if marks.is_ignored(path) else ''))
             if progress:
-                progress(i, len(files), path)
+                progress(i, whole, path)
             continue
         if is_translation_file(path, dest, patterns):
             results.append(ScanResult(path, TRANSLATION_FILE))
             if progress:
-                progress(i, len(files), path)
+                progress(i, whole, path)
             continue
         companions: List[str] = []      # il confronto per nome non serve più: le righe si riconoscono dal contenuto (indice)
         result = cache.get(path, source, dest, companions, idx) if cache else None
@@ -446,7 +454,30 @@ def scan_folder(folder: str, source: str, dest: str, subfolders: bool = True, ca
                 cache.put(result, source, dest, companions, idx)
         results.append(result)
         if progress:
-            progress(i, len(files), path)
+            progress(i, whole, path)
+
+    # gli script dopo i package: dei package senza testi o di traduzione non serve rileggere niente
+    with_text = [r.path for r in results if r.status not in (NO_TEXT, TRANSLATION_FILE, ERROR)]
+    done, texts = script_scan.ScriptDone(), {}
+    nearby = script_scan.Nearby(folder, with_text)
+    for i, path in enumerate(scripts, len(files) + 1):
+        if cancelled and cancelled():
+            break
+        if marks and marks.is_marked(path):
+            results.append(ScanResult(path, MARKED, note=IGNORED if marks.is_ignored(path) else ''))
+        else:
+            near = nearby(path)
+            # se cambia uno dei package vicini, o Lingo scrive una copia nuova, lo script si ricontrolla
+            seen = nearby.stamp(near, [done.path])
+            result = cache.get(path, source, dest, idx=seen) if cache else None
+            if result is None:
+                result = script_scan.scan_script(path, source, dest, near, done, texts)
+                if cache:
+                    cache.put(result, source, dest, idx=seen)
+                    cache.depends(path)
+            results.append(result)
+        if progress:
+            progress(i, whole, path)
     if cache:
         cache.save()
     return results
@@ -470,6 +501,16 @@ def note_text(note: str) -> str:
     """
     if note == IGNORED:
         return msg('You chose to ignore this mod.')
+    if note.startswith('script:'):
+        doubtful, copies, how = note.split(':')[1:4]
+        parts = []
+        if how == 'language':
+            parts.append(msg('the script seems already translated'))
+        if int(doubtful):
+            parts.append(msg('{} more texts of the script are to be confirmed', int(doubtful)))
+        if int(copies):
+            parts.append(msg('{} phrases of the script are already in the text files', int(copies)))
+        return '; '.join(parts)
     note = note.replace(ONLY_CODES, msg('it contains only internal codes: there is nothing to translate'))
     note = note.replace('contiene solo la lingua di destinazione', msg('it contains only the target language'))
     note = re.sub(r'originale non presente: usata la lingua (\S+)',

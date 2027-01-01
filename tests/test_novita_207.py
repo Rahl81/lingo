@@ -204,7 +204,7 @@ def test_guida_dall_inizio_alla_fine(aperto, tmp_path, monkeypatch):
     w.guarded_write(str(tmp_path / 'x.package'), lambda: None)
     assert w.first_mod_step == fm.DONE and config.value('assistant', 'first_mod')
     w.guidebar.buttons[0].click()
-    assert w.first_mod_step == fm.OFF and not w.guidebar.isVisible() and not w.sidebar.alerted(w.action_save)
+    assert w.first_mod_step == fm.OFF and not w.guidebar.isVisible() and not w.sidebar.alerted(w.action_put_in_game)
 
 
 @pytest.mark.parametrize('fatta, conosciuto, parte', [(False, False, True), (True, False, False), (False, True, False)])

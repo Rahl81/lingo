@@ -7,6 +7,7 @@ from PySide6.QtGui import QIcon
 from .ui.edit_dialog import Ui_EditDialog
 
 import engines
+from windows import mymemory_offer
 from themes import palettes
 
 from singletons.config import config
@@ -171,7 +172,10 @@ class EditDialog(QDialog, Ui_EditDialog):
     def translate_click(self):
         self.show_status(msg('Translating with {}...', engines.engine_label(self.cb_api.currentData() or 'google')))
         QApplication.processEvents()
-        response = translator.translate(self.cb_api.currentData() or '', self.item.source)
+        engine = self.cb_api.currentData() or 'google'
+        response = translator.translate(engine, self.item.source)
+        if response.status_code != 200 and mymemory_offer.possible(engine) and mymemory_offer.ask(self):
+            response = translator.translate(mymemory_offer.TO, self.item.source)
         if response.status_code != 200:
             app_log.row_problem(self.item, 'Riga non tradotta', response.text)
         elif response.warnings:

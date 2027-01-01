@@ -8,7 +8,7 @@
 
 **What happened:** with version 2.0.5, Defender may report `Lingo.exe` as `Trojan:Script/Wacatac.B!ml` or `Trojan:Win32/Wacatac.C!ml` and put it in quarantine. Lingo then closes or no longer starts. It happened on my own PC too.
 
-**Version 2.0.9 is a new file:** on 31 December 2026 I scanned it with Defender on my PC and it found nothing. I cannot rule out a warning on other PCs.
+**Version 2.0.10 is a new file:** on 1 January 2027 I scanned it with Defender on my PC and it found nothing. I cannot rule out a warning on other PCs.
 
 **What I think:** I believe it is a false alarm. On 29 December 2026 I sent version 2.0.5 to Microsoft for analysis and I will update this note when they answer. The source code is public in this repository.
 
@@ -30,7 +30,7 @@
 
 **Cosa è successo:** con la versione 2.0.5 Defender può segnalare `Lingo.exe` come `Trojan:Script/Wacatac.B!ml` o `Trojan:Win32/Wacatac.C!ml` e metterlo in quarantena. Lingo allora si chiude o non parte più. È successo anche sul mio PC.
 
-**La versione 2.0.9 è un file nuovo:** il 31 dicembre 2026 l'ho controllata con Defender sul mio PC e non ha trovato niente. Non posso escludere un avviso su altri PC.
+**La versione 2.0.10 è un file nuovo:** il 1 gennaio 2027 l'ho controllata con Defender sul mio PC e non ha trovato niente. Non posso escludere un avviso su altri PC.
 
 **Cosa ne penso:** credo sia un falso allarme. Il 29 dicembre 2026 ho inviato la 2.0.5 a Microsoft per l'analisi e aggiornerò questa nota quando rispondono. Il codice è pubblico in questo progetto.
 
@@ -96,7 +96,8 @@ Windows may show a warning because the program is not signed with a commercial c
 - Engines: Google, MyMemory, DeepL, AI services compatible with OpenAI (including **Ollama** and LM Studio on your
   PC, free) and Claude.
 - Game codes and placeholders are protected and checked; quality check, glossary, AI review.
-- Scan of the Mods folder to see what is still to translate.
+- Scan of the Mods folder to see what is still to translate, also inside scripts.
+- Translation of the texts in mod scripts (`.ts4script`): you get a translated copy and the original is not touched.
 - Update of your translations when a mod changes: only the new lines are translated.
 - Check of the Mods folder: double, old or orphaned translation files.
 - Recovery of unsaved work after a sudden stop, and a real spending limit for paid AI services.
@@ -158,13 +159,51 @@ Lingo is free. You can help in two ways, both optional:
 
 ## In italiano
 
-Lingo è un programma per tradurre le mod di The Sims 4, gratuito, a partire dal progetto di voky1. La guida completa
-è in [GUIDA.md](GUIDA.md) e nel programma (Aiuto > Guida).
+Lingo è un programma gratuito per Windows che traduce le mod di The Sims 4, a partire dal progetto di voky1.
 
-**Problema noto:** la traduzione con Google può rispondere con l'errore 429 (accesso bloccato per troppe richieste).
-Durante lo sviluppo è successo, quindi non è stato possibile provarla a fondo: il motore gratuito principale è
-**Ollama**, sul proprio PC; in alternativa c'è **MyMemory**, con un limite giornaliero.
+### Come si presenta
 
-**Per i traduttori:** puoi aggiornare la tua lingua o aggiungerne una nuova direttamente dal programma (**Opzioni >
-Opzioni... > Generale > Traduci l'interfaccia...**, poi **Invia al progetto...**), oppure da GitHub con una **pull
-request**, cioè una proposta di modifica che entra nel progetto solo se viene accettata.
+Le tre immagini qui sopra mostrano: la schermata di avvio, mentre Lingo cerca le tue mod; una mod aperta, con il testo
+originale, la traduzione e lo stato di ogni riga; la scansione della cartella Mods, con quello che resta da tradurre.
+
+### Scaricare
+
+Dalla pagina [Releases](https://github.com/Rahl81/lingo/releases) prendi il file di installazione
+`Lingo-x.y.z-setup.exe`, oppure `Lingo-x.y.z-windows.zip`: estrailo e apri `Lingo.exe`. Il file `.sig` serve al
+programma per controllare i propri aggiornamenti. Windows può mostrare un avviso perché il programma non è firmato con
+un certificato commerciale.
+
+### Funzioni
+
+- Dizionari: quando una mod si aggiorna non devi tradurre tutto di nuovo.
+- Motori: Google, MyMemory, DeepL, servizi di intelligenza artificiale (anche **Ollama** e LM Studio sul tuo PC,
+  gratis) e Claude.
+- I codici del gioco sono protetti e controllati; controllo qualità, glossario, revisione con l'intelligenza artificiale.
+- **Glossari condivisi:** scarichi i termini degli altri giocatori per la tua lingua e, se vuoi, condividi i tuoi.
+- Scansione della cartella Mods per vedere cosa resta da tradurre, anche dentro gli script.
+- Traduzione dei testi negli script dei mod (`.ts4script`): ricevi una copia tradotta e l'originale non viene toccato.
+- Aggiornamento delle tue traduzioni quando una mod cambia: si traducono solo le righe nuove.
+- Controllo della cartella Mods: traduzioni doppie, vecchie o senza la loro mod.
+- Recupero del lavoro non salvato e limite di spesa per i servizi a pagamento.
+- Regole di traduzione di partenza per tutte le lingue del gioco; puoi aggiungere le tue.
+- Interfaccia in più lingue, che puoi correggere o completare.
+- Importazione ed esportazione di dizionari, regole e glossario.
+- Aggiornamenti automatici firmati.
+
+La guida completa è in [GUIDA.md](GUIDA.md) e nel programma (Aiuto > Guida).
+
+### Problema noto
+
+Google può rispondere con l'errore 429 (troppe richieste). Il motore gratuito principale è **Ollama**, sul tuo PC; in
+alternativa c'è **MyMemory**, con un limite giornaliero.
+
+### Per i traduttori
+
+Puoi aggiornare la tua lingua o aggiungerne una dal programma (**Opzioni > Opzioni... > Generale > Traduci
+l'interfaccia...**, poi **Invia al progetto...**), oppure da GitHub con una **pull request**, cioè una proposta di
+modifica che entra nel progetto solo se viene accettata.
+
+### Privacy e sostegno
+
+L'autore non raccoglie dati; alcune funzioni usano servizi in rete (vedi [PRIVACY.md](PRIVACY.md)). Lingo è gratuito:
+se vuoi, puoi [lasciare una stella](#-leave-a-star) o offrire un caffè su [Ko-fi](https://ko-fi.com/rahl81).

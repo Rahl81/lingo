@@ -300,8 +300,24 @@ def _merge(current: dict, incoming: dict, wins: bool, report: Report) -> bool:
 def _glossary(data: bytes, path: str, wins: bool, report: Report) -> None:
     raw = _yaml(data).get('glossario')
     entries = [glossary._entry(r, glossary.ORIGIN_USER) for r in (raw if isinstance(raw, list) else [])]
-    current = {e.en.lower(): e for e in glossary.load_user(path)}
-    if _merge(current, {e.en.lower(): e for e in entries if e}, wins, report):
+    current = {e.key: e for e in glossary.load_user(path)}
+    dirty = False
+    for entry in (e for e in entries if e):
+        # una voce con la lingua si confronta anche con quella senza, che oggi vale per la stessa lingua
+        other = current.get(entry.key) or current.get((entry.en.lower(), ''))
+        if other is None:
+            report.added += 1
+        elif (other.it, other.maiuscole, other.note) == (entry.it, entry.maiuscole, entry.note):
+            continue
+        elif wins:
+            del current[other.key]
+            report.changed += 1
+        else:
+            report.kept += 1
+            continue
+        current[entry.key] = entry
+        dirty = True
+    if dirty:
         glossary.save_user(list(current.values()), path)
 
 

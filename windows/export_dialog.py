@@ -19,6 +19,7 @@ from singletons.signals import progress_signals
 from singletons.state import app_state
 from utils.functions import opendir, save_xml, save_stbl, text_to_stbl, text_to_edit, prettify, save_json, save_binary
 from utils.app_log import log
+from ts4script import SCRIPT_TYPE
 from utils.constants import *
 
 
@@ -288,6 +289,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
         self.close()
 
     def export_stbl(self, items: List[MainRecord], directory: str = None, filename: str = None) -> None:
+        items = [i for i in items if i.resource.type != SCRIPT_TYPE]
         stbl = {}
 
         for i, item in enumerate(items):
@@ -314,6 +316,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
                     fp.write(inst.binary)
 
     def export_xml(self, items: List[MainRecord], directory: str = None, filename: str = None) -> None:
+        items = [i for i in items if i.resource.type != SCRIPT_TYPE]
         root = ElementTree.Element('STBLXMLResources')
         content = ElementTree.SubElement(root, 'Content')
 
@@ -382,6 +385,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
                         fp.write(prettify(root))
 
     def export_xml_dp(self, items: List[MainRecord], directory: str = None, filename: str = None) -> None:
+        items = [i for i in items if i.resource.type != SCRIPT_TYPE]
         root = ElementTree.Element('StblData')
         content = ElementTree.SubElement(root, 'TextStringDefinitions')
 
@@ -436,6 +440,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
                         fp.write(prettify(root))
 
     def export_json_s4s(self, items: List[MainRecord], directory: str = None, filename: str = None) -> None:
+        items = [i for i in items if i.resource.type != SCRIPT_TYPE]
         all_entries = []
         packages = {}
         tables = {}
@@ -499,6 +504,7 @@ class ExportDialog(QDialog, Ui_ExportDialog):
                         }, indent=2, ensure_ascii=False))
 
     def export_binary_s4s(self, items: List[MainRecord], directory: str = None, filename: str = None) -> None:
+        items = [i for i in items if i.resource.type != SCRIPT_TYPE]
         stbl = {}
 
         for i, item in enumerate(items):

@@ -1,3 +1,21 @@
+## Version 2.0.10 · 1 January 2027
+
+- **New: translating mod scripts** (.ts4script): their texts show up in the same table. I write a translated copy and the original stays untouched.
+- **Which files do I need to translate?** (File menu): choose the files of a mod and I tell you in plain words which ones you need.
+- **The Mods folder scan also looks at scripts**: it shows, mod by mod, the sentences found only in the .ts4script file, without repeating those already in the package.
+- **One single Save**: it writes the package translation and the script copy together. If the script still needs saving I warn you, and show a short guide on what to do.
+- **Italian gender tags only for people**: things agree with their noun ("letto rumoroso"). If the engine gets it wrong I ask again and, if it stays, I flag the row.
+- **Community glossaries**: in the Glossary you can download other players' terms for your language and choose which ones to keep. You can also share yours: only the ones you tick, and you attach the file on GitHub yourself.
+- **English words left behind** (Italian): if a common word stays in English inside a translated sentence, I ask for the row again and, if it stays, I flag it.
+- **Fewer yellow rows with Ollama**: when it copies the English text instead of translating, I ask for those rows again one at a time.
+- **Put it in the game**: a new button writes the translation into the mod. I always keep a copy of the original first, then tell you what to do in the game.
+- **Easier for new users**: the left bar starts wide, with a name next to each icon.
+- **Words in curly brackets**: English pronouns such as `{M1.He}{F1.She}` are now translated by AI engines. If one is left, I flag the row. Sentences written entirely inside the brackets are translated.
+- **If Google does not answer**: I ask whether to try MyMemory for the rows left. Your chosen engine does not change.
+- **Glossary**: each of your terms now remembers its language (new *Language* column). Your older terms still apply to all languages.
+- **Italian "Sim"**: the English plural "Sims" becomes "Sim" (not in "The Sims" or "Sims 4").
+- **Retry with the glossary**: if the answer is the English sentence repeated, I keep the good translation I had.
+
 ## Version 2.0.9 · 31 December 2026
 
 - **Open with Lingo**: right-click a `.package` or `.stbl` file to open it in Lingo. Double-click still opens your usual program. Turn it on in the installer or in Options. With the default Windows 11 menu it is under *Show more options*. If Lingo is already open, the file goes to that window.

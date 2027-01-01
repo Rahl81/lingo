@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="es_ES" name="Español (Spanish)" version="2.0.9" authors="Onnya">
+<ts language="es_ES" name="Español (Spanish)" version="2.0.10" authors="Onnya">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -1500,6 +1500,22 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
       <source>Stopping...</source>
       <translation>Deteniendo...</translation>
     </string>
+    <string>
+      <source>Google is not answering</source>
+      <translation>Google no responde</translation>
+    </string>
+    <string>
+      <source>Google is not answering right now. Do you want to try with MyMemory, another free translator? The texts will be sent to MyMemory. Your usual engine stays the same.</source>
+      <translation>Google no responde en este momento. ¿Quieres probar con MyMemory, otro traductor gratuito? Los textos se enviarán a MyMemory. Tu motor habitual no cambia.</translation>
+    </string>
+    <string>
+      <source>Try with MyMemory</source>
+      <translation>Probar con MyMemory</translation>
+    </string>
+    <string>
+      <source>Not now</source>
+      <translation>Ahora no</translation>
+    </string>
   </context>
   <context name="TextEditor">
     <string>
@@ -1592,6 +1608,14 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>What to do with .ts4script files, in 4 steps</source>
+      <translation>Qué hacer con los archivos .ts4script, en 4 pasos</translation>
+    </string>
+    <string>
+      <source>Translate a mod script</source>
+      <translation>Traducir el script de un mod</translation>
+    </string>
     <string>
       <source>Leave a star on GitHub</source>
       <translation>Deja una estrella en GitHub</translation>
@@ -1902,6 +1926,18 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
       <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
       <translation>Corrige el archivo a mano antes de guardar desde aquí, para no perder tus entradas: {}</translation>
     </string>
+    <string>
+      <source>Translation</source>
+      <translation>Traducción</translation>
+    </string>
+    <string>
+      <source>Language</source>
+      <translation>Idioma</translation>
+    </string>
+    <string>
+      <source>all</source>
+      <translation>todos</translation>
+    </string>
   </context>
   <context name="ConsistencyDialog">
     <string>
@@ -2201,8 +2237,8 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
       <translation>Analizar la carpeta de mods</translation>
     </string>
     <string>
-      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
-      <translation>Examina todos los archivos .package de la carpeta y muestra cuáles tienen texto por traducir, terminar o actualizar. No se cambia nada en tus archivos. "Ya traducido" es una estimación: una frase que se escribe igual en los dos idiomas cuenta como no traducida.</translation>
+      <source>Looks at every .package and .ts4script file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Examina todos los archivos .package y .ts4script de la carpeta y muestra cuáles tienen texto por traducir, terminar o actualizar. No se cambia nada en tus archivos. "Ya traducido" es una estimación: una frase que se escribe igual en los dos idiomas cuenta como no traducida.</translation>
     </string>
     <string>
       <source>Mods folder:</source>
@@ -3026,6 +3062,14 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
       <source>Privacy notice...</source>
       <translation>Aviso de privacidad...</translation>
     </string>
+    <string>
+      <source>Community terms: they are downloaded from GitHub only when you press the button. Your own terms are shared only if you tick them and attach the file on GitHub yourself, where everyone can read them.</source>
+      <translation>Términos de la comunidad: se descargan de GitHub solo cuando pulsas el botón. Tus términos solo se comparten si los marcas y adjuntas tú el archivo en GitHub, donde cualquiera puede leerlos.</translation>
+    </string>
+    <string>
+      <source>Last updated: 1 January 2027.</source>
+      <translation>Última actualización: 1 de enero de 2027.</translation>
+    </string>
   </context>
   <context name="Splash">
     <string>
@@ -3057,6 +3101,18 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
     <string>
       <source>"{}" is not in the original</source>
       <translation>"{}" no está en el original</translation>
+    </string>
+    <string>
+      <source>the script seems already translated</source>
+      <translation>el script parece ya traducido</translation>
+    </string>
+    <string>
+      <source>{} more texts of the script are to be confirmed</source>
+      <translation>otros {} textos del script están por confirmar</translation>
+    </string>
+    <string>
+      <source>{} phrases of the script are already in the text files</source>
+      <translation>{} frases del script ya están en los archivos de texto</translation>
     </string>
     <string>
       <source>You chose to ignore this mod.</source>
@@ -3557,6 +3613,18 @@ No contiene claves API, textos de mods ni rutas personales.</translation>
     <string>
       <source>left in the original language: check it</source>
       <translation>quedó en el idioma original: revísala</translation>
+    </string>
+    <string>
+      <source>English words left inside the gender tags: {}</source>
+      <translation>Palabras en inglés dentro de las etiquetas de género: {}</translation>
+    </string>
+    <string>
+      <source>words left in English: {} (add them to the Glossary to translate them always the same way)</source>
+      <translation>palabras que han quedado en inglés: {} (añádelas al Glosario para traducirlas siempre igual)</translation>
+    </string>
+    <string>
+      <source>gender tags on a thing: {} (they are only for people)</source>
+      <translation>etiquetas de género en una cosa: {} (son solo para personas)</translation>
     </string>
   </context>
   <context name="TeachDialog">
@@ -4286,6 +4354,10 @@ Close anyway?</source>
       <source>Skip the guide</source>
       <translation>Saltar la guía</translation>
     </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then press "Put it in the game": I keep a copy of the original mod. If you prefer a separate file, press "Save".</source>
+      <translation>Echa un vistazo a las traducciones: haz doble clic en una línea para corregirla. Después pulsa «Poner en el juego»: guardo una copia del mod original. Si prefieres un archivo aparte, pulsa «Guardar».</translation>
+    </string>
   </context>
   <context name="ChatDialog">
     <string>
@@ -4421,6 +4493,350 @@ Close anyway?</source>
     <string>
       <source>Windows did not allow changing the menu.</source>
       <translation>Windows no permitió cambiar el menú.</translation>
+    </string>
+  </context>
+  <context name="PutInGame">
+    <string>
+      <source>Put it in the game</source>
+      <translation>Poner en el juego</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Cancelar</translation>
+    </string>
+    <string>
+      <source>I will write the translation into the mod "{}". First I keep a copy of the original next to it, in the file "{}".</source>
+      <translation>Voy a escribir la traducción dentro del mod «{}». Primero guardo al lado una copia del original, en el archivo «{}».</translation>
+    </string>
+    <string>
+      <source>Note: {} sentences are still not translated and {} are to be reviewed.</source>
+      <translation>Atención: todavía hay {} frases sin traducir y {} por revisar.</translation>
+    </string>
+    <string>
+      <source>Done! The translation is in the mod. Now in the game:
+
+1. If The Sims 4 is open, close it and start it again.
+2. In Game Options &gt; Other, turn on "Enable Custom Content and Mods" (and "Script Mods Allowed" if the mod also has a .ts4script file), then restart the game.
+3. Check that the game is set to the language you translated into, and try the mod.</source>
+      <translation>¡Listo! La traducción está en el mod. Ahora, en el juego:
+
+1. Si Los Sims 4 está abierto, ciérralo y vuelve a abrirlo.
+2. En Opciones de juego &gt; Otros, activa «Habilitar contenido personalizado y mods» (y «Permitir mods de script» si el mod tiene además un archivo .ts4script) y reinicia el juego.
+3. Comprueba que el juego esté en el idioma al que has traducido y prueba el mod.</translation>
+    </string>
+    <string>
+      <source>Careful: this file is not in the game's Mods folder, so the game does not see it. Move it here: {}</source>
+      <translation>Atención: este archivo no está en la carpeta Mods del juego, así que el juego no lo ve. Muévelo aquí: {}</translation>
+    </string>
+    <string>
+      <source>Open one mod (a .package file) at a time to put it in the game.</source>
+      <translation>Abre un solo mod (un archivo .package) cada vez para ponerlo en el juego.</translation>
+    </string>
+  </context>
+  <context name="Community">
+    <string>
+      <source>Community terms</source>
+      <translation>Términos de la comunidad</translation>
+    </string>
+    <string>
+      <source>Cannot download the community terms. Check your internet connection and try again later.</source>
+      <translation>No se pueden descargar los términos de la comunidad. Comprueba tu conexión a internet e inténtalo más tarde.</translation>
+    </string>
+    <string>
+      <source>There are no community terms for your language ({}) yet. You can be the first: use "Share my terms...".</source>
+      <translation>Todavía no hay términos de la comunidad para tu idioma ({}). Puedes ser el primero: usa «Compartir mis términos...».</translation>
+    </string>
+    <string>
+      <source>You already have all the community terms for your language.</source>
+      <translation>Ya tienes todos los términos de la comunidad para tu idioma.</translation>
+    </string>
+    <string>
+      <source>These terms were written by other players. Nothing is added until you press the button. Your own terms are never changed, and you can remove all the downloaded ones at any time.</source>
+      <translation>Estos términos los han escrito otros jugadores. No se añade nada hasta que pulses el botón. Tus términos nunca se modifican y puedes quitar todos los descargados cuando quieras.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Inglés</translation>
+    </string>
+    <string>
+      <source>Yours now</source>
+      <translation>El tuyo ahora</translation>
+    </string>
+    <string>
+      <source>Community</source>
+      <translation>Comunidad</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Nota</translation>
+    </string>
+    <string>
+      <source>New ({})</source>
+      <translation>Nuevos ({})</translation>
+    </string>
+    <string>
+      <source>Different ({}) - yours stays unless you choose the other one</source>
+      <translation>Distintos ({}) - se queda el tuyo si no eliges el otro</translation>
+    </string>
+    <string>
+      <source>Already the same as yours: {}</source>
+      <translation>Ya iguales a los tuyos: {}</translation>
+    </string>
+    <string>
+      <source>Skipped because not valid: {}</source>
+      <translation>Omitidos por no ser válidos: {}</translation>
+    </string>
+    <string>
+      <source>Add the chosen terms</source>
+      <translation>Añadir los términos elegidos</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Cancelar</translation>
+    </string>
+    <string>
+      <source>Keep mine</source>
+      <translation>Conservar el mío</translation>
+    </string>
+    <string>
+      <source>Share my terms</source>
+      <translation>Compartir mis términos</translation>
+    </string>
+    <string>
+      <source>Tick only the terms you want to give to other players. Only these three things are sent: English word, translation and note. The program sends nothing by itself: you attach the file on GitHub (free account needed), where everyone can read it.</source>
+      <translation>Marca solo los términos que quieras dar a otros jugadores. Solo se envían tres cosas: palabra en inglés, traducción y nota. El programa no envía nada por sí solo: tú adjuntas el archivo en GitHub (se necesita una cuenta gratuita), donde cualquiera puede leerlo.</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Traducción</translation>
+    </string>
+    <string>
+      <source>no translation</source>
+      <translation>sin traducción</translation>
+    </string>
+    <string>
+      <source>too long</source>
+      <translation>demasiado largo</translation>
+    </string>
+    <string>
+      <source>has symbols or codes</source>
+      <translation>contiene símbolos o códigos</translation>
+    </string>
+    <string>
+      <source>has a web address</source>
+      <translation>contiene una dirección web</translation>
+    </string>
+    <string>
+      <source>You have no terms of your own for this language yet: add them in the Glossary first.</source>
+      <translation>Todavía no tienes términos propios para este idioma: añádelos primero en el Glosario.</translation>
+    </string>
+    <string>
+      <source>This is the whole file that will be shared:</source>
+      <translation>Este es todo el archivo que se compartirá:</translation>
+    </string>
+    <string>
+      <source>Save the file and open GitHub</source>
+      <translation>Guardar el archivo y abrir GitHub</translation>
+    </string>
+    <string>
+      <source>The file is saved. Now GitHub opens in your browser and the folder with the file opens too: drag the file into the page and press the green button.</source>
+      <translation>El archivo está guardado. Ahora se abren GitHub en el navegador y la carpeta del archivo: arrastra el archivo a la página y pulsa el botón verde.</translation>
+    </string>
+    <string>
+      <source>Download community terms...</source>
+      <translation>Descargar términos de la comunidad...</translation>
+    </string>
+    <string>
+      <source>Share my terms...</source>
+      <translation>Compartir mis términos...</translation>
+    </string>
+    <string>
+      <source>Remove downloaded terms</source>
+      <translation>Quitar los términos descargados</translation>
+    </string>
+    <string>
+      <source>Remove all the terms downloaded from the community? Yours stay.</source>
+      <translation>¿Quitar todos los términos descargados de la comunidad? Los tuyos se quedan.</translation>
+    </string>
+    <string>
+      <source>community</source>
+      <translation>comunidad</translation>
+    </string>
+  </context>
+  <context name="Script">
+    <string>
+      <source>The translated copy of these scripts has not been created yet: without it the game stays in English. Create it now?</source>
+      <translation>La copia traducida de estos scripts aún no se ha creado: sin ella el juego sigue en inglés. ¿Crearla ahora?</translation>
+    </string>
+    <string>
+      <source>No translated texts yet for this script, so no copy was written:</source>
+      <translation>Este script aún no tiene textos traducidos, así que no se ha creado ninguna copia:</translation>
+    </string>
+    <string>
+      <source>It is not in the Mods folder: move it there, or the game does not see it.</source>
+      <translation>No está en la carpeta Mods: muévelo allí o el juego no lo verá.</translation>
+    </string>
+    <string>
+      <source>Translation file of the mod:</source>
+      <translation>Archivo de traducción del mod:</translation>
+    </string>
+    <string>
+      <source>4. When the creator updates the mod, open the new script and save again: your translations are kept.</source>
+      <translation>4. Cuando el creador actualice el mod, abre el script nuevo y guarda otra vez: tus traducciones se conservan.</translation>
+    </string>
+    <string>
+      <source>3. The copy is in Documents, in the folder "Lingo - translated scripts". With the game closed, put it in Mods in place of the original script. Keep the original outside Mods: never both.</source>
+      <translation>3. La copia está en Documentos, en la carpeta «Lingo - scripts traducidos». Con el juego cerrado, ponla en Mods en lugar del script original. Guarda el original fuera de Mods: nunca los dos.</translation>
+    </string>
+    <string>
+      <source>2. Press Save once: Lingo creates the translation file of the mod and the translated copy of the script.</source>
+      <translation>2. Pulsa Guardar una sola vez: Lingo crea el archivo de traducción del mod y la copia traducida del script.</translation>
+    </string>
+    <string>
+      <source>1. Translate the rows. Those marked "to be confirmed" stay in English until you check them.</source>
+      <translation>1. Traduce las filas. Las marcadas como «por confirmar» se quedan en inglés hasta que las revises.</translation>
+    </string>
+    <string>
+      <source>A script (.ts4script) is translated like a .package, with one difference in the saving.</source>
+      <translation>Un script (.ts4script) se traduce como un .package: solo cambia la forma de guardar.</translation>
+    </string>
+    <string>
+      <source>These scripts are damaged or made in a way Lingo does not support, and were not opened. Nothing was changed.</source>
+      <translation>Estos scripts están dañados o hechos de una forma que Lingo no admite, y no se han abierto. No se ha cambiado nada.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: a single word, the mod might need it to work.</source>
+      <translation>Por confirmar: una sola palabra, el mod podría necesitarla para funcionar.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: the %s stuck to a word is the English plural. Keep it, or write %.0s.</source>
+      <translation>Por confirmar: el %s pegado a una palabra es el plural inglés. Déjalo, o escribe %.0s.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: it may be a technical text or a piece of a sentence.</source>
+      <translation>Por confirmar: puede ser un texto técnico o un trozo de frase.</translation>
+    </string>
+    <string>
+      <source>Mod scripts</source>
+      <translation>Scripts de mods</translation>
+    </string>
+    <string>
+      <source>This mod also has a script, which may contain more texts. Do you want to see them in the same table?</source>
+      <translation>Este mod también tiene un script, que puede contener más textos. ¿Quieres verlos en la misma tabla?</translation>
+    </string>
+    <string>
+      <source>Lingo - translated scripts</source>
+      <translation>Lingo - scripts traducidos</translation>
+    </string>
+    <string>
+      <source>The translated script could not be written. The original was not touched.</source>
+      <translation>No se ha podido escribir el script traducido. El original no se ha tocado.</translation>
+    </string>
+    <string>
+      <source>This script is part of a protection tool (it blocks dangerous mods): it is better to keep the original, even if it stays in English.</source>
+      <translation>Este script forma parte de una herramienta de protección (bloquea mods peligrosos): es mejor conservar el original, aunque siga en inglés.</translation>
+    </string>
+    <string>
+      <source>Translated copy written: {} texts. The original was not touched.</source>
+      <translation>Copia traducida escrita: {} textos. El original no se ha tocado.</translation>
+    </string>
+    <string>
+      <source>{} texts were left in English because the translation has different codes (%s, {0}, tags).</source>
+      <translation>{} textos se han quedado en inglés porque la traducción tiene códigos distintos (%s, {0}, etiquetas).</translation>
+    </string>
+    <string>
+      <source>{} rows still to be reviewed were left in English.</source>
+      <translation>{} filas aún por revisar se han quedado en inglés.</translation>
+    </string>
+    <string>
+      <source>To use it: close the game, and in the Mods folder replace the script of the mod with this copy. Keep the original somewhere outside Mods: never both. At every update of the mod, do it again. Share it only with the author's permission.</source>
+      <translation>Para usarla: cierra el juego y, en la carpeta Mods, sustituye el script del mod por esta copia. Guarda el original fuera de Mods: nunca los dos. Repítelo en cada actualización del mod. Compártela solo con permiso del autor.</translation>
+    </string>
+    <string>
+      <source>Save the translated script</source>
+      <translation>Guardar el script traducido</translation>
+    </string>
+  </context>
+  <context name="Needed">
+    <string>
+      <source>No texts to translate found in these files.</source>
+      <translation>No he encontrado textos que traducir en estos archivos.</translation>
+    </string>
+    <string>
+      <source>You only need to translate this file: {}</source>
+      <translation>Solo hace falta traducir este archivo: {}</translation>
+    </string>
+    <string>
+      <source>You need to translate these files: {}</source>
+      <translation>Tienes que traducir estos archivos: {}</translation>
+    </string>
+    <string>
+      <source>{}: {} texts</source>
+      <translation>{}: {} textos</translation>
+    </string>
+    <string>
+      <source>{}: {} more texts that are not in the files above.</source>
+      <translation>{}: {} textos más, que no están en los archivos de arriba.</translation>
+    </string>
+    <string>
+      <source>{}: all its texts are also in the files above, you do not need to translate it.</source>
+      <translation>{}: todos sus textos ya están en los archivos de arriba, no hace falta traducirlo.</translation>
+    </string>
+    <string>
+      <source>{}: it is already a translation.</source>
+      <translation>{}: ya es una traducción.</translation>
+    </string>
+    <string>
+      <source>Script {}: {} texts are already in the text files (spare copies).</source>
+      <translation>Script {}: {} textos ya están en los archivos de textos (copias de reserva).</translation>
+    </string>
+    <string>
+      <source>Script {}: {} sentences are only in the script. Some may be technical messages. To see and translate them, open the script too.</source>
+      <translation>Script {}: {} frases están solo en el script. Algunas pueden ser mensajes técnicos. Para verlas y traducirlas, abre también el script.</translation>
+    </string>
+    <string>
+      <source>Script {}: {} other texts are probably technical, or single words: I cannot be sure.</source>
+      <translation>Script {}: otros {} textos son probablemente técnicos o palabras sueltas: no puedo estar seguro.</translation>
+    </string>
+    <string>
+      <source>{} texts have the same code but a different text in different files: check them.</source>
+      <translation>{} textos tienen el mismo código pero distinto texto según el archivo: revísalos.</translation>
+    </string>
+    <string>
+      <source>Could not read: {}</source>
+      <translation>No se ha podido leer: {}</translation>
+    </string>
+    <string>
+      <source>I compare the texts I find in the files. I cannot guarantee that the mod shows nothing else.</source>
+      <translation>Comparo los textos que encuentro en los archivos. No puedo garantizar que el mod no muestre otros.</translation>
+    </string>
+    <string>
+      <source>Sentences only in the script {}:</source>
+      <translation>Frases que están solo en el script {}:</translation>
+    </string>
+    <string>
+      <source>Which files do I need to translate?</source>
+      <translation>¿Qué archivos tengo que traducir?</translation>
+    </string>
+    <string>
+      <source>Choose the files of one mod: the main .package, its .ts4script and any separate file of texts.</source>
+      <translation>Elige los archivos de un mod: el .package principal, su .ts4script y el archivo de textos aparte, si lo hay.</translation>
+    </string>
+    <string>
+      <source>Choose files...</source>
+      <translation>Elegir archivos...</translation>
+    </string>
+    <string>
+      <source>Choose a folder...</source>
+      <translation>Elegir una carpeta...</translation>
+    </string>
+    <string>
+      <source>Open the files to translate</source>
+      <translation>Abrir los archivos a traducir</translation>
+    </string>
+    <string>
+      <source>Too many files: choose the folder of a single mod.</source>
+      <translation>Demasiados archivos: elige la carpeta de un solo mod.</translation>
     </string>
   </context>
 </ts>

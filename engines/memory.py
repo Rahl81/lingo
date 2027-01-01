@@ -81,6 +81,12 @@ def lookup(texts: List[str], search: Optional[Callable[[str], list]] = None,
             result.to_translate.append(text)
             continue
 
+        # una frase di genere salvata ancora in inglese non è una traduzione: si rifà
+        known = [t for t in known if not (t == text and obey.only_genders(text)) and not obey.english_in_tags(text, t)]
+        if not known:
+            result.to_translate.append(text)
+            continue
+
         usable = [t for t in known if not check_placeholders(text, t)]
         if not usable:
             result.rejected[text] = check_placeholders(text, known[0])

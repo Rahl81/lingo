@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="zh_TW" name="中文 (Chinese)" version="2.0.9" authors="Tina.">
+<ts language="zh_TW" name="中文 (Chinese)" version="2.0.10" authors="Tina.">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -1500,6 +1500,22 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Stopping...</source>
       <translation>正在停止...</translation>
     </string>
+    <string>
+      <source>Google is not answering</source>
+      <translation>Google 沒有回應</translation>
+    </string>
+    <string>
+      <source>Google is not answering right now. Do you want to try with MyMemory, another free translator? The texts will be sent to MyMemory. Your usual engine stays the same.</source>
+      <translation>Google 目前沒有回應。要改用另一個免費翻譯服務 MyMemory 嗎？文字會傳送給 MyMemory。您原本的翻譯引擎不變。</translation>
+    </string>
+    <string>
+      <source>Try with MyMemory</source>
+      <translation>改用 MyMemory</translation>
+    </string>
+    <string>
+      <source>Not now</source>
+      <translation>暫時不要</translation>
+    </string>
   </context>
   <context name="TextEditor">
     <string>
@@ -1592,6 +1608,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>What to do with .ts4script files, in 4 steps</source>
+      <translation>用 4 个步骤处理 .ts4script 文件</translation>
+    </string>
+    <string>
+      <source>Translate a mod script</source>
+      <translation>翻译模组脚本</translation>
+    </string>
     <string>
       <source>Leave a star on GitHub</source>
       <translation>在 GitHub 上点一颗星</translation>
@@ -1902,6 +1926,18 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Search...</source>
       <translation>搜索...</translation>
     </string>
+    <string>
+      <source>Translation</source>
+      <translation>翻譯</translation>
+    </string>
+    <string>
+      <source>Language</source>
+      <translation>語言</translation>
+    </string>
+    <string>
+      <source>all</source>
+      <translation>全部</translation>
+    </string>
   </context>
   <context name="ConsistencyDialog">
     <string>
@@ -2201,8 +2237,8 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <translation>扫描模组文件夹</translation>
     </string>
     <string>
-      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
-      <translation>查看文件夹中的每个 .package 文件，并显示哪些文件有需要翻译、完成或更新的文本。您的文件不会有任何更改。“已翻译”是估计值：两种语言写法相同的短语算作未翻译。</translation>
+      <source>Looks at every .package and .ts4script file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>查看文件夹中的每个 .package 和 .ts4script 文件，并显示哪些文件有需要翻译、完成或更新的文本。您的文件不会有任何更改。“已翻译”是估计值：两种语言写法相同的短语算作未翻译。</translation>
     </string>
     <string>
       <source>Mods folder:</source>
@@ -3026,6 +3062,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Privacy notice...</source>
       <translation>隐私声明...</translation>
     </string>
+    <string>
+      <source>Community terms: they are downloaded from GitHub only when you press the button. Your own terms are shared only if you tick them and attach the file on GitHub yourself, where everyone can read them.</source>
+      <translation>社区术语：仅在你按下按钮时从 GitHub 下载。只有当你勾选术语并亲自在 GitHub 上附加文件时，你的术语才会被分享，所有人都能看到。</translation>
+    </string>
+    <string>
+      <source>Last updated: 1 January 2027.</source>
+      <translation>最后更新：2027 年 1 月 1 日。</translation>
+    </string>
   </context>
   <context name="Splash">
     <string>
@@ -3057,6 +3101,18 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>"{}" is not in the original</source>
       <translation>原文中没有“{}”</translation>
+    </string>
+    <string>
+      <source>the script seems already translated</source>
+      <translation>脚本似乎已经翻译</translation>
+    </string>
+    <string>
+      <source>{} more texts of the script are to be confirmed</source>
+      <translation>脚本中另有 {} 条文本需要确认</translation>
+    </string>
+    <string>
+      <source>{} phrases of the script are already in the text files</source>
+      <translation>脚本中的 {} 个句子已在文本文件中</translation>
     </string>
     <string>
       <source>You chose to ignore this mod.</source>
@@ -3557,6 +3613,18 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>left in the original language: check it</source>
       <translation>仍是原文语言：请检查</translation>
+    </string>
+    <string>
+      <source>English words left inside the gender tags: {}</source>
+      <translation>性別標籤內仍有英文：{}</translation>
+    </string>
+    <string>
+      <source>words left in English: {} (add them to the Glossary to translate them always the same way)</source>
+      <translation>仍为英文的词：{}（添加到术语表即可始终用同一译法）</translation>
+    </string>
+    <string>
+      <source>gender tags on a thing: {} (they are only for people)</source>
+      <translation>性别标签用在了物品上：{}（只用于人物）</translation>
     </string>
   </context>
   <context name="TeachDialog">
@@ -4286,6 +4354,10 @@ Close anyway?</source>
       <source>Skip the guide</source>
       <translation>跳过指南</translation>
     </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then press "Put it in the game": I keep a copy of the original mod. If you prefer a separate file, press "Save".</source>
+      <translation>检查一下译文：双击某一行即可修改。然后按“放进游戏”：我会保留原始模组的副本。如果想要单独的文件，请按“保存”。</translation>
+    </string>
   </context>
   <context name="ChatDialog">
     <string>
@@ -4421,6 +4493,350 @@ Close anyway?</source>
     <string>
       <source>Windows did not allow changing the menu.</source>
       <translation>Windows 不允許變更選單。</translation>
+    </string>
+  </context>
+  <context name="PutInGame">
+    <string>
+      <source>Put it in the game</source>
+      <translation>放进游戏</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>I will write the translation into the mod "{}". First I keep a copy of the original next to it, in the file "{}".</source>
+      <translation>我会把译文写入模组“{}”。首先在旁边保留一份原件，文件名为“{}”。</translation>
+    </string>
+    <string>
+      <source>Note: {} sentences are still not translated and {} are to be reviewed.</source>
+      <translation>注意：还有 {} 句未翻译，{} 句需要检查。</translation>
+    </string>
+    <string>
+      <source>Done! The translation is in the mod. Now in the game:
+
+1. If The Sims 4 is open, close it and start it again.
+2. In Game Options &gt; Other, turn on "Enable Custom Content and Mods" (and "Script Mods Allowed" if the mod also has a .ts4script file), then restart the game.
+3. Check that the game is set to the language you translated into, and try the mod.</source>
+      <translation>完成！译文已在模组中。现在在游戏里：
+
+1. 如果《模拟人生 4》已打开，请关闭后重新启动。
+2. 在游戏选项 &gt; 其他中，启用“启用自定义内容和模组”（如果模组还带有 .ts4script 文件，同时启用“允许脚本模组”），然后重启游戏。
+3. 确认游戏语言是你翻译成的语言，然后试用模组。</translation>
+    </string>
+    <string>
+      <source>Careful: this file is not in the game's Mods folder, so the game does not see it. Move it here: {}</source>
+      <translation>注意：此文件不在游戏的 Mods 文件夹中，游戏看不到它。请移到这里：{}</translation>
+    </string>
+    <string>
+      <source>Open one mod (a .package file) at a time to put it in the game.</source>
+      <translation>每次只打开一个模组（.package 文件）才能放进游戏。</translation>
+    </string>
+  </context>
+  <context name="Community">
+    <string>
+      <source>Community terms</source>
+      <translation>社区术语</translation>
+    </string>
+    <string>
+      <source>Cannot download the community terms. Check your internet connection and try again later.</source>
+      <translation>无法下载社区术语。请检查网络连接，稍后再试。</translation>
+    </string>
+    <string>
+      <source>There are no community terms for your language ({}) yet. You can be the first: use "Share my terms...".</source>
+      <translation>你的语言（{}）还没有社区术语。你可以做第一个：使用“分享我的术语...”。</translation>
+    </string>
+    <string>
+      <source>You already have all the community terms for your language.</source>
+      <translation>你已经拥有你的语言的全部社区术语。</translation>
+    </string>
+    <string>
+      <source>These terms were written by other players. Nothing is added until you press the button. Your own terms are never changed, and you can remove all the downloaded ones at any time.</source>
+      <translation>这些术语由其他玩家编写。在你按下按钮之前不会添加任何内容。你自己的术语不会被修改，下载的术语可以随时全部删除。</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>英语</translation>
+    </string>
+    <string>
+      <source>Yours now</source>
+      <translation>你现在的</translation>
+    </string>
+    <string>
+      <source>Community</source>
+      <translation>社区</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>备注</translation>
+    </string>
+    <string>
+      <source>New ({})</source>
+      <translation>新术语（{}）</translation>
+    </string>
+    <string>
+      <source>Different ({}) - yours stays unless you choose the other one</source>
+      <translation>不同（{}）- 不选择另一个就保留你的</translation>
+    </string>
+    <string>
+      <source>Already the same as yours: {}</source>
+      <translation>与你的相同：{}</translation>
+    </string>
+    <string>
+      <source>Skipped because not valid: {}</source>
+      <translation>因无效而跳过：{}</translation>
+    </string>
+    <string>
+      <source>Add the chosen terms</source>
+      <translation>添加所选术语</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>取消</translation>
+    </string>
+    <string>
+      <source>Keep mine</source>
+      <translation>保留我的</translation>
+    </string>
+    <string>
+      <source>Share my terms</source>
+      <translation>分享我的术语</translation>
+    </string>
+    <string>
+      <source>Tick only the terms you want to give to other players. Only these three things are sent: English word, translation and note. The program sends nothing by itself: you attach the file on GitHub (free account needed), where everyone can read it.</source>
+      <translation>只勾选你想提供给其他玩家的术语。只发送三项内容：英文词、译文和备注。程序不会自行发送任何内容：由你在 GitHub 上附加文件（需要免费账号），所有人都能看到。</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>译文</translation>
+    </string>
+    <string>
+      <source>no translation</source>
+      <translation>没有译文</translation>
+    </string>
+    <string>
+      <source>too long</source>
+      <translation>太长</translation>
+    </string>
+    <string>
+      <source>has symbols or codes</source>
+      <translation>含有符号或代码</translation>
+    </string>
+    <string>
+      <source>has a web address</source>
+      <translation>含有网址</translation>
+    </string>
+    <string>
+      <source>You have no terms of your own for this language yet: add them in the Glossary first.</source>
+      <translation>这个语言你还没有自己的术语：请先在术语表中添加。</translation>
+    </string>
+    <string>
+      <source>This is the whole file that will be shared:</source>
+      <translation>将要分享的完整文件如下：</translation>
+    </string>
+    <string>
+      <source>Save the file and open GitHub</source>
+      <translation>保存文件并打开 GitHub</translation>
+    </string>
+    <string>
+      <source>The file is saved. Now GitHub opens in your browser and the folder with the file opens too: drag the file into the page and press the green button.</source>
+      <translation>文件已保存。现在会在浏览器中打开 GitHub，并打开文件所在文件夹：把文件拖到页面上，然后按绿色按钮。</translation>
+    </string>
+    <string>
+      <source>Download community terms...</source>
+      <translation>下载社区术语...</translation>
+    </string>
+    <string>
+      <source>Share my terms...</source>
+      <translation>分享我的术语...</translation>
+    </string>
+    <string>
+      <source>Remove downloaded terms</source>
+      <translation>删除下载的术语</translation>
+    </string>
+    <string>
+      <source>Remove all the terms downloaded from the community? Yours stay.</source>
+      <translation>删除从社区下载的全部术语？你自己的会保留。</translation>
+    </string>
+    <string>
+      <source>community</source>
+      <translation>社区</translation>
+    </string>
+  </context>
+  <context name="Script">
+    <string>
+      <source>The translated copy of these scripts has not been created yet: without it the game stays in English. Create it now?</source>
+      <translation>以下脚本的翻译副本尚未生成：没有它，游戏中仍是英文。现在生成吗？</translation>
+    </string>
+    <string>
+      <source>No translated texts yet for this script, so no copy was written:</source>
+      <translation>此脚本还没有已翻译的文本，因此未生成副本：</translation>
+    </string>
+    <string>
+      <source>It is not in the Mods folder: move it there, or the game does not see it.</source>
+      <translation>它不在 Mods 文件夹中：请移到那里，否则游戏无法识别。</translation>
+    </string>
+    <string>
+      <source>Translation file of the mod:</source>
+      <translation>模组的翻译文件：</translation>
+    </string>
+    <string>
+      <source>4. When the creator updates the mod, open the new script and save again: your translations are kept.</source>
+      <translation>4. 作者更新模组后，打开新脚本并再次保存：您的翻译会保留。</translation>
+    </string>
+    <string>
+      <source>3. The copy is in Documents, in the folder "Lingo - translated scripts". With the game closed, put it in Mods in place of the original script. Keep the original outside Mods: never both.</source>
+      <translation>3. 副本位于“文档”的“Lingo - 已翻译的脚本”文件夹中。关闭游戏后，用它替换 Mods 中的原始脚本。原文件请放在 Mods 之外：切勿两者并存。</translation>
+    </string>
+    <string>
+      <source>2. Press Save once: Lingo creates the translation file of the mod and the translated copy of the script.</source>
+      <translation>2. 按一次“保存”：Lingo 会生成模组的翻译文件和脚本的翻译副本。</translation>
+    </string>
+    <string>
+      <source>1. Translate the rows. Those marked "to be confirmed" stay in English until you check them.</source>
+      <translation>1. 翻译各行。标记为“待确认”的行在您检查之前保持英文。</translation>
+    </string>
+    <string>
+      <source>A script (.ts4script) is translated like a .package, with one difference in the saving.</source>
+      <translation>脚本（.ts4script）的翻译方法和 .package 一样，只是保存方式不同。</translation>
+    </string>
+    <string>
+      <source>These scripts are damaged or made in a way Lingo does not support, and were not opened. Nothing was changed.</source>
+      <translation>这些脚本已损坏，或其制作方式 Lingo 不支持，因此没有打开。未做任何更改。</translation>
+    </string>
+    <string>
+      <source>To be confirmed: a single word, the mod might need it to work.</source>
+      <translation>需确认：单个单词，模组可能需要它才能运行。</translation>
+    </string>
+    <string>
+      <source>To be confirmed: the %s stuck to a word is the English plural. Keep it, or write %.0s.</source>
+      <translation>需确认：紧跟在单词后的 %s 是英语复数。请保留，或写成 %.0s。</translation>
+    </string>
+    <string>
+      <source>To be confirmed: it may be a technical text or a piece of a sentence.</source>
+      <translation>需确认：可能是技术文本或句子的一部分。</translation>
+    </string>
+    <string>
+      <source>Mod scripts</source>
+      <translation>模组脚本</translation>
+    </string>
+    <string>
+      <source>This mod also has a script, which may contain more texts. Do you want to see them in the same table?</source>
+      <translation>这个模组还有一个脚本，里面可能有更多文本。要在同一个表格中查看吗？</translation>
+    </string>
+    <string>
+      <source>Lingo - translated scripts</source>
+      <translation>Lingo - 已翻译的脚本</translation>
+    </string>
+    <string>
+      <source>The translated script could not be written. The original was not touched.</source>
+      <translation>无法写入翻译后的脚本。原文件未被改动。</translation>
+    </string>
+    <string>
+      <source>This script is part of a protection tool (it blocks dangerous mods): it is better to keep the original, even if it stays in English.</source>
+      <translation>此脚本属于防护工具（用于拦截危险模组）：建议保留原版，即使它仍是英文。</translation>
+    </string>
+    <string>
+      <source>Translated copy written: {} texts. The original was not touched.</source>
+      <translation>已写入翻译副本：{} 条文本。原文件未被改动。</translation>
+    </string>
+    <string>
+      <source>{} texts were left in English because the translation has different codes (%s, {0}, tags).</source>
+      <translation>{} 条文本保留英语，因为译文中的代码不同（%s、{0}、标签）。</translation>
+    </string>
+    <string>
+      <source>{} rows still to be reviewed were left in English.</source>
+      <translation>{} 行仍需检查，保留英语。</translation>
+    </string>
+    <string>
+      <source>To use it: close the game, and in the Mods folder replace the script of the mod with this copy. Keep the original somewhere outside Mods: never both. At every update of the mod, do it again. Share it only with the author's permission.</source>
+      <translation>使用方法：关闭游戏，在 Mods 文件夹中用此副本替换模组的脚本。原文件请放在 Mods 之外：切勿两个同时存在。模组每次更新后都要重做。仅在获得作者许可后分享。</translation>
+    </string>
+    <string>
+      <source>Save the translated script</source>
+      <translation>保存翻译后的脚本</translation>
+    </string>
+  </context>
+  <context name="Needed">
+    <string>
+      <source>No texts to translate found in these files.</source>
+      <translation>这些文件中没有需要翻译的文本。</translation>
+    </string>
+    <string>
+      <source>You only need to translate this file: {}</source>
+      <translation>只需翻译这个文件：{}</translation>
+    </string>
+    <string>
+      <source>You need to translate these files: {}</source>
+      <translation>需要翻译这些文件：{}</translation>
+    </string>
+    <string>
+      <source>{}: {} texts</source>
+      <translation>{}：{} 条文本</translation>
+    </string>
+    <string>
+      <source>{}: {} more texts that are not in the files above.</source>
+      <translation>{}：另有 {} 条上面文件中没有的文本。</translation>
+    </string>
+    <string>
+      <source>{}: all its texts are also in the files above, you do not need to translate it.</source>
+      <translation>{}：其中的文本在上面的文件里都有，无需翻译。</translation>
+    </string>
+    <string>
+      <source>{}: it is already a translation.</source>
+      <translation>{}：它已经是译文。</translation>
+    </string>
+    <string>
+      <source>Script {}: {} texts are already in the text files (spare copies).</source>
+      <translation>脚本 {}：{} 条文本已在文本文件中（备用副本）。</translation>
+    </string>
+    <string>
+      <source>Script {}: {} sentences are only in the script. Some may be technical messages. To see and translate them, open the script too.</source>
+      <translation>脚本 {}：{} 句话只存在于脚本中。有些可能是技术信息。要查看并翻译它们，请同时打开脚本。</translation>
+    </string>
+    <string>
+      <source>Script {}: {} other texts are probably technical, or single words: I cannot be sure.</source>
+      <translation>脚本 {}：另有 {} 条文本可能是技术内容或单个单词：无法确定。</translation>
+    </string>
+    <string>
+      <source>{} texts have the same code but a different text in different files: check them.</source>
+      <translation>{} 条文本代码相同但在不同文件中内容不同：请检查。</translation>
+    </string>
+    <string>
+      <source>Could not read: {}</source>
+      <translation>无法读取：{}</translation>
+    </string>
+    <string>
+      <source>I compare the texts I find in the files. I cannot guarantee that the mod shows nothing else.</source>
+      <translation>我只比较在文件中找到的文本，无法保证模组不会显示其他内容。</translation>
+    </string>
+    <string>
+      <source>Sentences only in the script {}:</source>
+      <translation>只在脚本 {} 中的句子：</translation>
+    </string>
+    <string>
+      <source>Which files do I need to translate?</source>
+      <translation>我需要翻译哪些文件？</translation>
+    </string>
+    <string>
+      <source>Choose the files of one mod: the main .package, its .ts4script and any separate file of texts.</source>
+      <translation>请选择一个模组的文件：主 .package、它的 .ts4script，以及单独的文本文件（如有）。</translation>
+    </string>
+    <string>
+      <source>Choose files...</source>
+      <translation>选择文件...</translation>
+    </string>
+    <string>
+      <source>Choose a folder...</source>
+      <translation>选择文件夹...</translation>
+    </string>
+    <string>
+      <source>Open the files to translate</source>
+      <translation>打开需要翻译的文件</translation>
+    </string>
+    <string>
+      <source>Too many files: choose the folder of a single mod.</source>
+      <translation>文件太多：请选择单个模组的文件夹。</translation>
     </string>
   </context>
 </ts>

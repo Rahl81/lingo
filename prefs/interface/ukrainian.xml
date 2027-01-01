@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.9" authors="Roman Kozin">
+<ts language="uk_UA" name="Українська (Ukrainian)" version="2.0.10" authors="Roman Kozin">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -1503,6 +1503,22 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Stopping...</source>
       <translation>Зупинка...</translation>
     </string>
+    <string>
+      <source>Google is not answering</source>
+      <translation>Google не відповідає</translation>
+    </string>
+    <string>
+      <source>Google is not answering right now. Do you want to try with MyMemory, another free translator? The texts will be sent to MyMemory. Your usual engine stays the same.</source>
+      <translation>Зараз Google не відповідає. Спробувати MyMemory, інший безкоштовний перекладач? Тексти буде надіслано в MyMemory. Ваш звичайний рушій не зміниться.</translation>
+    </string>
+    <string>
+      <source>Try with MyMemory</source>
+      <translation>Спробувати MyMemory</translation>
+    </string>
+    <string>
+      <source>Not now</source>
+      <translation>Не зараз</translation>
+    </string>
   </context>
   <context name="TextEditor">
     <string>
@@ -1595,6 +1611,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>What to do with .ts4script files, in 4 steps</source>
+      <translation>Що робити з файлами .ts4script, за 4 кроки</translation>
+    </string>
+    <string>
+      <source>Translate a mod script</source>
+      <translation>Перекласти скрипт мода</translation>
+    </string>
     <string>
       <source>Leave a star on GitHub</source>
       <translation>Поставте зірку на GitHub</translation>
@@ -1905,6 +1929,18 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
       <translation>Виправте файл вручну, перш ніж зберігати звідси, щоб не втратити ваші записи: {}</translation>
     </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклад</translation>
+    </string>
+    <string>
+      <source>Language</source>
+      <translation>Мова</translation>
+    </string>
+    <string>
+      <source>all</source>
+      <translation>усі</translation>
+    </string>
   </context>
   <context name="ConsistencyDialog">
     <string>
@@ -2204,8 +2240,8 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <translation>Сканування теки модів</translation>
     </string>
     <string>
-      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
-      <translation>Переглядає кожен файл .package у теці й показує, де є текст, який треба перекласти, завершити чи оновити. У ваших файлах нічого не змінюється. "Уже перекладено" — це оцінка: фраза, що однаково пишеться обома мовами, вважається неперекладеною.</translation>
+      <source>Looks at every .package and .ts4script file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Переглядає кожен файл .package і .ts4script у теці й показує, де є текст, який треба перекласти, завершити чи оновити. У ваших файлах нічого не змінюється. "Уже перекладено" — це оцінка: фраза, що однаково пишеться обома мовами, вважається неперекладеною.</translation>
     </string>
     <string>
       <source>Mods folder:</source>
@@ -3029,6 +3065,14 @@ It contains no API keys, no mod texts and no personal paths.</source>
       <source>Privacy notice...</source>
       <translation>Повідомлення про конфіденційність...</translation>
     </string>
+    <string>
+      <source>Community terms: they are downloaded from GitHub only when you press the button. Your own terms are shared only if you tick them and attach the file on GitHub yourself, where everyone can read them.</source>
+      <translation>Терміни спільноти: завантажуються з GitHub лише після натискання кнопки. Ваші терміни передаються, тільки якщо ви позначите їх і самі прикріпите файл на GitHub, де їх може прочитати кожен.</translation>
+    </string>
+    <string>
+      <source>Last updated: 1 January 2027.</source>
+      <translation>Останнє оновлення: 1 січня 2027 р.</translation>
+    </string>
   </context>
   <context name="Splash">
     <string>
@@ -3060,6 +3104,18 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>"{}" is not in the original</source>
       <translation>"{}" немає в оригіналі</translation>
+    </string>
+    <string>
+      <source>the script seems already translated</source>
+      <translation>скрипт, схоже, уже перекладений</translation>
+    </string>
+    <string>
+      <source>{} more texts of the script are to be confirmed</source>
+      <translation>ще {} текстів скрипту потребують підтвердження</translation>
+    </string>
+    <string>
+      <source>{} phrases of the script are already in the text files</source>
+      <translation>{} фраз скрипту вже є в текстових файлах</translation>
     </string>
     <string>
       <source>You chose to ignore this mod.</source>
@@ -3560,6 +3616,18 @@ It contains no API keys, no mod texts and no personal paths.</source>
     <string>
       <source>left in the original language: check it</source>
       <translation>залишилася мовою оригіналу: перевірте</translation>
+    </string>
+    <string>
+      <source>English words left inside the gender tags: {}</source>
+      <translation>У тегах роду залишилися англійські слова: {}</translation>
+    </string>
+    <string>
+      <source>words left in English: {} (add them to the Glossary to translate them always the same way)</source>
+      <translation>слова лишилися англійською: {} (додайте їх до глосарію, щоб перекладати завжди однаково)</translation>
+    </string>
+    <string>
+      <source>gender tags on a thing: {} (they are only for people)</source>
+      <translation>теги роду біля речі: {} (вони лише для людей)</translation>
     </string>
   </context>
   <context name="TeachDialog">
@@ -4289,6 +4357,10 @@ Close anyway?</source>
       <source>Skip the guide</source>
       <translation>Пропустити</translation>
     </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then press "Put it in the game": I keep a copy of the original mod. If you prefer a separate file, press "Save".</source>
+      <translation>Перегляньте переклади: двічі клацніть рядок, щоб виправити його. Потім натисніть «Додати в гру»: я збережу копію оригінального мода. Якщо потрібен окремий файл, натисніть «Зберегти».</translation>
+    </string>
   </context>
   <context name="ChatDialog">
     <string>
@@ -4424,6 +4496,350 @@ Close anyway?</source>
     <string>
       <source>Windows did not allow changing the menu.</source>
       <translation>Windows не дозволила змінити меню.</translation>
+    </string>
+  </context>
+  <context name="PutInGame">
+    <string>
+      <source>Put it in the game</source>
+      <translation>Додати в гру</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>I will write the translation into the mod "{}". First I keep a copy of the original next to it, in the file "{}".</source>
+      <translation>Я запишу переклад у мод «{}». Спершу поруч збережу копію оригіналу у файлі «{}».</translation>
+    </string>
+    <string>
+      <source>Note: {} sentences are still not translated and {} are to be reviewed.</source>
+      <translation>Увага: ще не перекладено фраз: {}, потребують перевірки: {}.</translation>
+    </string>
+    <string>
+      <source>Done! The translation is in the mod. Now in the game:
+
+1. If The Sims 4 is open, close it and start it again.
+2. In Game Options &gt; Other, turn on "Enable Custom Content and Mods" (and "Script Mods Allowed" if the mod also has a .ts4script file), then restart the game.
+3. Check that the game is set to the language you translated into, and try the mod.</source>
+      <translation>Готово! Переклад у моді. Тепер у грі:
+
+1. Якщо The Sims 4 відкрита, закрийте та запустіть її знову.
+2. У налаштуваннях гри &gt; Інше увімкніть «Дозволити користувацький вміст і моди» (і «Дозволити модифікації сценаріїв», якщо в мода є файл .ts4script), потім перезапустіть гру.
+3. Переконайтеся, що в грі вибрано мову, якою ви переклали, і перевірте мод.</translation>
+    </string>
+    <string>
+      <source>Careful: this file is not in the game's Mods folder, so the game does not see it. Move it here: {}</source>
+      <translation>Увага: цей файл не в теці Mods гри, тому гра його не бачить. Перемістіть його сюди: {}</translation>
+    </string>
+    <string>
+      <source>Open one mod (a .package file) at a time to put it in the game.</source>
+      <translation>Щоб додати в гру, відкривайте по одному моду (файл .package).</translation>
+    </string>
+  </context>
+  <context name="Community">
+    <string>
+      <source>Community terms</source>
+      <translation>Терміни спільноти</translation>
+    </string>
+    <string>
+      <source>Cannot download the community terms. Check your internet connection and try again later.</source>
+      <translation>Не вдалося завантажити терміни спільноти. Перевірте підключення до інтернету та спробуйте пізніше.</translation>
+    </string>
+    <string>
+      <source>There are no community terms for your language ({}) yet. You can be the first: use "Share my terms...".</source>
+      <translation>Для вашої мови ({}) ще немає термінів спільноти. Ви можете бути першим: натисніть «Поділитися моїми термінами...».</translation>
+    </string>
+    <string>
+      <source>You already have all the community terms for your language.</source>
+      <translation>У вас уже є всі терміни спільноти для вашої мови.</translation>
+    </string>
+    <string>
+      <source>These terms were written by other players. Nothing is added until you press the button. Your own terms are never changed, and you can remove all the downloaded ones at any time.</source>
+      <translation>Ці терміни написали інші гравці. Нічого не додається, доки ви не натиснете кнопку. Ваші терміни не змінюються, а всі завантажені можна прибрати будь-коли.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Англійська</translation>
+    </string>
+    <string>
+      <source>Yours now</source>
+      <translation>Ваш зараз</translation>
+    </string>
+    <string>
+      <source>Community</source>
+      <translation>Спільнота</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Примітка</translation>
+    </string>
+    <string>
+      <source>New ({})</source>
+      <translation>Нові ({})</translation>
+    </string>
+    <string>
+      <source>Different ({}) - yours stays unless you choose the other one</source>
+      <translation>Відрізняються ({}) - лишиться ваш, якщо не вибрати інший</translation>
+    </string>
+    <string>
+      <source>Already the same as yours: {}</source>
+      <translation>Уже збігаються з вашими: {}</translation>
+    </string>
+    <string>
+      <source>Skipped because not valid: {}</source>
+      <translation>Пропущено як неправильні: {}</translation>
+    </string>
+    <string>
+      <source>Add the chosen terms</source>
+      <translation>Додати вибрані терміни</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Скасувати</translation>
+    </string>
+    <string>
+      <source>Keep mine</source>
+      <translation>Лишити мій</translation>
+    </string>
+    <string>
+      <source>Share my terms</source>
+      <translation>Поділитися моїми термінами</translation>
+    </string>
+    <string>
+      <source>Tick only the terms you want to give to other players. Only these three things are sent: English word, translation and note. The program sends nothing by itself: you attach the file on GitHub (free account needed), where everyone can read it.</source>
+      <translation>Позначте лише ті терміни, які хочете віддати іншим гравцям. Надсилаються лише три речі: англійське слово, переклад і примітка. Програма сама нічого не надсилає: ви прикріплюєте файл на GitHub (потрібен безкоштовний обліковий запис), де його може прочитати кожен.</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Переклад</translation>
+    </string>
+    <string>
+      <source>no translation</source>
+      <translation>немає перекладу</translation>
+    </string>
+    <string>
+      <source>too long</source>
+      <translation>задовгий</translation>
+    </string>
+    <string>
+      <source>has symbols or codes</source>
+      <translation>містить символи або коди</translation>
+    </string>
+    <string>
+      <source>has a web address</source>
+      <translation>містить вебадресу</translation>
+    </string>
+    <string>
+      <source>You have no terms of your own for this language yet: add them in the Glossary first.</source>
+      <translation>Для цієї мови у вас ще немає своїх термінів: спершу додайте їх у глосарій.</translation>
+    </string>
+    <string>
+      <source>This is the whole file that will be shared:</source>
+      <translation>Це весь файл, яким ви поділитеся:</translation>
+    </string>
+    <string>
+      <source>Save the file and open GitHub</source>
+      <translation>Зберегти файл і відкрити GitHub</translation>
+    </string>
+    <string>
+      <source>The file is saved. Now GitHub opens in your browser and the folder with the file opens too: drag the file into the page and press the green button.</source>
+      <translation>Файл збережено. Зараз відкриються GitHub у браузері та тека з файлом: перетягніть файл на сторінку й натисніть зелену кнопку.</translation>
+    </string>
+    <string>
+      <source>Download community terms...</source>
+      <translation>Завантажити терміни спільноти...</translation>
+    </string>
+    <string>
+      <source>Share my terms...</source>
+      <translation>Поділитися моїми термінами...</translation>
+    </string>
+    <string>
+      <source>Remove downloaded terms</source>
+      <translation>Прибрати завантажені терміни</translation>
+    </string>
+    <string>
+      <source>Remove all the terms downloaded from the community? Yours stay.</source>
+      <translation>Прибрати всі терміни, завантажені зі спільноти? Ваші залишаться.</translation>
+    </string>
+    <string>
+      <source>community</source>
+      <translation>спільнота</translation>
+    </string>
+  </context>
+  <context name="Script">
+    <string>
+      <source>The translated copy of these scripts has not been created yet: without it the game stays in English. Create it now?</source>
+      <translation>Перекладену копію цих скриптів ще не створено: без неї гра залишиться англійською. Створити зараз?</translation>
+    </string>
+    <string>
+      <source>No translated texts yet for this script, so no copy was written:</source>
+      <translation>У цьому скрипті ще немає перекладених текстів, тому копію не створено:</translation>
+    </string>
+    <string>
+      <source>It is not in the Mods folder: move it there, or the game does not see it.</source>
+      <translation>Його немає в папці Mods: перемістіть його туди, інакше гра його не побачить.</translation>
+    </string>
+    <string>
+      <source>Translation file of the mod:</source>
+      <translation>Файл перекладу мода:</translation>
+    </string>
+    <string>
+      <source>4. When the creator updates the mod, open the new script and save again: your translations are kept.</source>
+      <translation>4. Коли автор оновить мод, відкрийте новий скрипт і збережіть знову: ваші переклади залишаться.</translation>
+    </string>
+    <string>
+      <source>3. The copy is in Documents, in the folder "Lingo - translated scripts". With the game closed, put it in Mods in place of the original script. Keep the original outside Mods: never both.</source>
+      <translation>3. Копія лежить у «Документах», у папці «Lingo - перекладені скрипти». Закривши гру, покладіть її в Mods замість оригінального скрипту. Оригінал тримайте поза Mods: ніколи обидва.</translation>
+    </string>
+    <string>
+      <source>2. Press Save once: Lingo creates the translation file of the mod and the translated copy of the script.</source>
+      <translation>2. Натисніть «Зберегти» один раз: Lingo створить файл перекладу мода та перекладену копію скрипту.</translation>
+    </string>
+    <string>
+      <source>1. Translate the rows. Those marked "to be confirmed" stay in English until you check them.</source>
+      <translation>1. Перекладіть рядки. Позначені «потребують підтвердження» залишаються англійською, доки ви їх не перевірите.</translation>
+    </string>
+    <string>
+      <source>A script (.ts4script) is translated like a .package, with one difference in the saving.</source>
+      <translation>Скрипт (.ts4script) перекладається так само, як .package: відрізняється лише збереження.</translation>
+    </string>
+    <string>
+      <source>These scripts are damaged or made in a way Lingo does not support, and were not opened. Nothing was changed.</source>
+      <translation>Ці скрипти пошкоджені або зроблені так, що Lingo їх не підтримує, тому їх не відкрито. Нічого не змінено.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: a single word, the mod might need it to work.</source>
+      <translation>Треба підтвердити: окреме слово, воно може бути потрібне моду для роботи.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: the %s stuck to a word is the English plural. Keep it, or write %.0s.</source>
+      <translation>Треба підтвердити: %s, злите зі словом, це англійська множина. Залиште його або напишіть %.0s.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: it may be a technical text or a piece of a sentence.</source>
+      <translation>Треба підтвердити: можливо, це технічний текст або частина фрази.</translation>
+    </string>
+    <string>
+      <source>Mod scripts</source>
+      <translation>Скрипти модів</translation>
+    </string>
+    <string>
+      <source>This mod also has a script, which may contain more texts. Do you want to see them in the same table?</source>
+      <translation>Цей мод має ще скрипт, у ньому можуть бути інші тексти. Показати їх у тій самій таблиці?</translation>
+    </string>
+    <string>
+      <source>Lingo - translated scripts</source>
+      <translation>Lingo - перекладені скрипти</translation>
+    </string>
+    <string>
+      <source>The translated script could not be written. The original was not touched.</source>
+      <translation>Не вдалося записати перекладений скрипт. Оригінал не змінено.</translation>
+    </string>
+    <string>
+      <source>This script is part of a protection tool (it blocks dangerous mods): it is better to keep the original, even if it stays in English.</source>
+      <translation>Цей скрипт — частина захисного інструмента (він блокує небезпечні моди): краще залишити оригінал, навіть якщо він залишиться англійською.</translation>
+    </string>
+    <string>
+      <source>Translated copy written: {} texts. The original was not touched.</source>
+      <translation>Перекладену копію записано: {} текстів. Оригінал не змінено.</translation>
+    </string>
+    <string>
+      <source>{} texts were left in English because the translation has different codes (%s, {0}, tags).</source>
+      <translation>{} текстів залишилися англійською, бо в перекладі інші коди (%s, {0}, теги).</translation>
+    </string>
+    <string>
+      <source>{} rows still to be reviewed were left in English.</source>
+      <translation>{} рядків, які ще треба перевірити, залишилися англійською.</translation>
+    </string>
+    <string>
+      <source>To use it: close the game, and in the Mods folder replace the script of the mod with this copy. Keep the original somewhere outside Mods: never both. At every update of the mod, do it again. Share it only with the author's permission.</source>
+      <translation>Як використати: закрийте гру та в теці Mods замініть скрипт мода цією копією. Оригінал тримайте поза Mods: ніколи обидва. Повторюйте після кожного оновлення мода. Діліться лише з дозволу автора.</translation>
+    </string>
+    <string>
+      <source>Save the translated script</source>
+      <translation>Зберегти перекладений скрипт</translation>
+    </string>
+  </context>
+  <context name="Needed">
+    <string>
+      <source>No texts to translate found in these files.</source>
+      <translation>У цих файлах немає текстів для перекладу.</translation>
+    </string>
+    <string>
+      <source>You only need to translate this file: {}</source>
+      <translation>Достатньо перекласти цей файл: {}</translation>
+    </string>
+    <string>
+      <source>You need to translate these files: {}</source>
+      <translation>Треба перекласти ці файли: {}</translation>
+    </string>
+    <string>
+      <source>{}: {} texts</source>
+      <translation>{}: {} текстів</translation>
+    </string>
+    <string>
+      <source>{}: {} more texts that are not in the files above.</source>
+      <translation>{}: ще {} текстів, яких немає у файлах вище.</translation>
+    </string>
+    <string>
+      <source>{}: all its texts are also in the files above, you do not need to translate it.</source>
+      <translation>{}: усі його тексти вже є у файлах вище, перекладати не треба.</translation>
+    </string>
+    <string>
+      <source>{}: it is already a translation.</source>
+      <translation>{}: це вже переклад.</translation>
+    </string>
+    <string>
+      <source>Script {}: {} texts are already in the text files (spare copies).</source>
+      <translation>Скрипт {}: {} текстів уже є у файлах текстів (запасні копії).</translation>
+    </string>
+    <string>
+      <source>Script {}: {} sentences are only in the script. Some may be technical messages. To see and translate them, open the script too.</source>
+      <translation>Скрипт {}: {} фраз є лише в скрипті. Частина може бути службовими повідомленнями. Щоб побачити й перекласти їх, відкрийте також скрипт.</translation>
+    </string>
+    <string>
+      <source>Script {}: {} other texts are probably technical, or single words: I cannot be sure.</source>
+      <translation>Скрипт {}: ще {} текстів, мабуть, службові або окремі слова: напевно сказати не можу.</translation>
+    </string>
+    <string>
+      <source>{} texts have the same code but a different text in different files: check them.</source>
+      <translation>{} текстів мають однаковий код, але різний текст у різних файлах: перевірте їх.</translation>
+    </string>
+    <string>
+      <source>Could not read: {}</source>
+      <translation>Не вдалося прочитати: {}</translation>
+    </string>
+    <string>
+      <source>I compare the texts I find in the files. I cannot guarantee that the mod shows nothing else.</source>
+      <translation>Я порівнюю тексти, знайдені у файлах. Не можу гарантувати, що мод не показує інших.</translation>
+    </string>
+    <string>
+      <source>Sentences only in the script {}:</source>
+      <translation>Фрази лише в скрипті {}:</translation>
+    </string>
+    <string>
+      <source>Which files do I need to translate?</source>
+      <translation>Які файли треба перекласти?</translation>
+    </string>
+    <string>
+      <source>Choose the files of one mod: the main .package, its .ts4script and any separate file of texts.</source>
+      <translation>Виберіть файли одного мода: основний .package, його .ts4script та окремий файл текстів, якщо є.</translation>
+    </string>
+    <string>
+      <source>Choose files...</source>
+      <translation>Вибрати файли...</translation>
+    </string>
+    <string>
+      <source>Choose a folder...</source>
+      <translation>Вибрати теку...</translation>
+    </string>
+    <string>
+      <source>Open the files to translate</source>
+      <translation>Відкрити файли для перекладу</translation>
+    </string>
+    <string>
+      <source>Too many files: choose the folder of a single mod.</source>
+      <translation>Забагато файлів: виберіть теку одного мода.</translation>
     </string>
   </context>
 </ts>

@@ -73,8 +73,9 @@ def savefile(f, suffix, filename='') -> str:
 
 def open_supported(many=False):
     formats = [
-        interface.text('System', 'All files') + ' (*.package *.stbl *.xml *.json *.binary)',
+        interface.text('System', 'All files') + ' (*.package *.stbl *.xml *.json *.binary *.ts4script)',
         interface.text('System', 'Packages') + ' (*.package)',
+        interface.text('Script', 'Mod scripts') + ' (*.ts4script)',
         interface.text('System', 'STBL files') + ' (*.stbl)',
         interface.text('System', 'XML files') + ' (*.xml)',
         interface.text('System', 'JSON files') + ' (*.json)',

@@ -45,3 +45,10 @@ def test_dal_dizionario_resta_da_rivedere():
 
 def test_la_regola_arriva_al_modello():
     assert '"Sima"' in prompt.build_system_prompt(source='ENG_US', destination='ITA_IT')
+
+
+def test_in_italiano_sim_non_ha_il_plurale():
+    assert invented.clean('Sims love it', 'I Sims lo adorano') == 'I Sim lo adorano'
+    assert invented.clean('Play The Sims', 'Gioca a The Sims') == 'Gioca a The Sims'
+    assert invented.clean('Made for Sims 4', 'Fatto per Sims 4') == 'Fatto per Sims 4'
+    assert invented.clean('SimSims', 'SimSims {0.Sims}') == 'SimSims {0.Sims}'

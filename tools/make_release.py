@@ -22,7 +22,7 @@ from engines import updater                      # noqa: E402
 from utils.constants import APP_EXE_NAME, APP_VERSION   # noqa: E402
 
 EXCLUDED_DIRS = {'dictionary', 'stanze', 'assistenti', 'logs', 'backup_import', 'recupero', 'chat', '__pycache__'}
-EXCLUDED_FILES = {'config.xml', 'config.xml.tmp', 'scan_marks.json', 'scan_cache.json', 'scan_last.json', 'update_release.json', 'backup_dir.txt', 'backup_folder.txt', 'glossario_utente.yaml',
+EXCLUDED_FILES = {'config.xml', 'config.xml.tmp', 'scan_marks.json', 'scan_cache.json', 'scan_last.json', 'script_done.json', 'update_release.json', 'backup_dir.txt', 'backup_folder.txt', 'glossario_utente.yaml', 'glossario_comunita.yaml',
                   'scelte_traduzioni.yaml', 'selftest_out.txt', 'selftest.txt',
                   'regole_it.yaml', 'regole.yaml', 'regole_aggiunte.yaml'}          # le regole di traduzione sono nostre: ognuno si fa le sue
 EXCLUDED_TOP = {os.path.join('prefs', 'interface.bak')}

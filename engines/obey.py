@@ -7,6 +7,7 @@ la correzione è certa, la si fa. Vale per tutti i motori.
 """
 
 import re
+from difflib import SequenceMatcher
 from functools import lru_cache
 from typing import Callable, List, Optional, Tuple
 
@@ -46,20 +47,34 @@ def left_as_is(source: str, translation: str) -> bool:
     from utils.mod_scan import is_code
     if translation.strip() != source.strip() or is_code(source):
         return False
-    plain = re.sub(r'<[^>]*>|\{[^}]*\}|\[[^\]]*\]|\\n', ' ', source)
+    plain = re.sub(r'<[^>]*>|\{[^}]*\}|\[[^\]]*\]|\\n', ' ', open_genders(source))
     return len(re.findall(r'[^\W\d_]{2,}', plain)) >= 2
+
+
+# Tag di genere con dentro parole da tradurre: {M0.Get inside them}{F0.Take them inside you} non è un codice da lasciare com'è
+GENDER_WORDS = re.compile(r'\{([MF]\d+)\.([^{}]*[^\W\d_]{2}[^{}]*)\}')
+
+
+def open_genders(text: str) -> str:
+    """Il testo con le parole dei tag di genere allo scoperto, per contarle."""
+    return GENDER_WORDS.sub(r' \2 ', text or '')
+
+
+def only_genders(text: str) -> bool:
+    """Le parole stanno tutte dentro i tag di genere: fuori restano solo codici e simboli."""
+    return bool(GENDER_WORDS.search(text or '')) and not has_words(GENDER_WORDS.sub(' ', text))
 
 
 def has_words(text: str) -> bool:
     """C'è qualcosa da tradurre? '{0.String} (§ 200)' no: è fatto solo di codici, numeri e simboli."""
-    return any(_WORD.search(part) for part in _CUT.split(text or '')[::2])
+    return any(_WORD.search(part) for part in _CUT.split(open_genders(text))[::2])
 
 
 # --- simboli ------------------------------------------------------------------------------------------------------------
 
 def _amp_wanted(destination: Optional[str]) -> bool:
     """Se nel glossario la & ha una traduzione diversa, comanda il glossario."""
-    return not any(e.usable and e.en in ('&', '&amp;') and e.it not in ('&', '&amp;') for e in glossary.merged(_rules(destination)))
+    return not any(e.usable and e.en in ('&', '&amp;') and e.it not in ('&', '&amp;') for e in glossary.merged(_rules(destination), destination=destination))
 
 
 def keep_symbols(source: str, translation: str, destination: Optional[str] = None) -> str:
@@ -126,7 +141,7 @@ def _plain(text: str) -> str:
 def terms_in(source: str, destination: Optional[str] = None, rules: Optional[dict] = None) -> List[Tuple[tuple, glossary.Entry]]:
     """[(posizione, voce)] del glossario presenti nel testo. Vince la voce più lunga: 'baby shower' copre 'baby'."""
     taken, result = [], []
-    entries = [e for e in glossary.merged(_rules(destination) if rules is None else rules) if e.usable]
+    entries = [e for e in glossary.merged(_rules(destination) if rules is None else rules, destination=destination) if e.usable]
     for entry in sorted(entries, key=lambda e: -len(e.en)):
         for m in _term(entry.en).finditer(source or ''):
             # Nei file di regole 'Lot' o 'Wants' (maiuscole: esatte) sono termini del gioco: 'a lot of' e 'she wants' no
@@ -170,12 +185,37 @@ def with_terms(source: str, destination: Optional[str] = None) -> str:
     return source
 
 
+def echoed(source: str, answer: str, destination: Optional[str] = None) -> bool:
+    """Il motore ha ripetuto l'inglese con i termini del glossario dentro (with_terms) invece di tradurlo?
+
+    Capita quando si riprova: la frase mista torna quasi identica, e senza questo controllo prenderebbe il posto
+    della traduzione buona del primo giro (l'originale non è uguale, quindi nessuno la segnala)."""
+    sent = with_terms(source, destination)
+    if sent == source or len(_WORD.findall(source)) < 4:
+        return False
+    return SequenceMatcher(None, sent.casefold(), (answer or '').casefold(), autojunk=False).ratio() >= 0.9
+
+
 def reminder(destination: Optional[str] = None) -> str:
     """Le regole scritte a parole, ripetute accanto ai testi: un modello piccolo dimentica quelle lette molto prima."""
     lines = [r.instruction.strip() for r in user_rules.for_language(destination) if r.instruction.strip()]
     if not lines:
         return ''
     return '\n\nMANDATORY RULES FROM THE USER for the texts above:\n' + '\n'.join(f'- {line}' for line in lines)
+
+
+# --- pronomi nei tag di genere ------------------------------------------------------------------------------------------
+
+_PRONOUNS = frozenset(('he', 'she', 'him', 'her', 'his', 'hers', 'himself', 'herself'))
+
+
+def english_in_tags(source: str, translation: str, destination: Optional[str] = None) -> List[str]:
+    """'{M1.He}{F1.She} non è ancora lì': la frase è tradotta ma i pronomi dentro i tag sono rimasti in inglese."""
+    if _language(destination).upper().startswith('ENG'):
+        return []
+    original = {m.group(2).strip().lower() for m in GENDER_WORDS.finditer(source or '')} & _PRONOUNS
+    left = [m.group(2).strip() for m in GENDER_WORDS.finditer(translation or '') if m.group(2).strip().lower() in original]
+    return [msg('English words left inside the gender tags: {}', ', '.join(dict.fromkeys(left)))] if left else []
 
 
 # --- testi che non hanno bisogno di un motore ---------------------------------------------------------------------------
@@ -252,11 +292,12 @@ def many_pieces(source: str, destination: Optional[str] = None) -> bool:
 
 # --- controllo unico ----------------------------------------------------------------------------------------------------
 
-def problems(source: str, translation: str, destination: Optional[str] = None) -> List[str]:
+def problems(source: str, translation: str, destination: Optional[str] = None, tags: bool = True) -> List[str]:
     """Che cosa non è stato rispettato: parole inventate, simboli e termini del glossario (i codici li controlla check_placeholders)."""
     from engines import invented
     return (invented.problems(source, translation) + lost_symbols(source, translation, destination)
-            + [term_message(e) for e in missing_terms(source, translation, destination)])
+            + [term_message(e) for e in missing_terms(source, translation, destination)]
+            + (english_in_tags(source, translation, destination) if tags else []))
 
 
 _DIGITS = re.compile(r'\d+')

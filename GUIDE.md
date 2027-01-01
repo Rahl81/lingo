@@ -161,3 +161,10 @@ price of the model it says so, and you can enter it (DeepL charges by the charac
 - `logs\sims4translator.log`: the log.
 - `recupero\`: the copy of the rows not saved yet. If Lingo closes suddenly, it offers to recover them at the next start.
 - `dictionary\name.dct.bak`: the dictionary as it was before the last save.
+
+## Community glossaries
+
+In the **Glossary** window:
+
+- **Download community terms...** gets the ones for your language. **New** ones are already ticked; for **Different** ones yours stays unless you choose the other. **Remove downloaded terms** removes them all.
+- **Share my terms...**: tick only the ones you want to give, save the file and attach it on GitHub (free account needed; it is public there). They enter the common glossary only after a check.

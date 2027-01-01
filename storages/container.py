@@ -13,7 +13,8 @@ from packer.stbl import Stbl
 
 from singletons.config import config
 from singletons.state import app_state
-from utils.functions import md5, parsexml
+from ts4script import SCRIPT_TYPE, read_script
+from utils.functions import fnv64, md5, parsexml
 
 
 class Container:
@@ -28,9 +29,20 @@ class Container:
 
         self.instances = []
         self.modified = False
+        self.unwritten = False     # script: modificato dopo l'ultima copia tradotta scritta
         self.source_note = None    # (lingua scelta come originale, lingua realmente usata) se il file non la contiene
 
         self.__len = 0
+
+        self.doubtful = {}         # script: {id: motivo} dei testi da confermare
+        self.script_texts = {}     # script: {id: testo esatto com'è nel file}
+        self.internal = 0          # script: testi lasciati fuori perché servono al mod
+        if self.is_script:         # nome diverso: il dizionario dello script non deve coprire quello del .package
+            self.name += '_script'
+
+    @property
+    def is_script(self) -> bool:
+        return self.fullname.lower().endswith('.ts4script')
 
     @property
     def is_package(self) -> bool:
@@ -56,6 +68,8 @@ class Container:
     def filename(self) -> str:
         language_source = config.value('translation', 'source')
         language_dest = config.value('translation', 'destination')
+        if self.name.lower().endswith('_translation_template'):        # schema dell'autore: ..._Translation_IT
+            return self.name[:-len('TEMPLATE')] + language_dest.split('_')[-1]
         template_conflict = config.value('template', 'conflict')
         template_non_conflict = config.value('template', 'non_conflict')
         template = template_non_conflict if config.value('save', 'experemental') else template_conflict
@@ -71,7 +85,9 @@ class Container:
 
         if self.is_package:
             items = self.open_package(filename)
-        if self.is_stbl:
+        if self.is_script:
+            items = self.open_script(filename)
+        elif self.is_stbl:
             items = self.open_stbl(filename)
         elif self.is_xml:
             items = self.open_xml(filename)
@@ -163,6 +179,19 @@ class Container:
                         line += 1
                         items.append((rid, sid, source, source, '', line, line))
 
+        return items
+
+    def open_script(self, filename: str) -> List[tuple]:
+        script = read_script(filename)
+        rid = ResourceID(group=0, instance=fnv64(self.name.lower()), type=SCRIPT_TYPE)
+        self.instances.append(rid.hex_instance)
+        self.internal = script.internal
+        items = []
+        for line, entry in enumerate(script.entries, 1):
+            self.script_texts[entry.sid] = entry.text
+            if entry.status != 'sure':
+                self.doubtful[entry.sid] = entry.reason
+            items.append((rid, entry.sid, entry.text, entry.text, '', line, line))
         return items
 
     def open_stbl(self, filename: str) -> List[tuple]:
@@ -293,6 +322,8 @@ class Container:
 
     def modify(self, state: bool = True) -> None:
         self.modified = state
+        if state and self.is_script:
+            self.unwritten = True
 
     def __len__(self) -> int:
         return self.__len

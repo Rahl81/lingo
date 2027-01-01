@@ -132,7 +132,7 @@ var
   Known: String;
 begin
   Known := '|lingo.exe|_internal|prefs|fonts|dictionary|stanze|assistenti|logs|chat|recupero|backup_import|' +
-    'glossario_utente.yaml|scelte_traduzioni.yaml|regole.yaml|regole_it.yaml|regole_aggiunte.yaml|regole_modello.yaml|' +
+    'glossario_utente.yaml|glossario_comunita.yaml|scelte_traduzioni.yaml|regole.yaml|regole_it.yaml|regole_aggiunte.yaml|regole_modello.yaml|' +
     'license|readme.md|guida.md|guide.md|news.md|novita.md|privacy.md|unins000.exe|unins000.dat|';
   Result := Pos('|' + Lowercase(Name) + '|', Known) > 0;
 end;
@@ -340,6 +340,7 @@ begin
       DelTree(App + '\assistenti', True, True, True);
       DelTree(App + '\backup_import', True, True, True);
       DeleteFile(App + '\glossario_utente.yaml');
+      DeleteFile(App + '\glossario_comunita.yaml');
       DeleteFile(App + '\scelte_traduzioni.yaml');
       DeleteFile(App + '\regole.yaml');
       DeleteFile(App + '\regole_it.yaml');

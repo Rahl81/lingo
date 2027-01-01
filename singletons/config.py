@@ -138,8 +138,9 @@ class ConfigManager:
             'source': True,
             'comment': False,
             'colorbar': True,
-            'sidebar_wide': False,   # barra laterale estesa (icona e scritta) invece che compatta
+            'sidebar_wide': True,    # barra laterale con le scritte: chi è nuovo le vede, e la può restringere
             'menubar_shown': False,  # barra dei menu in alto (File, Traduzione...): nascosta, c'e' il pulsante Menu
+            'script_guide': False,   # la guida breve sugli script e' gia' stata mostrata
             'focus': False,      # vista focus: una frase alla volta accanto all'elenco
             'numeration': NUMERATION_STANDART
         },

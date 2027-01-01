@@ -1,3 +1,21 @@
+## Versione 2.0.10 · 1 gennaio 2027
+
+- **Novità: traduzione degli script dei mod** (.ts4script): i loro testi compaiono nella stessa tabella. Scrivo una copia tradotta e l'originale resta intatto.
+- **Quali file devo tradurre?** (menu File): scegli i file di un mod e ti dico in parole semplici quali servono.
+- **La scansione della cartella Mods vede anche gli script**: ti mostra, mod per mod, le frasi che stanno solo nel file .ts4script, senza ripetere quelle già nel package.
+- **Un solo Salva**: crea insieme la traduzione dei package e la copia dello script. Se lo script resta da salvare ti avviso, e ti mostro una breve guida su cosa fare.
+- **Maschile e femminile solo per le persone**: le cose restano normali ("letto rumoroso", non "rumoroso/a"). Se il motore sbaglia, richiedo la riga e, se resta, te la segnalo.
+- **Glossari condivisi**: nel Glossario puoi scaricare i termini degli altri giocatori per la tua lingua e scegliere quali tenere. Puoi anche condividere i tuoi: partono solo quelli che spunti, e li alleghi tu su GitHub.
+- **Parole rimaste in inglese**: se una parola comune resta in inglese dentro una frase italiana (come "Chiedi sul Soulmate"), richiedo la riga e, se resta, te la segnalo.
+- **Meno righe gialle con Ollama**: quando ricopia l'inglese invece di tradurre, richiedo quelle righe una alla volta.
+- **Metti nel gioco**: con un pulsante nuovo scrivo la traduzione dentro il mod. Prima tengo sempre una copia dell'originale, poi ti dico cosa fare nel gioco.
+- **Più facile se sei nuovo**: la barra a sinistra parte larga, con il nome accanto a ogni icona. Ho usato parole più semplici (frasi, tabella, codice, mod).
+- **Parole tra parentesi graffe**: ora faccio tradurre anche i pronomi inglesi, come `{M1.He}{F1.She}`, quando traduci con l'intelligenza artificiale. Se ne resta uno, ti segnalo la riga. Le frasi scritte tutte tra le parentesi vengono tradotte.
+- **Se Google non risponde**: ti chiedo se vuoi provare MyMemory per le righe rimaste. Il motore che hai scelto non cambia.
+- **Glossario**: ogni tuo termine ora ricorda la sua lingua (nuova colonna *Lingua*). I termini che avevi già continuano a valere per tutte.
+- **"Sim" resta "Sim"**: correggo il plurale inglese "Sims" (non in "The Sims" e "Sims 4").
+- **Nuovo tentativo col glossario**: se la risposta è la frase inglese ripetuta, tengo la traduzione buona che avevo.
+
 ## Versione 2.0.9 · 31 dicembre 2026
 
 - **Apri con Lingo**: con il tasto destro su un file `.package` o `.stbl` lo apri in Lingo. Il doppio clic resta al programma di prima. Lo attivi nell'installazione o nelle Opzioni. Con il menu di serie di Windows 11 la voce è sotto *Mostra altre opzioni*. Se Lingo è già aperto, il file arriva in quella finestra.

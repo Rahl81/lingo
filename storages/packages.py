@@ -29,9 +29,11 @@ from singletons.messages import msg
 from singletons.signals import progress_signals, window_signals
 from singletons.state import app_state
 from singletons.undo import undo
+from ts4script import SCRIPT_TYPE, Ts4Error, write_script
 from utils.app_log import log
 from utils.functions import text_to_stbl, compare, fnv64, prettify
 from utils.safe_write import keep_backup, replacing
+from utils.script_scan import ScriptDone
 from utils.verify import verify_package
 from utils.constants import *
 
@@ -144,13 +146,15 @@ class PackagesStorage:
         empty = []
         notes = []
         broken = []
+        unsupported = []
 
         dictionaries_storage = app_state.dictionaries_storage
         strong_dict = config.value('dictionaries', 'strong')
         group_original = config.value('group', 'original')
         group_highbit = config.value('group', 'highbit')
 
-        for file in files:
+        # gli script per ultimi: le frasi uguali a quelle del .package ne prendono la traduzione
+        for file in sorted(files, key=lambda f: f.lower().endswith('.ts4script')):
             package = Container(file)
 
             if self.exists(package.key):
@@ -158,6 +162,10 @@ class PackagesStorage:
 
             try:
                 strings = package.open()
+            except Ts4Error as e:
+                log.warning('Script non supportato: %s (%s)', package.fullname, e)
+                unsupported.append(package.fullname)
+                continue
             except Exception as e:      # un file rovinato (o costruito apposta) non deve fermare il programma
                 log.warning('File illeggibile, lo salto: %s (%s)', package.fullname, e)
                 broken.append(package.fullname)
@@ -185,7 +193,9 @@ class PackagesStorage:
                     line_instance = string[5]
                     old = None
 
-                    if not package.is_package:
+                    if package.is_script:
+                        dest, flag, comment = self.__script_row(package, sid, source, strong_dict, items)
+                    elif not package.is_package:
                         flag = FLAG_TRANSLATED if dest != source else FLAG_UNVALIDATED
                     else:
                         if dest != source:            # la traduzione è già dentro il file: c'è, va solo convalidata
@@ -258,6 +268,11 @@ class PackagesStorage:
                 interface.text('Messages', 'These files are damaged or not readable and were skipped:')
                 + '\n\n' + '\n'.join(broken))
 
+        if unsupported:
+            window_signals.message.emit(
+                interface.text('Script', 'These scripts are damaged or made in a way Lingo does not support, '
+                                         'and were not opened. Nothing was changed.') + '\n\n' + '\n'.join(unsupported))
+
         if empty:
             if len(files) == 1:
                 window_signals.message.emit(interface.text('Messages', 'Not found text records in this file!'))
@@ -278,6 +293,61 @@ class PackagesStorage:
             window_signals.message.emit(text)
 
         self.signals.loaded.emit(loaded)
+
+    def __script_row(self, package, sid, source, strong_dict, opened) -> tuple:
+        """(traduzione, stato, commento) di una riga di uno script. Il numero della riga nasce dal testo, quindi
+        dal dizionario vale solo la voce con lo stesso originale."""
+        dictionaries = app_state.dictionaries_storage
+        found = [t for t in dictionaries.search(sid=sid) if compare(t[1], source)]
+        found.sort(key=lambda t: t[0].lower() != package.name.lower())
+        if found:
+            return found[0][2], FLAG_TRANSLATED, found[0][3]
+        comment = self.doubt_note(package.doubtful.get(sid))
+        # la stessa frase già tradotta in un file di testi aperto insieme
+        for record in opened + self.model.items:
+            if record[RECORD_MAIN_RESOURCE].type != SCRIPT_TYPE and record[RECORD_MAIN_SOURCE] == source \
+                    and record[RECORD_MAIN_TRANSLATE] != source:
+                return record[RECORD_MAIN_TRANSLATE], FLAG_PROGRESS if comment else FLAG_TRANSLATED, comment
+        if not strong_dict:
+            known = dictionaries.search(source=source)
+            if known:
+                return known[0], FLAG_PROGRESS if comment or len(known) > 1 else FLAG_TRANSLATED, comment
+        return source, FLAG_PROGRESS if comment else FLAG_UNVALIDATED, comment
+
+    @staticmethod
+    def doubt_note(reason: str) -> str:
+        if not reason:
+            return ''
+        notes = {
+            'word': 'To be confirmed: a single word, the mod might need it to work.',
+            'plural': 'To be confirmed: the %s stuck to a word is the English plural. Keep it, or write %.0s.',
+            'unclear': 'To be confirmed: it may be a technical text or a piece of a sentence.',
+        }
+        return interface.text('Script', notes[reason])
+
+    def doubtful(self, item) -> bool:
+        """Riga di uno script ancora da confermare: la traduzione di tutto il file non la tocca."""
+        package = self.find(item.package)
+        return package is not None and item.id in package.doubtful and item.translate == item.source
+
+    @property
+    def scripts(self) -> List[Container]:
+        return [p for p in self.packages if p.is_script]
+
+    def save_script(self, package: Container, target: str) -> tuple:
+        """Copia tradotta dello script. Le righe da rivedere restano in inglese.
+        Restituisce (testi scritti, rifiutati, da rivedere)."""
+        rows = self.items(key=package.key)
+        ready = (FLAG_TRANSLATED, FLAG_VALIDATED, FLAG_REPLACED)
+        translations = {package.script_texts[i.id]: i.translate for i in rows if i.flag in ready}
+        waiting = sum(1 for i in rows if i.flag == FLAG_PROGRESS and i.translate != i.source)
+        written, refused = write_script(package.path, target, translations)
+        # la scansione di Mods riconosce questa copia: quante frasi sicure sono rimaste in inglese
+        sure = [i for i in rows if package.script_texts[i.id] and i.id not in package.doubtful]
+        left = sum(1 for i in sure if i.flag not in ready or i.translate == i.source
+                   or package.script_texts[i.id] in refused)
+        ScriptDone().record(target, left)
+        return written, refused, waiting
 
     def load_bundle(self, filename: str) -> None:
         if not os.path.exists(filename):
@@ -344,6 +414,8 @@ class PackagesStorage:
 
         for item in items:
             rid = item.resource
+            if rid.type == SCRIPT_TYPE:      # le righe degli script si salvano nello script, non in un .package
+                continue
 
             if convert and experemental:
                 if item.flag == FLAG_UNVALIDATED:

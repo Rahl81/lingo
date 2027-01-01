@@ -13,7 +13,7 @@ from storages.records import MainRecord
 from themes import palettes
 
 import engines
-from engines import check_placeholders, genders, memory, fallback, obey, prompt, spending
+from engines import check_placeholders, genders, leftover, memory, fallback, obey, prompt, spending
 from engines.ai_base import AiEngine
 from engines.http import cancel_event, CODICE_ANNULLATO
 from engines.rules import fix_text
@@ -26,7 +26,7 @@ from singletons.state import app_state
 from singletons.translator import translator
 from singletons.undo import undo
 from storages.recovery import recovery
-from windows import spending_question
+from windows import mymemory_offer, spending_question
 from utils import app_log
 from utils.app_log import log
 from utils.functions import text_to_stbl, text_to_edit
@@ -67,6 +67,7 @@ class TranslateSignals(QObject):
     warning = Signal(str)
     error = Signal(str)
     limit = Signal(str)               # raggiunto il tetto di spesa
+    rows_done = Signal(object)        # righe per cui il motore ha risposto
 
 
 class BatchTranslateWorker(QRunnable):
@@ -78,14 +79,19 @@ class BatchTranslateWorker(QRunnable):
 
         self.chunk = chunk
         self.engine = engine
+        self.common = None                # parole comuni di tutto il mod (engines/leftover.py)
 
         self.signals = TranslateSignals()
 
     def __flag_problems(self, item: MainRecord, problems: list):
         """Segnaposto alterati, o riga rimasta nella lingua originale: resta 'da rivedere' e l'utente viene avvisato."""
-        if not problems and obey.without_engine(text_to_edit(item.source)) is None \
-                and obey.left_as_is(item.source, item.translate):
-            problems = [msg('left in the original language: check it')]
+        if not problems and obey.without_engine(text_to_edit(item.source)) is None:
+            if obey.left_as_is(item.source, item.translate):
+                problems = [msg('left in the original language: check it')]
+            else:
+                english = leftover.left(text_to_edit(item.source), text_to_edit(item.translate), self.common)
+                if english:
+                    problems = [leftover.message(english)]
         if problems:
             item.flag = FLAG_PROGRESS
             anteprima = item.source[:40] + ('...' if len(item.source) > 40 else '')
@@ -99,7 +105,8 @@ class BatchTranslateWorker(QRunnable):
         translated = fix_text(source, translated)
         problems = check_placeholders(source, translated) + obey.problems(source, translated) \
             + genders.problems(translated, source=source)
-        if (problems or obey.lost_numbers(source, translated)) and not cancel_event.is_set():
+        ignored = translated == source and obey.only_genders(source)     # per il gruppo i tag di genere sono codici
+        if (problems or ignored or obey.lost_numbers(source, translated)) and not cancel_event.is_set():
             again = translator.translate(self.engine, source)
             if again.status_code == 200:
                 return again.text, list(again.warnings)
@@ -166,6 +173,7 @@ class BatchTranslateWorker(QRunnable):
         rows = chunk if is_fast else [chunk]
         if response.status_code == 200:
             recovery.record(rows)
+            self.signals.rows_done.emit(rows)
         review = sum(1 for i in rows if i.flag == FLAG_PROGRESS)
         done = len(rows) if response.status_code == 200 else 0
         if response.status_code != CODICE_ANNULLATO:
@@ -182,6 +190,7 @@ class AiBatchWorker(QRunnable):
         self.number = number
         self.items = items
         self.engine = engine
+        self.common = None
         self.signals = TranslateSignals()
 
     @staticmethod
@@ -197,7 +206,7 @@ class AiBatchWorker(QRunnable):
         result = self.engine.translate_texts(
             sources, on_progress=lambda done, total: self.signals.progress.emit(
                 self.number, done * len(sources) // max(1, total)),
-            should_stop=lambda: msg('Translation stopped.') if cancel_event.is_set() else None)
+            should_stop=lambda: msg('Translation stopped.') if cancel_event.is_set() else None, common=self.common)
         ok = review = failed = 0
         note = fallback.translate_refused(result, self.engine.name)
         if note:
@@ -379,11 +388,14 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         if before:
             before[0].setChecked(True)
 
-    def translate(self, from_scratch: bool = False):
+    def translate(self, from_scratch: bool = False, only: list = None):
+        """`only`: le righe da rifare con un altro motore (quelle rimaste quando Google ha smesso di rispondere)."""
         from_scratch = from_scratch or self.cb_skip_dict.isChecked()
         progress_signals.initiate.emit(interface.text('System', 'Translating...'), 0)
 
-        if self.rb_selection.isChecked():
+        if only is not None:
+            items = only
+        elif self.rb_selection.isChecked():
             items = app_state.tableview.selected_items()
         else:
             items = app_state.packages_storage.items()
@@ -394,12 +406,17 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             elif self.rb_partial.isChecked():
                 items = [i for i in items if i.flag in (FLAG_PROGRESS, FLAG_REPLACED)]
 
+        if only is None and not self.rb_selection.isChecked():      # i testi da confermare solo se scelti a mano
+            doubtful = getattr(app_state.packages_storage, 'doubtful', None)
+            items = [i for i in items if doubtful is None or not doubtful(i)]
+
         if not items:
             progress_signals.finished.emit()
             return
 
-        self.__log = []
-        self.edt_log.clear()
+        if only is None:                  # continuando con un altro motore il registro resta
+            self.__log = []
+            self.edt_log.clear()
 
         # Un errore nelle regole o nel glossario si dice subito: altrimenti verrebbero ignorati senza saperlo
         for problem in prompt.problems():
@@ -457,6 +474,8 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
         self.__translating = True
         self.__error = False
         self.__warn_count = 0
+        self.__rows_left = {id(i): i for i in items}
+        self.__from_scratch = from_scratch
         log.info('Traduzione avviata: motore %s, %d stringhe in %d gruppi%s', self.engine_name(), len(items),
                  len(chunk_items), ', da zero (senza dizionari)' if from_scratch else '')
         cancel_event.clear()
@@ -474,19 +493,38 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
 
         progress_signals.initiate.emit(interface.text('System', 'Translating...'), self.__progress)
 
+        common = leftover.common_words(i.source for i in app_state.packages_storage.items())
         for number, chunk in enumerate(chunk_items):
             if self.__ai_engine:
                 worker = AiBatchWorker(chunk, self.__ai_engine, number)
             else:
                 worker = BatchTranslateWorker(chunk, self.engine_name(), number)
+            worker.common = common
             worker.setAutoDelete(True)
             worker.signals.progress.connect(self.__rows_ready)
             worker.signals.outcome.connect(self.__add_outcome)
             worker.signals.warning.connect(self.__warning_translate_chunk)
             worker.signals.error.connect(self.__error_translate_chunk)
             worker.signals.limit.connect(self.__limit_reached)
+            worker.signals.rows_done.connect(self.__forget_rows)
             worker.signals.finished.connect(self.__finished_translate_chunk)
             self.__pool.start(worker)
+
+    @Slot(object)
+    def __forget_rows(self, rows):
+        for item in rows:
+            self.__rows_left.pop(id(item), None)
+
+    def __offer_mymemory(self):
+        left = list(self.__rows_left.values())
+        index = self.cb_api.findData(mymemory_offer.TO)
+        if not left or index < 0 or not mymemory_offer.ask(self):
+            return
+        self.cb_api.blockSignals(True)          # solo per questa volta: il motore salvato resta quello di prima
+        self.cb_api.setCurrentIndex(index)
+        self.cb_api.blockSignals(False)
+        self.check_api()
+        self.translate(self.__from_scratch, only=left)
 
     def stop_translate(self):
         # Chi sta lavorando smette subito di aspettare la risposta, chi è in coda finisce senza fare niente: la finestra
@@ -558,6 +596,8 @@ class TranslateDialog(QDialog, Ui_TranslateDialog):
             self.btn_translate.setText(t('Translate'))
             color_signals.update.emit()
             progress_signals.finished.emit()
+            if self.__error and mymemory_offer.possible(self.engine_name()):
+                QTimer.singleShot(0, self.__offer_mymemory)
 
         if not self.__stopping or self.__progress == 0:
             app_state.tableview.refresh()

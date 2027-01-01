@@ -1,5 +1,24 @@
 # Changelog
 
+## Version 2.0.10 - 2027-01-01
+
+- One Save writes the package translation and the translated script copy, warns when the script is still unsaved and shows a short guide
+- Italian: gender tags are kept for people only; adjectives about things are asked again and flagged
+- New: mod scripts (.ts4script) can be translated in the same table; Lingo writes a translated copy and never touches the original
+- The Mods folder scan now also lists script texts that are not in the mod's packages
+- New File > "Which files do I need to translate?": compares a mod's package, separate text files and scripts and answers in plain words
+- Italian: English words left inside a translated sentence (also a single word such as "Soulmates") are asked again and then flagged to review
+- Community glossaries: download the shared terms for your language (new and different ones chosen one by one) and share your own ticked terms through GitHub
+- Local AI models that copy the English text back for whole groups of rows are now asked again, one row at a time
+- New "Put it in the game" button: writes the translation into the mod (always keeping a copy of the original) and then says what to do in the game
+- For new users the left bar starts wide, with names next to the icons; simpler words in the Italian interface (frasi, tabella, codice, mod)
+- English pronouns left inside gender tags (`{M1.He}{F1.She}`) are now translated by AI engines, flagged to review, and ignored when they come from the dictionaries
+- If Google stops answering, Lingo asks whether to try MyMemory for the rows left (your chosen engine does not change)
+- Glossary: each of your terms now remembers its language (new "Language" column); older terms keep applying to all languages
+- Italian: the English plural "Sims" becomes "Sim" (not in "The Sims", "Sims 4")
+- A retry with glossary terms no longer replaces a good translation with the English sentence echoed back
+- Sentences written entirely inside gender tags (`{M0.…}{F0.…}`) are now translated; dictionary entries left in English for them are ignored
+
 ## Version 2.0.9 - 2026-12-31
 
 - "Open with Lingo" in the right-click menu of `.package` and `.stbl` files (installer task and Options), single window for files opened from Windows

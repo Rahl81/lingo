@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional
 
-from engines import default_rules, genders, invented, obey
+from engines import default_rules, genders, invented, obey, leftover, things
 from engines.casing import match_case, unshout, _split, _WORD
 from engines.placeholders import check_placeholders, remove_invented_codes, remove_invented_wrapping
 from engines.prompt import defaults_active, rules_for
@@ -108,6 +108,8 @@ def fix_text(source: str, translation: str, rules_path: Optional[str] = None, de
     if italian:
         translation = invented.clean(source, translation)
     text = genders.pair(source, fix_gender_forms(source, translation), destination) if italian else translation
+    if italian:
+        text = things.right_person(text)
     if defaults_active(rules_path):
         text = default_rules.fix(source, text, _destination(destination))
     for pattern, repl in _regex_corrections(rules):
@@ -123,7 +125,7 @@ def _glossary_issues(source: str, translation: str, rules: dict) -> List[Issue]:
 
 
 def _untranslated(source: str, translation: str) -> bool:
-    if source.strip() != translation.strip():
+    if source.strip().casefold() != translation.strip().casefold():      # anche cambiando solo una maiuscola
         return False
     words = [w for w in _words(source) if len(w) >= 3]
     return len(words) >= 2 and any(w != w.upper() for w in words)   # niente sigle, numeri, nomi singoli
@@ -160,6 +162,9 @@ def check_text(source: str, translation: str, rules_path: Optional[str] = None,
     # Tag di genere: {M0.o} vuole {F0.a} (stesso numero di Sim) e viceversa
     issues += [Issue('sintassi_genere', p) for p in genders.problems(translation, _destination(destination))]
 
+    if _is_italian(destination) and things.wrong(translation):
+        issues.append(Issue('sintassi_genere', things.message(things.wrong(translation)), WARNING))
+
     if match_case(source, translation, destination=_destination(destination)) != translation:
         issues.append(Issue('maiuscole', msg('capital letters different from the original'), WARNING))
 
@@ -167,4 +172,8 @@ def check_text(source: str, translation: str, rules_path: Optional[str] = None,
         issues.append(Issue('non_tradotta', msg('same as the original: perhaps not translated'), WARNING))
 
     issues += _glossary_issues(source, translation, rules)
+    english = leftover.left(source, translation, destination=_destination(destination))
+    if english and not _untranslated(source, translation):
+        issues.append(Issue('non_tradotta', leftover.message(english), WARNING))
+    issues += [Issue('non_tradotta', p, WARNING) for p in obey.english_in_tags(source, translation, destination)]
     return issues

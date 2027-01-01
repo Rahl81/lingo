@@ -81,6 +81,26 @@ def parse_json_object(text: str) -> Optional[dict]:
 
 _ENTRY = re.compile(r'"\d+"\s*:\s*"')      # inizio di una voce nella risposta: "12": "
 
+def echo_note() -> str:
+    """Da aggiungere quando si richiedono righe tornate identiche all'originale."""
+    from engines.prompt import language_name
+    from singletons.config import config
+    language = language_name(config.value('translation', 'destination'))
+    return (f'\n\nYour previous answer copied the original text. Translate every value into {language} now: '
+            'names of dishes, objects and actions too. Do not return the original text unchanged.')
+
+
+def leftover_note(words) -> str:
+    return ('\n\nYour previous answer left these English words untranslated: ' + ', '.join(sorted(words))
+            + '. Translate the whole text, these words too.')
+
+
+def things_note(found) -> str:
+    return ('\n\nYour previous answer put gender tags on words that describe a thing or a place, not a person: '
+            + ', '.join(sorted(set(found))) + '. Write those words without tags, agreeing with their noun '
+            '("il letto rumoroso", "un posto tranquillo"). Keep the tags only on words about a person.')
+
+
 REFUSAL_FINISH_REASONS = ('refusal', 'content_filter')
 
 
@@ -191,8 +211,11 @@ class AiEngine(TranslationEngine):
     def translate_texts(self, texts: List[str], system_prompt: Optional[str] = None,
                         max_items: Optional[int] = None, max_chars: Optional[int] = None, max_rounds: int = MAX_ROUNDS,
                         on_progress: Optional[Callable[[int, int], None]] = None,
-                        should_stop: Optional[Callable[[], Optional[str]]] = None) -> BatchResult:
-        from engines import obey, spending   # qui: obey passa da prompt.py, che importa questo modulo
+                        should_stop: Optional[Callable[[], Optional[str]]] = None,
+                        common: Optional[Set[str]] = None) -> BatchResult:
+        from engines import obey, spending, leftover, things   # qui: obey passa da prompt.py, che importa questo modulo
+        from singletons.config import config
+        common = (common or set()) | leftover.common_words(texts)
         system = system_prompt or self.system_prompt()
         max_items, max_chars = max_items or self.group_items, max_chars or self.group_chars
         result = BatchResult()
@@ -211,6 +234,10 @@ class AiEngine(TranslationEngine):
         candidates: Dict[str, Tuple[str, List[str]]] = {}  # traduzioni con segnaposto alterati, tenute di riserva
         group_items = max_items
         ignored: Set[str] = set()             # testi in cui il modello non ha usato il glossario
+        copied: Set[str] = set()              # testi tornati identici all'originale
+        half: Dict[str, List[str]] = {}       # testi con parole inglesi rimaste dentro la traduzione
+        tagged: Dict[str, List[str]] = {}     # testi con il maschile/femminile messo su una cosa
+        italian = str(config.value('translation', 'destination') or '').upper().startswith('ITA')
 
         def progress():
             if on_progress:
@@ -239,7 +266,14 @@ class AiEngine(TranslationEngine):
             retry: List[str] = []
             shrink = False
 
-            queue = deque(make_groups(pending, group_items, max_chars))
+            # le righe ricopiate si richiedono a parte, con la nota; un modello sul PC in gruppo le confonde: una alla volta
+            again = copied | set(half) | set(tagged)
+            alone = 1 if self.slow or last_round else group_items
+            queue = deque(make_groups([t for t in pending if t not in again], group_items, max_chars)
+                          + make_groups([t for t in pending if t in copied], alone, max_chars)
+                          + make_groups([t for t in pending if t in half and t not in copied], alone, max_chars)
+                          + make_groups([t for t in pending if t in tagged and t not in half and t not in copied],
+                                        alone, max_chars))
             while queue:
                 group = queue.popleft()
                 rest = [t for g in queue for t in g]
@@ -253,7 +287,10 @@ class AiEngine(TranslationEngine):
                 ids = {str(i + 1): text for i, text in enumerate(group)}
                 completion = self.complete_group(system, json.dumps(
                     {i: obey.with_terms(t) if t in ignored else t for i, t in ids.items()}, ensure_ascii=False)
-                    + obey.reminder(), arriving)
+                    + obey.reminder() + (echo_note() if group[0] in copied else '')
+                    + (leftover_note({w for t in group for w in half[t]}) if group[0] in half and group[0] not in copied else '')
+                    + (things_note([w for t in group for w in tagged[t]]) if group[0] in tagged and group[0] not in copied else ''),
+                    arriving)
                 result.calls += 1
                 result.input_tokens += completion.input_tokens or 0
                 result.output_tokens += completion.output_tokens or 0
@@ -300,11 +337,23 @@ class AiEngine(TranslationEngine):
                         continue
 
                     from engines import genders
-                    from engines.rules import fix_text  # qui: rules importa moduli che importano questo
+                    from engines.rules import fix_text, _untranslated  # qui: rules importa moduli che importano questo
                     value = match_case(text, fix_text(text, repair_brackets(text, value)))   # prima i tag di genere, poi le maiuscole
                     if looks_like_refusal(text, value):
                         result.refused.add(text)   # 'Non posso tradurre questo...': non è una traduzione
                         result.failed[text] = refused_reason()
+                        continue
+
+                    if text in ignored and obey.echoed(text, value):
+                        # ha ripetuto l'inglese con i termini dentro: vale la traduzione di prima
+                        retry.append(text)
+                        ignored.discard(text)
+                        continue
+
+                    if not last_round and _untranslated(text, value):
+                        candidates[text] = (value, [])
+                        copied.add(text)
+                        retry.append(text)
                         continue
 
                     value = repair_entities(text, value)      # &amp; & simili: si rimettono in silenzio
@@ -341,6 +390,18 @@ class AiEngine(TranslationEngine):
                             note = [msg('translated in pieces to keep the codes: check the sentence')] if obey.many_pieces(text) else []
 
                     issues = issues + disobeyed + genders.problems(value, source=text)
+                    english = leftover.left(text, value, common)
+                    on_things = things.wrong(value) if italian else []      # 'letto rumoros{M0.o}{F0.a}'
+                    found = ([leftover.message(english)] if english else []) + ([things.message(on_things)] if on_things else [])
+                    if found and not last_round:      # 'Chiedi sul Soulmate': si rifà dicendo che cosa non va
+                        candidates[text] = (value, issues + found)
+                        if english:
+                            half[text] = english
+                        if on_things:
+                            tagged[text] = on_things
+                        retry.append(text)
+                        continue
+                    issues = issues + found
                     result.translations[text] = value
                     candidates.pop(text, None)
                     if issues or note:

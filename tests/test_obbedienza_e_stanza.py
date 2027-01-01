@@ -440,3 +440,60 @@ def test_termini_tedeschi_consigliati_ma_non_obbligatori():
     p = prompt.build_system_prompt(destination='GER_DE')
     assert 'Techtelmechtel' in p and 'Gesicht am Waschbecken waschen' in p and 'MANDATORY GLOSSARY' not in p
     assert 'Techtelmechtel' not in prompt.build_system_prompt(destination='FRE_FR')
+
+
+# ---------- il nuovo tentativo con i termini del glossario non deve riportare la frase in inglese
+
+FRASE = 'Copperkettle connects Sims who want company. Look for Copperkettle!'
+BUONA = 'Copperkettle mette in contatto Sim che cercano compagnia. Cerca Copperkettle!'
+
+
+def test_ia_che_al_secondo_giro_ripete_l_inglese_resta_la_traduzione_buona():
+    import json
+    from engines.ai_base import AiEngine, Completion
+    voce('Copperkettle', 'Bollitore di Rame')
+
+    class Ripete(AiEngine):
+        name = 'Ripete'
+
+        def complete(self, system_prompt, user_message):
+            inviati = json.JSONDecoder().raw_decode(user_message)[0]
+            risposta = {k: BUONA if v == FRASE else v for k, v in inviati.items()}   # il testo ritoccato torna tale e quale
+            return Completion(200, json.dumps(risposta), 1, 1, 'stop')
+
+    r = Ripete().translate_texts([FRASE])
+    assert r.translations[FRASE] == BUONA
+    assert any('Bollitore di Rame' in w for w in r.warnings[FRASE])
+
+
+def test_traduttore_automatico_che_ripete_l_inglese_resta_la_prima_traduzione():
+    voce('Copperkettle', 'Bollitore di Rame')
+    response = engines._obey_retry(
+        FRASE, engines.Response(200, BUONA),
+        lambda testo: engines.Response(200, testo if 'Bollitore' in testo else BUONA))
+    assert response.text == BUONA
+    assert response.warnings
+
+
+# ---------- frasi fatte solo di tag di genere: {M0.frase}{F0.frase} va tradotta, non è un codice
+
+SOLO_GENERE = '{M0.Get inside them}{F0.Take them inside you}'
+
+
+def test_frase_tutta_nei_tag_di_genere_ha_parole_da_tradurre():
+    assert obey.without_engine(SOLO_GENERE) is None
+    assert obey.left_as_is(SOLO_GENERE, SOLO_GENERE)
+    assert obey.without_engine('{M0.o}{F0.a} {0.SimFirstName}') == '{M0.o}{F0.a} {0.SimFirstName}'
+
+
+def test_traduttore_automatico_traduce_dentro_i_tag_di_genere(monkeypatch):
+    italiano = {'Get inside them': 'Entra dentro di loro', 'Take them inside you': 'Prendili dentro di te'}
+    google = engines.ENGINES['google']
+    monkeypatch.setattr(google, 'translate', lambda testo: engines.Response(200, italiano[testo]))
+    response = engines.translate('google', SOLO_GENERE)
+    assert response.text == '{M0.Entra dentro di loro}{F0.Prendili dentro di te}'
+
+
+def test_dizionario_con_la_frase_di_genere_rimasta_in_inglese_non_vale():
+    r = memory.lookup([SOLO_GENERE], search=lambda t: [SOLO_GENERE], ready=lambda: True)
+    assert r.to_translate == [SOLO_GENERE]

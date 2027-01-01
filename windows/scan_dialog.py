@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (QApplication, QAbstractItemView, QInputDialog, QM
 from singletons.config import config
 from singletons.interface import interface
 from utils import mod_scan as ms
+from utils import script_scan
 from utils.app_log import log
 from utils import winpaths
 from windows.mods_check_dialog import ModsCheckDialog
@@ -31,6 +32,15 @@ STATUS_ORDER = {ms.OUTDATED: 0, ms.INCOMPLETE: 1, ms.NOT_TRANSLATED: 2, ms.ERROR
 # Riga verde per i file di traduzione (leggibile sia con tema chiaro che scuro: colori scelti insieme)
 GREEN_BACK = QColor(38, 96, 54)
 GREEN_TEXT = QColor(235, 250, 238)
+
+
+def _is_script(path: str) -> bool:
+    return path.lower().endswith('.ts4script')
+
+
+def _packages(results) -> list:
+    """Il controllo della cartella e l'aggiornamento delle traduzioni lavorano solo sui .package."""
+    return [r for r in results if not _is_script(r.path)]
 
 
 def explorer_command(path: str) -> str:
@@ -276,8 +286,8 @@ class ScanDialog(QDialog):
         self.setWindowTitle(interface.text('ScanDialog', 'Scan the mods folder'))
         self.lbl_intro.setText(interface.text(
             'ScanDialog',
-            'Looks at every .package file in the folder and shows which ones have text to translate, '
-            'finish or update. Nothing is changed in your files. "Already translated" is an estimate: '
+            'Looks at every .package and .ts4script file in the folder and shows which ones have text to '
+            'translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: '
             'a phrase that is written the same in both languages counts as not translated.'))
         self.lbl_folder.setText(interface.text('ScanDialog', 'Mods folder:'))
         self.btn_browse.setText(interface.text('ScanDialog', 'Browse...'))
@@ -382,13 +392,13 @@ class ScanDialog(QDialog):
         self.btn_ignore.setEnabled(self.btn_mark.isEnabled())
         self.btn_unmark.setEnabled(ms.MARKED in statuses)
         self.btn_reveal.setEnabled(len(paths) >= 1)
-        self.btn_rename.setEnabled(len(paths) == 1)
+        self.btn_rename.setEnabled(len(paths) == 1 and not _is_script(paths[0]))
         ready = bool(self.__results) and self.__complete and self.__worker is None
         self.btn_update.setEnabled(ready)
         self.btn_check.setEnabled(ready)
 
     def request_update(self) -> None:
-        self.update_requested.emit(list(self.__results), ms.split_patterns(self.txt_patterns.text()), [])
+        self.update_requested.emit(_packages(self.__results), ms.split_patterns(self.txt_patterns.text()), [])
 
     def check_folder(self) -> None:
         patterns = ms.split_patterns(self.txt_patterns.text())
@@ -396,7 +406,7 @@ class ScanDialog(QDialog):
             self.check_window = window = ModsCheckDialog([], self.__scanned, patterns)   # senza genitore: non blocca e non copre
             window.open_requested.connect(self.open_in_front)
             window.update_requested.connect(lambda mods: self.update_requested.emit(
-                list(window.results), list(window.patterns), mods))
+                _packages(window.results), list(window.patterns), mods))
             window.ignore_requested.connect(self.set_ignored)
             window.files_moved.connect(self.__files_moved)
         window = self.check_window
@@ -404,7 +414,7 @@ class ScanDialog(QDialog):
         window.show()
         window.raise_()
         window.activateWindow()
-        window.set_results(list(self.__results), self.__scanned, patterns)
+        window.set_results(_packages(self.__results), self.__scanned, patterns)
 
     def __files_moved(self) -> None:
         self.__check_after = False             # la finestra del controllo si aggiorna gia' da sola
@@ -413,7 +423,7 @@ class ScanDialog(QDialog):
     def __refresh_check(self) -> None:
         after, self.__check_after = self.__check_after, True
         if self.check_window is not None and self.check_window.isVisible() and self.__complete:
-            self.check_window.set_results(list(self.__results), self.__scanned,
+            self.check_window.set_results(_packages(self.__results), self.__scanned,
                                           ms.split_patterns(self.txt_patterns.text()), after)
 
     def close_check(self) -> None:
@@ -467,6 +477,11 @@ class ScanDialog(QDialog):
             if result and result.status == ms.MARKED:
                 self.marks.unmark(path)
                 log.info('Tolta la segnalazione: %s', os.path.basename(path))
+                if _is_script(path):
+                    others = [r.path for r in _packages(self.__results) if r.status not in (ms.NO_TEXT, ms.TRANSLATION_FILE)]
+                    near = script_scan.Nearby(self.__scanned or os.path.dirname(path), others)(path)
+                    self.__results[self.__results.index(result)] = script_scan.scan_script(path, source, dest, near)
+                    continue
                 fresh = ms.ScanResult(path, ms.TRANSLATION_FILE) if ms.is_translation_file(path, dest, patterns) \
                     else ms.scan_package(path, source, dest, ms.find_companions(path, dest, patterns), self.translation_index())
                 self.__results[self.__results.index(result)] = fresh

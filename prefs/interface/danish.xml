@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ts language="da_DK" name="Dansk (Danish)" version="2.0.9" authors="Marianne Topping">
+<ts language="da_DK" name="Dansk (Danish)" version="2.0.10" authors="Marianne Topping">
   <context name="EditWindow">
     <string>
       <source>Search and Edit</source>
@@ -1503,6 +1503,22 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
       <source>Stopping...</source>
       <translation>Stopper...</translation>
     </string>
+    <string>
+      <source>Google is not answering</source>
+      <translation>Google svarer ikke</translation>
+    </string>
+    <string>
+      <source>Google is not answering right now. Do you want to try with MyMemory, another free translator? The texts will be sent to MyMemory. Your usual engine stays the same.</source>
+      <translation>Google svarer ikke lige nu. Vil du prøve med MyMemory, en anden gratis oversætter? Teksterne sendes til MyMemory. Din sædvanlige motor forbliver den samme.</translation>
+    </string>
+    <string>
+      <source>Try with MyMemory</source>
+      <translation>Prøv med MyMemory</translation>
+    </string>
+    <string>
+      <source>Not now</source>
+      <translation>Ikke nu</translation>
+    </string>
   </context>
   <context name="TextEditor">
     <string>
@@ -1595,6 +1611,14 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
     </string>
   </context>
   <context name="HelpDialog">
+    <string>
+      <source>What to do with .ts4script files, in 4 steps</source>
+      <translation>Hvad du gør med .ts4script-filer, i 4 trin</translation>
+    </string>
+    <string>
+      <source>Translate a mod script</source>
+      <translation>Oversæt et mod-script</translation>
+    </string>
     <string>
       <source>Leave a star on GitHub</source>
       <translation>Giv en stjerne på GitHub</translation>
@@ -1905,6 +1929,18 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
       <source>Correct the file by hand before saving from here, so your entries are not lost: {}</source>
       <translation>Ret filen i hånden, før du gemmer herfra, så dine poster ikke går tabt: {}</translation>
     </string>
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+    <string>
+      <source>Language</source>
+      <translation>Sprog</translation>
+    </string>
+    <string>
+      <source>all</source>
+      <translation>alle</translation>
+    </string>
   </context>
   <context name="ConsistencyDialog">
     <string>
@@ -2204,8 +2240,8 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
       <translation>Scan mods-mappen</translation>
     </string>
     <string>
-      <source>Looks at every .package file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
-      <translation>Ser på hver .package-fil i mappen og viser, hvilke der har tekst, som skal oversættes, gøres færdig eller opdateres. Intet ændres i dine filer. "Allerede oversat" er et skøn: En sætning, der skrives ens på begge sprog, tæller som ikke oversat.</translation>
+      <source>Looks at every .package and .ts4script file in the folder and shows which ones have text to translate, finish or update. Nothing is changed in your files. "Already translated" is an estimate: a phrase that is written the same in both languages counts as not translated.</source>
+      <translation>Ser på hver .package- og .ts4script-fil i mappen og viser, hvilke der har tekst, som skal oversættes, gøres færdig eller opdateres. Intet ændres i dine filer. "Allerede oversat" er et skøn: En sætning, der skrives ens på begge sprog, tæller som ikke oversat.</translation>
     </string>
     <string>
       <source>Mods folder:</source>
@@ -3029,6 +3065,14 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
       <source>Privacy notice...</source>
       <translation>Beskyttelse af personlige oplysninger...</translation>
     </string>
+    <string>
+      <source>Community terms: they are downloaded from GitHub only when you press the button. Your own terms are shared only if you tick them and attach the file on GitHub yourself, where everyone can read them.</source>
+      <translation>Fællesskabets termer: de hentes kun fra GitHub, når du trykker på knappen. Dine termer deles kun, hvis du sætter flueben ved dem og selv vedhæfter filen på GitHub, hvor alle kan læse dem.</translation>
+    </string>
+    <string>
+      <source>Last updated: 1 January 2027.</source>
+      <translation>Senest opdateret: 1. januar 2027.</translation>
+    </string>
   </context>
   <context name="Splash">
     <string>
@@ -3060,6 +3104,18 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
     <string>
       <source>"{}" is not in the original</source>
       <translation>"{}" findes ikke i originalen</translation>
+    </string>
+    <string>
+      <source>the script seems already translated</source>
+      <translation>scriptet ser allerede oversat ud</translation>
+    </string>
+    <string>
+      <source>{} more texts of the script are to be confirmed</source>
+      <translation>{} andre tekster i scriptet skal bekræftes</translation>
+    </string>
+    <string>
+      <source>{} phrases of the script are already in the text files</source>
+      <translation>{} sætninger i scriptet findes allerede i tekstfilerne</translation>
     </string>
     <string>
       <source>You chose to ignore this mod.</source>
@@ -3560,6 +3616,18 @@ Den indeholder ingen API-nøgler, ingen tekster fra mods og ingen personlige sti
     <string>
       <source>left in the original language: check it</source>
       <translation>stadig på originalsproget: tjek den</translation>
+    </string>
+    <string>
+      <source>English words left inside the gender tags: {}</source>
+      <translation>Engelske ord tilbage i kønskoderne: {}</translation>
+    </string>
+    <string>
+      <source>words left in English: {} (add them to the Glossary to translate them always the same way)</source>
+      <translation>ord, der er blevet på engelsk: {} (tilføj dem til ordlisten for altid at oversætte dem ens)</translation>
+    </string>
+    <string>
+      <source>gender tags on a thing: {} (they are only for people)</source>
+      <translation>kønskoder på en ting: {} (de er kun til personer)</translation>
     </string>
   </context>
   <context name="TeachDialog">
@@ -4289,6 +4357,10 @@ Luk alligevel?</translation>
       <source>Skip the guide</source>
       <translation>Spring guiden over</translation>
     </string>
+    <string>
+      <source>Have a look at the translations: double-click a row to correct it. Then press "Put it in the game": I keep a copy of the original mod. If you prefer a separate file, press "Save".</source>
+      <translation>Se oversættelserne igennem: dobbeltklik på en linje for at rette den. Tryk derefter på "Læg i spillet": jeg gemmer en kopi af det originale mod. Vil du hellere have en separat fil, så tryk på "Gem".</translation>
+    </string>
   </context>
   <context name="ChatDialog">
     <string>
@@ -4424,6 +4496,350 @@ Luk alligevel?</translation>
     <string>
       <source>Windows did not allow changing the menu.</source>
       <translation>Windows tillod ikke at ændre menuen.</translation>
+    </string>
+  </context>
+  <context name="PutInGame">
+    <string>
+      <source>Put it in the game</source>
+      <translation>Læg i spillet</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Annuller</translation>
+    </string>
+    <string>
+      <source>I will write the translation into the mod "{}". First I keep a copy of the original next to it, in the file "{}".</source>
+      <translation>Jeg skriver oversættelsen ind i mod'et "{}". Først gemmer jeg en kopi af originalen ved siden af, i filen "{}".</translation>
+    </string>
+    <string>
+      <source>Note: {} sentences are still not translated and {} are to be reviewed.</source>
+      <translation>Bemærk: {} sætninger er endnu ikke oversat, og {} skal gennemses.</translation>
+    </string>
+    <string>
+      <source>Done! The translation is in the mod. Now in the game:
+
+1. If The Sims 4 is open, close it and start it again.
+2. In Game Options &gt; Other, turn on "Enable Custom Content and Mods" (and "Script Mods Allowed" if the mod also has a .ts4script file), then restart the game.
+3. Check that the game is set to the language you translated into, and try the mod.</source>
+      <translation>Færdig! Oversættelsen er i mod'et. Nu i spillet:
+
+1. Hvis The Sims 4 er åbent, så luk det og start det igen.
+2. Under Spilindstillinger &gt; Andet skal du slå "Aktivér brugerdefineret indhold og mods" til (og "Script-mods tilladt", hvis mod'et også har en .ts4script-fil), og genstart spillet.
+3. Tjek at spillet er sat til det sprog, du har oversat til, og prøv mod'et.</translation>
+    </string>
+    <string>
+      <source>Careful: this file is not in the game's Mods folder, so the game does not see it. Move it here: {}</source>
+      <translation>Bemærk: denne fil ligger ikke i spillets Mods-mappe, så spillet kan ikke se den. Flyt den hertil: {}</translation>
+    </string>
+    <string>
+      <source>Open one mod (a .package file) at a time to put it in the game.</source>
+      <translation>Åbn ét mod (en .package-fil) ad gangen for at lægge det i spillet.</translation>
+    </string>
+  </context>
+  <context name="Community">
+    <string>
+      <source>Community terms</source>
+      <translation>Fællesskabets termer</translation>
+    </string>
+    <string>
+      <source>Cannot download the community terms. Check your internet connection and try again later.</source>
+      <translation>Fællesskabets termer kan ikke hentes. Tjek din internetforbindelse, og prøv igen senere.</translation>
+    </string>
+    <string>
+      <source>There are no community terms for your language ({}) yet. You can be the first: use "Share my terms...".</source>
+      <translation>Der er endnu ingen termer fra fællesskabet til dit sprog ({}). Du kan være den første: brug "Del mine termer...".</translation>
+    </string>
+    <string>
+      <source>You already have all the community terms for your language.</source>
+      <translation>Du har allerede alle fællesskabets termer til dit sprog.</translation>
+    </string>
+    <string>
+      <source>These terms were written by other players. Nothing is added until you press the button. Your own terms are never changed, and you can remove all the downloaded ones at any time.</source>
+      <translation>Disse termer er skrevet af andre spillere. Intet tilføjes, før du trykker på knappen. Dine egne termer ændres aldrig, og du kan altid fjerne alle de hentede.</translation>
+    </string>
+    <string>
+      <source>English</source>
+      <translation>Engelsk</translation>
+    </string>
+    <string>
+      <source>Yours now</source>
+      <translation>Din nu</translation>
+    </string>
+    <string>
+      <source>Community</source>
+      <translation>Fællesskabet</translation>
+    </string>
+    <string>
+      <source>Note</source>
+      <translation>Note</translation>
+    </string>
+    <string>
+      <source>New ({})</source>
+      <translation>Nye ({})</translation>
+    </string>
+    <string>
+      <source>Different ({}) - yours stays unless you choose the other one</source>
+      <translation>Anderledes ({}) - din bliver, medmindre du vælger den anden</translation>
+    </string>
+    <string>
+      <source>Already the same as yours: {}</source>
+      <translation>Allerede ens med dine: {}</translation>
+    </string>
+    <string>
+      <source>Skipped because not valid: {}</source>
+      <translation>Sprunget over, fordi de ikke er gyldige: {}</translation>
+    </string>
+    <string>
+      <source>Add the chosen terms</source>
+      <translation>Tilføj de valgte termer</translation>
+    </string>
+    <string>
+      <source>Cancel</source>
+      <translation>Annuller</translation>
+    </string>
+    <string>
+      <source>Keep mine</source>
+      <translation>Behold min</translation>
+    </string>
+    <string>
+      <source>Share my terms</source>
+      <translation>Del mine termer</translation>
+    </string>
+    <string>
+      <source>Tick only the terms you want to give to other players. Only these three things are sent: English word, translation and note. The program sends nothing by itself: you attach the file on GitHub (free account needed), where everyone can read it.</source>
+      <translation>Sæt kun flueben ved de termer, du vil give til andre spillere. Kun tre ting sendes: engelsk ord, oversættelse og note. Programmet sender intet af sig selv: du vedhæfter filen på GitHub (gratis konto kræves), hvor alle kan læse den.</translation>
+    </string>
+    <string>
+      <source>Translation</source>
+      <translation>Oversættelse</translation>
+    </string>
+    <string>
+      <source>no translation</source>
+      <translation>ingen oversættelse</translation>
+    </string>
+    <string>
+      <source>too long</source>
+      <translation>for lang</translation>
+    </string>
+    <string>
+      <source>has symbols or codes</source>
+      <translation>indeholder symboler eller koder</translation>
+    </string>
+    <string>
+      <source>has a web address</source>
+      <translation>indeholder en webadresse</translation>
+    </string>
+    <string>
+      <source>You have no terms of your own for this language yet: add them in the Glossary first.</source>
+      <translation>Du har endnu ingen egne termer til dette sprog: tilføj dem først i ordlisten.</translation>
+    </string>
+    <string>
+      <source>This is the whole file that will be shared:</source>
+      <translation>Dette er hele filen, der bliver delt:</translation>
+    </string>
+    <string>
+      <source>Save the file and open GitHub</source>
+      <translation>Gem filen og åbn GitHub</translation>
+    </string>
+    <string>
+      <source>The file is saved. Now GitHub opens in your browser and the folder with the file opens too: drag the file into the page and press the green button.</source>
+      <translation>Filen er gemt. Nu åbnes GitHub i browseren og mappen med filen: træk filen ind på siden, og tryk på den grønne knap.</translation>
+    </string>
+    <string>
+      <source>Download community terms...</source>
+      <translation>Hent fællesskabets termer...</translation>
+    </string>
+    <string>
+      <source>Share my terms...</source>
+      <translation>Del mine termer...</translation>
+    </string>
+    <string>
+      <source>Remove downloaded terms</source>
+      <translation>Fjern hentede termer</translation>
+    </string>
+    <string>
+      <source>Remove all the terms downloaded from the community? Yours stay.</source>
+      <translation>Fjern alle termer hentet fra fællesskabet? Dine bliver.</translation>
+    </string>
+    <string>
+      <source>community</source>
+      <translation>fællesskabet</translation>
+    </string>
+  </context>
+  <context name="Script">
+    <string>
+      <source>The translated copy of these scripts has not been created yet: without it the game stays in English. Create it now?</source>
+      <translation>Den oversatte kopi af disse scripts er ikke lavet endnu: uden den forbliver spillet på engelsk. Lav den nu?</translation>
+    </string>
+    <string>
+      <source>No translated texts yet for this script, so no copy was written:</source>
+      <translation>Scriptet har endnu ingen oversatte tekster, så der er ikke lavet en kopi:</translation>
+    </string>
+    <string>
+      <source>It is not in the Mods folder: move it there, or the game does not see it.</source>
+      <translation>Den ligger ikke i Mods-mappen: flyt den dertil, ellers ser spillet den ikke.</translation>
+    </string>
+    <string>
+      <source>Translation file of the mod:</source>
+      <translation>Modets oversættelsesfil:</translation>
+    </string>
+    <string>
+      <source>4. When the creator updates the mod, open the new script and save again: your translations are kept.</source>
+      <translation>4. Når skaberen opdaterer mod'et, så åbn det nye script og gem igen: dine oversættelser bevares.</translation>
+    </string>
+    <string>
+      <source>3. The copy is in Documents, in the folder "Lingo - translated scripts". With the game closed, put it in Mods in place of the original script. Keep the original outside Mods: never both.</source>
+      <translation>3. Kopien ligger i Dokumenter, i mappen "Lingo - oversatte scripts". Luk spillet, og læg den i Mods i stedet for det originale script. Gem originalen uden for Mods: aldrig begge.</translation>
+    </string>
+    <string>
+      <source>2. Press Save once: Lingo creates the translation file of the mod and the translated copy of the script.</source>
+      <translation>2. Tryk på Gem én gang: Lingo laver modets oversættelsesfil og den oversatte kopi af scriptet.</translation>
+    </string>
+    <string>
+      <source>1. Translate the rows. Those marked "to be confirmed" stay in English until you check them.</source>
+      <translation>1. Oversæt rækkerne. Dem, der er markeret "skal bekræftes", forbliver på engelsk, indtil du har tjekket dem.</translation>
+    </string>
+    <string>
+      <source>A script (.ts4script) is translated like a .package, with one difference in the saving.</source>
+      <translation>Et script (.ts4script) oversættes som en .package: kun gemningen er anderledes.</translation>
+    </string>
+    <string>
+      <source>These scripts are damaged or made in a way Lingo does not support, and were not opened. Nothing was changed.</source>
+      <translation>Disse scripts er beskadigede eller lavet på en måde, som Lingo ikke understøtter, og blev ikke åbnet. Intet er ændret.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: a single word, the mod might need it to work.</source>
+      <translation>Skal bekræftes: et enkelt ord, modden skal måske bruge det for at virke.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: the %s stuck to a word is the English plural. Keep it, or write %.0s.</source>
+      <translation>Skal bekræftes: %s klistret til et ord er engelsk flertal. Behold det, eller skriv %.0s.</translation>
+    </string>
+    <string>
+      <source>To be confirmed: it may be a technical text or a piece of a sentence.</source>
+      <translation>Skal bekræftes: det kan være en teknisk tekst eller en del af en sætning.</translation>
+    </string>
+    <string>
+      <source>Mod scripts</source>
+      <translation>Mod-scripts</translation>
+    </string>
+    <string>
+      <source>This mod also has a script, which may contain more texts. Do you want to see them in the same table?</source>
+      <translation>Denne mod har også et script, som kan indeholde flere tekster. Vil du se dem i samme tabel?</translation>
+    </string>
+    <string>
+      <source>Lingo - translated scripts</source>
+      <translation>Lingo - oversatte scripts</translation>
+    </string>
+    <string>
+      <source>The translated script could not be written. The original was not touched.</source>
+      <translation>Det oversatte script kunne ikke skrives. Originalen blev ikke rørt.</translation>
+    </string>
+    <string>
+      <source>This script is part of a protection tool (it blocks dangerous mods): it is better to keep the original, even if it stays in English.</source>
+      <translation>Dette script hører til et beskyttelsesværktøj (det blokerer farlige mods): behold hellere originalen, selv om den forbliver på engelsk.</translation>
+    </string>
+    <string>
+      <source>Translated copy written: {} texts. The original was not touched.</source>
+      <translation>Oversat kopi skrevet: {} tekster. Originalen blev ikke rørt.</translation>
+    </string>
+    <string>
+      <source>{} texts were left in English because the translation has different codes (%s, {0}, tags).</source>
+      <translation>{} tekster forblev på engelsk, fordi oversættelsen har andre koder (%s, {0}, tags).</translation>
+    </string>
+    <string>
+      <source>{} rows still to be reviewed were left in English.</source>
+      <translation>{} rækker, der stadig skal gennemses, forblev på engelsk.</translation>
+    </string>
+    <string>
+      <source>To use it: close the game, and in the Mods folder replace the script of the mod with this copy. Keep the original somewhere outside Mods: never both. At every update of the mod, do it again. Share it only with the author's permission.</source>
+      <translation>Sådan bruges den: luk spillet, og udskift moddens script med denne kopi i mappen Mods. Gem originalen uden for Mods: aldrig begge. Gør det igen ved hver opdatering af modden. Del den kun med forfatterens tilladelse.</translation>
+    </string>
+    <string>
+      <source>Save the translated script</source>
+      <translation>Gem det oversatte script</translation>
+    </string>
+  </context>
+  <context name="Needed">
+    <string>
+      <source>No texts to translate found in these files.</source>
+      <translation>Jeg fandt ingen tekster at oversætte i disse filer.</translation>
+    </string>
+    <string>
+      <source>You only need to translate this file: {}</source>
+      <translation>Du skal kun oversætte denne fil: {}</translation>
+    </string>
+    <string>
+      <source>You need to translate these files: {}</source>
+      <translation>Du skal oversætte disse filer: {}</translation>
+    </string>
+    <string>
+      <source>{}: {} texts</source>
+      <translation>{}: {} tekster</translation>
+    </string>
+    <string>
+      <source>{}: {} more texts that are not in the files above.</source>
+      <translation>{}: {} tekster mere, som ikke findes i filerne ovenfor.</translation>
+    </string>
+    <string>
+      <source>{}: all its texts are also in the files above, you do not need to translate it.</source>
+      <translation>{}: alle teksterne findes allerede i filerne ovenfor, den behøver ikke oversættes.</translation>
+    </string>
+    <string>
+      <source>{}: it is already a translation.</source>
+      <translation>{}: er allerede en oversættelse.</translation>
+    </string>
+    <string>
+      <source>Script {}: {} texts are already in the text files (spare copies).</source>
+      <translation>Script {}: {} tekster findes allerede i tekstfilerne (reservekopier).</translation>
+    </string>
+    <string>
+      <source>Script {}: {} sentences are only in the script. Some may be technical messages. To see and translate them, open the script too.</source>
+      <translation>Script {}: {} sætninger findes kun i scriptet. Nogle kan være tekniske meddelelser. Åbn også scriptet for at se og oversætte dem.</translation>
+    </string>
+    <string>
+      <source>Script {}: {} other texts are probably technical, or single words: I cannot be sure.</source>
+      <translation>Script {}: {} andre tekster er sandsynligvis tekniske eller enkelte ord: jeg kan ikke være sikker.</translation>
+    </string>
+    <string>
+      <source>{} texts have the same code but a different text in different files: check them.</source>
+      <translation>{} tekster har samme kode, men forskellig tekst i forskellige filer: tjek dem.</translation>
+    </string>
+    <string>
+      <source>Could not read: {}</source>
+      <translation>Kunne ikke læse: {}</translation>
+    </string>
+    <string>
+      <source>I compare the texts I find in the files. I cannot guarantee that the mod shows nothing else.</source>
+      <translation>Jeg sammenligner de tekster, jeg finder i filerne. Jeg kan ikke garantere, at modden ikke viser andet.</translation>
+    </string>
+    <string>
+      <source>Sentences only in the script {}:</source>
+      <translation>Sætninger, der kun findes i scriptet {}:</translation>
+    </string>
+    <string>
+      <source>Which files do I need to translate?</source>
+      <translation>Hvilke filer skal jeg oversætte?</translation>
+    </string>
+    <string>
+      <source>Choose the files of one mod: the main .package, its .ts4script and any separate file of texts.</source>
+      <translation>Vælg filerne til én mod: hoved-.package, dens .ts4script og en eventuel separat tekstfil.</translation>
+    </string>
+    <string>
+      <source>Choose files...</source>
+      <translation>Vælg filer...</translation>
+    </string>
+    <string>
+      <source>Choose a folder...</source>
+      <translation>Vælg en mappe...</translation>
+    </string>
+    <string>
+      <source>Open the files to translate</source>
+      <translation>Åbn de filer, der skal oversættes</translation>
+    </string>
+    <string>
+      <source>Too many files: choose the folder of a single mod.</source>
+      <translation>For mange filer: vælg mappen til kun én mod.</translation>
     </string>
   </context>
 </ts>

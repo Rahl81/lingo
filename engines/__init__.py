@@ -41,14 +41,14 @@ def _obey_retry(text: str, response: Response, again) -> Response:
     `again(testo)` richiama il motore. Resta la prima risposta (con gli avvisi) se nemmeno a pezzi si riesce.
     """
     def faults(value):
-        return check_placeholders(text, value) + obey.problems(text, value)
+        return check_placeholders(text, value) + obey.problems(text, value, tags=False)
 
     if not faults(response.text) and not obey.lost_numbers(text, response.text):
         return response
 
     if not check_placeholders(text, response.text) and obey.missing_terms(text, response.text):
         second = again(obey.with_terms(text))           # con i termini del glossario già scritti nella frase
-        if second.status_code != 200:
+        if second.status_code != 200 or obey.echoed(text, second.text):
             return Response(200, response.text, tuple(faults(response.text)))
         value = polish(text, second.text)
         if not faults(value):
@@ -70,6 +70,20 @@ def _obey_retry(text: str, response: Response, again) -> Response:
             note = [msg('translated in pieces to keep the codes: check the sentence')] if obey.many_pieces(text) else []
             return Response(200, whole, tuple(faults(whole) + note))
     return Response(200, response.text, tuple(faults(response.text)))
+
+
+def _inside_genders(text: str, ask) -> Response:
+    """Traduttori automatici: i tag di genere per loro sono codici, quindi si traduce una frase alla volta."""
+    done = {}
+    for match in obey.GENDER_WORDS.finditer(text):
+        words = match.group(2)
+        if words not in done:
+            answer = ask(words)
+            if answer.status_code != 200:
+                return answer
+            done[words] = answer.text
+    value = obey.GENDER_WORDS.sub(lambda m: '{%s.%s}' % (m.group(1), done[m.group(2)]), text)
+    return Response(200, value, tuple(check_placeholders(text, value)))
 
 
 def polish(text: str, value: str) -> str:
@@ -103,10 +117,14 @@ def translate(engine_name: str, text: str, enforce: bool = True) -> Response:
             return answer
         return Response(200, insert_placeholders(answer.text.replace("\n", '\\n'), placeholders))
 
+    if obey.only_genders(text):
+        return _inside_genders(text, ask)
     response = ask(text)
     if response.status_code != 200:
         return response
     response = Response(200, polish(text, response.text))
     if enforce:
-        return _obey_retry(text, response, ask)
+        checked = _obey_retry(text, response, ask)
+        # per Google e simili i tag sono codici: riprovare non cambia niente, quindi si segnala soltanto
+        return Response(200, checked.text, tuple(checked.warnings) + tuple(obey.english_in_tags(text, checked.text)))
     return Response(200, response.text, tuple(check_placeholders(text, response.text)))

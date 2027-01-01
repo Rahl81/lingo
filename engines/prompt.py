@@ -156,14 +156,15 @@ def _list(value) -> list:
     return value if isinstance(value, list) else []
 
 
-def _glossary_lines(rules: dict) -> List[str]:
+def _glossary_lines(rules: dict, destination: Optional[str] = None) -> List[str]:
     lines = []
-    for entry in glossary.merged(rules):      # regole_it.yaml + glossario dell'utente
+    for entry in glossary.merged(rules, destination=destination):   # regole_it.yaml + glossario dell'utente
         if not entry.usable:                   # voci senza traduzione decisa non si impongono
             continue
         how = ('always exactly as written here' if entry.maiuscole == glossary.ESATTE
                else 'adapt the capitalization to the source text')
-        note = f' ({entry.note})' if entry.note else ''
+        # le note scaricate dalla comunità sono testo di altri: si leggono nella finestra, non vanno all'IA
+        note = f' ({entry.note})' if entry.note and entry.origin != glossary.ORIGIN_COMMUNITY else ''
         lines.append(f'- "{entry.en}" -> "{entry.it}" ({how}){note}')
     return lines
 
@@ -178,9 +179,22 @@ def _italian_section(rules: dict) -> List[str]:
         'If masculine and feminine are identical, do NOT use tags: write the plain word '
         '(e.g. "è", "sua", "la", "le", "sue", "È"). Nouns that are the same in both genders take no tags: '
         'Amante, Barista, Pianista, Artista...',
+        'English pronouns inside the tags MUST be translated into Italian, never copied and never read as names: '
+        '{M0.He}{F0.She} -> {M0.Lui}{F0.Lei} (or leave the subject implicit), "with {M0.him}{F0.her}" -> '
+        '"con {M0.lui}{F0.lei}", {M0.himself}{F0.herself} -> "se stess{M0.o}{F0.a}". E.g. "{M1.He}{F1.She} is not there '
+        'yet. Talk to {M1.him}{F1.her} first." -> "{M1.Lui}{F1.Lei} non è ancora lì. Prima parla con {M1.lui}{F1.lei}."',
+        'Italian possessives agree with the thing owned, not with the Sim: {M0.his}{F0.her} and {M0.his}{F0.hers} '
+        'become suo, sua, suoi or sue WITHOUT tags, e.g. "{M0.his}{F0.her} phone" -> "il suo telefono".',
         'Every adjective or past participle that refers to a Sim (jealous, embarrassed, tired, adopted...) MUST use the '
         'tags: "gelos{M0.o}{F0.a}", "imbarazzat{M0.o}{F0.a}", never "geloso/a" and never a bare masculine form. '
-        'Use the slash form ("sopraffatto/a") only when the tags cannot work, for example when the word is not about a Sim.',
+        'Gender tags are ONLY for words that describe a person. An adjective that describes a thing or a place agrees '
+        'with that noun and takes NO tags: "the squeaky bed" -> "il letto rumoroso", "somewhere quiet" -> "un posto '
+        'tranquillo", "the loud shower" -> "la doccia rumorosa", "the dark kitchen is perfect" -> "la cucina buia è '
+        'perfetta".',
+        'The number in a tag is the number of the person the word describes: "If {2.SimFirstName} is asleep" -> "Se '
+        '{2.SimFirstName} è addormentat{M2.o}{F2.a}", never M0.',
+        'Use the slash form ("sopraffatto/a") only when the tags cannot work, for example for a person who has no '
+        'placeholder.',
     ]
     esempi = []
     for correzione in _list(rules.get('correzioni')):
@@ -301,7 +315,7 @@ def build_system_prompt(rules_path: Optional[str] = None, source: Optional[str] 
         title = 'TRANSLATION EXAMPLES (follow the same patterns{})'.format(', especially the gender tags' if italian else '')
         parts += ['', title] + examples
 
-    glossary = _glossary_lines(rules)         # anche il glossario dell'utente, in qualunque lingua
+    glossary = _glossary_lines(rules, destination)   # anche il glossario dell'utente, le voci di questa lingua
     if glossary:
         parts += ['', 'MANDATORY GLOSSARY (always use these translations for these terms)'] + glossary
 

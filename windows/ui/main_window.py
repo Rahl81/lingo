@@ -133,6 +133,9 @@ class Ui_MainWindow(object):
         self.action_load_bundle = QAction(MainWindow)
         self.action_load_bundle.setIcon(QIcon(':/images/import.png'))
 
+        self.action_put_in_game = QAction(MainWindow)
+        self.action_put_in_game.setEnabled(False)
+
         self.action_finalize = QAction(MainWindow)
         self.action_finalize.setEnabled(False)
         self.action_finalize.setIcon(QIcon(':/images/dict.png'))
@@ -211,6 +214,7 @@ class Ui_MainWindow(object):
         self.menu_file.addAction(self.action_save)
         self.menu_file.addAction(self.action_save_as)
         self.menu_file.addSeparator()
+        self.menu_file.addAction(self.action_put_in_game)
         self.menu_file.addAction(self.action_finalize)
         self.menu_file.addAction(self.action_finalize_as)
         self.menu_file.addSeparator()
@@ -305,6 +309,7 @@ class Ui_MainWindow(object):
         self.sidebar.add_separator()
         self.sidebar.add_action(self.action_load_file, 'open')
         self.sidebar.add_action(self.action_save, 'save')
+        self.sidebar.add_action(self.action_put_in_game, 'game')
         self.sidebar.add_action(self.action_close, 'close', danger=True)          # rosso: chiude il mod aperto
         self.sidebar.add_action(self.action_translate, 'translate')
         # sempre visibili sotto Traduzione automatica: la chat, e le stesse azioni del menu File

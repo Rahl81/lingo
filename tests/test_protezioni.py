@@ -22,6 +22,7 @@ from storages.packages import PackagesStorage
 from storages.recovery import recovery
 from test_assistente import distruggi, prepara_stato
 from test_open_languages import crea
+from utils import script_scan
 from utils.constants import FLAG_TRANSLATED, FLAG_UNVALIDATED
 from utils.safe_write import replacing
 
@@ -33,6 +34,7 @@ def mondo(tmp_path, monkeypatch):
     app = QApplication.instance() or QApplication([])
     monkeypatch.setattr(modulo, 'FOLDER', str(tmp_path / 'recupero'))
     monkeypatch.setattr(config, 'save', lambda: None)
+    monkeypatch.setattr(script_scan, 'DONE_FILE', str(tmp_path / 'script_done.json'))
     config.set_value('translation', 'source', 'ENG_US')
     config.set_value('translation', 'destination', 'ITA_IT')
     config.set_value('update', 'check', False)

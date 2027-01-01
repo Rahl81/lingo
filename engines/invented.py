@@ -22,6 +22,8 @@ _STRING_CODE = re.compile(r'\{[A-Za-z]?\d+\.String\}')
 # "Sim" e' invariabile: 'un{M0.Sim}{F0.Sima}', 'una Sima' e simili non esistono
 _SIM_TAG = r'\{M(\d)\.Sim[aei]?\}\{F\%d\.Sim[aei]?\}'
 _FAKE_SIM = re.compile(r'\bSim[aei]\b')
+# il plurale inglese: in italiano 'i Sim'. Restano 'The Sims', 'Sims 4' e i nomi nei codici
+_SIM_PLURAL = re.compile(r'(?<![\w.{_])(?<![Tt]he )Sims(?![\w}]| ?\d)')
 # simboli che i modelli aggiungono di loro ('**Latte**'): se l'originale non li ha, si segnalano
 _MARKS = '*$~_#'
 
@@ -52,6 +54,8 @@ def clean(source: str, translation: str) -> str:
             return ''
         return m.group(0)
     text = _DOUBLE.sub(fix, translation or '') if '/' in (translation or '') else translation
+    if text:
+        text = _SIM_PLURAL.sub('Sim', text)
     if text and '.Sim' in text and not _FAKE_SIM.search(source or ''):
         text = re.sub(r'\b([Uu]n)' + _SIM_TAG % 2, r'\1 Sim', text)
         text = re.sub(r'(?<=\w)' + _SIM_TAG % 1, ' Sim', text)

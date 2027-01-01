@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QSize
+from PySide6.QtGui import QFont, QFontMetrics
 from PySide6.QtWidgets import QDialog, QVBoxLayout, QHBoxLayout, QTableWidget, QTableWidgetItem, QPushButton, \
     QLabel, QLineEdit, QMessageBox, QHeaderView, QAbstractItemView, QComboBox
 
@@ -8,8 +9,9 @@ from engines import glossary, prompt
 from singletons.interface import interface
 from singletons.config import config
 from themes import palettes
+from windows import community_dialog
 
-COL_EN, COL_IT, COL_CASE, COL_NOTE, COL_ORIGIN = range(5)
+COL_EN, COL_IT, COL_CASE, COL_NOTE, COL_LANG, COL_ORIGIN = range(6)
 CASE_VALUES = (glossary.SEGUE, glossary.ESATTE)
 
 
@@ -34,7 +36,7 @@ class GlossaryDialog(QDialog):
         self.edt_filter = QLineEdit(self)
         layout.addWidget(self.edt_filter)
 
-        self.table = QTableWidget(0, 5, self)
+        self.table = QTableWidget(0, 6, self)
         self.table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.table.verticalHeader().setVisible(False)
         header = self.table.horizontalHeader()
@@ -42,8 +44,19 @@ class GlossaryDialog(QDialog):
         header.setSectionResizeMode(COL_IT, QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(COL_NOTE, QHeaderView.ResizeMode.Stretch)
         header.setSectionResizeMode(COL_CASE, QHeaderView.ResizeMode.ResizeToContents)
+        header.setSectionResizeMode(COL_LANG, QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(COL_ORIGIN, QHeaderView.ResizeMode.ResizeToContents)
         layout.addWidget(self.table)
+
+        shared = QHBoxLayout()
+        self.btn_download = QPushButton(self)
+        self.btn_share = QPushButton(self)
+        self.btn_drop = QPushButton(self)
+        shared.addWidget(self.btn_download)
+        shared.addWidget(self.btn_share)
+        shared.addStretch(1)
+        shared.addWidget(self.btn_drop)
+        layout.addLayout(shared)
 
         row = QHBoxLayout()
         self.btn_add = QPushButton(self)
@@ -67,6 +80,9 @@ class GlossaryDialog(QDialog):
         self.btn_save.clicked.connect(self.save)
         self.btn_cancel.clicked.connect(self.reject)
         self.edt_filter.textChanged.connect(self.apply_filter)
+        self.btn_download.clicked.connect(self.download)
+        self.btn_share.clicked.connect(self.share)
+        self.btn_drop.clicked.connect(self.drop_downloaded)
 
         self.retranslate()
         self.load()
@@ -77,13 +93,28 @@ class GlossaryDialog(QDialog):
         self.lbl_hint.setText(t('Terms translated always in the same way. Your own entries win over the grey ones '
                                 'from regole_it.yaml. Capitalization: "follows" adapts to the text, "exact" keeps it as written.'))
         self.edt_filter.setPlaceholderText(t('Search...'))
-        self.table.setHorizontalHeaderLabels([t('English'), t('Italian'), t('Capitalization'), t('Note'), t('Source')])
+        self.table.setHorizontalHeaderLabels([t('English'), t('Translation'), t('Capitalization'), t('Note'), t('Language'), t('Source')])
+        self.__fit_headers()
         self.btn_add.setText(t('Add'))
         self.btn_remove.setText(t('Remove'))
         self.btn_save.setText(t('Save'))
         self.btn_cancel.setText(t('Cancel'))
+        self.btn_download.setText(interface.text('Community', 'Download community terms...'))
+        self.btn_share.setText(interface.text('Community', 'Share my terms...'))
+        self.btn_drop.setText(interface.text('Community', 'Remove downloaded terms'))
         self.__case_names = (t('follows'), t('exact'))
-        self.__origin_names = {glossary.ORIGIN_RULES: t('rules'), glossary.ORIGIN_USER: t('yours')}
+        self.__all_languages = t('all')
+        self.__origin_names = {glossary.ORIGIN_RULES: t('rules'), glossary.ORIGIN_USER: t('yours'),
+                               glossary.ORIGIN_COMMUNITY: interface.text('Community', 'community')}
+
+    def __fit_headers(self):
+        """Con il tema la larghezza delle intestazioni non conta il testo: 'Origine' usciva tagliata."""
+        font = QFont(self.table.horizontalHeader().font())
+        font.setBold(True)
+        metrics = QFontMetrics(font)
+        for col in (COL_CASE, COL_LANG, COL_ORIGIN):
+            item = self.table.horizontalHeaderItem(col)
+            item.setSizeHint(QSize(metrics.horizontalAdvance(item.text()) + 24, 26))
 
     # --- caricamento e lettura della tabella
     def load(self):
@@ -96,11 +127,40 @@ class GlossaryDialog(QDialog):
             'GlossaryDialog', 'Correct the file by hand before saving from here, so your entries are not lost: {}').format(
             glossary.user_path(self.__path)))
         self.btn_save.setEnabled(not problem)
-        user_keys = {e.en.lower() for e in user}
+        current = glossary.language_key()
+        user_keys = {e.en.lower() for e in user if e.applies(current)}
         entries = [e for e in glossary.entries_from_rules(rules) if e.en.lower() not in user_keys] + user
+        self.__show(entries + glossary.load_community(self.__path))
+
+    def __show(self, entries):
         self.table.setRowCount(0)
         for e in sorted(entries, key=lambda x: x.en.lower()):
             self.append(e)
+        self.btn_drop.setEnabled(any(e.origin == glossary.ORIGIN_COMMUNITY for e in entries))
+        self.apply_filter(self.edt_filter.text())
+
+    def __refresh_downloaded(self):
+        """Rimette i termini scaricati senza toccare le voci che si stanno scrivendo."""
+        self.__show([e for e in self.entries() if e.origin != glossary.ORIGIN_COMMUNITY]
+                    + glossary.load_community(self.__path))
+
+    # --- glossari condivisi
+    def __own_entries(self):
+        return [e for e in self.entries() if e.origin == glossary.ORIGIN_USER and e.en and e.it]
+
+    def download(self):
+        if community_dialog.fetch_and_choose(self, self.__own_entries(), self.__path):
+            self.__refresh_downloaded()
+
+    def share(self):
+        community_dialog.ShareDialog(self, self.__own_entries()).exec()
+
+    def drop_downloaded(self):
+        answer = QMessageBox.question(self, self.windowTitle(), interface.text(
+            'Community', 'Remove all the terms downloaded from the community? Yours stay.'))
+        if answer == QMessageBox.StandardButton.Yes:
+            glossary.save_community([], self.__path)
+            self.__refresh_downloaded()
 
     def append(self, entry: glossary.Entry):
         row = self.table.rowCount()
@@ -117,6 +177,15 @@ class GlossaryDialog(QDialog):
         combo.setCurrentIndex(CASE_VALUES.index(entry.maiuscole))
         combo.setEnabled(own)
         self.table.setCellWidget(row, COL_CASE, combo)
+        language = QComboBox(self.table)
+        current = glossary.language_key()
+        language.addItem(self.__all_languages, '')
+        for code in sorted({current, entry.lingua} - {''}):
+            language.addItem(code, code)
+        # le voci delle regole valgono per la lingua in uso
+        language.setCurrentIndex(language.findData(entry.lingua if own else current))
+        language.setEnabled(own)
+        self.table.setCellWidget(row, COL_LANG, language)
         origin = QTableWidgetItem(self.__origin_names[entry.origin])
         origin.setFlags(origin.flags() & ~Qt.ItemFlag.ItemIsEditable)
         origin.setData(Qt.ItemDataRole.UserRole, entry.origin)
@@ -129,13 +198,14 @@ class GlossaryDialog(QDialog):
             combo = self.table.cellWidget(row, COL_CASE)
             result.append(glossary.Entry(
                 self.table.item(row, COL_EN).text().strip(), self.table.item(row, COL_IT).text().strip(),
-                CASE_VALUES[combo.currentIndex()], self.table.item(row, COL_NOTE).text().strip(), origin))
+                CASE_VALUES[combo.currentIndex()], self.table.item(row, COL_NOTE).text().strip(), origin,
+                self.table.cellWidget(row, COL_LANG).currentData()))
         return result
 
     # --- azioni
     def add_row(self):
         self.edt_filter.clear()
-        self.append(glossary.Entry('', '', glossary.SEGUE, '', glossary.ORIGIN_USER))
+        self.append(glossary.Entry('', '', glossary.SEGUE, '', glossary.ORIGIN_USER, glossary.language_key()))
         row = self.table.rowCount() - 1
         self.table.setCurrentCell(row, COL_EN)
         self.table.editItem(self.table.item(row, COL_EN))
@@ -160,9 +230,9 @@ class GlossaryDialog(QDialog):
                 continue
             if not e.en or not e.it:
                 return interface.text('GlossaryDialog', 'Every entry needs both the English and the Italian term.')
-            if e.en.lower() in seen:
+            if e.key in seen:
                 return interface.text('GlossaryDialog', 'The term "{}" appears twice.').format(e.en)
-            seen.add(e.en.lower())
+            seen.add(e.key)
         return None
 
     def save(self):

@@ -14,7 +14,7 @@ from .ui.main_window import Ui_MainWindow
 
 from .edit_dialog import EditDialog
 from .consistency_dialog import ConsistencyDialog
-from windows import teach_dialog
+from windows import needed_dialog, put_in_game, script_glue, teach_dialog
 from windows.chat_dialog import ChatDialog
 from windows.first_mod import FirstModMixin
 from windows.data_dialog import DataDialog
@@ -118,6 +118,7 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
         self.action_add_file.triggered.connect(self.add_file)
         self.action_save.triggered.connect(self.save)
         self.action_save_as.triggered.connect(self.save_as)
+        self.action_put_in_game.triggered.connect(lambda: put_in_game.run(self))
         self.action_finalize.triggered.connect(self.finalize)
         self.action_finalize_as.triggered.connect(self.finalize_as)
         self.action_load_bundle.triggered.connect(self.load_bundle)
@@ -129,6 +130,15 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
         self.menu_file.insertAction(self.action_export_log, self.action_export_data)
         self.action_import_data.triggered.connect(lambda: self.show_data_dialog(True))
         self.action_export_data.triggered.connect(lambda: self.show_data_dialog(False))
+        self.action_save_script = QAction(self)
+        self.action_save_script.setEnabled(False)
+        self.action_save_script.setText(interface.text('Script', 'Save the translated script') + '...')
+        self.menu_file.insertAction(self.action_export_log, self.action_save_script)
+        self.action_save_script.triggered.connect(lambda: script_glue.save(self))
+        self.action_needed_files = QAction(self)
+        self.action_needed_files.setText(interface.text('Needed', 'Which files do I need to translate?') + '...')
+        self.menu_file.insertAction(self.action_export_log, self.action_needed_files)
+        self.action_needed_files.triggered.connect(lambda: needed_dialog.NeededDialog(self).exec())
         self.action_scan_mods.triggered.connect(self.show_scan)
         self.action_export_log.triggered.connect(self.export_log)
         for action in self.menuBar().findChildren(QAction):
@@ -295,6 +305,11 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
         self.action_check_translations.setText(interface.text('MainWindow', 'Check translations'))
         self.action_consistency.setText(interface.text('MainWindow', 'Dictionary inconsistencies...'))
         self.action_ai_review.setText(interface.text('MainWindow', 'AI review...'))
+        self.action_put_in_game.setText(interface.text('PutInGame', 'Put it in the game') + '...')
+        if hasattr(self, 'action_save_script'):
+            self.action_save_script.setText(interface.text('Script', 'Save the translated script') + '...')
+        if hasattr(self, 'action_needed_files'):
+            self.action_needed_files.setText(interface.text('Needed', 'Which files do I need to translate?') + '...')
         self.action_finalize.setText(interface.text('MainWindow', 'Finalize package'))
         self.action_finalize_as.setText(interface.text('MainWindow', 'Finalize package as...'))
         self.action_export_xml_dp.setText(interface.text('MainWindow', 'To XML (Deaderpool\'s STBL editor)...'))
@@ -360,7 +375,7 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
     def dragEnterEvent(self, event):
         event.setAccepted(False)
         filename = event.mimeData().text().lower()
-        if filename.endswith('.package') or filename.endswith('.stbl') or filename.endswith('.xml') or filename.endswith('.json') or filename.endswith('.binary'):
+        if filename.endswith('.package') or filename.endswith('.stbl') or filename.endswith('.xml') or filename.endswith('.json') or filename.endswith('.binary') or filename.endswith('.ts4script'):
             event.setAccepted(True)
 
     def dragMoveEvent(self, event):
@@ -624,8 +639,11 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
         self.action_ai_review.setEnabled(state)
         self.action_chat.setEnabled(state)
 
-        self.action_finalize.setEnabled(state and not app_state.packages_storage.multiplied)
-        self.action_finalize_as.setEnabled(state and not app_state.packages_storage.multiplied)
+        one = state and (not app_state.packages_storage.multiplied or script_glue.main_package() is not None)
+        self.action_put_in_game.setEnabled(one)
+        self.action_finalize.setEnabled(one)
+        self.action_finalize_as.setEnabled(one)
+        self.action_save_script.setEnabled(bool(app_state.packages_storage.scripts))
 
         self.colorbar.resfesh()
         self.colorbar.setVisible(config.value('view', 'colorbar') and state)
@@ -647,6 +665,8 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
             self.headerbar.set_title(clean_name(key), 1)
 
     def check_modified(self, multi: bool = False):
+        if not script_glue.confirm_pending(self):      # ogni chiamata porta a chiudere tutti i file
+            return False
         package = app_state.packages_storage.current_package
         if multi and app_state.packages_storage.modified or not multi and package and package.modified:
             flags = QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No | QMessageBox.StandardButton.Cancel
@@ -670,6 +690,8 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
             if not app_state.dictionaries_storage.loaded:
                 app_state.dictionaries_storage.load()
             app_state.packages_storage.load(filename, added, existing)
+            script_glue.offer(filename if isinstance(filename, list) else [filename])
+            script_glue.first_time()
 
     def open_file(self, added: bool = False):
         filename = open_supported(True)
@@ -827,10 +849,10 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
                 return False
         return True
 
-    def guarded_write(self, path: str, action) -> None:
-        """Esegue un salvataggio con i controlli prima e un messaggio chiaro (e il log) se fallisce."""
+    def guarded_write(self, path: str, action) -> bool:
+        """Esegue un salvataggio con i controlli prima e un messaggio chiaro (e il log) se fallisce. True = salvato."""
         if not self.confirm_write(path):
-            return
+            return False
         name = os.path.basename(path)
         try:
             action()
@@ -838,14 +860,19 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
             self.scan_dialog.refresh_after_save()
             self.assistant_saved()
             self.first_mod_saved()
+            return True
         except (PermissionError, OSError) as exc:
             log.error('Salvataggio non riuscito: %s (%s)', name, exc)
             QMessageBox.critical(
                 self, self.windowTitle(),
                 interface.text('Messages', 'The file "{}" could not be saved. If The Sims 4 is open, close it '
                                            'and try again.\n\n{}').format(name, exc))
+            return False
 
     def save(self):
+        if app_state.packages_storage.scripts:
+            script_glue.save_all(self)
+            return
         package = app_state.packages_storage.current_package
         if package:
             path = os.path.join(package.directory, package.filename + '.package')
@@ -854,24 +881,44 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
             self.save_as()
 
     def save_as(self):
-        package = app_state.packages_storage.current_package
+        storage = app_state.packages_storage
+        scripts = storage.scripts
+        others = [p for p in storage.packages if not p.is_script]
+        if scripts and not others:
+            script_glue.save_all(self)
+            return
+        package = script_glue.main_package() if scripts else storage.current_package
         filename = save_package(
             package.filename if package else 'translate_merged_' + config.value('translation',
                                                                                 'destination'))
         if filename:
-            self.guarded_write(filename, lambda: app_state.packages_storage.save(filename))
+            if self.guarded_write(filename, lambda: storage.save(filename)) and scripts:
+                script_glue.save(self, script_glue.worth_saving(), filename)
 
     def finalize(self):
-        package = app_state.packages_storage.current_package
-        if package:
-            self.guarded_write(os.path.join(package.directory, package.name + '.package'), package.finalize)
+        self.__finalize()
 
     def finalize_as(self):
-        package = app_state.packages_storage.current_package
-        if package:
+        self.__finalize(ask_name=True)
+
+    def __finalize(self, ask_name: bool = False):
+        """Il testo dentro il mod e, se ci sono script, anche le loro copie."""
+        scripts = app_state.packages_storage.scripts
+        package = script_glue.main_package()
+        if package is None:
+            if scripts:
+                script_glue.save(self, script_glue.worth_saving() or scripts)
+            return
+        if ask_name:
             filename = save_package(package.name)
-            if filename:
-                self.guarded_write(filename, lambda: package.finalize(filename))
+            if not filename:
+                return
+            done = self.guarded_write(filename, lambda: package.finalize(filename))
+        else:
+            filename = os.path.join(package.directory, package.name + '.package')
+            done = self.guarded_write(filename, package.finalize)
+        if done and scripts:
+            script_glue.save(self, script_glue.worth_saving(), filename)
 
     def export_log(self):
         """Aiuto > Esporta il registro: copia il registro in un file scelto dall'utente, da allegare a una segnalazione."""
@@ -1514,7 +1561,9 @@ class MainWindow(AssistantMixin, FirstModMixin, UpdateMixin, QMainWindow, Ui_Mai
         self.toolbar.cb_files.blockSignals(True)
         self.toolbar.cb_files.addItems(keys)
         if len(keys) == 1:
-            self.toolbar.cb_files.setCurrentIndex(self.toolbar.cb_files.count() - 1)
+            # uno script aggiunto ai file già aperti non li nasconde: si resta su "Tutti i file"
+            added_script = keys[0].lower().endswith('.ts4script') and self.toolbar.cb_files.count() > 2
+            self.toolbar.cb_files.setCurrentIndex(0 if added_script else self.toolbar.cb_files.count() - 1)
         self.toolbar.cb_files.blockSignals(False)
 
         self.update_current_file()

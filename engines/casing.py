@@ -101,7 +101,7 @@ def unshout(source: str, translation: str, destination: str = None) -> str:
         return translation
     if not whole:
         from engines import glossary                  # le voci 'esatte' del glossario restano come sono scritte
-        loud -= {w for e in glossary.load_user() if e.maiuscole == glossary.ESATTE for w in _WORD.findall(e.it)}
+        loud -= {w for e in glossary.load_user() if e.applies(glossary.language_key(destination)) and e.maiuscole == glossary.ESATTE for w in _WORD.findall(e.it)}
     nouns = default_rules.title_style(destination or config.value('translation', 'destination')) == default_rules.NOUNS
 
     def lower(m):

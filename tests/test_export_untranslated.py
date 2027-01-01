@@ -137,7 +137,7 @@ def test_testo_italiano_della_nuova_scelta():
     from singletons.interface import interface
     config.set_value('interface', 'language', 'it_IT')
     interface.reload()
-    assert interface.text('ExportDialog', 'Only untranslated strings') == 'Solo le stringhe non tradotte'
+    assert interface.text('ExportDialog', 'Only untranslated strings') == 'Solo le frasi non tradotte'
 
 
 def test_giro_completo_esporta_non_tradotte_traduci_e_reimporta(ambiente, monkeypatch):

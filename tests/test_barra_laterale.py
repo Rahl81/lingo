@@ -57,7 +57,7 @@ def test_barra_laterale_della_finestra_ha_le_azioni_giuste(app):
     ui.setupUi(w)
     azioni = [a for _b, a in ui.sidebar.buttons]
     assert [m for _b, m in ui.sidebar.menu_buttons] == [ui.menu_all]
-    assert azioni == [ui.action_load_file, ui.action_save, ui.action_close, ui.action_translate,
+    assert azioni == [ui.action_load_file, ui.action_save, ui.action_put_in_game, ui.action_close, ui.action_translate,
                       ui.action_chat, ui.action_import_translation, ui.menu_export_translation.menuAction(),
                       ui.action_check_translations, ui.action_ai_review, ui.action_scan_mods, ui.action_glossary,
                       ui.action_focus, ui.action_options,
@@ -79,7 +79,7 @@ def test_intestazione(app):
     header.set_title('Mod_ITA_IT.package')
     header.set_counts(60, 20, 10, 10)
     assert header.lbl_title.text() == 'Mod_ITA_IT.package'
-    assert header.lbl_counts.text() == '80 di 100 stringhe (80%)'
+    assert header.lbl_counts.text() == '80 di 100 frasi (80%)'
     assert header.progress.value() == 800
     header.set_title('x', 3)
     assert header.lbl_title.text() == '3 file aperti'
@@ -323,3 +323,15 @@ def test_importa_ed_esporta_tradotte_in_ogni_lingua(file):
              if m.findtext('source')}
     for voce in ('Import translation...', 'Export translation'):
         assert voce in testi and (file == 'english.xml' or testi[voce]), (file, voce)
+
+
+def test_chi_e_nuovo_vede_la_barra_con_le_scritte():
+    from singletons.config import ConfigManager
+    assert ConfigManager.DEFAULTS['view']['sidebar_wide'] is True
+
+
+def test_in_italiano_niente_parole_da_tecnici():
+    import re
+    import xml.etree.ElementTree as ET
+    testi = [t.text or '' for t in ET.parse('prefs/interface/italian.xml').iter('translation')]
+    assert not [t for t in testi if re.search(r'\bstring(a|he)\b|\bistanz[ae]\b|(?<![.\w])package\b(?! XML)', t, re.I)]

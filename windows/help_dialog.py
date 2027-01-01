@@ -14,6 +14,7 @@ from engines import translation_file
 from singletons.interface import interface
 from themes import palettes
 from utils.constants import APP_NAME, APP_VERSION, KOFI_URL, PROJECT_REPO, STAR_URL
+from windows import script_glue
 from widgets.help_parts import HelpColors, HelpPage, HelpRow, LingoPicture, SpeechBubble, TextTabs, heading
 from windows.about_dialog import ORIGINAL_URL
 
@@ -187,6 +188,8 @@ class HelpDialog(QDialog):
                     interface.text('FirstMod', 'I walk you through it, one button at a time'), self.first_mod),
                 row('guide', 'glossary', t('Open the guide'),
                     t('From the first translation to your own rules, step by step'), window.action_guide.trigger),
+                row('scripts', 'focus', t('Translate a mod script'),
+                    t('What to do with .ts4script files, in 4 steps'), script_glue.show_guide),
                 row('news', 'news', t("See what's new"), t('What changed in the latest versions'),
                     self.show_news))),
             (t('Something is wrong'), (

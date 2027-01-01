@@ -149,12 +149,12 @@ def test_stringhe_diverse(aperto, monkeypatch):
     diverse.trigger()
     aspetta(app, w)
     assert viste() == [1, 2, 3, 4, 5] and not diverse.isChecked() and not w.toolbar.filter_issues.isChecked()
-    assert w.filterbar.isVisible() and w.filterbar.label.text().startswith('Non ci sono stringhe diverse')
+    assert w.filterbar.isVisible() and w.filterbar.label.text().startswith('Non ci sono frasi diverse')
 
     app_state.packages_storage.items()[3].source_old = 'Night'      # l'originale e' cambiato rispetto al dizionario
     diverse.trigger()
     aspetta(app, w)
-    assert viste() == [4] and w.filterbar.label.text() == 'Stai vedendo solo le stringhe diverse: 1 di 5.'
+    assert viste() == [4] and w.filterbar.label.text() == 'Stai vedendo solo le frasi diverse: 1 di 5.'
     w.toolbar.filter_issues.trigger()                              # uno alla volta
     aspetta(app, w)
     assert viste() == [2, 3] and not diverse.isChecked()

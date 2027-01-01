@@ -48,8 +48,8 @@ def test_le_voci_di_menu_citate_nella_guida_esistono_nel_programma():
 
 def test_pulsanti_e_scelte_citati_nella_guida_esistono():
     etichette = etichette_italiane()
-    for voce in ('Solo le stringhe non tradotte', 'Tutto', 'Solo Selezione', 'Record Esportati', 'Costruisci Dizionari',
-                 "Aggiorna l'elenco dei pacchetti dal gioco", 'Percorso del Gioco', 'Finalizza il package',
+    for voce in ('Solo le frasi non tradotte', 'Tutto', 'Solo Selezione', 'Righe esportate', 'Costruisci Dizionari',
+                 "Aggiorna l'elenco dei pacchetti dal gioco", 'Percorso del Gioco', 'Finalizza il mod',
                  'Traduci dai Dizionari', 'Controlla traduzioni', 'Importa'):
         assert voce in etichette, voce
 

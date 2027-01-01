@@ -15,7 +15,7 @@ from PySide6.QtCore import QObject, QTimer
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication
 
-SUPPORTED = ('.package', '.stbl', '.xml', '.json', '.binary')
+SUPPORTED = ('.package', '.stbl', '.xml', '.json', '.binary', '.ts4script')
 GATHER_MS = 900          # quanto si aspettano gli altri file della stessa selezione
 _mutexes = []            # restano aperti finche' il programma vive
 

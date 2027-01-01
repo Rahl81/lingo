@@ -1,6 +1,6 @@
 # Informativa sulla privacy
 
-Ultimo aggiornamento: 30 dicembre 2026.
+Ultimo aggiornamento: 1 gennaio 2027.
 
 ## In breve
 
@@ -19,6 +19,7 @@ Mentre lavori, una copia di recupero delle righe che cambi resta nella cartella 
 - Aggiornamenti: all'avvio, al massimo una volta al giorno, il programma chiede a GitHub se c'è una versione nuova. Puoi disattivarlo nelle Opzioni. La versione nuova si scarica solo se accetti.
 - Assistenti in più: si scaricano da GitHub solo quando premi "Scarica".
 
+- Termini della comunità: si scaricano da GitHub solo quando premi il pulsante. I tuoi termini escono solo se li spunti e alleghi tu il file su GitHub, dove chiunque può leggerli.
 - Ollama: la traduzione avviene sul tuo computer. Controllare gli aggiornamenti di Ollama, installarlo o scaricare modelli contatta GitHub e ollama.com, solo quando lo chiedi tu.
 
 - I collegamenti (Ko-fi, GitHub, Ollama, DeepSeek) e "Invia al progetto" aprono il browser. Quello che carichi o scrivi lì lo decidi tu, e su GitHub è pubblico.
@@ -39,7 +40,7 @@ Contatto: apri una segnalazione su <https://github.com/Rahl81/lingo/issues> (è 
 
 # Privacy notice
 
-Last updated: 30 December 2026.
+Last updated: 1 January 2027.
 
 ## In short
 
@@ -58,6 +59,7 @@ While you work, a recovery copy of the rows you change is kept in the "recupero"
 - Updates: when the program starts, at most once a day, it asks GitHub whether a new version exists. You can turn this off in Options. A new version is downloaded only if you agree.
 - Extra assistants: they are downloaded from GitHub only when you press "Download".
 
+- Community terms: they are downloaded from GitHub only when you press the button. Your own terms are shared only if you tick them and attach the file on GitHub yourself, where everyone can read them.
 - Ollama: translation runs on your computer. Checking for Ollama updates, installing it or downloading models contacts GitHub and ollama.com, only when you ask.
 
 - Links (Ko-fi, GitHub, Ollama, DeepSeek) and "Send to the project" open your web browser. What you upload or write there is up to you, and on GitHub it is public.

@@ -50,7 +50,7 @@ def test_lingua_di_destinazione_sbagliata(tmp_path):
 def test_stringhe_perse_o_tabella_mancante(tmp_path):
     p = crea(tmp_path / 'a.package', {'ITA_IT': {1: 'Ciao'}})
     chiave = (0x80000000, istanza(0x0B))
-    assert any('1 stringhe invece di 5' in x for x in verify_package(p, {chiave: 5}, 'ITA_IT'))
+    assert any('1 frasi invece di 5' in x for x in verify_package(p, {chiave: 5}, 'ITA_IT'))
     assert any('manca la tabella' in x for x in verify_package(p, {(0x80000000, istanza(0x0B, 0x1)): 1}, 'ITA_IT'))
 
 

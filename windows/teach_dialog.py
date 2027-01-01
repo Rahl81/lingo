@@ -162,9 +162,9 @@ class TeachDialog(_TableDialog):
         if broken:                          # riscrivendo un file rovinato si perderebbero le voci che contiene
             raise ValueError(broken)
         new = [glossary.Entry(original, translation, glossary.ESATTE if self.table.item(row, EXACT).checkState()
-                              == Qt.CheckState.Checked else glossary.SEGUE) for original, translation, row in self.rows()]
-        replaced = {e.en.lower() for e in new}
-        glossary.save_user([e for e in user if e.en.lower() not in replaced] + new)
+                              == Qt.CheckState.Checked else glossary.SEGUE, lingua=_language()) for original, translation, row in self.rows()]
+        replaced = {e.key for e in new}          # il termine nelle altre lingue resta com'è
+        glossary.save_user([e for e in user if e.key not in replaced] + new)
 
     def __save_rules(self) -> None:
         language = _language()

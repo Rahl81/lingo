@@ -10,7 +10,7 @@ from singletons.state import app_state
 from utils.constants import FLAG_UNVALIDATED
 
 OFF, OPEN, TRANSLATE, SAVE, DONE = range(5)
-ACTIONS = {OPEN: ('load_file', 'scan_mods'), TRANSLATE: ('translate',), SAVE: ('save',), DONE: ()}
+ACTIONS = {OPEN: ('load_file', 'scan_mods'), TRANSLATE: ('translate',), SAVE: ('put_in_game', 'save'), DONE: ()}
 
 
 def _t(text: str) -> str:
@@ -104,8 +104,8 @@ class FirstModMixin:
             OPEN: _t("Hi, I'm Lingo! Choose the .package file of a mod, or let me look in your Mods folder and tell you which ones "
                      "need a translation."),
             TRANSLATE: _t('Choose who translates and press the start button. Google is fine to begin with: it is free and needs no account.'),
-            SAVE: _t('Have a look at the translations: double-click a row to correct it. Then save: I create a new file next to the mod, '
-                     'and the mod itself is not touched.'),
+            SAVE: _t('Have a look at the translations: double-click a row to correct it. Then press "Put it in the game": I keep a '
+                     'copy of the original mod. If you prefer a separate file, press "Save".'),
             DONE: _t('Start the game and take a look. You can find this guide again in the Help menu.')}[step]
         labels = [_t('Finish')] if step == DONE else [getattr(self, 'action_' + n).text().replace('&', '').rstrip('.')
                                                       for n in ACTIONS[step]]
